@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">পিছনে</string>
+    <string name="common_continue">চালিয়ে যান</string>
+    <string name="common_cancel">বাতিল করুন</string>
+    <string name="common_dismiss">খারিজ</string>
+    <string name="common_clear">পরিষ্কার</string>
+    <string name="common_empty">খালি</string>
+    <string name="common_reset">রিসেট করুন</string>
+    <string name="common_save_folder">ফোল্ডার সংরক্ষণ করুন</string>
+    <string name="common_choose_save_folder">সেভ ফোল্ডার বেছে নিন</string>
+    <string name="common_change_save_folder">সেভ ফোল্ডার পরিবর্তন করুন</string>
+    <string name="common_use_default_save_folders">ডিফল্ট সেভ ফোল্ডার ব্যবহার করুন</string>
+    <string name="common_use_mobile_data">মোবাইল ডেটা ব্যবহার করুন</string>
+    <string name="common_move_to_recycle_bin">রিসাইকেল বিনে সরান</string>
+    <string name="common_retry_now">এখনই আবার চেষ্টা করুন</string>
+    <string name="common_disconnect">সংযোগ বিচ্ছিন্ন করুন</string>
+    <string name="common_settings">সেটিংস</string>
+    <string name="common_grant">অনুদান</string>
+    <string name="common_grant_access">অ্যাক্সেস মঞ্জুর করুন</string>
+    <string name="common_internal_storage">অভ্যন্তরীণ সঞ্চয়স্থান</string>
+    <string name="common_custom_folder_fallback">কাস্টম ফোল্ডার</string>
+    <string name="common_unknown">অজানা</string>
+    <string name="common_on">চালু</string>
+    <string name="common_off">বন্ধ</string>
+    <string name="common_expand">প্রসারিত করুন</string>
+    <string name="common_collapse">সঙ্কুচিত করুন৷</string>
+    <string name="common_expand_named">প্রসারিত করুন %1$s</string>
+    <string name="common_collapse_named">সঙ্কুচিত করুন %1$s</string>
+    <string name="common_toggle_password_visibility">পাসওয়ার্ড দেখান বা লুকান৷</string>
+    <string name="common_toggle_secret_visibility">গোপন দেখান বা লুকান৷</string>
+    <string name="common_show_passphrase">পাসফ্রেজ দেখান</string>
+    <string name="common_hide_passphrase">পাসফ্রেজ লুকান</string>
+    <string name="common_clear_search">সার্চ সাফ করুন</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d দিন</item>
+        <item quantity="other">%1$d দিন</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d কলাম</item>
+        <item quantity="other">%1$dটি কলাম</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d ফাইল</item>
+        <item quantity="other">%1$dটি ফাইল</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d ইনস্টল করা মডেল</item>
+        <item quantity="other">%1$dটি ইনস্টল করা মডেল</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d সক্রিয়</item>
+        <item quantity="other">%1$d সক্রিয়</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d অপেক্ষা করছে</item>
+        <item quantity="other">%1$d অপেক্ষা করছে</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d সার্ভার পুনরুদ্ধার করা হয়েছে৷</item>
+        <item quantity="other">%1$dটি সার্ভার পুনরুদ্ধার করা হয়েছে৷</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">স্থায়ীভাবে মুছে ফেলার আগে %1$d দিনের জন্য মুছে ফেলা ফাইলগুলিকে রিসাইকেল বিনে সরান</item>
+        <item quantity="other">স্থায়ীভাবে মুছে ফেলার আগে %1$d দিনের জন্য মুছে ফেলা ফাইলগুলিকে রিসাইকেল বিনে সরান</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">মুছে ফেলা ফাইলগুলি প্রথমে রিসাইকেল বিনে সরান (%1$d দিনের জন্য রাখা)</item>
+        <item quantity="other">মুছে ফেলা ফাইলগুলি প্রথমে রিসাইকেল বিনে সরান (%1$d দিনের জন্য রাখা)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">মুছে ফেলা ফাইল %1$d দিনের মধ্যে পুনরুদ্ধার করুন</item>
+        <item quantity="other">মুছে ফেলা ফাইল %1$d দিনের মধ্যে পুনরুদ্ধার করুন</item>
+    </plurals>
+    <string name="error_network_timeout">সার্ভার প্রতিক্রিয়া জানানোর আগেই সংযোগের সময় শেষ হয়ে গেছে। আপনার Wi-Fi বা ইন্টারনেট সংযোগ পরীক্ষা করুন এবং নিশ্চিত করুন যে সার্ভার অনলাইন আছে, তারপর আবার চেষ্টা করুন।</string>
+    <string name="error_network_connect">সার্ভারের সাথে সংযোগ করা যায়নি৷ সার্ভারটি চলছে তা নিশ্চিত করুন, সেটিংসে এর ঠিকানা পরীক্ষা করুন এবং নিশ্চিত করুন যে আপনি সঠিক নেটওয়ার্কে আছেন।</string>
+    <string name="error_network_unknown_host">সেই সার্ভারের ঠিকানা খুঁজে পাওয়া যায়নি৷ আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং সেটিংসে সার্ভার ঠিকানা যাচাই করুন৷</string>
+    <string name="error_network_tls">সার্ভারে একটি নিরাপদ সংযোগ স্থাপন করা যায়নি৷ সেটিংসে সার্ভারের নিরাপত্তা শংসাপত্র বা পিন করা আঙ্গুলের ছাপ পরীক্ষা করুন।</string>
+    <string name="error_http_401">সার্ভার আপনাকে আবার সাইন ইন করতে বলেছে৷ সেটিংসে আপনার পাসওয়ার্ড, API কী, বা অ্যাকাউন্ট সাইন-ইন আপডেট করুন৷</string>
+    <string name="error_http_403">সার্ভার এই আইটেমটিতে অ্যাক্সেস অস্বীকার করেছে৷ আপনার অ্যাকাউন্ট বা API কী এই ফোল্ডার বা অ্যাকশনের জন্য অনুমতি আছে কিনা পরীক্ষা করুন।</string>
+    <string name="error_http_404">অনুরোধ করা ফাইল বা ফোল্ডার সার্ভারে পাওয়া যায়নি। ফোল্ডারটি রিফ্রেশ করুন বা সেটিংসে পাথ চেক করুন।</string>
+    <string name="error_http_413">এই ফাইলটি সার্ভারের অনুমতির চেয়ে বড়। একটি ছোট ফাইল চেষ্টা করুন, রপ্তানি আকার কম করুন, বা আপনার স্থানীয় Wi-Fi নেটওয়ার্কের মাধ্যমে সংযোগ করুন৷</string>
+    <string name="error_http_429">অল্প সময়ের মধ্যে অনেক বেশি অনুরোধ পাঠানো হয়েছে। কিছুক্ষণ অপেক্ষা করুন এবং আবার চেষ্টা করুন, অথবা সেটিংসে আপনার অনুরোধের সীমা সামঞ্জস্য করুন।</string>
+    <string name="error_http_5xx">সার্ভারটি একটি অভ্যন্তরীণ সমস্যায় পড়েছে৷ এক মিনিট অপেক্ষা করুন এবং আবার চেষ্টা করুন, অথবা আপনি নিজে হোস্ট করলে সার্ভারের স্থিতি পরীক্ষা করুন৷</string>
+    <string name="error_http_4xx_generic">সার্ভার এই অনুরোধ প্রত্যাখ্যান করেছে৷ আপনার সার্ভার সেটিংস এবং ফাইল বিন্যাস পরীক্ষা করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="error_storage_full">এই ফাইলটি সংরক্ষণ করতে আপনার ডিভাইসের স্টোরেজ স্পেস নেই। সেটিংসে স্থান খালি করুন বা অস্থায়ী ক্যাশে সাফ করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="error_sha256_mismatch">ডাউনলোড করা ফাইলটি এর নিরাপত্তা পরীক্ষা পাস করেনি এবং বাতিল করা হয়েছে৷ আপনার সংযোগ পরীক্ষা করুন এবং ফাইলটি আবার ডাউনলোড করুন।</string>
+    <string name="error_onnx_or_device_oom">এই ফাইলটিতে কাজ করার সময় আপনার ডিভাইসের মেমরি ফুরিয়ে গেছে। অন্যান্য অ্যাপ বন্ধ করুন বা একটি ছোট ছবি, ছোট ক্লিপ বা হালকা এআই মডেল ব্যবহার করে দেখুন।</string>
+    <string name="error_onnx_model_required">এই টুলের জন্য একটি অন-ডিভাইস এআই মডেল প্রয়োজন। একটি সামঞ্জস্যপূর্ণ মডেল ডাউনলোড বা আমদানি করতে ONNX মডেল ম্যানেজার খুলুন৷</string>
+    <string name="error_onnx_init_failed">AI মডেলটি খোলা যায়নি। ONNX মডেল ম্যানেজারে মডেলটিকে পুনরায় ডাউনলোড বা পুনরায় আমদানি করুন, তারপর আবার চেষ্টা করুন৷</string>
+    <string name="error_saf_permission_denied">ফোল্ডার বা ফাইল অ্যাক্সেস করার অনুমতি অনুপস্থিত বা মেয়াদ শেষ। আবার সেভ ফোল্ডার বেছে নিন বা সেটিংসে স্টোরেজ অ্যাক্সেস মঞ্জুর করুন।</string>
+    <string name="error_archive_unsafe_path">এই সংরক্ষণাগারটিতে অনিরাপদ ফাইল পাথ রয়েছে এবং আপনার ডিভাইসকে সুরক্ষিত রাখতে ব্লক করা হয়েছে৷ শুধুমাত্র আপনার বিশ্বস্ত উত্স থেকে সংরক্ষণাগার খুলুন.</string>
+    <string name="error_archive_corrupt">এই আর্কাইভটি খোলা সম্ভব হয়নি কারণ এর হেডার বা ডেটা ক্ষতিগ্রস্ত, অসম্পূর্ণ, অথবা এটি একটি অসমর্থিত ফরম্যাটে রয়েছে। একটি অক্ষত আর্কাইভ ডাউনলোড বা কপি করুন এবং পুনরায় চেষ্টা করুন।</string>
+    <string name="error_subsonic_wrong_credentials">আপনার সঙ্গীত সার্ভার ব্যবহারকারীর নাম বা পাসওয়ার্ড প্রত্যাখ্যান করেছে৷ আবার চেষ্টা করার আগে সেটিংসে আপনার লগইন বিশদ আপডেট করুন।</string>
+    <string name="error_subsonic_token_not_supported">আপনার সঙ্গীত সার্ভার লগইন টোকেন বা API কী প্রত্যাখ্যান করেছে৷ সেটিংসে আপনার সাইন-ইন পদ্ধতি এবং শংসাপত্রগুলি পরীক্ষা করুন, তারপর আবার চেষ্টা করুন৷</string>
+    <string name="error_file_empty">এই ফাইলটি খালি (0 বাইট) এবং কোনো ব্যবহারযোগ্য সামগ্রী নেই৷ ফাইলটির অন্য একটি অনুলিপি চয়ন করুন এবং আবার চেষ্টা করুন৷</string>
+    <string name="error_file_not_found">ফাইলটি সরানো হয়েছে, নাম পরিবর্তন করা হয়েছে বা মুছে ফেলা হয়েছে। ফাইলটি তার বর্তমান ফোল্ডার থেকে আবার নির্বাচন করুন।</string>
+    <string name="error_backup_wrong_passphrase">এই ব্যাকআপ ফাইলটি আনলক করা যায়নি৷ আপনার পাসফ্রেজ সঠিক এবং ব্যাকআপ ফাইলটি ক্ষতিগ্রস্ত হয়নি তা পরীক্ষা করুন।</string>
+    <string name="error_backup_invalid_archive">এই ফাইলটি একটি বৈধ 1337 Suite ব্যাকআপ সংরক্ষণাগার নয়, অথবা এটি অসম্পূর্ণ৷ একটি অক্ষত .1337backup ফাইল চয়ন করুন এবং আবার চেষ্টা করুন৷</string>
+    <string name="error_backup_unsupported_version">এই ব্যাকআপটি 1337 Suite (%1$d) এর একটি নতুন সংস্করণ দিয়ে তৈরি করা হয়েছে। এই ফাইলটি পুনরুদ্ধার করার আগে অ্যাপটি আপডেট করুন।</string>
+    <string name="error_backup_too_large">এই ব্যাকআপ ফাইলটি নিরাপদে খোলার জন্য খুব বড় (সর্বোচ্চ 64 MB)। একটি স্ট্যান্ডার্ড সেটিংস ব্যাকআপ ফাইল চয়ন করুন৷</string>
+    <string name="error_kindle_drm_protected">এই কিন্ডল বইটি DRM এনক্রিপশন দ্বারা সুরক্ষিত এবং এটি 1337 Suite-এ খোলা যাবে না। পরিবর্তে একটি DRM-মুক্ত .mobi, .azw3, বা .epub কপি ব্যবহার করুন।</string>
+    <string name="error_unexpected_fallback">এই ক্রিয়াটি সম্পূর্ণ করার সময় কিছু ভুল হয়েছে৷ অনুগ্রহ করে আবার চেষ্টা করুন, অথবা সমস্যাটি চলতে থাকলে সেটিংসে আপনার কনফিগারেশন পর্যালোচনা করুন।</string>
+    <string name="notification_channel_name">1337 Suite মিডিয়া প্রসেসিং</string>
+    <string name="notification_channel_description">1337 Suite মিডিয়া, AI, এবং ফাইল কাজের জন্য রিয়েল-টাইম অগ্রগতি দেখায়।</string>
+    <string name="audio_notification_channel_name">1337 Suite অডিও প্লেব্যাক</string>
+    <string name="cancel_job">বাতিল করুন</string>
+    <string name="lan_server_channel_name">1337 Suite LAN ফাইল সার্ভার</string>
+    <string name="lan_server_channel_description">Wi-Fi/LAN-এ ডিভাইস ফাইল হোস্ট করার সময় সক্রিয় বিজ্ঞপ্তি।</string>
+    <string name="lan_server_tile_label">হোস্ট ফাইল (LAN)</string>
+    <string name="stop_server">স্টপ সার্ভার</string>
+</resources>

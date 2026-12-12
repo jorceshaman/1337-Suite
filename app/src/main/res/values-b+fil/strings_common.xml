@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Bumalik</string>
+    <string name="common_continue">Magpatuloy</string>
+    <string name="common_cancel">Kanselahin</string>
+    <string name="common_dismiss">I-dismiss</string>
+    <string name="common_clear">I-clear</string>
+    <string name="common_empty">Walang laman</string>
+    <string name="common_reset">I-reset</string>
+    <string name="common_save_folder">Save Folder</string>
+    <string name="common_choose_save_folder">Pumili ng Save Folder</string>
+    <string name="common_change_save_folder">Baguhin ang Save Folder</string>
+    <string name="common_use_default_save_folders">Gamitin ang Default na mga Save Folder</string>
+    <string name="common_use_mobile_data">Gumamit ng Mobile Data</string>
+    <string name="common_move_to_recycle_bin">Ilipat sa Recycle Bin</string>
+    <string name="common_retry_now">Subukan Muli Ngayon</string>
+    <string name="common_disconnect">Idiskonekta</string>
+    <string name="common_settings">Mga Settings</string>
+    <string name="common_grant">Magbigay</string>
+    <string name="common_grant_access">Magbigay ng Access</string>
+    <string name="common_internal_storage">Internal Storage</string>
+    <string name="common_custom_folder_fallback">Custom na Folder</string>
+    <string name="common_unknown">Hindi kilala</string>
+    <string name="common_on">ON</string>
+    <string name="common_off">OFF</string>
+    <string name="common_expand">Palawakin</string>
+    <string name="common_collapse">I-collapse</string>
+    <string name="common_expand_named">Palawakin ang %1$s</string>
+    <string name="common_collapse_named">I-collapse ang %1$s</string>
+    <string name="common_toggle_password_visibility">Ipakita o itago ang password</string>
+    <string name="common_toggle_secret_visibility">Ipakita o itago ang secret</string>
+    <string name="common_show_passphrase">Ipakita ang passphrase</string>
+    <string name="common_hide_passphrase">Itago ang passphrase</string>
+    <string name="common_clear_search">I-clear ang paghahanap</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d araw</item>
+        <item quantity="other">%1$d araw</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d column</item>
+        <item quantity="other">%1$d column</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d file</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d naka-install na model</item>
+        <item quantity="other">%1$d naka-install na model</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktibo</item>
+        <item quantity="other">%1$d aktibo</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d naghihintay</item>
+        <item quantity="other">%1$d naghihintay</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server ang naibalik</item>
+        <item quantity="other">%1$d server ang naibalik</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Ilipat ang mga tinanggal na file sa Recycle Bin sa loob ng %1$d araw bago ang permanenteng pagbura</item>
+        <item quantity="other">Ilipat ang mga tinanggal na file sa Recycle Bin sa loob ng %1$d araw bago ang permanenteng pagbura</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Ilipat muna ang mga tinanggal na file sa Recycle Bin (itinatago sa loob ng %1$d araw)</item>
+        <item quantity="other">Ilipat muna ang mga tinanggal na file sa Recycle Bin (itinatago sa loob ng %1$d araw)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Ibalik ang mga tinanggal na file sa loob ng %1$d araw</item>
+        <item quantity="other">Ibalik ang mga tinanggal na file sa loob ng %1$d araw</item>
+    </plurals>
+    <string name="error_network_timeout">Nag-time out ang koneksyon bago tumugon ang server. Suriin ang iyong Wi-Fi o koneksyon sa internet at tiyaking online ang server, pagkatapos ay subukan muli.</string>
+    <string name="error_network_connect">Hindi makakonekta sa server. Tiyaking tumatakbo ang server, suriin ang address nito sa Settings, at kumpirmahing nasa tamang network ka.</string>
+    <string name="error_network_unknown_host">Hindi mahanap ang address ng server na iyon. Suriin ang iyong koneksyon sa internet at i-verify ang address ng server sa Settings.</string>
+    <string name="error_network_tls">Hindi makapagtatag ng secure na koneksyon sa server. Suriin ang security certificate o naka-pin na fingerprint ng server sa Settings.</string>
+    <string name="error_http_401">Hiniling ng server na mag-sign in ka muli. I-update ang iyong password, API key, o pag-sign in sa account sa Settings.</string>
+    <string name="error_http_403">Tinanggihan ng server ang access sa item na ito. Suriin kung ang iyong account o API key ay may pahintulot para sa folder o aksyong ito.</string>
+    <string name="error_http_404">Hindi mahanap ang hiniling na file o folder sa server. I-refresh ang folder o suriin ang path sa Settings.</string>
+    <string name="error_http_413">Ang file na ito ay mas malaki kaysa sa pinapayagan ng server. Subukan ang mas maliit na file, babaan ang laki ng export, o kumonekta sa pamamagitan ng iyong lokal na Wi-Fi network.</string>
+    <string name="error_http_429">Masyadong maraming request ang naipadala sa loob ng maikling panahon. Maghintay sandali at subukan muli, o i-adjust ang iyong mga limitasyon sa request sa Settings.</string>
+    <string name="error_http_5xx">Nagkaroon ng internal na problema ang server. Maghintay ng isang minuto at subukan muli, o suriin ang status ng server kung ikaw mismo ang nagho-host nito.</string>
+    <string name="error_http_4xx_generic">Tinanggihan ng server ang request na ito. Suriin ang iyong mga setting ng server at format ng file, pagkatapos ay subukan muli.</string>
+    <string name="error_storage_full">Wala nang sapat na storage space ang iyong device para i-save ang file na ito. Magbakante ng espasyo o linisin ang mga temporary cache sa Settings, pagkatapos ay subukan muli.</string>
+    <string name="error_sha256_mismatch">Hindi pumasa sa safety check ang na-download na file at ito ay itinapon. Suriin ang iyong koneksyon at i-download muli ang file.</string>
+    <string name="error_onnx_or_device_oom">Naubusan ng memory ang iyong device habang ginagawa ang file na ito. Isara ang ibang apps o subukan ang mas maliit na image, mas maikling clip, o mas magaan na AI model.</string>
+    <string name="error_onnx_model_required">Kinakailangan ang on-device AI model para sa tool na ito. Buksan ang ONNX Model Manager para mag-download o mag-import ng compatible na model.</string>
+    <string name="error_onnx_init_failed">Hindi mabuksan ang AI model. I-download o i-import muli ang model sa ONNX Model Manager, pagkatapos ay subukan muli.</string>
+    <string name="error_saf_permission_denied">Nawawala o expired na ang pahintulot na ma-access ang folder o file na iyon. Piliin muli ang Save Folder o magbigay ng pahintulot sa storage sa Settings.</string>
+    <string name="error_archive_unsafe_path">Ang archive na ito ay naglalaman ng mga hindi ligtas na file path at hinarang upang protektahan ang iyong device. Buksan lamang ang mga archive mula sa mga source na pinagkakatiwalaan mo.</string>
+    <string name="error_archive_corrupt">Hindi mabuksan ang archive na ito dahil ang header o data nito ay sira, hindi kumpleto, o nasa format na hindi suportado. Mag-download o kopyahin ang isang buong archive at subukang muli.</string>
+    <string name="error_subsonic_wrong_credentials">Tinanggihan ng iyong music server ang username o password. I-update ang iyong mga login detail sa Settings bago subukan muli.</string>
+    <string name="error_subsonic_token_not_supported">Tinanggihan ng iyong music server ang login token o API key. Suriin ang iyong paraan ng pag-sign in at mga credential sa Settings, pagkatapos ay subukan muli.</string>
+    <string name="error_file_empty">Ang file na ito ay walang laman (0 bytes) at walang magagamit na content. Pumili ng ibang kopya ng file at subukan muli.</string>
+    <string name="error_file_not_found">Ang file na iyon ay inilipat, pinalitan ang pangalan, o tinanggal. Piliin muli ang file mula sa kasalukuyang folder nito.</string>
+    <string name="error_backup_wrong_passphrase">Hindi ma-unlock ang backup file na ito. Suriin kung tama ang iyong passphrase at kung hindi nasira ang backup file.</string>
+    <string name="error_backup_invalid_archive">Ang file na ito ay hindi isang valid na 1337 Suite backup archive, o ito ay hindi kumpleto. Pumili ng intaktong .1337backup file at subukan muli.</string>
+    <string name="error_backup_unsupported_version">Ang backup na ito ay ginawa gamit ang mas bagong bersyon ng 1337 Suite (%1$d). I-update ang app bago i-restore ang file na ito.</string>
+    <string name="error_backup_too_large">Ang backup file na ito ay masyadong malaki para buksan nang ligtas (maximum 64 MB). Pumili ng standard settings backup file.</string>
+    <string name="error_kindle_drm_protected">Ang Kindle book na ito ay protektado ng DRM encryption at hindi mabubuksan sa 1337 Suite. Gumamit na lamang ng kopya na walang DRM gaya ng .mobi, .azw3, o .epub.</string>
+    <string name="error_unexpected_fallback">May mali sa pagkumpleto ng gawaing iyon. Pakisubukan muli, o suriin ang iyong configuration sa Settings kung nagpapatuloy ang problema.</string>
+    <string name="notification_channel_name">1337 Suite Pagproseso ng Media</string>
+    <string name="notification_channel_description">Ipinapakita ang real-time na progreso para sa 1337 Suite media, AI, at mga file job.</string>
+    <string name="audio_notification_channel_name">1337 Suite Audio Playback</string>
+    <string name="cancel_job">Kanselahin</string>
+    <string name="lan_server_channel_name">1337 Suite LAN File Server</string>
+    <string name="lan_server_channel_description">Aktibong notification habang nagho-host ng mga device file sa Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">I-host ang mga File (LAN)</string>
+    <string name="stop_server">Itigil ang Server</string>
+</resources>

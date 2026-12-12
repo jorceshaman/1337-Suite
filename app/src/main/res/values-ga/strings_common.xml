@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Ar ais</string>
+    <string name="common_continue">Lean ar aghaidh</string>
+    <string name="common_cancel">Cealaigh</string>
+    <string name="common_dismiss">Dífhostaigh</string>
+    <string name="common_clear">Glan</string>
+    <string name="common_empty">Folamh</string>
+    <string name="common_reset">Athshocraigh</string>
+    <string name="common_save_folder">Fillteán Sábhála</string>
+    <string name="common_choose_save_folder">Roghnaigh Fillteán Sábhála</string>
+    <string name="common_change_save_folder">Athraigh Fillteán Sábhála</string>
+    <string name="common_use_default_save_folders">Úsáid Fillteáin Sábhála Réamhshocraithe</string>
+    <string name="common_use_mobile_data">Úsáid Sonraí Soghluaiste</string>
+    <string name="common_move_to_recycle_bin">Bog go dtí an Bruscar</string>
+    <string name="common_retry_now">Déan iarracht arís anois</string>
+    <string name="common_disconnect">Dícheangail</string>
+    <string name="common_settings">Socruithe</string>
+    <string name="common_grant">Deonaigh</string>
+    <string name="common_grant_access">Deonaigh Rochtain</string>
+    <string name="common_internal_storage">Stóráil Inmheánach</string>
+    <string name="common_custom_folder_fallback">Fillteán Saincheaptha</string>
+    <string name="common_unknown">Anaithnid</string>
+    <string name="common_on">AS</string>
+    <string name="common_off">AS</string>
+    <string name="common_expand">Leathnaigh</string>
+    <string name="common_collapse">Laghdaigh</string>
+    <string name="common_expand_named">Leathnaigh %1$s</string>
+    <string name="common_collapse_named">Laghdaigh %1$s</string>
+    <string name="common_toggle_password_visibility">Taispeáin nó folaigh an focal faire</string>
+    <string name="common_toggle_secret_visibility">Taispeáin nó folaigh an rún</string>
+    <string name="common_show_passphrase">Taispeáin an frása faire</string>
+    <string name="common_hide_passphrase">Folaigh an frása faire</string>
+    <string name="common_clear_search">Glan an cuardach</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d lá</item>
+        <item quantity="two">%1$d lá</item>
+        <item quantity="few">%1$d lá</item>
+        <item quantity="many">%1$d lá</item>
+        <item quantity="other">%1$d lá</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d cholún</item>
+        <item quantity="two">%1$d cholún</item>
+        <item quantity="few">%1$d cholún</item>
+        <item quantity="many">%1$d cholún</item>
+        <item quantity="other">%1$d colún</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d chomhad</item>
+        <item quantity="two">%1$d chomhad</item>
+        <item quantity="few">%1$d chomhad</item>
+        <item quantity="many">%1$d chomhad</item>
+        <item quantity="other">%1$d comhad</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d mhúnla suiteáilte</item>
+        <item quantity="two">%1$d mhúnla suiteáilte</item>
+        <item quantity="few">%1$d mhúnla suiteáilte</item>
+        <item quantity="many">%1$d mhúnla suiteáilte</item>
+        <item quantity="other">%1$d múnla suiteáilte</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d gníomhach</item>
+        <item quantity="two">%1$d ghníomhach</item>
+        <item quantity="few">%1$d ghníomhach</item>
+        <item quantity="many">%1$d ghníomhach</item>
+        <item quantity="other">%1$d gníomhach</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d ag fanacht</item>
+        <item quantity="two">%1$d ag fanacht</item>
+        <item quantity="few">%1$d ag fanacht</item>
+        <item quantity="many">%1$d ag fanacht</item>
+        <item quantity="other">%1$d ag fanacht</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d fhreastalaí athchóirithe</item>
+        <item quantity="two">%1$d fhreastalaí athchóirithe</item>
+        <item quantity="few">%1$d fhreastalaí athchóirithe</item>
+        <item quantity="many">%1$d fhreastalaí athchóirithe</item>
+        <item quantity="other">%1$d freastalaí athchóirithe</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Bog comhaid scriosta chuig an Bruscar ar feadh %1$d lá roimh iad a scriosadh go buan</item>
+        <item quantity="two">Bog comhaid scriosta chuig an Bruscar ar feadh %1$d lá roimh iad a scriosadh go buan</item>
+        <item quantity="few">Bog comhaid scriosta chuig an Bruscar ar feadh %1$d lá roimh iad a scriosadh go buan</item>
+        <item quantity="many">Bog comhaid scriosta chuig an Bruscar ar feadh %1$d lá roimh iad a scriosadh go buan</item>
+        <item quantity="other">Bog comhaid scriosta chuig an Bruscar ar feadh %1$d lá roimh iad a scriosadh go buan</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Bog comhaid scriosta chuig an Bruscar ar dtús (coinnithe ar feadh %1$d lá)</item>
+        <item quantity="two">Bog comhaid scriosta chuig an Bruscar ar dtús (coinnithe ar feadh %1$d lá)</item>
+        <item quantity="few">Bog comhaid scriosta chuig an Bruscar ar dtús (coinnithe ar feadh %1$d lá)</item>
+        <item quantity="many">Bog comhaid scriosta chuig an Bruscar ar dtús (coinnithe ar feadh %1$d lá)</item>
+        <item quantity="other">Bog comhaid scriosta chuig an Bruscar ar dtús (coinnithe ar feadh %1$d lá)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Athchóirigh comhaid scriosta laistigh de %1$d lá</item>
+        <item quantity="two">Athchóirigh comhaid scriosta laistigh de %1$d lá</item>
+        <item quantity="few">Athchóirigh comhaid scriosta laistigh de %1$d lá</item>
+        <item quantity="many">Athchóirigh comhaid scriosta laistigh de %1$d lá</item>
+        <item quantity="other">Athchóirigh comhaid scriosta laistigh de %1$d lá</item>
+    </plurals>
+    <string name="error_network_timeout">Rith an t-am amach sular fhreagair an freastalaí. Seiceáil do nasc Wi-Fi nó idirlín agus cinntigh go bhfuil an freastalaí ar líne, ansin déan iarracht arís.</string>
+    <string name="error_network_connect">Níorbh fhéidir ceangal leis an bhfreastalaí. Cinntigh go bhfuil an freastalaí ag rith, seiceáil a sheoladh sna Socruithe, agus deimhnigh go bhfuil tú ar an líonra ceart.</string>
+    <string name="error_network_unknown_host">Níorbh fhéidir an seoladh freastalaí sin a aimsiú. Seiceáil do nasc idirlín agus fíoraigh seoladh an fhreastalaí sna Socruithe.</string>
+    <string name="error_network_tls">Níorbh fhéidir nasc slán a bhunú leis an bhfreastalaí. Seiceáil deimhniú slándála an fhreastalaí nó an méarloirg bioraithe sna Socruithe.</string>
+    <string name="error_http_401">D\'iarr an freastalaí ort logáil isteach arís. Nuashonraigh do phasfhocal, d\'eochair API, nó do logáil isteach cuntais sna Socruithe.</string>
+    <string name="error_http_403">Dhiúltaigh an freastalaí rochtain ar an mír seo. Seiceáil an bhfuil cead ag do chuntas nó ag d\'eochair API don fhillteán nó don ghníomh seo.</string>
+    <string name="error_http_404">Níorbh fhéidir an comhad nó an fillteán iarrtha a aimsiú ar an bhfreastalaí. Athnuaigh an fillteán nó seiceáil an chonair sna Socruithe.</string>
+    <string name="error_http_413">Tá an comhad seo níos mó ná mar a cheadaíonn an freastalaí. Bain triail as comhad níos lú, laghdaigh méid an easpórtála, nó ceangail trí do líonra Wi-Fi áitiúil.</string>
+    <string name="error_http_429">Seoladh an iomarca iarratais i mbeagán ama. Fan nóiméad agus déan iarracht arís, nó déan do theorainneacha iarratais a choigeartú sna Socruithe.</string>
+    <string name="error_http_5xx">Tharla fadhb inmheánach sa fhreastalaí. Fan nóiméad agus déan iarracht arís, nó seiceáil stádas an fhreastalaí má dhéanann tú é a óstáil tú féin.</string>
+    <string name="error_http_4xx_generic">Dhiúltaigh an freastalaí an t-iarratas seo. Seiceáil socruithe do fhreastalaí agus formáid an chomhaid, ansin déan iarracht arís.</string>
+    <string name="error_storage_full">Níl dóthain spáis ar do ghléas chun an comhad seo a shábháil. Saor spás nó glan taisce shealadach sna Socruithe, ansin bain triail as arís.</string>
+    <string name="error_sha256_mismatch">Níor éirigh leis an gcomhad íoslódáilte an seiceáil sábháilteachta a rith agus caitheadh i leataobh é. Seiceáil do nasc agus íoslódáil an comhad arís.</string>
+    <string name="error_onnx_or_device_oom">Rith do ghléas as cuimhne agus é ag obair ar an gcomhad seo. Dún aipeanna eile nó bain triail as íomhá níos lú, gearrthóg níos giorra, nó múnla AI níos éadroime.</string>
+    <string name="error_onnx_model_required">Tá múnla AI ar-ghléas de dhíth don uirlis seo. Oscail Bainisteoir Múnla ONNX chun múnla comhoiriúnach a íoslódáil nó a iompórtáil.</string>
+    <string name="error_onnx_init_failed">Níorbh fhéidir an múnla AI a oscailt. Ath-íoslódáil nó ath-iompórtáil an múnla i mBainisteoir Múnla ONNX, ansin bain triail as arís.</string>
+    <string name="error_saf_permission_denied">Tá cead rochtana ar an bhfillteán nó an comhad sin in easnamh nó imithe in éag. Roghnaigh Fillteán Sábhála arís nó tabhair cead rochtana stórála sna Socruithe.</string>
+    <string name="error_archive_unsafe_path">Tá cosáin chomhaid neamhshábháilte san chartlann seo agus cuireadh bac uirthi chun do ghléas a chosaint. Ná hoscail ach cartlanna ó fhoinsí a bhfuil muinín agat astu.</string>
+    <string name="error_archive_corrupt">Níorbh fhéidir an cartlann seo a oscailt toisc go bhfuil a cheann nó a shonraí truaillithe, neamhiomlán, nó i bhformáid nach dtacaítear leis. Íoslódáil nó cóipeáil cartlann slán agus bain triail eile as.</string>
+    <string name="error_subsonic_wrong_credentials">Dhiúltaigh do fhreastalaí ceoil an t-ainm úsáideora nó an focal faire. Nuashonraigh do shonraí logála isteach sna Socruithe sula mbainfidh tú triail as arís.</string>
+    <string name="error_subsonic_token_not_supported">Dhiúltaigh do fhreastalaí ceoil an comhartha logála isteach nó an eochair API. Seiceáil do mhodh sínithe isteach agus do chreidiúnaithe sna Socruithe, ansin bain triail as arís.</string>
+    <string name="error_file_empty">Tá an comhad seo folamh (0 bheart) agus níl aon ábhar inúsáidte ann. Roghnaigh cóip eile den chomhad agus bain triail as arís.</string>
+    <string name="error_file_not_found">Bogadh, athainmníodh, nó scriosadh an comhad sin. Roghnaigh an comhad arís óna fhilleán reatha.</string>
+    <string name="error_backup_wrong_passphrase">Níorbh fhéidir an comhad cúltaca seo a dhíghlasáil. Seiceáil go bhfuil do phasfhrása ceart agus nach bhfuil damáiste déanta don chomhad cúltaca.</string>
+    <string name="error_backup_invalid_archive">Ní cartlann chúltaca bhailí 1337 Suite é an comhad seo, nó tá sé neamhiomlán. Roghnaigh comhad .1337backup slán agus bain triail as arís.</string>
+    <string name="error_backup_unsupported_version">Cruthaíodh an cúltaca seo le leagan níos nuaí de 1337 Suite (%1$d). Nuashonraigh an aip sula n-athshocraíonn tú an comhad seo.</string>
+    <string name="error_backup_too_large">Tá an comhad cúltaca seo ró-mhór le hoscailt go sábháilte (uasmhéid 64 MB). Roghnaigh comhad cúltaca socruithe caighdeánach.</string>
+    <string name="error_kindle_drm_protected">Tá an leabhar Kindle seo cosanta ag criptiú DRM agus ní féidir é a oscailt i 1337 Suite. Bain úsáid as cóip .mobi, .azw3, nó .epub saor ó DRM ina áit.</string>
+    <string name="error_unexpected_fallback">Tharla earráid agus an gníomh sin á chur i gcrích. Bain triail as arís le do thoil, nó athbhreithnigh do chumraíocht sna Socruithe má leanann an fhadhb.</string>
+    <string name="notification_channel_name">Próiseáil Meán 1337 Suite</string>
+    <string name="notification_channel_description">Taispeánann dul chun cinn fíor-ama do phoist meán, AI, agus comhad 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Athsheinm Fuaime 1337 Suite</string>
+    <string name="cancel_job">Cealaigh</string>
+    <string name="lan_server_channel_name">Freastalaí Comhad LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Fógra gníomhach agus comhaid ghléis á n-óstáil ar Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Óstaigh Comhaid (LAN)</string>
+    <string name="stop_server">Stad an Freastalaí</string>
+</resources>

@@ -1,0 +1,656 @@
+package com.danielsapps.suite1337.core.remote.smb
+
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerNode
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerNodeKind
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerProviderType
+import com.danielsapps.suite1337.core.remote.streaming.RemoteStreamUri
+import com.hierynomus.msdtyp.AccessMask
+import com.hierynomus.mserref.NtStatus
+import com.hierynomus.msfscc.FileAttributes
+import com.hierynomus.msfscc.fileinformation.FileIdBothDirectoryInformation
+import com.hierynomus.mssmb2.SMB2CreateDisposition
+import com.hierynomus.mssmb2.SMB2CreateOptions
+import com.hierynomus.mssmb2.SMB2ShareAccess
+import com.hierynomus.mssmb2.SMBApiException
+import com.hierynomus.smbj.share.DiskEntry
+import com.hierynomus.smbj.share.DiskShare
+import java.io.Closeable
+import java.io.IOException
+import java.util.EnumSet
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+
+/**
+ * Server-side trash, rename/move, `FSCTL_SRV_COPYCHUNK` copy, and recursive delete helpers
+ * extracted from [SmbStorageClient] to keep every SMB file strictly `< 800` lines.
+ */
+internal object SmbServerCopyMoveOps {
+
+    suspend fun moveToServerTrash(
+        client: SmbStorageClient,
+        virtualPath: String,
+        epochMs: Long
+    ): ExplorerNode? = withContext(Dispatchers.IO) {
+        val normPath = client.canonicalVirtualPathInternal(virtualPath)
+        if (normPath == "/") return@withContext null
+        val (rootSpec, _, _) = client.resolveSpecAndTier()
+        client.withShareLease(virtualPathForShare = normPath) { lease, spec, _ ->
+            val srcRel = client.resolveShareRelativePathInternal(rootSpec, normPath)
+            if (srcRel.isEmpty()) return@withShareLease null
+            val sourceName = normPath.substringAfterLast('/').ifBlank { return@withShareLease null }
+            if (normPath.startsWith("/.1337trash/", ignoreCase = true) || normPath.equals("/.1337trash", ignoreCase = true)) {
+                return@withShareLease null
+            }
+            val trashDirRel = ".1337trash"
+            if (!lease.share.folderExists(trashDirRel)) {
+                runCatching { lease.share.mkdir(trashDirRel) }
+            }
+            val dstRel = "$trashDirRel\\${epochMs}_$sourceName"
+            val info = try {
+                lease.share.getFileInformation(srcRel)
+            } catch (e: SMBApiException) {
+                if (isNotFoundStatus(e.status)) return@withShareLease null
+                throw e
+            }
+            val isDir = info.standardInformation.isDirectory ||
+                (info.basicInformation.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value) != 0L
+            client.serverTrashCallCount.incrementAndGet()
+            client.testEventListener?.invoke("moveToServerTrash", normPath)
+            openDiskEntryForRename(lease.share, srcRel, isDir).use { entry ->
+                entry.rename(dstRel, false)
+            }
+            val parent = ExplorerPathUtils.parentPath(normPath, "/") ?: "/"
+            client.thumbPackCache.invalidateFolder(client.mountId, parent)
+            client.thumbPackCache.invalidateFolder(client.mountId, normPath)
+            val trashVirtual = if (rootSpec.isWholeServerRoot) {
+                "/${spec.shareName}/.1337trash/${epochMs}_$sourceName"
+            } else {
+                "/.1337trash/${epochMs}_$sourceName"
+            }
+            ExplorerNode(
+                mountId = client.mountId,
+                providerType = ExplorerProviderType.SMB,
+                path = trashVirtual,
+                name = "${epochMs}_$sourceName",
+                kind = if (isDir) ExplorerNodeKind.DIRECTORY else ExplorerNodeKind.FILE,
+                sizeBytes = if (isDir) 0L else info.standardInformation.endOfFile.coerceAtLeast(0L),
+                lastModifiedMs = System.currentTimeMillis(),
+                mimeType = ExplorerPathUtils.guessMimeType(sourceName, isDir),
+                extension = ExplorerPathUtils.splitStemAndExtension(sourceName, isDir).second,
+                uriString = RemoteStreamUri.build(ExplorerProviderType.SMB, client.mountId, trashVirtual),
+                isHidden = true
+            )
+        }
+    }
+
+    internal interface SmbRenameHandle : Closeable {
+        fun rename(newShareRelativeBackslashPath: String, replaceIfExists: Boolean)
+    }
+
+    internal interface SmbDiskShareRenameAdapter {
+        fun folderExists(path: String): Boolean
+        fun fileExists(path: String): Boolean
+        fun mkdir(path: String)
+        fun rm(path: String)
+        fun rmdir(path: String, recursive: Boolean)
+        fun openDirectoryForRename(path: String): SmbRenameHandle
+        fun openFileForRename(path: String): SmbRenameHandle
+        fun queryIsDirectoryOrNull(path: String): Boolean?
+        fun queryFileSizeOrZero(path: String): Long
+    }
+
+    internal class SmbjDiskShareRenameAdapter(private val share: DiskShare) : SmbDiskShareRenameAdapter {
+        override fun folderExists(path: String): Boolean = share.folderExists(path)
+        override fun fileExists(path: String): Boolean = share.fileExists(path)
+        override fun mkdir(path: String) { share.mkdir(path) }
+        override fun rm(path: String) { share.rm(path) }
+        override fun rmdir(path: String, recursive: Boolean) { share.rmdir(path, recursive) }
+
+        override fun openDirectoryForRename(path: String): SmbRenameHandle {
+            val entry = share.openDirectory(
+                path,
+                EnumSet.of(AccessMask.DELETE, AccessMask.FILE_READ_ATTRIBUTES),
+                null,
+                SMB2ShareAccess.ALL,
+                SMB2CreateDisposition.FILE_OPEN,
+                null
+            )
+            return object : SmbRenameHandle {
+                override fun rename(newShareRelativeBackslashPath: String, replaceIfExists: Boolean) {
+                    entry.rename(newShareRelativeBackslashPath, replaceIfExists)
+                }
+                override fun close() { entry.close() }
+            }
+        }
+
+        override fun openFileForRename(path: String): SmbRenameHandle {
+            val entry = share.openFile(
+                path,
+                EnumSet.of(AccessMask.DELETE, AccessMask.FILE_READ_ATTRIBUTES),
+                null,
+                SMB2ShareAccess.ALL,
+                SMB2CreateDisposition.FILE_OPEN,
+                null
+            )
+            return object : SmbRenameHandle {
+                override fun rename(newShareRelativeBackslashPath: String, replaceIfExists: Boolean) {
+                    entry.rename(newShareRelativeBackslashPath, replaceIfExists)
+                }
+                override fun close() { entry.close() }
+            }
+        }
+
+        override fun queryIsDirectoryOrNull(path: String): Boolean? = runCatching {
+            val info = share.getFileInformation(path)
+            info.standardInformation.isDirectory ||
+                (info.basicInformation.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value) != 0L
+        }.getOrNull()
+
+        override fun queryFileSizeOrZero(path: String): Long = runCatching {
+            share.getFileInformation(path).standardInformation.endOfFile.coerceAtLeast(0L)
+        }.getOrDefault(0L)
+    }
+
+    internal fun formatDiskShareBackslashPath(rawPath: String): String {
+        val segs = rawPath.replace('\\', '/')
+            .split('/')
+            .map { SmbUriAndHostResolver.sanitizeNdrString(SmbUriAndHostResolver.decodeSingleUriSegment(it)) }
+            .filter { it.isNotEmpty() && it != "." && it != ".." }
+        return segs.joinToString("\\")
+    }
+
+    internal fun executeDiskEntryRename(
+        adapter: SmbDiskShareRenameAdapter,
+        srcBackslashPath: String,
+        dstBackslashPath: String,
+        overwrite: Boolean,
+        knownIsDirectory: Boolean? = null,
+        sharingRetryBackoffMs: Long = 120L
+    ): Boolean {
+        val cleanSrc = formatDiskShareBackslashPath(srcBackslashPath)
+        val cleanDst = formatDiskShareBackslashPath(dstBackslashPath)
+        if (cleanSrc.isEmpty() || cleanDst.isEmpty()) return false
+
+        ensureParentDirectoriesExist(adapter, cleanDst)
+        if (!overwrite && (adapter.fileExists(cleanDst) || adapter.folderExists(cleanDst))) {
+            throw IOException("Target already exists: ${cleanDst.substringAfterLast('\\')}")
+        }
+
+        var isDir = knownIsDirectory ?: run {
+            adapter.queryIsDirectoryOrNull(cleanSrc) ?: runCatching { adapter.folderExists(cleanSrc) }.getOrDefault(false)
+        }
+        var unlinkedExisting = false
+        var switchedToDir = false
+        var sharingAttempts = 0
+
+        while (true) {
+            try {
+                val handle = if (isDir) {
+                    adapter.openDirectoryForRename(cleanSrc)
+                } else {
+                    adapter.openFileForRename(cleanSrc)
+                }
+                handle.use { entry ->
+                    entry.rename(cleanDst, if (unlinkedExisting) false else overwrite)
+                }
+                return isDir
+            } catch (e: SMBApiException) {
+                when {
+                    !isDir && !switchedToDir && isFileIsADirectoryStatus(e) -> {
+                        isDir = true
+                        switchedToDir = true
+                    }
+                    isSharingViolationStatus(e) && sharingAttempts < 2 -> {
+                        sharingAttempts++
+                        try {
+                            Thread.sleep(sharingRetryBackoffMs.coerceAtLeast(1L))
+                        } catch (_: InterruptedException) {
+                            Thread.currentThread().interrupt()
+                            throw e
+                        }
+                    }
+                    overwrite && !unlinkedExisting && isOverwriteCollisionOrDeniedStatus(e) -> {
+                        if (adapter.fileExists(cleanDst)) {
+                            adapter.rm(cleanDst)
+                        } else if (adapter.folderExists(cleanDst)) {
+                            adapter.rmdir(cleanDst, false)
+                        }
+                        unlinkedExisting = true
+                    }
+                    else -> throw e
+                }
+            }
+        }
+    }
+
+    suspend fun moveOnServer(
+        targetClient: SmbStorageClient,
+        sourceClient: SmbStorageClient,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean? = null
+    ): ExplorerNode? = withContext(Dispatchers.IO) {
+        val normSrc = sourceClient.canonicalVirtualPathInternal(sourcePath)
+        val normDstParent = targetClient.canonicalVirtualPathInternal(targetParentPath)
+        val (srcRootSpec, _, srcCfg) = sourceClient.resolveSpecAndTier()
+        val (dstRootSpec, _, dstCfg) = targetClient.resolveSpecAndTier()
+        val (srcSpec, _) = sourceClient.resolveTargetSpecAndPathInternal(srcRootSpec, normSrc)
+        val (dstParentSpec, _) = targetClient.resolveTargetSpecAndPathInternal(dstRootSpec, normDstParent)
+        if (srcSpec.isWholeServerRoot || dstParentSpec.isWholeServerRoot) return@withContext null
+        if (!targetClient.isSameSmbServerInternal(srcSpec, srcCfg, dstParentSpec, dstCfg)) return@withContext null
+
+        val cleanName = ExplorerPathUtils.validateSingleName(
+            targetName ?: normSrc.substringAfterLast('/').ifBlank { return@withContext null }
+        )
+        val dstVirtualPath = ExplorerPathUtils.joinPath(normDstParent, cleanName)
+        if (sourceClient.mountId == targetClient.mountId && normSrc == dstVirtualPath) {
+            return@withContext targetClient.stat(dstVirtualPath)
+        }
+        if (sourceClient.mountId == targetClient.mountId && ExplorerPathUtils.isSameOrDescendantPath(normSrc, dstVirtualPath)) {
+            throw IOException("Cannot move a folder into itself or a subfolder.")
+        }
+
+        if (srcSpec.shareName.equals(dstParentSpec.shareName, ignoreCase = true)) {
+            val renameResult = try {
+                targetClient.withShareLease(virtualPathForShare = dstVirtualPath) { lease, _, _ ->
+                    val srcRel = formatDiskShareBackslashPath(
+                        sourceClient.resolveShareRelativePathInternal(srcRootSpec, normSrc)
+                    )
+                    val dstRel = formatDiskShareBackslashPath(
+                        targetClient.resolveShareRelativePathInternal(dstRootSpec, dstVirtualPath)
+                    )
+                    if (srcRel.isEmpty() || dstRel.isEmpty()) return@withShareLease null
+                    val adapter = SmbjDiskShareRenameAdapter(lease.share)
+                    val sizeHint = if (sourceIsDirectory == true) 0L else adapter.queryFileSizeOrZero(srcRel)
+                    targetClient.serverMoveCallCount.incrementAndGet()
+                    targetClient.testEventListener?.invoke("moveOnServer.rename", "$normSrc->$dstVirtualPath")
+                    val movedIsDir = executeDiskEntryRename(
+                        adapter = adapter,
+                        srcBackslashPath = srcRel,
+                        dstBackslashPath = dstRel,
+                        overwrite = overwrite,
+                        knownIsDirectory = sourceIsDirectory
+                    )
+                    sourceClient.thumbPackCache.invalidateFolder(
+                        sourceClient.mountId,
+                        ExplorerPathUtils.parentPath(normSrc, "/") ?: "/"
+                    )
+                    targetClient.thumbPackCache.invalidateFolder(targetClient.mountId, normDstParent)
+                    buildNodeFallback(
+                        targetClient.mountId,
+                        dstVirtualPath,
+                        cleanName,
+                        movedIsDir,
+                        if (movedIsDir) 0L else sizeHint
+                    )
+                }
+            } catch (e: SMBApiException) {
+                if (isRenameUnsupportedCrossDeviceStatus(e)) {
+                    null // explicit server refusal -> allow cross-share/streaming fallback
+                } else {
+                    throw com.danielsapps.suite1337.core.ui.UserFriendlyErrorMapper
+                        .attachStageIfAbsent(e, "moveOnServer")
+                }
+            }
+            if (renameResult != null) return@withContext renameResult
+        }
+
+        copyOnServer(
+            targetClient = targetClient,
+            sourceClient = sourceClient,
+            sourcePath = normSrc,
+            targetParentPath = normDstParent,
+            targetName = cleanName,
+            overwrite = overwrite,
+            unlinkSourceAfterVerify = true,
+            onProgress = { _, _ -> }
+        )
+    }
+
+    suspend fun copyOnServer(
+        targetClient: SmbStorageClient,
+        sourceClient: SmbStorageClient,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        unlinkSourceAfterVerify: Boolean,
+        onProgress: (bytesCopied: Long, totalBytes: Long) -> Unit
+    ): ExplorerNode? = withContext(Dispatchers.IO) {
+        val normSrc = sourceClient.canonicalVirtualPathInternal(sourcePath)
+        val normDstParent = targetClient.canonicalVirtualPathInternal(targetParentPath)
+        val (srcRootSpec, srcLocal, srcCfg) = sourceClient.resolveSpecAndTier()
+        val (dstRootSpec, dstLocal, dstCfg) = targetClient.resolveSpecAndTier()
+        val (srcSpec, _) = sourceClient.resolveTargetSpecAndPathInternal(srcRootSpec, normSrc)
+        val (dstParentSpec, _) = targetClient.resolveTargetSpecAndPathInternal(dstRootSpec, normDstParent)
+        if (srcSpec.isWholeServerRoot || dstParentSpec.isWholeServerRoot) return@withContext null
+        if (!targetClient.isSameSmbServerInternal(srcSpec, srcCfg, dstParentSpec, dstCfg)) return@withContext null
+
+        val cleanName = ExplorerPathUtils.validateSingleName(
+            targetName ?: normSrc.substringAfterLast('/').ifBlank { return@withContext null }
+        )
+        val dstVirtualPath = ExplorerPathUtils.joinPath(normDstParent, cleanName)
+        if (sourceClient.mountId == targetClient.mountId && ExplorerPathUtils.isSameOrDescendantPath(normSrc, dstVirtualPath)) {
+            throw IOException("Cannot copy a folder into itself or a subfolder.")
+        }
+
+        val sameShare = srcSpec.shareName.equals(dstParentSpec.shareName, ignoreCase = true)
+        targetClient.transferPolicyInternal.withSmbTransferSlot(
+            sessionKey = targetClient.mountId,
+            direction = com.danielsapps.suite1337.core.remote.policy.TransferDirection.UPLOAD
+        ) {
+            val srcLease = sourceClient.sessionPool.acquire(
+                spec = srcSpec,
+                config = srcCfg,
+                isLocalTier = srcLocal,
+                dfsEnabled = sourceClient.sessionPool.isDfsRequiredFor(srcSpec),
+                serverId = sourceClient.mountId,
+                lane = SmbSessionLane.TRANSFER
+            )
+            val dstLease = if (sameShare && sourceClient.mountId == targetClient.mountId) {
+                srcLease
+            } else {
+                targetClient.sessionPool.acquire(
+                    spec = dstParentSpec,
+                    config = dstCfg,
+                    isLocalTier = dstLocal,
+                    dfsEnabled = targetClient.sessionPool.isDfsRequiredFor(dstParentSpec),
+                    serverId = targetClient.mountId,
+                    lane = SmbSessionLane.TRANSFER
+                )
+            }
+            try {
+                val srcRel = sourceClient.resolveShareRelativePathInternal(srcRootSpec, normSrc)
+                val dstRel = targetClient.resolveShareRelativePathInternal(dstRootSpec, dstVirtualPath)
+                if (srcRel.isEmpty() || dstRel.isEmpty()) return@withSmbTransferSlot null
+                ensureParentDirectoriesExist(dstLease.share, dstRel)
+
+                val srcInfo = srcLease.share.getFileInformation(srcRel)
+                val isDir = srcInfo.standardInformation.isDirectory ||
+                    (srcInfo.basicInformation.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value) != 0L
+
+                targetClient.serverCopyCallCount.incrementAndGet()
+                targetClient.testEventListener?.invoke("copyOnServer.copyChunk", "$normSrc->$dstVirtualPath")
+                val copiedBytes = try {
+                    if (isDir) {
+                        copyDirectoryRemoteChunk(srcLease.share, srcRel, dstLease.share, dstRel, overwrite, onProgress)
+                    } else {
+                        copyFileRemoteChunk(srcLease.share, srcRel, dstLease.share, dstRel, overwrite).also { sz ->
+                            onProgress(sz, sz)
+                        }
+                    }
+                } catch (t: Throwable) {
+                    if (isCopyChunkUnsupportedError(t) || SmbPipelinedTransferIo.isStepDownError(t)) {
+                        runCatching { if (!isDir && dstLease.share.fileExists(dstRel)) dstLease.share.rm(dstRel) }
+                        return@withSmbTransferSlot null
+                    }
+                    throw t
+                }
+
+                if (unlinkSourceAfterVerify) {
+                    if (isDir) {
+                        deleteDirectoryRecursive(srcLease.share, srcRel, recursive = true)
+                    } else {
+                        srcLease.share.rm(srcRel)
+                    }
+                    sourceClient.thumbPackCache.invalidateFolder(
+                        sourceClient.mountId,
+                        ExplorerPathUtils.parentPath(normSrc, "/") ?: "/"
+                    )
+                }
+                targetClient.thumbPackCache.invalidateFolder(targetClient.mountId, normDstParent)
+                buildNodeFallback(targetClient.mountId, dstVirtualPath, cleanName, isDir, if (isDir) 0L else copiedBytes)
+            } finally {
+                if (dstLease !== srcLease) {
+                    runCatching { dstLease.close() }
+                }
+                runCatching { srcLease.close() }
+            }
+        }
+    }
+
+    suspend fun deleteDirectoryRecursive(share: DiskShare, smbDirPath: String, recursive: Boolean) {
+        val childFiles = ArrayList<String>()
+        val childDirs = ArrayList<String>()
+        share.openDirectory(
+            smbDirPath,
+            EnumSet.of(AccessMask.FILE_LIST_DIRECTORY, AccessMask.FILE_READ_ATTRIBUTES),
+            EnumSet.of(FileAttributes.FILE_ATTRIBUTE_DIRECTORY),
+            SMB2ShareAccess.ALL,
+            SMB2CreateDisposition.FILE_OPEN,
+            EnumSet.of(SMB2CreateOptions.FILE_DIRECTORY_FILE)
+        ).use { dir ->
+            val iter = dir.iterator(FileIdBothDirectoryInformation::class.java, null)
+            while (iter.hasNext()) {
+                val child = iter.next() ?: continue
+                val childName = SmbUriAndHostResolver.sanitizeNdrString(child.fileName)
+                if (childName.isEmpty() || childName == "." || childName == "..") continue
+                if (!recursive) {
+                    throw IOException("Directory is not empty: $smbDirPath")
+                }
+                val childPath = "$smbDirPath\\$childName"
+                val isDir = (child.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value) != 0L
+                if (isDir) childDirs += childPath else childFiles += childPath
+            }
+        }
+        if (childFiles.size <= 1) {
+            childFiles.forEach { share.rm(it) }
+        } else {
+            val deleteSemaphore = Semaphore(4)
+            coroutineScope {
+                childFiles.map { filePath ->
+                    async(Dispatchers.IO) {
+                        deleteSemaphore.withPermit { share.rm(filePath) }
+                    }
+                }.awaitAll()
+            }
+        }
+        for (dirPath in childDirs) {
+            deleteDirectoryRecursive(share, dirPath, true)
+        }
+        share.rmdir(smbDirPath, false)
+    }
+
+    fun openDiskEntryForRename(share: DiskShare, smbRelPath: String, isDir: Boolean): DiskEntry =
+        if (isDir) {
+            share.openDirectory(
+                smbRelPath,
+                EnumSet.of(AccessMask.DELETE, AccessMask.FILE_READ_ATTRIBUTES),
+                null,
+                SMB2ShareAccess.ALL,
+                SMB2CreateDisposition.FILE_OPEN,
+                null
+            )
+        } else {
+            share.openFile(
+                smbRelPath,
+                EnumSet.of(AccessMask.DELETE, AccessMask.FILE_READ_ATTRIBUTES),
+                null,
+                SMB2ShareAccess.ALL,
+                SMB2CreateDisposition.FILE_OPEN,
+                null
+            )
+        }
+
+    fun ensureParentDirectoriesExist(share: DiskShare, smbRelPath: String) {
+        ensureParentDirectoriesExist(SmbjDiskShareRenameAdapter(share), smbRelPath)
+    }
+
+    private fun ensureParentDirectoriesExist(adapter: SmbDiskShareRenameAdapter, smbRelPath: String) {
+        val parts = smbRelPath.replace('/', '\\').split('\\').filter { it.isNotBlank() }
+        if (parts.size <= 1) return
+        var running = ""
+        for (i in 0 until parts.size - 1) {
+            running = if (running.isEmpty()) parts[i] else "$running\\${parts[i]}"
+            if (!adapter.folderExists(running)) {
+                runCatching { adapter.mkdir(running) }
+            }
+        }
+    }
+
+    internal fun isRenameUnsupportedCrossDeviceStatus(e: SMBApiException): Boolean =
+        e.status == NtStatus.STATUS_NOT_SUPPORTED ||
+            e.status == NtStatus.STATUS_NOT_SAME_DEVICE ||
+            e.statusCode == 0xC00000BBL || /* STATUS_NOT_SUPPORTED */
+            e.statusCode == 0xC00000D4L /* STATUS_NOT_SAME_DEVICE */
+
+    internal fun isOverwriteCollisionOrDeniedStatus(e: SMBApiException): Boolean =
+        e.status == NtStatus.STATUS_ACCESS_DENIED ||
+            e.status == NtStatus.STATUS_OBJECT_NAME_COLLISION ||
+            e.statusCode == 0xC0000022L ||
+            e.statusCode == 0xC0000035L
+
+    internal fun isFileIsADirectoryStatus(e: SMBApiException): Boolean =
+        e.status == NtStatus.STATUS_FILE_IS_A_DIRECTORY ||
+            e.statusCode == 0xC00000BAL
+
+    internal fun isSharingViolationStatus(e: SMBApiException): Boolean =
+        e.status == NtStatus.STATUS_SHARING_VIOLATION ||
+            e.statusCode == 0xC0000043L
+
+    fun isNotFoundStatus(status: NtStatus?): Boolean =
+        status == NtStatus.STATUS_OBJECT_NAME_NOT_FOUND ||
+            status == NtStatus.STATUS_OBJECT_PATH_NOT_FOUND ||
+            status == NtStatus.STATUS_OBJECT_NAME_INVALID ||
+            status == NtStatus.STATUS_NOT_FOUND
+
+    fun isAccessDeniedStatus(e: SMBApiException): Boolean =
+        e.status == NtStatus.STATUS_ACCESS_DENIED ||
+            e.statusCode == 0xC00000A2L /* STATUS_MEDIA_WRITE_PROTECTED */ ||
+            e.statusCode == 0xC0000022L /* STATUS_ACCESS_DENIED */
+
+    fun hasAccessDeniedCause(t: Throwable): Boolean {
+        val seen = HashSet<Throwable>()
+        var cur: Throwable? = t
+        while (cur != null && seen.add(cur)) {
+            if (cur is SMBApiException && isAccessDeniedStatus(cur)) return true
+            cur = cur.cause
+        }
+        return false
+    }
+
+    private fun copyFileRemoteChunk(
+        srcShare: DiskShare,
+        srcRel: String,
+        dstShare: DiskShare,
+        dstRel: String,
+        overwrite: Boolean
+    ): Long {
+        if (!overwrite && dstShare.fileExists(dstRel)) {
+            throw IOException("Target already exists: ${dstRel.substringAfterLast('\\')}")
+        }
+        val disposition = if (overwrite) SMB2CreateDisposition.FILE_OVERWRITE_IF else SMB2CreateDisposition.FILE_CREATE
+        var createdTarget = false
+        try {
+            return SmbStreamAndThumbIoOps.openSmbFileForRead(srcShare, srcRel).use { srcFile ->
+                val srcSize = srcFile.fileInformation.standardInformation.endOfFile.coerceAtLeast(0L)
+                dstShare.openFile(
+                    dstRel,
+                    EnumSet.of(AccessMask.GENERIC_READ, AccessMask.GENERIC_WRITE),
+                    EnumSet.of(FileAttributes.FILE_ATTRIBUTE_NORMAL),
+                    SMB2ShareAccess.ALL,
+                    disposition,
+                    EnumSet.of(SMB2CreateOptions.FILE_NON_DIRECTORY_FILE)
+                ).use { dstFile ->
+                    createdTarget = true
+                    if (srcSize > 0L) srcFile.remoteCopyTo(dstFile)
+                    val dstSize = dstFile.fileInformation.standardInformation.endOfFile.coerceAtLeast(0L)
+                    if (dstSize != srcSize) {
+                        throw IOException("Server-side copy size mismatch: expected $srcSize, got $dstSize")
+                    }
+                    dstSize
+                }
+            }
+        } catch (t: Throwable) {
+            if (createdTarget && isCopyChunkUnsupportedError(t)) {
+                runCatching { if (dstShare.fileExists(dstRel)) dstShare.rm(dstRel) }
+            }
+            throw t
+        }
+    }
+
+    private fun copyDirectoryRemoteChunk(
+        srcShare: DiskShare,
+        srcRel: String,
+        dstShare: DiskShare,
+        dstRel: String,
+        overwrite: Boolean,
+        onProgress: (Long, Long) -> Unit
+    ): Long {
+        if (!dstShare.folderExists(dstRel)) dstShare.mkdir(dstRel)
+        var totalCopied = 0L
+        srcShare.openDirectory(
+            srcRel,
+            EnumSet.of(AccessMask.FILE_LIST_DIRECTORY, AccessMask.FILE_READ_ATTRIBUTES),
+            EnumSet.of(FileAttributes.FILE_ATTRIBUTE_DIRECTORY),
+            SMB2ShareAccess.ALL,
+            SMB2CreateDisposition.FILE_OPEN,
+            EnumSet.of(SMB2CreateOptions.FILE_DIRECTORY_FILE)
+        ).use { dir ->
+            val iter = dir.iterator(FileIdBothDirectoryInformation::class.java, null)
+            while (iter.hasNext()) {
+                val child = iter.next() ?: continue
+                val childName = SmbUriAndHostResolver.sanitizeNdrString(child.fileName)
+                if (childName.isEmpty() || childName == "." || childName == "..") continue
+                val isDir = (child.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value) != 0L
+                val childSrc = if (srcRel.isEmpty()) childName else "$srcRel\\$childName"
+                val childDst = if (dstRel.isEmpty()) childName else "$dstRel\\$childName"
+                totalCopied += if (isDir) {
+                    copyDirectoryRemoteChunk(srcShare, childSrc, dstShare, childDst, overwrite, onProgress)
+                } else {
+                    copyFileRemoteChunk(srcShare, childSrc, dstShare, childDst, overwrite).also { copied ->
+                        onProgress(totalCopied + copied, 0L)
+                    }
+                }
+            }
+        }
+        return totalCopied
+    }
+
+    private fun isCopyChunkUnsupportedError(throwable: Throwable): Boolean {
+        val seen = HashSet<Throwable>()
+        var cur: Throwable? = throwable
+        while (cur != null && seen.add(cur)) {
+            if (cur is SMBApiException) {
+                if (cur.status == NtStatus.STATUS_NOT_SUPPORTED ||
+                    cur.status == NtStatus.STATUS_ACCESS_DENIED ||
+                    cur.statusCode == 0xC00000BBL ||
+                    cur.statusCode == 0xC0000010L ||
+                    cur.statusCode == 0xC0000022L
+                ) return true
+            }
+            cur = cur.cause
+        }
+        return false
+    }
+
+    private fun buildNodeFallback(
+        mountId: String,
+        virtualPath: String,
+        name: String,
+        isDir: Boolean,
+        sizeBytes: Long
+    ): ExplorerNode = ExplorerNode(
+        mountId = mountId,
+        providerType = ExplorerProviderType.SMB,
+        path = virtualPath,
+        name = name,
+        kind = if (isDir) ExplorerNodeKind.DIRECTORY else ExplorerNodeKind.FILE,
+        sizeBytes = sizeBytes.coerceAtLeast(0L),
+        lastModifiedMs = System.currentTimeMillis(),
+        mimeType = ExplorerPathUtils.guessMimeType(name, isDir),
+        extension = ExplorerPathUtils.splitStemAndExtension(name, isDir).second,
+        uriString = RemoteStreamUri.build(ExplorerProviderType.SMB, mountId, virtualPath),
+        isHidden = name.startsWith("."),
+        isReadable = true,
+        isWritable = true
+    )
+}

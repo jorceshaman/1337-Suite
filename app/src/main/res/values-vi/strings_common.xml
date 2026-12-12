@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Quay lại</string>
+    <string name="common_continue">Tiếp tục</string>
+    <string name="common_cancel">Hủy</string>
+    <string name="common_dismiss">Bỏ qua</string>
+    <string name="common_clear">Xóa</string>
+    <string name="common_empty">Trống</string>
+    <string name="common_reset">Đặt lại</string>
+    <string name="common_save_folder">Thư mục lưu</string>
+    <string name="common_choose_save_folder">Chọn thư mục lưu</string>
+    <string name="common_change_save_folder">Thay đổi thư mục lưu</string>
+    <string name="common_use_default_save_folders">Sử dụng thư mục lưu mặc định</string>
+    <string name="common_use_mobile_data">Sử dụng dữ liệu di động</string>
+    <string name="common_move_to_recycle_bin">Chuyển vào Thùng rác</string>
+    <string name="common_retry_now">Thử lại ngay</string>
+    <string name="common_disconnect">Ngắt kết nối</string>
+    <string name="common_settings">Cài đặt</string>
+    <string name="common_grant">Cấp quyền</string>
+    <string name="common_grant_access">Cấp quyền truy cập</string>
+    <string name="common_internal_storage">Bộ nhớ trong</string>
+    <string name="common_custom_folder_fallback">Thư mục tùy chỉnh</string>
+    <string name="common_unknown">Không xác định</string>
+    <string name="common_on">BẬT</string>
+    <string name="common_off">TẮT</string>
+    <string name="common_expand">Mở rộng</string>
+    <string name="common_collapse">Thu gọn</string>
+    <string name="common_expand_named">Mở rộng %1$s</string>
+    <string name="common_collapse_named">Thu gọn %1$s</string>
+    <string name="common_toggle_password_visibility">Hiện hoặc ẩn mật khẩu</string>
+    <string name="common_toggle_secret_visibility">Hiện hoặc ẩn bí mật</string>
+    <string name="common_show_passphrase">Hiện cụm mật khẩu</string>
+    <string name="common_hide_passphrase">Ẩn cụm mật khẩu</string>
+    <string name="common_clear_search">Xóa tìm kiếm</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d cột</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d tệp</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d mô hình đã cài đặt</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d đang hoạt động</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d đang chờ</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">%1$d máy chủ đã khôi phục</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">Di chuyển các tệp đã xóa vào Thùng rác trong %1$d ngày trước khi xóa vĩnh viễn</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">Di chuyển các tệp đã xóa vào Thùng rác trước (giữ trong %1$d ngày)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">Khôi phục tệp đã xóa trong vòng %1$d ngày</item>
+    </plurals>
+    <string name="error_network_timeout">Kết nối đã hết thời gian chờ trước khi máy chủ phản hồi. Hãy kiểm tra Wi-Fi hoặc kết nối internet của bạn và đảm bảo rằng máy chủ đang trực tuyến, sau đó thử lại.</string>
+    <string name="error_network_connect">Không thể kết nối với máy chủ. Hãy đảm bảo máy chủ đang chạy, kiểm tra địa chỉ trong Cài đặt và xác nhận bạn đang ở đúng mạng.</string>
+    <string name="error_network_unknown_host">Không tìm thấy địa chỉ máy chủ đó. Hãy kiểm tra kết nối internet của bạn và xác minh địa chỉ máy chủ trong Cài đặt.</string>
+    <string name="error_network_tls">Không thể thiết lập kết nối an toàn với máy chủ. Hãy kiểm tra chứng chỉ bảo mật của máy chủ hoặc dấu vân tay đã ghim trong Cài đặt.</string>
+    <string name="error_http_401">Máy chủ yêu cầu bạn đăng nhập lại. Hãy cập nhật mật khẩu, khóa API hoặc đăng nhập tài khoản của bạn trong Cài đặt.</string>
+    <string name="error_http_403">Máy chủ đã từ chối quyền truy cập vào mục này. Hãy kiểm tra xem tài khoản hoặc khóa API của bạn có quyền cho thư mục hoặc hành động này không.</string>
+    <string name="error_http_404">Tệp hoặc thư mục được yêu cầu không thể tìm thấy trên máy chủ. Hãy làm mới thư mục hoặc kiểm tra đường dẫn trong Cài đặt.</string>
+    <string name="error_http_413">Tệp này lớn hơn mức cho phép của máy chủ. Hãy thử dùng tệp nhỏ hơn, giảm kích thước xuất hoặc kết nối qua mạng Wi-Fi cục bộ của bạn.</string>
+    <string name="error_http_429">Quá nhiều yêu cầu đã được gửi trong một thời gian ngắn. Vui lòng đợi một lát rồi thử lại, hoặc điều chỉnh giới hạn yêu cầu của bạn trong phần Cài đặt.</string>
+    <string name="error_http_5xx">Máy chủ đã gặp sự cố nội bộ. Vui lòng đợi một phút rồi thử lại hoặc kiểm tra trạng thái máy chủ nếu bạn tự lưu trữ nó.</string>
+    <string name="error_http_4xx_generic">Máy chủ đã từ chối yêu cầu này. Hãy kiểm tra cài đặt máy chủ và định dạng tệp của bạn, sau đó thử lại.</string>
+    <string name="error_storage_full">Thiết bị của bạn đã hết dung lượng lưu trữ để lưu tệp này. Hãy giải phóng dung lượng hoặc xóa bộ nhớ đệm tạm thời trong phần Cài đặt, sau đó thử lại.</string>
+    <string name="error_sha256_mismatch">Tệp đã tải xuống không vượt qua kiểm tra an toàn và đã bị loại bỏ. Kiểm tra kết nối của bạn và tải xuống lại tệp.</string>
+    <string name="error_onnx_or_device_oom">Thiết bị của bạn đã hết bộ nhớ khi làm việc với tệp này. Hãy đóng các ứng dụng khác hoặc thử dùng hình ảnh nhỏ hơn, clip ngắn hơn hoặc mô hình AI nhẹ hơn.</string>
+    <string name="error_onnx_model_required">Cần có mô hình AI trên thiết bị cho công cụ này. Mở ONNX Trình quản lý mô hình để tải xuống hoặc nhập mô hình tương thích.</string>
+    <string name="error_onnx_init_failed">Không thể mở mô hình AI. Hãy tải xuống lại hoặc nhập lại mô hình trong ONNX Trình quản lý mô hình, sau đó thử lại.</string>
+    <string name="error_saf_permission_denied">Quyền truy cập vào thư mục hoặc tệp đó bị thiếu hoặc đã hết hạn. Hãy chọn lại Thư mục lưu hoặc cấp quyền truy cập bộ nhớ trong phần Cài đặt.</string>
+    <string name="error_archive_unsafe_path">Kho lưu trữ này chứa các đường dẫn tệp không an toàn và đã bị chặn để bảo vệ thiết bị của bạn. Chỉ mở các kho lưu trữ từ các nguồn mà bạn tin tưởng.</string>
+    <string name="error_archive_corrupt">Không thể mở tệp lưu trữ này vì tiêu đề hoặc dữ liệu của nó bị hỏng, không đầy đủ hoặc ở định dạng không được hỗ trợ. Hãy tải xuống hoặc sao chép một tệp lưu trữ nguyên vẹn và thử lại.</string>
+    <string name="error_subsonic_wrong_credentials">Máy chủ nhạc của bạn đã từ chối tên người dùng hoặc mật khẩu. Cập nhật chi tiết đăng nhập của bạn trong phần Cài đặt trước khi thử lại.</string>
+    <string name="error_subsonic_token_not_supported">Máy chủ nhạc của bạn đã từ chối mã thông báo đăng nhập hoặc khóa API. Kiểm tra phương thức đăng nhập và thông tin xác thực của bạn trong phần Cài đặt, sau đó thử lại.</string>
+    <string name="error_file_empty">Tệp này trống (0 byte) và không có nội dung sử dụng được. Hãy chọn một bản sao khác của tệp và thử lại.</string>
+    <string name="error_file_not_found">Tệp đó đã được di chuyển, đổi tên hoặc xóa. Hãy chọn lại tệp từ thư mục hiện tại của nó.</string>
+    <string name="error_backup_wrong_passphrase">Không thể mở khóa tệp sao lưu này. Kiểm tra xem cụm mật khẩu của bạn có đúng không và tệp sao lưu không bị hỏng.</string>
+    <string name="error_backup_invalid_archive">Tệp này không phải là tệp lưu trữ sao lưu 1337 Suite hợp lệ hoặc tệp không đầy đủ. Hãy chọn một tệp .1337backup nguyên vẹn và thử lại.</string>
+    <string name="error_backup_unsupported_version">Bản sao lưu này được tạo bằng phiên bản 1337 Suite (%1$d) mới hơn. Hãy cập nhật ứng dụng trước khi khôi phục tệp này.</string>
+    <string name="error_backup_too_large">Tệp sao lưu này quá lớn để mở một cách an toàn (tối đa 64 MB). Hãy chọn một tệp sao lưu cài đặt tiêu chuẩn.</string>
+    <string name="error_kindle_drm_protected">Sách Kindle này được bảo vệ bởi mã hóa DRM và không thể mở trong 1337 Suite. Hãy sử dụng bản sao .mobi, .azw3 hoặc .epub không có DRM.</string>
+    <string name="error_unexpected_fallback">Đã xảy ra sự cố khi hoàn thành tác vụ đó. Vui lòng thử lại hoặc xem lại cấu hình của bạn trong phần Cài đặt nếu sự cố vẫn tiếp diễn.</string>
+    <string name="notification_channel_name">1337 Suite Xử lý phương tiện</string>
+    <string name="notification_channel_description">Hiển thị tiến trình thời gian thực cho các tác vụ phương tiện, AI và tệp 1337 Suite.</string>
+    <string name="audio_notification_channel_name">1337 Suite Phát âm thanh</string>
+    <string name="cancel_job">Hủy</string>
+    <string name="lan_server_channel_name">1337 Suite Máy chủ tệp LAN</string>
+    <string name="lan_server_channel_description">Thông báo hoạt động trong khi lưu trữ tệp thiết bị trên Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Máy chủ tệp (LAN)</string>
+    <string name="stop_server">Dừng máy chủ</string>
+</resources>

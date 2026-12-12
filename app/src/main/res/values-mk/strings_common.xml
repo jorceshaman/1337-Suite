@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_continue">Продолжи</string>
+    <string name="common_cancel">Откажи</string>
+    <string name="common_dismiss">Отфрли</string>
+    <string name="common_clear">Исчисти</string>
+    <string name="common_empty">Празно</string>
+    <string name="common_reset">Ресетирај</string>
+    <string name="common_save_folder">Папка за зачувување</string>
+    <string name="common_choose_save_folder">Изберете папка за зачувување</string>
+    <string name="common_change_save_folder">Промени ја папката за зачувување</string>
+    <string name="common_use_default_save_folders">Користи стандардни папки за зачувување</string>
+    <string name="common_use_mobile_data">Користи мобилни податоци</string>
+    <string name="common_move_to_recycle_bin">Премести во корпата за отпадоци</string>
+    <string name="common_retry_now">Обиди се повторно сега</string>
+    <string name="common_disconnect">Исклучи</string>
+    <string name="common_settings">Поставки</string>
+    <string name="common_grant">Додели</string>
+    <string name="common_grant_access">Додели пристап</string>
+    <string name="common_internal_storage">Внатрешна меморија</string>
+    <string name="common_custom_folder_fallback">Прилагодена папка</string>
+    <string name="common_unknown">Непознато</string>
+    <string name="common_on">ВКЛ</string>
+    <string name="common_off">ИСК</string>
+    <string name="common_expand">Прошири</string>
+    <string name="common_collapse">Собери</string>
+    <string name="common_expand_named">Прошири %1$s</string>
+    <string name="common_collapse_named">Собери %1$s</string>
+    <string name="common_toggle_password_visibility">Прикажи или сокриј ја лозинката</string>
+    <string name="common_toggle_secret_visibility">Прикажи или сокриј ја тајната</string>
+    <string name="common_show_passphrase">Прикажи ја лозинката</string>
+    <string name="common_hide_passphrase">Сокриј ја лозинката</string>
+    <string name="common_clear_search">Исчисти пребарување</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d ден</item>
+        <item quantity="other">%1$d дена</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d колона</item>
+        <item quantity="other">%1$d колони</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d датотека</item>
+        <item quantity="other">%1$d датотеки</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d инсталиран модел</item>
+        <item quantity="other">%1$d инсталирани модели</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d активен</item>
+        <item quantity="other">%1$d активни</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d на чекање</item>
+        <item quantity="other">%1$d на чекање</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d сервер е вратен</item>
+        <item quantity="other">%1$d сервери се вратени</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Преместувај ги избришаните датотеки во Корпата за отпадоци %1$d ден пред трајното бришење</item>
+        <item quantity="other">Преместувај ги избришаните датотеки во Корпата за отпадоци %1$d дена пред трајното бришење</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Прво премести ги избришаните датотеки во Корпата за отпадоци (се чуваат %1$d ден)</item>
+        <item quantity="other">Прво премести ги избришаните датотеки во Корпата за отпадоци (се чуваат %1$d дена)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Врати ги избришаните датотеки во рок од %1$d ден</item>
+        <item quantity="other">Врати ги избришаните датотеки во рок од %1$d дена</item>
+    </plurals>
+    <string name="error_network_timeout">Времето за поврзување истече пред серверот да одговори. Проверете ја вашата Wi-Fi или интернет конекција и уверете се дека серверот е онлајн, па обидете се повторно.</string>
+    <string name="error_network_connect">Не можев да се поврзам со серверот. Проверете дали серверот работи, проверете ја неговата адреса во Поставките и потврдете дека сте на правилната мрежа.</string>
+    <string name="error_network_unknown_host">Не можев да ја најдам таа адреса на серверот. Проверете ја вашата интернет конекција и потврдете ја адресата на серверот во Поставките.</string>
+    <string name="error_network_tls">Не можев да воспоставам безбедна врска со серверот. Проверете го безбедносниот сертификат или фиксираниот отпечаток на серверот во Поставките.</string>
+    <string name="error_http_401">Серверот побара повторно да се најавите. Ажурирајте ја вашата лозинка, API клуч или најава за сметка во Поставките.</string>
+    <string name="error_http_403">Серверот го одби пристапот до оваа ставка. Проверете дали вашата сметка или API клуч имаат дозвола за оваа папка или дејство.</string>
+    <string name="error_http_404">Бараната датотека или папка не можеше да се најде на серверот. Освежете ја папката или проверете ја патеката во Поставките.</string>
+    <string name="error_http_413">Оваа датотека е поголема од она што го дозволува серверот. Пробајте со помала датотека, намалете ја големината за извоз или поврзете се преку вашата локална Wi-Fi мрежа.</string>
+    <string name="error_http_429">Премногу барања беа испратени за кратко време. Почекајте малку и обидете се повторно, или прилагодете ги ограничувањата на барањата во Поставките.</string>
+    <string name="error_http_5xx">Серверот наиде на внатрешен проблем. Почекајте една минута и обидете се повторно, или проверете го статусот на серверот ако сами го хостирате.</string>
+    <string name="error_http_4xx_generic">Серверот го одби ова барање. Проверете ги поставките на вашиот сервер и форматот на датотеката, па обидете се повторно.</string>
+    <string name="error_storage_full">На вашиот уред му снема простор за зачувување на оваа датотека. Ослободете простор или исчистете ги привремените кешови во Поставките, па обидете се повторно.</string>
+    <string name="error_sha256_mismatch">Преземената датотека не ја помина безбедносната проверка и беше отфрлена. Проверете ја вашата конекција и преземете ја датотеката повторно.</string>
+    <string name="error_onnx_or_device_oom">На вашиот уред му снема меморија додека работеше на оваа датотека. Затворете ги другите апликации или пробајте со помала слика, пократок клип или полесен модел со вештачка интелигенција.</string>
+    <string name="error_onnx_model_required">За оваа алатка е потребен модел со вештачка интелигенција на уредот. Отворете го ONNX Управувачот со модели за да преземете или увезете компатибилен модел.</string>
+    <string name="error_onnx_init_failed">Моделот со вештачка интелигенција не можеше да се отвори. Повторно преземете или увезете го моделот во ONNX Управувачот со модели, па обидете се повторно.</string>
+    <string name="error_saf_permission_denied">Дозволата за пристап до таа папка или датотека недостасува или е истечена. Повторно изберете Папка за зачувување или одобрете пристап до складиштето во Поставките.</string>
+    <string name="error_archive_unsafe_path">Оваа архива содржи небезбедни патеки до датотеки и беше блокирана за да се заштити вашиот уред. Отворајте архиви само од извори на кои им верувате.</string>
+    <string name="error_archive_corrupt">Оваа архива не можеше да се отвори бидејќи нејзиното заглавие или податоци се оштетени, нецелосни или се во формат што не е поддржан. Преземете или копирајте цела архива и обидете се повторно.</string>
+    <string name="error_subsonic_wrong_credentials">Вашиот музички сервер го одби корисничкото име или лозинката. Ажурирајте ги вашите детали за најава во Поставките пред да се обидете повторно.</string>
+    <string name="error_subsonic_token_not_supported">Вашиот музички сервер го одби токенот за најава или API клучот. Проверете го вашиот метод за најавување и ингеренциите во Поставките, па обидете се повторно.</string>
+    <string name="error_file_empty">Оваа датотека е празна (0 бајти) и нема употреблива содржина. Изберете друга копија од датотеката и обидете се повторно.</string>
+    <string name="error_file_not_found">Таа датотека беше преместена, преименувана или избришана. Изберете ја датотеката повторно од нејзината тековна папка.</string>
+    <string name="error_backup_wrong_passphrase">Не можев да ја отклучам оваа датотека за резервна копија. Проверете дали вашата лозинка е точна и дали датотеката за резервна копија не е оштетена.</string>
+    <string name="error_backup_invalid_archive">Оваа датотека не е валидна 1337 Suite резервна архива или е нецелосна. Изберете недопрена .1337backup датотека и обидете се повторно.</string>
+    <string name="error_backup_unsupported_version">Оваа резервна копија е креирана со понова верзија на 1337 Suite (%1$d). Ажурирајте ја апликацијата пред да ја вратите оваа датотека.</string>
+    <string name="error_backup_too_large">Оваа резервна датотека е преголема за безбедно отворање (максимум 64 MB). Изберете стандардна датотека за резервна копија на поставките.</string>
+    <string name="error_kindle_drm_protected">Оваа Kindle книга е заштитена со DRM енкрипција и не може да се отвори во 1337 Suite. Користете примерок без DRM во формат .mobi, .azw3 или .epub.</string>
+    <string name="error_unexpected_fallback">Нешто тргна наопаку при извршувањето на таа акција. Обидете се повторно или проверете ја конфигурацијата во Поставки ако проблемот продолжи.</string>
+    <string name="notification_channel_name">1337 Suite Обработка на медиуми</string>
+    <string name="notification_channel_description">Прикажува напредок во реално време за 1337 Suite медиуми, вештачка интелигенција и работни датотеки.</string>
+    <string name="audio_notification_channel_name">1337 Suite Репродукција на аудио</string>
+    <string name="cancel_job">Откажи</string>
+    <string name="lan_server_channel_name">1337 Suite LAN сервер за датотеки</string>
+    <string name="lan_server_channel_description">Активно известување додека се хостираат датотеки на уредот преку Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Хостирај датотеки (LAN)</string>
+    <string name="stop_server">Стопирај го серверот</string>
+</resources>

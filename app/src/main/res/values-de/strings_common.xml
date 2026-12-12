@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Zurück</string>
+    <string name="common_continue">Weiter</string>
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_dismiss">Verwerfen</string>
+    <string name="common_clear">Löschen</string>
+    <string name="common_empty">Leer</string>
+    <string name="common_reset">Zurücksetzen</string>
+    <string name="common_save_folder">Speicherordner</string>
+    <string name="common_choose_save_folder">Speicherordner auswählen</string>
+    <string name="common_change_save_folder">Speicherordner ändern</string>
+    <string name="common_use_default_save_folders">Standard-Speicherordner verwenden</string>
+    <string name="common_use_mobile_data">Mobile Daten verwenden</string>
+    <string name="common_move_to_recycle_bin">In den Papierkorb verschieben</string>
+    <string name="common_retry_now">Jetzt wiederholen</string>
+    <string name="common_disconnect">Trennen</string>
+    <string name="common_settings">Einstellungen</string>
+    <string name="common_grant">Gewähren</string>
+    <string name="common_grant_access">Zugriff gewähren</string>
+    <string name="common_internal_storage">Interner Speicher</string>
+    <string name="common_custom_folder_fallback">Benutzerdefinierter Ordner</string>
+    <string name="common_unknown">Unbekannt</string>
+    <string name="common_on">AN</string>
+    <string name="common_off">AUS</string>
+    <string name="common_expand">Erweitern</string>
+    <string name="common_collapse">Einklappen</string>
+    <string name="common_expand_named">Erweitern %1$s</string>
+    <string name="common_collapse_named">Einklappen %1$s</string>
+    <string name="common_toggle_password_visibility">Passwort ein- oder ausblenden</string>
+    <string name="common_toggle_secret_visibility">Geheimnis ein- oder ausblenden</string>
+    <string name="common_show_passphrase">Passphrase anzeigen</string>
+    <string name="common_hide_passphrase">Passphrase ausblenden</string>
+    <string name="common_clear_search">Suche löschen</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d Spalte</item>
+        <item quantity="other">%1$d Spalten</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d Datei</item>
+        <item quantity="other">%1$d Dateien</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d installiertes Modell</item>
+        <item quantity="other">%1$d installierte Modelle</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiv</item>
+        <item quantity="other">%1$d aktiv</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d wartend</item>
+        <item quantity="other">%1$d wartend</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d Server wiederhergestellt</item>
+        <item quantity="other">%1$d Server wiederhergestellt</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Gelöschte Dateien für %1$d Tag in den Papierkorb verschieben, bevor sie endgültig gelöscht werden</item>
+        <item quantity="other">Gelöschte Dateien für %1$d Tage in den Papierkorb verschieben, bevor sie endgültig gelöscht werden</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Gelöschte Dateien zuerst in den Papierkorb verschieben (für %1$d Tag aufbewahrt)</item>
+        <item quantity="other">Gelöschte Dateien zuerst in den Papierkorb verschieben (für %1$d Tage aufbewahrt)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Gelöschte Dateien innerhalb von %1$d Tag wiederherstellen</item>
+        <item quantity="other">Gelöschte Dateien innerhalb von %1$d Tagen wiederherstellen</item>
+    </plurals>
+    <string name="error_network_timeout">Die Verbindung zum Server wurde unterbrochen, bevor er antworten konnte. Prüfen Sie Ihre WLAN- oder Internetverbindung und stellen Sie sicher, dass der Server online ist, und versuchen Sie es dann erneut.</string>
+    <string name="error_network_connect">Es konnte keine Verbindung zum Server hergestellt werden. Stellen Sie sicher, dass der Server läuft, überprüfen Sie die Adresse in den Einstellungen und bestätigen Sie, dass Sie sich im richtigen Netzwerk befinden.</string>
+    <string name="error_network_unknown_host">Die Serveradresse konnte nicht gefunden werden. Prüfen Sie Ihre Internetverbindung und verifizieren Sie die Serveradresse in den Einstellungen.</string>
+    <string name="error_network_tls">Es konnte keine sichere Verbindung zum Server hergestellt werden. Überprüfen Sie das Sicherheitszertifikat oder den hinterlegten Fingerabdruck des Servers in den Einstellungen.</string>
+    <string name="error_http_401">Der Server verlangt eine erneute Anmeldung. Aktualisieren Sie Ihr Passwort, Ihren API-Schlüssel oder Ihre Kontodaten in den Einstellungen.</string>
+    <string name="error_http_403">Der Server hat den Zugriff auf dieses Element verweigert. Prüfen Sie, ob Ihr Konto oder API-Schlüssel die Berechtigung für diesen Ordner oder diese Aktion besitzt.</string>
+    <string name="error_http_404">Die angeforderte Datei oder der Ordner konnte auf dem Server nicht gefunden werden. Aktualisieren Sie den Ordner oder überprüfen Sie den Pfad in den Einstellungen.</string>
+    <string name="error_http_413">Diese Datei ist größer, als es der Server erlaubt. Versuchen Sie es mit einer kleineren Datei, verringern Sie die Exportgröße oder stellen Sie eine Verbindung über Ihr lokales WLAN her.</string>
+    <string name="error_http_429">Es wurden zu viele Anfragen in kurzer Zeit gesendet. Warten Sie einen Moment und versuchen Sie es erneut, oder passen Sie Ihre Anfrage-Limits in den Einstellungen an.</string>
+    <string name="error_http_5xx">Der Server ist auf ein internes Problem gestoßen. Warten Sie eine Minute und versuchen Sie es erneut, oder überprüfen Sie den Serverstatus, falls Sie ihn selbst hosten.</string>
+    <string name="error_http_4xx_generic">Der Server hat diese Anfrage abgelehnt. Überprüfen Sie Ihre Servereinstellungen und das Dateiformat und versuchen Sie es dann erneut.</string>
+    <string name="error_storage_full">Ihr Gerät hat nicht genügend Speicherplatz, um diese Datei zu speichern. Geben Sie Speicherplatz frei oder leeren Sie temporäre Caches in den Einstellungen und versuchen Sie es dann erneut.</string>
+    <string name="error_sha256_mismatch">Die heruntergeladene Datei hat die Sicherheitsüberprüfung nicht bestanden und wurde verworfen. Überprüfen Sie Ihre Verbindung und laden Sie die Datei erneut herunter.</string>
+    <string name="error_onnx_or_device_oom">Ihrem Gerät ist beim Arbeiten mit dieser Datei der Arbeitsspeicher ausgegangen. Schließen Sie andere Apps oder versuchen Sie es mit einem kleineren Bild, einem kürzeren Clip oder einem leichteren KI-Modell.</string>
+    <string name="error_onnx_model_required">Für dieses Tool ist ein lokales KI-Modell erforderlich. Öffnen Sie den ONNX Modell-Manager, um ein kompatibles Modell herunterzuladen oder zu importieren.</string>
+    <string name="error_onnx_init_failed">Das KI-Modell konnte nicht geöffnet werden. Laden Sie das Modell erneut herunter oder importieren Sie es erneut im ONNX Modell-Manager und versuchen Sie es dann erneut.</string>
+    <string name="error_saf_permission_denied">Die Berechtigung für den Zugriff auf diesen Ordner oder diese Datei fehlt oder ist abgelaufen. Wählen Sie den Speicherordner erneut aus oder erteilen Sie in den Einstellungen den Speicherzugriff.</string>
+    <string name="error_archive_unsafe_path">Dieses Archiv enthält unsichere Dateipfade und wurde blockiert, um Ihr Gerät zu schützen. Öffnen Sie nur Archive aus Quellen, denen Sie vertrauen.</string>
+    <string name="error_archive_corrupt">Dieses Archiv konnte nicht geöffnet werden, da sein Header oder seine Daten beschädigt, unvollständig oder in einem nicht unterstützten Format sind. Laden Sie ein intaktes Archiv herunter oder kopieren Sie es und versuchen Sie es erneut.</string>
+    <string name="error_subsonic_wrong_credentials">Ihr Musikserver hat den Benutzernamen oder das Passwort abgelehnt. Aktualisieren Sie Ihre Anmeldedaten in den Einstellungen, bevor Sie es erneut versuchen.</string>
+    <string name="error_subsonic_token_not_supported">Ihr Musikserver hat das Anmelde-Token oder den API-Schlüssel abgelehnt. Überprüfen Sie Ihre Anmeldemethode und Anmeldedaten in den Einstellungen, bevor Sie es erneut versuchen.</string>
+    <string name="error_file_empty">Diese Datei ist leer (0 Bytes) und enthält keine verwendbaren Inhalte. Wählen Sie eine andere Kopie der Datei und versuchen Sie es erneut.</string>
+    <string name="error_file_not_found">Diese Datei wurde verschoben, umbenannt oder gelöscht. Wählen Sie die Datei erneut aus ihrem aktuellen Ordner aus.</string>
+    <string name="error_backup_wrong_passphrase">Diese Sicherungsdatei konnte nicht entsperrt werden. Überprüfen Sie, ob Ihr Passwort korrekt ist und die Sicherungsdatei nicht beschädigt wurde.</string>
+    <string name="error_backup_invalid_archive">Diese Datei ist kein gültiges 1337 Suite-Sicherungsarchiv oder sie ist unvollständig. Wählen Sie eine intakte .1337backup-Datei und versuchen Sie es erneut.</string>
+    <string name="error_backup_unsupported_version">Diese Sicherung wurde mit einer neueren Version von 1337 Suite (%1$d) erstellt. Aktualisieren Sie die App, bevor Sie diese Datei wiederherstellen.</string>
+    <string name="error_backup_too_large">Diese Sicherungsdatei ist zu groß, um sie sicher zu öffnen (maximal 64 MB). Wählen Sie eine Standard-Einstellungen-Sicherungsdatei.</string>
+    <string name="error_kindle_drm_protected">Dieses Kindle-Buch ist durch DRM-Verschlüsselung geschützt und kann nicht in 1337 Suite geöffnet werden. Verwenden Sie stattdessen eine DRM-freie .mobi-, .azw3- oder .epub-Kopie.</string>
+    <string name="error_unexpected_fallback">Beim Ausführen dieser Aktion ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder überprüfen Sie Ihre Konfiguration in den Einstellungen, falls das Problem weiterhin besteht.</string>
+    <string name="notification_channel_name">1337 Suite Medienverarbeitung</string>
+    <string name="notification_channel_description">Zeigt den Fortschritt in Echtzeit für 1337 Suite-Medien-, KI- und Dateiaufträge.</string>
+    <string name="audio_notification_channel_name">1337 Suite Audiowiedergabe</string>
+    <string name="cancel_job">Abbrechen</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-Dateiserver</string>
+    <string name="lan_server_channel_description">Aktive Benachrichtigung während der Bereitstellung von Gerätedateien über WLAN / LAN.</string>
+    <string name="lan_server_tile_label">Dateien bereitstellen (LAN)</string>
+    <string name="stop_server">Server stoppen</string>
+</resources>

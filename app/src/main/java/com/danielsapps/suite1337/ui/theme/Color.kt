@@ -1,0 +1,75 @@
+package com.danielsapps.suite1337.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Studio Dark Palette (high-contrast cyber/NLE aesthetic)
+val EmeraldPrimaryDark = Color(0xFF4ADE80)
+val OnEmeraldPrimaryDark = Color(0xFF003919)
+val EmeraldContainerDark = Color(0xFF064E29)
+val OnEmeraldContainerDark = Color(0xFF86EFAC)
+
+val CyanSecondaryDark = Color(0xFF38BDF8)
+val OnCyanSecondaryDark = Color(0xFF003549)
+val CyanContainerDark = Color(0xFF07496B)
+val OnCyanContainerDark = Color(0xFFBAE6FD)
+
+val AmberTertiaryDark = Color(0xFFFBBF24)
+val OnAmberTertiaryDark = Color(0xFF422C00)
+val AmberContainerDark = Color(0xFF5F4100)
+val OnAmberContainerDark = Color(0xFFFDE68A)
+
+val StudioBackgroundDark = Color(0xFF0D1117)
+val StudioSurfaceDark = Color(0xFF141920)
+val StudioSurfaceContainerLowestDark = Color(0xFF090C10)
+val StudioSurfaceContainerLowDark = Color(0xFF161B22)
+val StudioSurfaceContainerDark = Color(0xFF1C222B)
+val StudioSurfaceContainerHighDark = Color(0xFF222933)
+val StudioSurfaceContainerHighestDark = Color(0xFF2B3440)
+val StudioSurfaceVariantDark = Color(0xFF212730)
+val StudioOnSurfaceDark = Color(0xFFE6EDF3)
+val StudioOnSurfaceVariantDark = Color(0xFFC2CBD6)
+val StudioOutlineDark = Color(0xFF93A1B5)
+val StudioOutlineVariantDark = Color(0xFF6E7C90)
+
+// AMOLED Pitch-Black Palette
+val AmoledBackgroundDark = Color(0xFF000000)
+val AmoledSurfaceDark = Color(0xFF000000)
+val AmoledSurfaceContainerLowestDark = Color(0xFF000000)
+val AmoledSurfaceContainerLowDark = Color(0xFF0C1016)
+val AmoledSurfaceContainerDark = Color(0xFF131922)
+val AmoledSurfaceContainerHighDark = Color(0xFF1B222E)
+val AmoledSurfaceContainerHighestDark = Color(0xFF252E3C)
+val AmoledSurfaceVariantDark = Color(0xFF181F29)
+val AmoledOnSurfaceDark = Color(0xFFF3F6FA)
+val AmoledOnSurfaceVariantDark = Color(0xFFCBD4DF)
+val AmoledOutlineDark = Color(0xFF9BA9BD)
+val AmoledOutlineVariantDark = Color(0xFF728095)
+
+// Light Palette
+val EmeraldPrimaryLight = Color(0xFF15803D)
+val OnEmeraldPrimaryLight = Color(0xFFFFFFFF)
+val EmeraldContainerLight = Color(0xFFDCFCE7)
+val OnEmeraldContainerLight = Color(0xFF052E16)
+
+val CyanSecondaryLight = Color(0xFF0369A1)
+val OnCyanSecondaryLight = Color(0xFFFFFFFF)
+val CyanContainerLight = Color(0xFFE0F2FE)
+val OnCyanContainerLight = Color(0xFF082F49)
+
+val AmberTertiaryLight = Color(0xFFB45309)
+val OnAmberTertiaryLight = Color(0xFFFFFFFF)
+val AmberContainerLight = Color(0xFFFEF3C7)
+val OnAmberContainerLight = Color(0xFF451A03)
+
+val StudioBackgroundLight = Color(0xFFF8FAFC)
+val StudioSurfaceLight = Color(0xFFFFFFFF)
+val StudioSurfaceContainerLowestLight = Color(0xFFFFFFFF)
+val StudioSurfaceContainerLowLight = Color(0xFFF1F5F9)
+val StudioSurfaceContainerLight = Color(0xFFE9EEF5)
+val StudioSurfaceContainerHighLight = Color(0xFFE2E8F0)
+val StudioSurfaceContainerHighestLight = Color(0xFFD5DFEA)
+val StudioSurfaceVariantLight = Color(0xFFE2E8F0)
+val StudioOnSurfaceLight = Color(0xFF0F172A)
+val StudioOnSurfaceVariantLight = Color(0xFF334155)
+val StudioOutlineLight = Color(0xFF475569)
+val StudioOutlineVariantLight = Color(0xFF64748B)

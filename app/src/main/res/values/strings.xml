@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">1337 Media and File Suite</string>
+    <string name="app_name_short" translatable="false">1337 Suite</string>
+</resources>

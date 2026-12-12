@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Nyuma</string>
+    <string name="common_continue">Endelea</string>
+    <string name="common_cancel">Ghairi</string>
+    <string name="common_dismiss">Futa</string>
+    <string name="common_clear">Futa</string>
+    <string name="common_empty">Tupu</string>
+    <string name="common_reset">Weka upya</string>
+    <string name="common_save_folder">Hifadhi Folda</string>
+    <string name="common_choose_save_folder">Chagua Hifadhi Folda</string>
+    <string name="common_change_save_folder">Badilisha Hifadhi Folda</string>
+    <string name="common_use_default_save_folders">Tumia Folda za Hifadhi Chaguomsingi</string>
+    <string name="common_use_mobile_data">Tumia Data ya Simu</string>
+    <string name="common_move_to_recycle_bin">Hamisha kwenye Tupio</string>
+    <string name="common_retry_now">Jaribu Sasa</string>
+    <string name="common_disconnect">Tenganisha</string>
+    <string name="common_settings">Mipangilio</string>
+    <string name="common_grant">Ruhusu</string>
+    <string name="common_grant_access">Ruhusu Ufikiaji</string>
+    <string name="common_internal_storage">Hifadhi ya Ndani</string>
+    <string name="common_custom_folder_fallback">Folda Maalum</string>
+    <string name="common_unknown">Haijulikani</string>
+    <string name="common_on">WASHA</string>
+    <string name="common_off">ZIMA</string>
+    <string name="common_expand">Panua</string>
+    <string name="common_collapse">Kunja</string>
+    <string name="common_expand_named">Panua %1$s</string>
+    <string name="common_collapse_named">Kunja %1$s</string>
+    <string name="common_toggle_password_visibility">Onyesha au ficha nenosiri</string>
+    <string name="common_toggle_secret_visibility">Onyesha au ficha siri</string>
+    <string name="common_show_passphrase">Onyesha neno la siri</string>
+    <string name="common_hide_passphrase">Ficha neno la siri</string>
+    <string name="common_clear_search">Futa utafutaji</string>
+    <plurals name="common_days_count">
+        <item quantity="one">Siku %1$d</item>
+        <item quantity="other">Siku %1$d</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">Safu wima %1$d</item>
+        <item quantity="other">Safu wima %1$d</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">Faili %1$d</item>
+        <item quantity="other">Faili %1$d</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">Mfano %1$d uliosanidiwa</item>
+        <item quantity="other">Mifano %1$d iliyosanidiwa</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d inayotumika</item>
+        <item quantity="other">%1$d zinazotumika</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d inasubiri</item>
+        <item quantity="other">%1$d zinazosubiri</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">Seva %1$d imerejeshwa</item>
+        <item quantity="other">Seva %1$d zimerejeshwa</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Hamisha faili zilizofutwa kwenye Recycle Bin kwa siku %1$d kabla ya kufutwa kabisa</item>
+        <item quantity="other">Hamisha faili zilizofutwa kwenye Recycle Bin kwa siku %1$d kabla ya kufutwa kabisa</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Hamisha faili zilizofutwa kwenye Recycle Bin kwanza (zimehifadhiwa kwa siku %1$d)</item>
+        <item quantity="other">Hamisha faili zilizofutwa kwenye Recycle Bin kwanza (zimehifadhiwa kwa siku %1$d)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Rejesha faili zilizofutwa ndani ya siku %1$d</item>
+        <item quantity="other">Rejesha faili zilizofutwa ndani ya siku %1$d</item>
+    </plurals>
+    <string name="error_network_timeout">Muunganisho umepitwa na wakati seva haijajibu. Angalia Wi-Fi au muunganisho wako wa intaneti na uhakikishe seva iko mtandaoni, kisha jaribu tena.</string>
+    <string name="error_network_connect">Imeshindwa kuunganisha kwenye seva. Hakikisha seva inafanya kazi, angalia anwani yake katika Mipangilio, na uthibitishe kuwa uko kwenye mtandao sahihi.</string>
+    <string name="error_network_unknown_host">Imeshindwa kupata anwani hiyo ya seva. Angalia muunganisho wako wa intaneti na uthibitishe anwani ya seva katika Mipangilio.</string>
+    <string name="error_network_tls">Imeshindwa kuanzisha muunganisho salama kwa seva. Angalia cheti cha usalama cha seva au fingerprint iliyobandikwa katika Mipangilio.</string>
+    <string name="error_http_401">Seva imekuomba uingie tena. Sasisha nenosiri lako, ufunguo wa API, au kuingia kwa akaunti katika Mipangilio.</string>
+    <string name="error_http_403">Seva imekataa ufikiaji wa kipengee hiki. Angalia kama akaunti yako au ufunguo wa API una ruhusa ya folda au kitendo hiki.</string>
+    <string name="error_http_404">Faili au folda iliyoombwa haikupatikana kwenye seva. Onyesha upya folda au angalia njia katika Mipangilio.</string>
+    <string name="error_http_413">Faili hii ni kubwa kuliko inavyoruhusiwa na seva. Jaribu faili ndogo, punguza ukubwa wa kuhamisha, au unganisha kupitia mtandao wako wa Wi-Fi wa ndani.</string>
+    <string name="error_http_429">Maombi mengi yalitumwa kwa muda mfupi. Subiri kidogo na ujaribu tena, au rekebisha vikomo vya maombi yako katika Mipangilio.</string>
+    <string name="error_http_5xx">Seva imekumbwa na tatizo la ndani. Subiri dakika moja na ujaribu tena, au angalia hali ya seva ikiwa unaimiliki mwenyewe.</string>
+    <string name="error_http_4xx_generic">Seva imekataa ombi hili. Angalia mipangilio ya seva yako na umbizo la faili, kisha jaribu tena.</string>
+    <string name="error_storage_full">Kifaa chako hakina nafasi ya kuhifadhi faili hii. Fungua nafasi au futa kache za muda katika Mipangilio, kisha jaribu tena.</string>
+    <string name="error_sha256_mismatch">Faili iliyopakuliwa haikufaulu ukaguzi wake wa usalama na ilitupwa. Angalia muunganisho wako na upakue faili tena.</string>
+    <string name="error_onnx_or_device_oom">Kifaa chako hakikuwa na kumbukumbu ya kutosha wakati wa kufanya kazi kwenye faili hii. Funga programu nyingine au jaribu picha ndogo, klipu fupi, au muundo mwepesi wa AI.</string>
+    <string name="error_onnx_model_required">Muundo wa AI kwenye kifaa unahitajika kwa zana hii. Fungua ONNX Model Manager ili kupakua au kuleta muundo unaooana.</string>
+    <string name="error_onnx_init_failed">Muundo wa AI haukuweza kufunguliwa. Pakua upya au leta tena muundo katika ONNX Model Manager, kisha jaribu tena.</string>
+    <string name="error_saf_permission_denied">Ruhusa ya kufikia folda au faili hiyo haipo au imeisha muda wake. Chagua Folda ya Kuhifadhi tena au toa ruhusa ya kuhifadhi katika Mipangilio.</string>
+    <string name="error_archive_unsafe_path">Kumbukumbu hii ina njia za faili zisizo salama na ilizuiwa ili kulinda kifaa chako. Fungua tu kumbukumbu kutoka kwa vyanzo unavyoviamini.</string>
+    <string name="error_archive_corrupt">Hifadhi hii haikuweza kufunguliwa kwa sababu kichwa chake au data yake imeharibika, haijakamilika, au iko katika umbizo lisilotumika. Pakua au nakili hifadhi iliyo sawa na ujaribu tena.</string>
+    <string name="error_subsonic_wrong_credentials">Seva yako ya muziki imekataa jina la mtumiaji au nenosiri. Sasisha maelezo yako ya kuingia katika Mipangilio kabla ya kujaribu tena.</string>
+    <string name="error_subsonic_token_not_supported">Seva yako ya muziki imekataa tokeni ya kuingia au ufunguo wa API. Angalia mbinu yako ya kuingia na vitambulisho katika Mipangilio, kisha jaribu tena.</string>
+    <string name="error_file_empty">Faili hii haina kitu (0 bytes) na haina maudhui yanayoweza kutumika. Chagua nakala nyingine ya faili na ujaribu tena.</string>
+    <string name="error_file_not_found">Faili hiyo ilihamishwa, kubadilishwa jina, au kufutwa. Chagua faili tena kutoka kwenye folda yake ya sasa.</string>
+    <string name="error_backup_wrong_passphrase">Imeshindwa kufungua faili hii ya chelezo. Angalia kuwa nenosiri lako ni sahihi na kwamba faili ya chelezo haikuharibiwa.</string>
+    <string name="error_backup_invalid_archive">Faili hii si kumbukumbu halali ya chelezo ya 1337 Suite, au haijakamilika. Chagua faili la .1337backup ambalo ni zima na ujaribu tena.</string>
+    <string name="error_backup_unsupported_version">Chelezo hiki kiliundwa kwa toleo jipya zaidi la 1337 Suite (%1$d). Sasisha programu kabla ya kurejesha faili hili.</string>
+    <string name="error_backup_too_large">Faili hili la chelezo ni kubwa sana kufunguliwa kwa usalama (kiwango cha juu 64 MB). Chagua faili la kawaida la chelezo cha mipangilio.</string>
+    <string name="error_kindle_drm_protected">Kitabu hiki cha Kindle kinalindwa na usimbaji fiche wa DRM na hakiwezi kufunguliwa katika 1337 Suite. Tumia nakala ya .mobi, .azw3, au .epub isiyo na DRM badala yake.</string>
+    <string name="error_unexpected_fallback">Hitilafu imetokea wakati wa kukamilisha kitendo hicho. Tafadhali jaribu tena, au kagua usanidi wako katika Mipangilio ikiwa tatizo litaendelea.</string>
+    <string name="notification_channel_name">Uchakataji wa Vyombo vya Habari vya 1337 Suite</string>
+    <string name="notification_channel_description">Inaonyesha maendeleo ya wakati halisi kwa vyombo vya habari vya 1337 Suite, AI, na kazi za faili.</string>
+    <string name="audio_notification_channel_name">Uchezaji wa Sauti wa 1337 Suite</string>
+    <string name="cancel_job">Ghairi</string>
+    <string name="lan_server_channel_name">Seva ya Faili ya LAN ya 1337 Suite</string>
+    <string name="lan_server_channel_description">Arifa inayofanya kazi wakati wa kuhifadhi faili za kifaa kwenye Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Hifadhi Faili (LAN)</string>
+    <string name="stop_server">Simamisha Seva</string>
+</resources>

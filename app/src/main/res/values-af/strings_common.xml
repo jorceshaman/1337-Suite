@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Terug</string>
+    <string name="common_continue">Gaan voort</string>
+    <string name="common_cancel">Kanselleer</string>
+    <string name="common_dismiss">Verwerp</string>
+    <string name="common_clear">Duidelik</string>
+    <string name="common_empty">Leeg</string>
+    <string name="common_reset">Stel terug</string>
+    <string name="common_save_folder">Stoor gids</string>
+    <string name="common_choose_save_folder">Kies Stoor gids</string>
+    <string name="common_change_save_folder">Verander Stoorgids</string>
+    <string name="common_use_default_save_folders">Gebruik verstek stoor dopgehou</string>
+    <string name="common_use_mobile_data">Gebruik mobiele data</string>
+    <string name="common_move_to_recycle_bin">Skuif na asblik</string>
+    <string name="common_retry_now">Probeer nou weer</string>
+    <string name="common_disconnect">Ontkoppel</string>
+    <string name="common_settings">Instellings</string>
+    <string name="common_grant">Toekenning</string>
+    <string name="common_grant_access">Verleen toegang</string>
+    <string name="common_internal_storage">Interne berging</string>
+    <string name="common_custom_folder_fallback">Pasgemaakte gids</string>
+    <string name="common_unknown">Onbekend</string>
+    <string name="common_on">AAN</string>
+    <string name="common_off">AF</string>
+    <string name="common_expand">Brei uit</string>
+    <string name="common_collapse">Ineenvou</string>
+    <string name="common_expand_named">Vou uit %1$s</string>
+    <string name="common_collapse_named">Invou %1$s</string>
+    <string name="common_toggle_password_visibility">Wys of versteek wagwoord</string>
+    <string name="common_toggle_secret_visibility">Wys of versteek geheim</string>
+    <string name="common_show_passphrase">Wys wagwoordfrase</string>
+    <string name="common_hide_passphrase">Versteek wagwoordfrase</string>
+    <string name="common_clear_search">Vee soektog uit</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dae</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolom</item>
+        <item quantity="other">%1$d kolomme</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d lêer</item>
+        <item quantity="other">%1$d lêers</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d geïnstalleerde model</item>
+        <item quantity="other">%1$d geïnstalleerde modelle</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktief</item>
+        <item quantity="other">%1$d aktief</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d wag</item>
+        <item quantity="other">%1$d wag</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d bediener is herstel</item>
+        <item quantity="other">%1$d bedieners is herstel</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Skuif geskrap lêers na die asblik vir %1$d dag voor permanente uitvee</item>
+        <item quantity="other">Skuif geskrap lêers na die asblik vir %1$d dae voor permanente uitvee</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Skuif geskrap lêers eers na die asblik (gehou vir %1$d dag)</item>
+        <item quantity="other">Skuif geskrap lêers eers na die asblik (gehou vir %1$d dae)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Herstel verwyderde lêers binne %1$d dag</item>
+        <item quantity="other">Herstel verwyderde lêers binne %1$d dae</item>
+    </plurals>
+    <string name="error_network_timeout">Die verbinding het uitgetel voordat die bediener gereageer het. Gaan jou Wi-Fi of internetverbinding na en maak seker die bediener is aanlyn, en probeer dan weer.</string>
+    <string name="error_network_connect">Kon nie aan die bediener koppel nie. Maak seker dat die bediener loop, kontroleer sy adres in Instellings, en bevestig dat jy op die regte netwerk is.</string>
+    <string name="error_network_unknown_host">Kon nie daardie bedieneradres vind nie. Gaan jou internetverbinding na en verifieer die bedieneradres in Instellings.</string>
+    <string name="error_network_tls">Kon nie \'n veilige verbinding met die bediener bewerkstellig nie. Gaan die bediener se sekuriteitsertifikaat of vasgespelde vingerafdruk na in Instellings.</string>
+    <string name="error_http_401">Die bediener het jou gevra om weer aan te meld. Dateer jou wagwoord, API-sleutel of rekeningaanmelding in Instellings op.</string>
+    <string name="error_http_403">Die bediener het toegang tot hierdie item geweier. Maak seker dat jou rekening of API-sleutel toestemming het vir hierdie vouer of handeling.</string>
+    <string name="error_http_404">Die gevraagde lêer of vouer kon nie op die bediener gevind word nie. Herlaai die gids of gaan die pad na in Instellings.</string>
+    <string name="error_http_413">Hierdie lêer is groter as wat die bediener toelaat. Probeer \'n kleiner lêer, verlaag die uitvoergrootte of koppel oor jou plaaslike Wi-Fi-netwerk.</string>
+    <string name="error_http_429">Te veel versoeke is in \'n kort tydjie gestuur. Wag \'n oomblik en probeer weer, of pas jou versoeklimiete in Instellings aan.</string>
+    <string name="error_http_5xx">Die bediener het \'n interne probleem ondervind. Wag \'n minuut en probeer weer, of gaan die bedienerstatus na as jy dit self aanbied.</string>
+    <string name="error_http_4xx_generic">Die bediener het hierdie versoek verwerp. Gaan jou bedienerinstellings en lêerformaat na, en probeer dan weer.</string>
+    <string name="error_storage_full">Jou toestel het nie stoorspasie om hierdie lêer te stoor nie. Maak spasie vry of maak tydelike kas in Instellings skoon, en probeer dan weer.</string>
+    <string name="error_sha256_mismatch">Die afgelaaide lêer het nie sy veiligheidskontrole geslaag nie en is weggegooi. Gaan jou verbinding na en laai die lêer weer af.</string>
+    <string name="error_onnx_or_device_oom">Jou toestel het nie meer geheue gehad terwyl jy aan hierdie lêer gewerk het nie. Maak ander programme toe of probeer \'n kleiner prent, korter snit of ligter KI-model.</string>
+    <string name="error_onnx_model_required">\'n KI-model op die toestel word vir hierdie instrument benodig. Maak die ONNX Modelbestuurder oop om \'n versoenbare model af te laai of in te voer.</string>
+    <string name="error_onnx_init_failed">Die KI-model kon nie oopgemaak word nie. Laai die model weer af of voer dit weer in die ONNX Modelbestuurder af, en probeer dan weer.</string>
+    <string name="error_saf_permission_denied">Toestemming om toegang tot daardie vouer of lêer te kry ontbreek of het verval. Kies weer Stoor gids of gee bergingtoegang in Instellings.</string>
+    <string name="error_archive_unsafe_path">Hierdie argief bevat onveilige lêerpaaie en is geblokkeer om jou toestel te beskerm. Maak slegs argiewe oop van bronne wat jy vertrou.</string>
+    <string name="error_archive_corrupt">Hierdie argief kon nie oopgemaak word nie omdat die kopskrif of data beskadig, onvolledig of in \'n onondersteunde formaat is. Laai \'n ongeskonde argief af of kopieer dit en probeer weer.</string>
+    <string name="error_subsonic_wrong_credentials">Jou musiekbediener het die gebruikersnaam of wagwoord verwerp. Dateer jou aanmeldbesonderhede in Instellings op voordat jy weer probeer.</string>
+    <string name="error_subsonic_token_not_supported">Jou musiekbediener het die aanmeldtoken of API-sleutel verwerp. Gaan jou aanmeldmetode en eiebewyse na in Instellings, en probeer dan weer.</string>
+    <string name="error_file_empty">Hierdie lêer is leeg (0 grepe) en het geen bruikbare inhoud nie. Kies \'n ander kopie van die lêer en probeer weer.</string>
+    <string name="error_file_not_found">Daardie lêer is geskuif, hernoem of uitgevee. Kies die lêer weer uit sy huidige vouer.</string>
+    <string name="error_backup_wrong_passphrase">Kon nie hierdie rugsteunlêer ontsluit nie. Maak seker dat jou wagwoordfrase korrek is en dat die rugsteunlêer nie beskadig is nie.</string>
+    <string name="error_backup_invalid_archive">Hierdie lêer is nie \'n geldige 1337 Suite rugsteunargief nie, of dit is onvolledig. Kies \'n ongeskonde .1337backup-lêer en probeer weer.</string>
+    <string name="error_backup_unsupported_version">Hierdie rugsteun is geskep met \'n nuwer weergawe van 1337 Suite (%1$d). Dateer die toepassing op voordat hierdie lêer herstel word.</string>
+    <string name="error_backup_too_large">Hierdie rugsteunlêer is te groot om veilig oop te maak (maksimum 64 MB). Kies \'n standaardinstellings-rugsteunlêer.</string>
+    <string name="error_kindle_drm_protected">Hierdie Kindle-boek word deur DRM-enkripsie beskerm en kan nie in 1337 Suite oopgemaak word nie. Gebruik liewer \'n DRM-vrye .mobi-, .azw3- of .epub-kopie.</string>
+    <string name="error_unexpected_fallback">Iets het verkeerd geloop tydens die voltooiing van daardie handeling. Probeer asseblief weer, of hersien jou opstelling in Instellings as die probleem voortduur.</string>
+    <string name="notification_channel_name">1337 Suite Mediaverwerking</string>
+    <string name="notification_channel_description">Toon intydse vordering vir 1337 Suite media-, KI- en lêertake.</string>
+    <string name="audio_notification_channel_name">1337 Suite Oudioterugspeel</string>
+    <string name="cancel_job">Kanselleer</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-lêerbediener</string>
+    <string name="lan_server_channel_description">Aktiewe kennisgewing terwyl toestellêers op Wi-Fi / LAN aangebied word.</string>
+    <string name="lan_server_tile_label">Gasheerlêers (LAN)</string>
+    <string name="stop_server">Stop bediener</string>
+</resources>

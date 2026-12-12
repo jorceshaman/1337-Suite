@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">უკან</string>
+    <string name="common_continue">გაგრძელება</string>
+    <string name="common_cancel">გაუქმება</string>
+    <string name="common_dismiss">დახურვა</string>
+    <string name="common_clear">გასუფთავება</string>
+    <string name="common_empty">ცარიელი</string>
+    <string name="common_reset">გადატვირთვა</string>
+    <string name="common_save_folder">შენახვის საქაღალდე</string>
+    <string name="common_choose_save_folder">აირჩიეთ შენახვის საქაღალდე</string>
+    <string name="common_change_save_folder">შენახვის საქაღალდის შეცვლა</string>
+    <string name="common_use_default_save_folders">ნაგულისხმევი შენახვის საქაღალდეების გამოყენება</string>
+    <string name="common_use_mobile_data">მობილური მონაცემების გამოყენება</string>
+    <string name="common_move_to_recycle_bin">კალათაში გადატანა</string>
+    <string name="common_retry_now">ხელახლა ცდა</string>
+    <string name="common_disconnect">გათიშვა</string>
+    <string name="common_settings">პარამეტრები</string>
+    <string name="common_grant">მინიჭება</string>
+    <string name="common_grant_access">წვდომის მინიჭება</string>
+    <string name="common_internal_storage">შიდა მეხსიერება</string>
+    <string name="common_custom_folder_fallback">მორგებული საქაღალდე</string>
+    <string name="common_unknown">უცნობი</string>
+    <string name="common_on">ჩართული</string>
+    <string name="common_off">გამორთული</string>
+    <string name="common_expand">გაშლა</string>
+    <string name="common_collapse">ჩაკეცვა</string>
+    <string name="common_expand_named">%1$s-ის გაშლა</string>
+    <string name="common_collapse_named">%1$s-ის ჩაკეცვა</string>
+    <string name="common_toggle_password_visibility">პაროლის ჩვენება ან დამალვა</string>
+    <string name="common_toggle_secret_visibility">საიდუმლოს ჩვენება ან დამალვა</string>
+    <string name="common_show_passphrase">პაროლფრაზის ჩვენება</string>
+    <string name="common_hide_passphrase">პაროლფრაზის დამალვა</string>
+    <string name="common_clear_search">ძიების გასუფთავება</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d დღე</item>
+        <item quantity="other">%1$d დღე</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d სვეტი</item>
+        <item quantity="other">%1$d სვეტი</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d ფაილი</item>
+        <item quantity="other">%1$d ფაილი</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d დაინსტალირებული მოდელი</item>
+        <item quantity="other">%1$d დაინსტალირებული მოდელი</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d აქტიური</item>
+        <item quantity="other">%1$d აქტიური</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d მოლოდინში</item>
+        <item quantity="other">%1$d მოლოდინში</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d სერვერი აღდგენილია</item>
+        <item quantity="other">აღდგენილია %1$d სერვერი</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">წაშლილი ფაილების გადატანა „ნაგვის ყუთში“ %1$d დღით მუდმივ წაშლამდე</item>
+        <item quantity="other">წაშლილი ფაილების გადატანა „ნაგვის ყუთში“ %1$d დღით მუდმივ წაშლამდე</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">წაშლილი ფაილების ჯერ „ნაგვის ყუთში“ გადატანა (ინახება %1$d დღე)</item>
+        <item quantity="other">წაშლილი ფაილების ჯერ „ნაგვის ყუთში“ გადატანა (ინახება %1$d დღე)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">წაშლილი ფაილების აღდგენა %1$d დღის განმავლობაში</item>
+        <item quantity="other">წაშლილი ფაილების აღდგენა %1$d დღის განმავლობაში</item>
+    </plurals>
+    <string name="error_network_timeout">სერვერის პასუხამდე კავშირის დრო ამოიწურა. შეამოწმეთ Wi-Fi ან ინტერნეტ კავშირი და დარწმუნდით, რომ სერვერი ონლაინ რეჟიმშია, შემდეგ სცადეთ თავიდან.</string>
+    <string name="error_network_connect">სერვერთან დაკავშირება ვერ მოხერხდა. დარწმუნდით, რომ სერვერი მუშაობს, შეამოწმეთ მისი მისამართი „პარამეტრებში“ და დაადასტურეთ, რომ სწორ ქსელში ხართ.</string>
+    <string name="error_network_unknown_host">სერვერის ამ მისამართის პოვნა ვერ მოხერხდა. შეამოწმეთ ინტერნეტ კავშირი და დააზუსტეთ სერვერის მისამართი „პარამეტრებში“.</string>
+    <string name="error_network_tls">სერვერთან უსაფრთხო კავშირის დამყარება ვერ მოხერხდა. შეამოწმეთ სერვერის უსაფრთხოების სერტიფიკატი ან დაფიქსირებული თითის ანაბეჭდი „პარამეტრებში“.</string>
+    <string name="error_http_401">სერვერმა კვლავ ავტორიზაციის გავლა მოგთხოვათ. განაახლეთ პაროლი, API გასაღები ან ანგარიშის შესვლის მონაცემები „პარამეტრებში“.</string>
+    <string name="error_http_403">სერვერმა უარი თქვა ამ ელემენტზე წვდომაზე. შეამოწმეთ, აქვს თუ არა თქვენს ანგარიშს ან API გასაღებს ამ საქაღალდეზე ან მოქმედებაზე წვდომის უფლება.</string>
+    <string name="error_http_404">მოთხოვნილი ფაილი ან საქაღალდე სერვერზე ვერ მოიძებნა. განაახლეთ საქაღალდე ან შეამოწმეთ გზა „პარამეტრებში“.</string>
+    <string name="error_http_413">ეს ფაილი უფრო დიდია, ვიდრე სერვერი იძლევა საშუალებას. სცადეთ უფრო პატარა ფაილი, შეამცირეთ ექსპორტის ზომა ან დაუკავშირდით ადგილობრივი Wi-Fi ქსელის საშუალებით.</string>
+    <string name="error_http_429">მოკლე დროში ძალიან ბევრი მოთხოვნა გაიგზავნა. დაელოდეთ ცოტა ხანს და სცადეთ თავიდან, ან შეცვალეთ მოთხოვნის ლიმიტები „პარამეტრებში“.</string>
+    <string name="error_http_5xx">სერვერზე წარმოიშვა შიდა პრობლემა. დაელოდეთ ერთი წუთი და სცადეთ თავიდან, ან შეამოწმეთ სერვერის სტატუსი, თუ მას თავად მასპინძლობთ.</string>
+    <string name="error_http_4xx_generic">სერვერმა უარყო ეს მოთხოვნა. შეამოწმეთ სერვერის პარამეტრები და ფაილის ფორმატი, შემდეგ სცადეთ თავიდან.</string>
+    <string name="error_storage_full">თქვენს მოწყობილობას არ აქვს საკმარისი მეხსიერება ამ ფაილის შესანახად. გაათავისუფლეთ ადგილი ან გაასუფთავეთ დროებითი ქეში „პარამეტრებში“, შემდეგ სცადეთ თავიდან.</string>
+    <string name="error_sha256_mismatch">ჩამოტვირთულმა ფაილმა უსაფრთხოების შემოწმება ვერ გაიარა და წაიშალა. შეამოწმეთ კავშირი და თავიდან ჩამოტვირთეთ ფაილი.</string>
+    <string name="error_onnx_or_device_oom">ამ ფაილზე მუშაობისას მოწყობილობას მეხსიერება გამოელია. დახურეთ სხვა აპები ან სცადეთ უფრო პატარა გამოსახულება, უფრო მოკლე ვიდეო ან უფრო მსუბუქი AI მოდელი.</string>
+    <string name="error_onnx_model_required">ამ ხელსაწყოსთვის საჭიროა მოწყობილობაში ჩაშენებული AI მოდელი. გახსენით ONNX მოდელების მენეჯერი თავსებადი მოდელის ჩამოსატვირთად ან იმპორტისთვის.</string>
+    <string name="error_onnx_init_failed">AI მოდელის გახსნა ვერ მოხერხდა. ხელახლა ჩამოტვირთეთ ან შემოიტანეთ მოდელი ONNX მოდელების მენეჯერში და სცადეთ თავიდან.</string>
+    <string name="error_saf_permission_denied">ამ საქაღალდეზე ან ფაილზე წვდომის ნებართვა აკლია ან ვადა გაუვიდა. კვლავ აირჩიეთ „შენახვის საქაღალდე“ ან მიანიჭეთ საცავზე წვდომის უფლება „პარამეტრებში“.</string>
+    <string name="error_archive_unsafe_path">ეს არქივი შეიცავს უსაფრთხოებისათვის სახიფათო ფაილების გზებს და დაბლოკილია თქვენი მოწყობილობის დასაცავად. გახსენით მხოლოდ სანდო წყაროებიდან მიღებული არქივები.</string>
+    <string name="error_archive_corrupt">ამ არქივის გახსნა შეუძლებელია, რადგან მისი თავსართი ან მონაცემები დაზიანებულია, არასრულია ან მხარდაუჭერელ ფორმატშია. ჩამოტვირთეთ ან დააკოპირეთ მთლიანი არქივი და სცადეთ ხელახლა.</string>
+    <string name="error_subsonic_wrong_credentials">თქვენმა მუსიკალურმა სერვერმა უარყო მომხმარებლის სახელი ან პაროლი. განაახლეთ შესვლის მონაცემები „პარამეტრებში“, სანამ თავიდან ცდით.</string>
+    <string name="error_subsonic_token_not_supported">თქვენმა მუსიკალურმა სერვერმა უარყო შესვლის ტოკენი ან API გასაღები. შეამოწმეთ შესვლის მეთოდი და რწმუნებათა სიგელები „პარამეტრებში“, შემდეგ სცადეთ თავიდან.</string>
+    <string name="error_file_empty">ეს ფაილი ცარიელია (0 ბაიტი) და არ გააჩნია გამოსაყენებელი შიგთავსი. აირჩიეთ ფაილის სხვა ასლი და სცადეთ თავიდან.</string>
+    <string name="error_file_not_found">ეს ფაილი გადატანილია, გადარქმეულია ან წაშლილია. ხელახლა აირჩიეთ ფაილი მისი ამჟამინდელი საქაღალდიდან.</string>
+    <string name="error_backup_wrong_passphrase">ამ სარეზერვო ასლის ფაილის განბლოკვა ვერ მოხერხდა. შეამოწმეთ, რომ თქვენი პაროლი სწორია და სარეზერვო ფაილი არ არის დაზიანებული.</string>
+    <string name="error_backup_invalid_archive">ეს ფაილი არ არის სწორი 1337 Suite სარეზერვო არქივი, ან ის არასრულია. აირჩიეთ დაუზიანებელი .1337backup ფაილი და სცადეთ თავიდან.</string>
+    <string name="error_backup_unsupported_version">ეს სარეზერვო ასლი შექმნილია 1337 Suite-ის (%1$d) უფრო ახალი ვერსიით. ამ ფაილის აღდგენამდე განაახლეთ აპლიკაცია.</string>
+    <string name="error_backup_too_large">ეს სარეზერვო ფაილი ძალიან დიდია უსაფრთხოდ გასახსნელად (მაქსიმუმ 64 მბ). აირჩიეთ პარამეტრების სტანდარტული სარეზერვო ფაილი.</string>
+    <string name="error_kindle_drm_protected">ეს Kindle წიგნი დაცულია DRM დაშიფვრით და მისი გახსნა 1337 Suite-ში შეუძლებელია. გამოიყენეთ DRM-ის გარეშე არსებული .mobi, .azw3 ან .epub ასლი.</string>
+    <string name="error_unexpected_fallback">ამ მოქმედების შესრულებისას რაღაც შეცდომა მოხდა. გთხოვთ, სცადოთ ხელახლა, ან გადახედეთ თქვენს კონფიგურაციას პარამეტრებში, თუ პრობლემა კვლავ გრძელდება.</string>
+    <string name="notification_channel_name">1337 Suite მედიის დამუშავება</string>
+    <string name="notification_channel_description">აჩვენებს 1337 Suite მედიის, ხელოვნური ინტელექტისა და ფაილების ამოცანების რეალურ დროში მიმდინარეობას.</string>
+    <string name="audio_notification_channel_name">1337 Suite აუდიოს დაკვრა</string>
+    <string name="cancel_job">გაუქმება</string>
+    <string name="lan_server_channel_name">1337 Suite LAN ფაილების სერვერი</string>
+    <string name="lan_server_channel_description">აქტიური შეტყობინება Wi-Fi / LAN-ზე მოწყობილობის ფაილების ჰოსტინგის დროს.</string>
+    <string name="lan_server_tile_label">ფაილების ჰოსტინგი (LAN)</string>
+    <string name="stop_server">სერვერის შეჩერება</string>
+</resources>

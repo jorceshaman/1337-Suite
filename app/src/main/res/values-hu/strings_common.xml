@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Vissza</string>
+    <string name="common_continue">Folytatás</string>
+    <string name="common_cancel">Mégse</string>
+    <string name="common_dismiss">Elvetés</string>
+    <string name="common_clear">Törlés</string>
+    <string name="common_empty">Üres</string>
+    <string name="common_reset">Visszaállítás</string>
+    <string name="common_save_folder">Mentési mappa</string>
+    <string name="common_choose_save_folder">Mentési mappa kiválasztása</string>
+    <string name="common_change_save_folder">Mentési mappa módosítása</string>
+    <string name="common_use_default_save_folders">Alapértelmezett mentési mappák használata</string>
+    <string name="common_use_mobile_data">Mobil adat használata</string>
+    <string name="common_move_to_recycle_bin">Áthelyezés a Lomtárba</string>
+    <string name="common_retry_now">Újrapróbálkozás most</string>
+    <string name="common_disconnect">Leválasztás</string>
+    <string name="common_settings">Beállítások</string>
+    <string name="common_grant">Megadás</string>
+    <string name="common_grant_access">Hozzáférés megadása</string>
+    <string name="common_internal_storage">Belső tárhely</string>
+    <string name="common_custom_folder_fallback">Egyedi mappa</string>
+    <string name="common_unknown">Ismeretlen</string>
+    <string name="common_on">BE</string>
+    <string name="common_off">KI</string>
+    <string name="common_expand">Kibontás</string>
+    <string name="common_collapse">Összecsukás</string>
+    <string name="common_expand_named">%1$s kibontása</string>
+    <string name="common_collapse_named">%1$s összecsukása</string>
+    <string name="common_toggle_password_visibility">Jelszó megjelenítése vagy elrejtése</string>
+    <string name="common_toggle_secret_visibility">Titok megjelenítése vagy elrejtése</string>
+    <string name="common_show_passphrase">Jelmondat megjelenítése</string>
+    <string name="common_hide_passphrase">Jelmondat elrejtése</string>
+    <string name="common_clear_search">Keresés törlése</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d nap</item>
+        <item quantity="other">%1$d nap</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d oszlop</item>
+        <item quantity="other">%1$d oszlop</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fájl</item>
+        <item quantity="other">%1$d fájl</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d telepített modell</item>
+        <item quantity="other">%1$d telepített modell</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktív</item>
+        <item quantity="other">%1$d aktív</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d várakozó</item>
+        <item quantity="other">%1$d várakozó</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d szerver helyreállítva</item>
+        <item quantity="other">%1$d szerver visszaállítva</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">A törölt fájlok a végleges törlés előtt %1$d napig a Lomtárban maradnak</item>
+        <item quantity="other">A törölt fájlok a végleges törlés előtt %1$d napig a Lomtárban maradnak</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">A törölt fájlok először a Lomtárba kerülnek (%1$d napig megőrizve)</item>
+        <item quantity="other">A törölt fájlok először a Lomtárba kerülnek (%1$d napig megőrizve)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Törölt fájlok visszaállítása %1$d napon belül</item>
+        <item quantity="other">Törölt fájlok visszaállítása %1$d napon belül</item>
+    </plurals>
+    <string name="error_network_timeout">A kapcsolat időtúllépés miatt megszakadt, mielőtt a szerver válaszolt volna. Ellenőrizze a Wi-Fi- vagy internetkapcsolatot, győződjön meg róla, hogy a szerver online, majd próbálja újra.</string>
+    <string name="error_network_connect">Nem sikerült csatlakozni a szerverhez. Győződjön meg arról, hogy a szerver fut, ellenőrizze a címét a Beállításokban, és győződjön meg arról, hogy a megfelelő hálózaton van.</string>
+    <string name="error_network_unknown_host">Nem található ez a szervercím. Ellenőrizze az internetkapcsolatot, és ellenőrizze a szerver címét a Beállításokban.</string>
+    <string name="error_network_tls">Nem sikerült biztonságos kapcsolatot létesíteni a szerverrel. Ellenőrizze a szerver biztonsági tanúsítványát vagy a rögzített ujjlenyomatot a Beállításokban.</string>
+    <string name="error_http_401">A szerver kérte, hogy jelentkezzen be újra. Frissítse a jelszavát, az API-kulcsát vagy a fiókbejelentkezést a Beállításokban.</string>
+    <string name="error_http_403">A szerver megtagadta a hozzáférést ehhez az elemhez. Ellenőrizze, hogy fiókja vagy API-kulcsa rendelkezik-e engedéllyel ehhez a mappához vagy művelethez.</string>
+    <string name="error_http_404">A kért fájl vagy mappa nem található a szerveren. Frissítse a mappát, vagy ellenőrizze az elérési utat a Beállításokban.</string>
+    <string name="error_http_413">Ez a fájl nagyobb, mint amit a szerver engedélyez. Próbálkozzon kisebb fájllal, csökkentse az exportálási méretet, vagy csatlakozzon a helyi Wi-Fi hálózaton keresztül.</string>
+    <string name="error_http_429">Túl sok kérés érkezett rövid idő alatt. Várjon egy kicsit, és próbálja újra, vagy állítsa be a kéréskorlátokat a Beállításokban.</string>
+    <string name="error_http_5xx">A szerver belső problémába ütközött. Várjon egy percet, és próbálja újra, vagy ellenőrizze a szerver állapotát, ha saját maga üzemelteti.</string>
+    <string name="error_http_4xx_generic">A szerver elutasította ezt a kérést. Ellenőrizze a szerverbeállításokat és a fájlformátumot, majd próbálja újra.</string>
+    <string name="error_storage_full">Eszközén elfogyott a tárhely a fájl mentéséhez. Szabadítson fel helyet vagy törölje az ideiglenes gyorsítótárakat a Beállításokban, majd próbálja újra.</string>
+    <string name="error_sha256_mismatch">A letöltött fájl nem ment át a biztonsági ellenőrzésen, ezért el lett távolítva. Ellenőrizze a kapcsolatot, és töltse le újra a fájlt.</string>
+    <string name="error_onnx_or_device_oom">Eszközén elfogyott a memória a fájllal való munka közben. Zárjon be más alkalmazásokat, vagy próbálkozzon kisebb képpel, rövidebb klippel vagy könnyebb AI-modellel.</string>
+    <string name="error_onnx_model_required">Ehhez az eszközhöz eszközön belüli AI-modell szükséges. Nyissa meg a ONNX Modellkezelőt a kompatibilis modell letöltéséhez vagy importálásához.</string>
+    <string name="error_onnx_init_failed">Az AI-modell nem nyitható meg. Töltse le újra vagy importálja újra a modellt a ONNX Modellkezelőben, majd próbálja újra.</string>
+    <string name="error_saf_permission_denied">A mappához vagy fájlhoz való hozzáférés hiányzik vagy lejárt. Válassza ki újra a Mentési mappát, vagy adjon tárhely-hozzáférési engedélyt a Beállításokban.</string>
+    <string name="error_archive_unsafe_path">Ez az archívum nem biztonságos fájlútvonalakat tartalmaz, és az eszköz védelme érdekében blokkolva lett. Csak olyan forrásból származó archívumokat nyisson meg, amelyekben megbízik.</string>
+    <string name="error_archive_corrupt">Ezt az archívumot nem sikerült megnyitni, mert a fejléce vagy az adatai sérültek, hiányosak, vagy nem támogatott formátumúak. Töltsön le vagy másoljon egy ép archívumot, majd próbálja újra.</string>
+    <string name="error_subsonic_wrong_credentials">A zenekiszolgáló elutasította a felhasználónevet vagy a jelszót. A próbálkozás előtt frissítse a bejelentkezési adatokat a Beállításokban.</string>
+    <string name="error_subsonic_token_not_supported">A zenekiszolgáló elutasította a bejelentkezési tokent vagy az API-kulcsot. Ellenőrizze a bejelentkezési módszert és a hitelesítő adatokat a Beállításokban, majd próbálja újra.</string>
+    <string name="error_file_empty">Ez a fájl üres (0 bájt), és nincs használható tartalma. Válasszon egy másik példányt a fájlból, és próbálja újra.</string>
+    <string name="error_file_not_found">A fájlt áthelyezték, átnevezték vagy törölték. Válassza ki újra a fájlt az aktuális mappájából.</string>
+    <string name="error_backup_wrong_passphrase">Nem sikerült feloldani ezt a biztonsági mentést. Ellenőrizze, hogy a jelmondat helyes-e, és hogy a biztonsági mentés fájlja nem sérült-e meg.</string>
+    <string name="error_backup_invalid_archive">Ez a fájl nem érvényes 1337 Suite biztonsági mentési archívum, vagy nem teljes. Válasszon egy ép .1337backup fájlt, és próbálja újra.</string>
+    <string name="error_backup_unsupported_version">Ezt a biztonsági mentést az 1337 Suite egy újabb verziójával (%1$d) hozták létre. Frissítse az alkalmazást a fájl visszaállítása előtt.</string>
+    <string name="error_backup_too_large">Ez a biztonsági mentési fájl túl nagy a biztonságos megnyitáshoz (maximum 64 MB). Válasszon egy normál beállításokról készült mentési fájlt.</string>
+    <string name="error_kindle_drm_protected">Ez a Kindle-könyv DRM-titkosítással védett, és nem nyitható meg a(z) 1337 Suite programban. Használjon helyette DRM-mentes .mobi, .azw3 vagy .epub példányt.</string>
+    <string name="error_unexpected_fallback">Valami hiba történt a művelet végrehajtása közben. Kérjük, próbálja újra, vagy ellenőrizze a konfigurációt a Beállításokban, ha a probléma továbbra is fennáll.</string>
+    <string name="notification_channel_name">1337 Suite Médiafeldolgozás</string>
+    <string name="notification_channel_description">Valós idejű folyamatjelzés 1337 Suite média-, AI- és fájlműveletekhez.</string>
+    <string name="audio_notification_channel_name">1337 Suite Hanglejátszás</string>
+    <string name="cancel_job">Mégse</string>
+    <string name="lan_server_channel_name">1337 Suite LAN Fájlszerver</string>
+    <string name="lan_server_channel_description">Aktív értesítés, miközben fájlokat oszt meg Wi-Fi / LAN hálózaton.</string>
+    <string name="lan_server_tile_label">Fájlok hosztolása (LAN)</string>
+    <string name="stop_server">Szerver leállítása</string>
+</resources>

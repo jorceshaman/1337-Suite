@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Kembali</string>
+    <string name="common_continue">Lanjutkan</string>
+    <string name="common_cancel">Batal</string>
+    <string name="common_dismiss">Tutup</string>
+    <string name="common_clear">Bersihkan</string>
+    <string name="common_empty">Kosong</string>
+    <string name="common_reset">Atur Ulang</string>
+    <string name="common_save_folder">Folder Simpan</string>
+    <string name="common_choose_save_folder">Pilih Folder Simpan</string>
+    <string name="common_change_save_folder">Ubah Folder Simpan</string>
+    <string name="common_use_default_save_folders">Gunakan Folder Simpan Bawaan</string>
+    <string name="common_use_mobile_data">Gunakan Data Seluler</string>
+    <string name="common_move_to_recycle_bin">Pindahkan ke Tempat Sampah</string>
+    <string name="common_retry_now">Coba Lagi Sekarang</string>
+    <string name="common_disconnect">Putuskan Sambungan</string>
+    <string name="common_settings">Pengaturan</string>
+    <string name="common_grant">Berikan</string>
+    <string name="common_grant_access">Berikan Akses</string>
+    <string name="common_internal_storage">Penyimpanan Internal</string>
+    <string name="common_custom_folder_fallback">Folder Kustom</string>
+    <string name="common_unknown">Tidak Diketahui</string>
+    <string name="common_on">AKTIF</string>
+    <string name="common_off">NONAKTIF</string>
+    <string name="common_expand">Perluas</string>
+    <string name="common_collapse">Ciutkan</string>
+    <string name="common_expand_named">Perluas %1$s</string>
+    <string name="common_collapse_named">Ciutkan %1$s</string>
+    <string name="common_toggle_password_visibility">Tampilkan atau sembunyikan kata sandi</string>
+    <string name="common_toggle_secret_visibility">Tampilkan atau sembunyikan rahasia</string>
+    <string name="common_show_passphrase">Tampilkan frasa sandi</string>
+    <string name="common_hide_passphrase">Sembunyikan frasa sandi</string>
+    <string name="common_clear_search">Bersihkan pencarian</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d kolom</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d berkas</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d model terinstal</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d aktif</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d menunggu</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">%1$d server dipulihkan</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">Pindahkan berkas yang dihapus ke Tempat Sampah selama %1$d hari sebelum penghapusan permanen</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">Pindahkan berkas yang dihapus ke Tempat Sampah terlebih dahulu (disimpan selama %1$d hari)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">Pulihkan berkas yang dihapus dalam %1$d hari</item>
+    </plurals>
+    <string name="error_network_timeout">Koneksi habis waktu sebelum server merespons. Periksa Wi-Fi atau koneksi internet Anda dan pastikan server sedang daring, lalu coba lagi.</string>
+    <string name="error_network_connect">Tidak dapat terhubung ke server. Pastikan server sedang berjalan, periksa alamatnya di Pengaturan, dan konfirmasikan bahwa Anda berada di jaringan yang tepat.</string>
+    <string name="error_network_unknown_host">Tidak dapat menemukan alamat server tersebut. Periksa koneksi internet Anda dan verifikasi alamat server di Pengaturan.</string>
+    <string name="error_network_tls">Tidak dapat membuat koneksi aman ke server. Periksa sertifikat keamanan server atau sidik jari yang disematkan di Pengaturan.</string>
+    <string name="error_http_401">Server meminta Anda untuk masuk kembali. Perbarui kata sandi, kunci API, atau akun masuk Anda di Pengaturan.</string>
+    <string name="error_http_403">Server menolak akses ke item ini. Pastikan akun atau kunci API Anda memiliki izin untuk folder atau tindakan ini.</string>
+    <string name="error_http_404">Berkas atau folder yang diminta tidak dapat ditemukan di server. Segarkan folder atau periksa jalur di Pengaturan.</string>
+    <string name="error_http_413">File ini lebih besar dari yang diizinkan server. Coba file yang lebih kecil, perkecil ukuran ekspor, atau sambungkan melalui jaringan Wi-Fi lokal Anda.</string>
+    <string name="error_http_429">Terlalu banyak permintaan yang dikirim dalam waktu singkat. Tunggu sejenak lalu coba lagi, atau sesuaikan batas permintaan Anda di Pengaturan.</string>
+    <string name="error_http_5xx">Server mengalami masalah internal. Tunggu sebentar lalu coba lagi, atau periksa status server jika Anda menghostingnya sendiri.</string>
+    <string name="error_http_4xx_generic">Server menolak permintaan ini. Periksa pengaturan server dan format file Anda, lalu coba lagi.</string>
+    <string name="error_storage_full">Perangkat Anda kehabisan ruang penyimpanan untuk menyimpan file ini. Kosongkan ruang atau hapus cache sementara di Pengaturan, lalu coba lagi.</string>
+    <string name="error_sha256_mismatch">File yang diunduh tidak lolos pemeriksaan keamanan dan telah dibuang. Periksa koneksi Anda dan unduh kembali filenya.</string>
+    <string name="error_onnx_or_device_oom">Perangkat Anda kehabisan memori saat mengerjakan file ini. Tutup aplikasi lain atau coba gambar yang lebih kecil, klip yang lebih pendek, atau model AI yang lebih ringan.</string>
+    <string name="error_onnx_model_required">Model AI di perangkat diperlukan untuk alat ini. Buka Manajer Model ONNX untuk mengunduh atau mengimpor model yang kompatibel.</string>
+    <string name="error_onnx_init_failed">Model AI tidak dapat dibuka. Unduh ulang atau impor kembali model tersebut di Manajer Model ONNX, lalu coba lagi.</string>
+    <string name="error_saf_permission_denied">Izin untuk mengakses folder atau file tersebut hilang atau kedaluwarsa. Pilih Folder Simpan lagi atau berikan akses penyimpanan di Pengaturan.</string>
+    <string name="error_archive_unsafe_path">Arsip ini berisi jalur file yang tidak aman dan diblokir untuk melindungi perangkat Anda. Hanya buka arsip dari sumber yang Anda percayai.</string>
+    <string name="error_archive_corrupt">Arsip ini tidak dapat dibuka karena header atau datanya rusak, tidak lengkap, atau dalam format yang tidak didukung. Unduh atau salin arsip yang utuh dan coba lagi.</string>
+    <string name="error_subsonic_wrong_credentials">Server musik Anda menolak nama pengguna atau kata sandi. Perbarui detail login Anda di Pengaturan sebelum mencoba lagi.</string>
+    <string name="error_subsonic_token_not_supported">Server musik Anda menolak token login atau kunci API. Periksa metode masuk dan kredensial Anda di Pengaturan, lalu coba lagi.</string>
+    <string name="error_file_empty">File ini kosong (0 byte) dan tidak memiliki konten yang dapat digunakan. Pilih salinan file lain dan coba lagi.</string>
+    <string name="error_file_not_found">File tersebut dipindahkan, diubah namanya, atau dihapus. Pilih file tersebut lagi dari foldernya saat ini.</string>
+    <string name="error_backup_wrong_passphrase">Tidak dapat membuka file cadangan ini. Periksa apakah kata sandi Anda benar dan file cadangan tidak rusak.</string>
+    <string name="error_backup_invalid_archive">File ini bukan arsip cadangan 1337 Suite yang valid, atau tidak lengkap. Pilih file .1337backup yang utuh dan coba lagi.</string>
+    <string name="error_backup_unsupported_version">Cadangan ini dibuat dengan versi 1337 Suite yang lebih baru (%1$d). Perbarui aplikasi sebelum memulihkan file ini.</string>
+    <string name="error_backup_too_large">File cadangan ini terlalu besar untuk dibuka dengan aman (maksimum 64 MB). Pilih file cadangan pengaturan standar.</string>
+    <string name="error_kindle_drm_protected">Buku Kindle ini dilindungi oleh enkripsi DRM dan tidak dapat dibuka di 1337 Suite. Gunakan salinan .mobi, .azw3, atau .epub bebas DRM sebagai gantinya.</string>
+    <string name="error_unexpected_fallback">Ada yang salah saat menyelesaikan tindakan tersebut. Silakan coba lagi, atau tinjau konfigurasi Anda di Pengaturan jika masalah terus berlanjut.</string>
+    <string name="notification_channel_name">Pemrosesan Media 1337 Suite</string>
+    <string name="notification_channel_description">Menampilkan progres waktu nyata untuk pekerjaan media, AI, dan file 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Pemutaran Audio 1337 Suite</string>
+    <string name="cancel_job">Batal</string>
+    <string name="lan_server_channel_name">Server File LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Notifikasi aktif saat menghosting file perangkat di Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Host File (LAN)</string>
+    <string name="stop_server">Hentikan Server</string>
+</resources>

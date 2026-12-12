@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">返回</string>
+    <string name="common_continue">繼續</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_dismiss">關閉</string>
+    <string name="common_clear">清除</string>
+    <string name="common_empty">清空</string>
+    <string name="common_reset">重設</string>
+    <string name="common_save_folder">儲存資料夾</string>
+    <string name="common_choose_save_folder">選擇儲存資料夾</string>
+    <string name="common_change_save_folder">變更儲存資料夾</string>
+    <string name="common_use_default_save_folders">使用預設儲存資料夾</string>
+    <string name="common_use_mobile_data">使用行動數據</string>
+    <string name="common_move_to_recycle_bin">移至資源回收筒</string>
+    <string name="common_retry_now">立即重試</string>
+    <string name="common_disconnect">中斷連線</string>
+    <string name="common_settings">設定</string>
+    <string name="common_grant">授予</string>
+    <string name="common_grant_access">授予存取權</string>
+    <string name="common_internal_storage">內部儲存空間</string>
+    <string name="common_custom_folder_fallback">自訂資料夾</string>
+    <string name="common_unknown">未知</string>
+    <string name="common_on">開</string>
+    <string name="common_off">關</string>
+    <string name="common_expand">展開</string>
+    <string name="common_collapse">摺疊</string>
+    <string name="common_expand_named">展開 %1$s</string>
+    <string name="common_collapse_named">摺疊 %1$s</string>
+    <string name="common_toggle_password_visibility">顯示或隱藏密碼</string>
+    <string name="common_toggle_secret_visibility">顯示或隱藏機密</string>
+    <string name="common_show_passphrase">顯示通關密語</string>
+    <string name="common_hide_passphrase">隱藏通關密語</string>
+    <string name="common_clear_search">清除搜尋</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d 欄</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d 個檔案</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d 個已安裝模型</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d 個已啟用</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d 個等待中</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">%1$d 個伺服器已還原</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">將刪除的檔案移至資源回收筒，保留 %1$d 天後永久刪除</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">優先將刪除的檔案移至資源回收筒（保留 %1$d 天）</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">在 %1$d 天內還原已刪除的檔案</item>
+    </plurals>
+    <string name="error_network_timeout">連線在伺服器回應前超時。請檢查 Wi-Fi 或網際網路連線，確保伺服器已連線，然後再試一次。</string>
+    <string name="error_network_connect">無法連線至伺服器。請確認伺服器正在執行中，在「設定」中檢查其位址，並確認您處於正確的網路上。</string>
+    <string name="error_network_unknown_host">找不到該伺服器位址。請檢查您的網際網路連線，並在「設定」中驗證伺服器位址。</string>
+    <string name="error_network_tls">無法與伺服器建立安全連線。請在「設定」中檢查伺服器的安全性憑證或已鎖定的指紋。</string>
+    <string name="error_http_401">伺服器要求您重新登入。請在「設定」中更新您的密碼、API 金鑰或帳戶登入資訊。</string>
+    <string name="error_http_403">伺服器拒絕存取此項目。請檢查您的帳戶或 API 金鑰是否具備此資料夾或動作的權限。</string>
+    <string name="error_http_404">在伺服器上找不到所要求的檔案或資料夾。請重新整理資料夾或檢查「設定」中的路徑。</string>
+    <string name="error_http_413">此檔案大於伺服器允許的大小。請嘗試較小的檔案、降低匯出尺寸，或透過區域 Wi-Fi 網路連線。</string>
+    <string name="error_http_429">短時間內發送的請求過多。請稍候片刻再試，或在「設定」中調整您的請求限制。</string>
+    <string name="error_http_5xx">伺服器遇到內部問題。請稍候片刻再試；若您是自行架設，請檢查伺服器狀態。</string>
+    <string name="error_http_4xx_generic">伺服器拒絕了此請求。請檢查您的伺服器設定和檔案格式，然後再試一次。</string>
+    <string name="error_storage_full">您的裝置儲存空間不足，無法儲存此檔案。請釋放空間或在「設定」中清除暫存快取，然後再試一次。</string>
+    <string name="error_sha256_mismatch">下載的檔案未通過安全性檢查並已被捨棄。請檢查您的連線並重新下載該檔案。</string>
+    <string name="error_onnx_or_device_oom">您的裝置在處理此檔案時記憶體不足。請關閉其他應用程式，或嘗試使用較小的影像、較短的短片或較輕量的 AI 模型。</string>
+    <string name="error_onnx_model_required">此工具需要裝置端的 AI 模型。請開啟 ONNX 模型管理員以下載或匯入相容的模型。</string>
+    <string name="error_onnx_init_failed">無法開啟 AI 模型。請在 ONNX 模型管理員中重新下載或重新匯入模型，然後再試一次。</string>
+    <string name="error_saf_permission_denied">存取該資料夾或檔案的權限遺失或已過期。請重新選擇儲存資料夾或在「設定」中授予儲存存取權。</string>
+    <string name="error_archive_unsafe_path">此壓縮檔包含不安全的檔案路徑，為了保護您的裝置，存取已被封鎖。僅開啟來自您信任來源的壓縮檔。</string>
+    <string name="error_archive_corrupt">此封存檔無法開啟，因為其標頭或資料已損毀、不完整或格式不受支援。請下載或複製完整的封存檔後再試一次。</string>
+    <string name="error_subsonic_wrong_credentials">您的音樂伺服器拒絕了使用者名稱或密碼。請在再次嘗試前，於「設定」中更新您的登入資訊。</string>
+    <string name="error_subsonic_token_not_supported">您的音樂伺服器拒絕了登入權杖或 API 金鑰。請在再次嘗試前，於「設定」中檢查您的登入方式與憑證。</string>
+    <string name="error_file_empty">此檔案為空白（0 位元組），沒有可用內容。請選擇該檔案的另一個副本再試一次。</string>
+    <string name="error_file_not_found">該檔案已被移動、重新命名或刪除。請從目前的資料夾中重新選擇該檔案。</string>
+    <string name="error_backup_wrong_passphrase">無法解鎖此備份檔案。請確認您的密語是否正確，以及備份檔案是否未損壞。</string>
+    <string name="error_backup_invalid_archive">此檔案不是有效的 1337 Suite 備份封存檔，或者檔案不完整。請選擇完整的 .1337backup 檔案再試一次。</string>
+    <string name="error_backup_unsupported_version">此備份是由較新版本的 1337 Suite (%1$d) 所建立。請在還原此檔案前更新應用程式。</string>
+    <string name="error_backup_too_large">此備份檔案太大而無法安全開啟（上限為 64 MB）。請選擇標準的設定備份檔案。</string>
+    <string name="error_kindle_drm_protected">此 Kindle 書籍受 DRM 加密保護，無法在 1337 Suite 中開啟。請改用無 DRM 的 .mobi、.azw3 或 .epub 檔案。</string>
+    <string name="error_unexpected_fallback">執行該動作時發生錯誤。請再試一次；若問題持續存在，請檢查「設定」中的配置。</string>
+    <string name="notification_channel_name">1337 Suite 媒體處理</string>
+    <string name="notification_channel_description">顯示 1337 Suite 媒體、AI 與檔案作業的即時進度。</string>
+    <string name="audio_notification_channel_name">1337 Suite 音訊播放</string>
+    <string name="cancel_job">取消</string>
+    <string name="lan_server_channel_name">1337 Suite LAN 檔案伺服器</string>
+    <string name="lan_server_channel_description">在透過 Wi-Fi / LAN 託管裝置檔案時顯示的活動通知。</string>
+    <string name="lan_server_tile_label">託管檔案 (LAN)</string>
+    <string name="stop_server">停止伺服器</string>
+</resources>

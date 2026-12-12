@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Atgal</string>
+    <string name="common_continue">Tęsti</string>
+    <string name="common_cancel">Atšaukti</string>
+    <string name="common_dismiss">Atmesti</string>
+    <string name="common_clear">Išvalyti</string>
+    <string name="common_empty">Tuščia</string>
+    <string name="common_reset">Atstatyti</string>
+    <string name="common_save_folder">Įrašymo aplankas</string>
+    <string name="common_choose_save_folder">Pasirinkti įrašymo aplanką</string>
+    <string name="common_change_save_folder">Pakeisti įrašymo aplanką</string>
+    <string name="common_use_default_save_folders">Naudoti numatytuosius įrašymo aplankus</string>
+    <string name="common_use_mobile_data">Naudoti mobiliuosius duomenis</string>
+    <string name="common_move_to_recycle_bin">Perkelti į šiukšlinę</string>
+    <string name="common_retry_now">Pakartoti dabar</string>
+    <string name="common_disconnect">Atsijungti</string>
+    <string name="common_settings">Nustatymai</string>
+    <string name="common_grant">Suteikti</string>
+    <string name="common_grant_access">Suteikti prieigą</string>
+    <string name="common_internal_storage">Vidinė atmintis</string>
+    <string name="common_custom_folder_fallback">Pasirinktinis aplankas</string>
+    <string name="common_unknown">Nežinoma</string>
+    <string name="common_on">ĮJUNGTA</string>
+    <string name="common_off">IŠJUNGTA</string>
+    <string name="common_expand">Išskleisti</string>
+    <string name="common_collapse">Sutraukti</string>
+    <string name="common_expand_named">Išskleisti %1$s</string>
+    <string name="common_collapse_named">Sutraukti %1$s</string>
+    <string name="common_toggle_password_visibility">Rodyti arba slėpti slaptažodį</string>
+    <string name="common_toggle_secret_visibility">Rodyti arba slėpti paslaptį</string>
+    <string name="common_show_passphrase">Rodyti slaptažodžio frazę</string>
+    <string name="common_hide_passphrase">Slėpti slaptažodžio frazę</string>
+    <string name="common_clear_search">Išvalyti paiešką</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d diena</item>
+        <item quantity="few">%1$d dienos</item>
+        <item quantity="many">%1$d dienų</item>
+        <item quantity="other">%1$d dienų</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d stulpelis</item>
+        <item quantity="few">%1$d stulpeliai</item>
+        <item quantity="many">%1$d stulpelių</item>
+        <item quantity="other">%1$d stulpelių</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d failas</item>
+        <item quantity="few">%1$d failai</item>
+        <item quantity="many">%1$d failų</item>
+        <item quantity="other">%1$d failų</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d įdiegtas modelis</item>
+        <item quantity="few">%1$d įdiegti modeliai</item>
+        <item quantity="many">%1$d įdiegtų modelių</item>
+        <item quantity="other">%1$d įdiegtų modelių</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktyvus</item>
+        <item quantity="few">%1$d aktyvūs</item>
+        <item quantity="many">%1$d aktyvių</item>
+        <item quantity="other">%1$d aktyvių</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d laukia</item>
+        <item quantity="few">%1$d laukia</item>
+        <item quantity="many">%1$d laukia</item>
+        <item quantity="other">%1$d laukia</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d serveris atstatytas</item>
+        <item quantity="few">%1$d serveriai atstatyti</item>
+        <item quantity="many">%1$d serverių atstatyta</item>
+        <item quantity="other">%1$d serverių atstatyta</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Prieš visam laikui ištrinant, ištrintus failus %1$d dieną laikyti šiukšlinėje</item>
+        <item quantity="few">Prieš visam laikui ištrinant, ištrintus failus %1$d dienas laikyti šiukšlinėje</item>
+        <item quantity="many">Prieš visam laikui ištrinant, ištrintus failus %1$d dienų laikyti šiukšlinėje</item>
+        <item quantity="other">Prieš visam laikui ištrinant, ištrintus failus %1$d dienų laikyti šiukšlinėje</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Pirmiausia perkelti ištrintus failus į šiukšlinę (saugomi %1$d dieną)</item>
+        <item quantity="few">Pirmiausia perkelti ištrintus failus į šiukšlinę (saugomi %1$d dienas)</item>
+        <item quantity="many">Pirmiausia perkelti ištrintus failus į šiukšlinę (saugomi %1$d dienų)</item>
+        <item quantity="other">Pirmiausia perkelti ištrintus failus į šiukšlinę (saugomi %1$d dienų)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Atstatyti ištrintus failus per %1$d dieną</item>
+        <item quantity="few">Atstatyti ištrintus failus per %1$d dienas</item>
+        <item quantity="many">Atstatyti ištrintus failus per %1$d dienų</item>
+        <item quantity="other">Atstatyti ištrintus failus per %1$d dienų</item>
+    </plurals>
+    <string name="error_network_timeout">Baigėsi ryšio su serveriu laikas. Patikrinkite „Wi-Fi“ ar interneto ryšį ir įsitikinkite, kad serveris veikia, tada bandykite dar kartą.</string>
+    <string name="error_network_connect">Nepavyko prisijungti prie serverio. Įsitikinkite, kad serveris veikia, patikrinkite jo adresą nustatymuose ir įsitikinkite, kad esate tinkamame tinkle.</string>
+    <string name="error_network_unknown_host">Nepavyko rasti serverio adreso. Patikrinkite interneto ryšį ir patvirtinkite serverio adresą nustatymuose.</string>
+    <string name="error_network_tls">Nepavyko užmegzti saugaus ryšio su serveriu. Nustatymuose patikrinkite serverio saugos sertifikatą arba prisegtą piršto atspaudą.</string>
+    <string name="error_http_401">Serveris paprašė prisijungti iš naujo. Nustatymuose atnaujinkite slaptažodį, API raktą arba paskyros prisijungimo duomenis.</string>
+    <string name="error_http_403">Serveris uždraudė prieigą prie šio elemento. Patikrinkite, ar jūsų paskyra arba API raktas turi leidimą pasiekti šį aplanką ar atlikti veiksmą.</string>
+    <string name="error_http_404">Serveryje nepavyko rasti prašomo failo ar aplanko. Atnaujinkite aplanką arba patikrinkite kelią nustatymuose.</string>
+    <string name="error_http_413">Šis failas yra didesnis nei leidžia serveris. Bandykite mažesnį failą, sumažinkite eksportavimo dydį arba prisijunkite per vietinį „Wi-Fi“ tinklą.</string>
+    <string name="error_http_429">Per trumpą laiką buvo išsiųsta per daug užklausų. Palaukite akimirką ir bandykite dar kartą arba koreguokite užklausų limitus nustatymuose.</string>
+    <string name="error_http_5xx">Serveris susidūrė su vidine problema. Palaukite minutę ir bandykite dar kartą arba patikrinkite serverio būseną, jei jį prižiūrite patys.</string>
+    <string name="error_http_4xx_generic">Serveris atmetė šią užklausą. Patikrinkite serverio nustatymus ir failo formatą, tada bandykite dar kartą.</string>
+    <string name="error_storage_full">Jūsų įrenginyje nepakanka vietos šiam failui įrašyti. Atlaisvinkite vietos arba išvalykite laikinuosius failus (talpyklas) nustatymuose, tada bandykite dar kartą.</string>
+    <string name="error_sha256_mismatch">Atsisiųstas failas neišlaikė saugos patikros ir buvo atmestas. Patikrinkite ryšį ir atsisiųskite failą dar kartą.</string>
+    <string name="error_onnx_or_device_oom">Apdorojant šį failą, įrenginyje pritrūko atminties. Uždarykite kitas programas arba bandykite naudoti mažesnį vaizdą, trumpesnį klipą ar lengvesnį AI modelį.</string>
+    <string name="error_onnx_model_required">Šiam įrankiui reikalingas įrenginyje esantis dirbtinio intelekto modelis. Atidarykite ONNX modelių tvarkyklę, kad atsisiųstumėte arba importuotumėte suderinamą modelį.</string>
+    <string name="error_onnx_init_failed">Dirbtinio intelekto modelio nepavyko atidaryti. Iš naujo atsisiųskite arba importuokite modelį ONNX modelių tvarkyklėje, tada bandykite dar kartą.</string>
+    <string name="error_saf_permission_denied">Nėra leidimo pasiekti šį aplanką ar failą arba jis baigėsi. Pasirinkite įrašymo aplanką iš naujo arba suteikite prieigą prie saugyklos nustatymuose.</string>
+    <string name="error_archive_unsafe_path">Šiame archyve yra nesaugių failų kelių, todėl jis buvo užblokuotas siekiant apsaugoti jūsų įrenginį. Atidarykite tik tuos archyvus, kuriais pasitikite.</string>
+    <string name="error_archive_corrupt">Šio archyvo nepavyko atidaryti, nes jo antraštė arba duomenys yra sugadinti, neišsamūs arba nepalaikomo formato. Atsisiųskite arba nukopijuokite nepažeistą archyvą ir bandykite dar kartą.</string>
+    <string name="error_subsonic_wrong_credentials">Jūsų muzikos serveris atmetė naudotojo vardą arba slaptažodį. Prieš bandydami dar kartą, atnaujinkite prisijungimo duomenis nustatymuose.</string>
+    <string name="error_subsonic_token_not_supported">Jūsų muzikos serveris atmetė prisijungimo raktą arba API raktą. Patikrinkite prisijungimo būdą ir kredencialus nustatymuose, tada bandykite dar kartą.</string>
+    <string name="error_file_empty">Šis failas yra tuščias (0 baitų) ir neturi jokio naudotino turinio. Pasirinkite kitą failo kopiją ir bandykite dar kartą.</string>
+    <string name="error_file_not_found">Tas failas buvo perkeltas, pervadintas arba ištrintas. Pasirinkite failą iš naujo iš dabartinio jo aplanko.</string>
+    <string name="error_backup_wrong_passphrase">Nepavyko atrakinti šio atsarginės kopijos failo. Patikrinkite, ar slaptafrazė teisinga ir ar atsarginės kopijos failas nepažeistas.</string>
+    <string name="error_backup_invalid_archive">Šis failas nėra tinkamas 1337 Suite atsarginės kopijos archyvas arba jis yra nebaigtas. Pasirinkite nepažeistą .1337backup failą ir bandykite dar kartą.</string>
+    <string name="error_backup_unsupported_version">Ši atsarginė kopija buvo sukurta naudojant naujesnę 1337 Suite versiją (%1$d). Prieš atkurdami šį failą, atnaujinkite programą.</string>
+    <string name="error_backup_too_large">Šis atsarginės kopijos failas per didelis, kad būtų galima saugiai atidaryti (maksimalus dydis 64 MB). Pasirinkite standartinį nustatymų atsarginės kopijos failą.</string>
+    <string name="error_kindle_drm_protected">Ši „Kindle“ knyga apsaugota DRM šifravimu ir jos negalima atidaryti 1337 Suite. Vietoj to naudokite .mobi, .azw3 arba .epub kopiją be DRM.</string>
+    <string name="error_unexpected_fallback">Atliekant šį veiksmą įvyko klaida. Bandykite dar kartą arba peržiūrėkite konfigūraciją nustatymuose, jei problema išlieka.</string>
+    <string name="notification_channel_name">1337 Suite medijos apdorojimas</string>
+    <string name="notification_channel_description">Rodo 1337 Suite medijos, DI ir failų užduočių eigą realiuoju laiku.</string>
+    <string name="audio_notification_channel_name">1337 Suite garso atkūrimas</string>
+    <string name="cancel_job">Atšaukti</string>
+    <string name="lan_server_channel_name">1337 Suite LAN failų serveris</string>
+    <string name="lan_server_channel_description">Aktyvus pranešimas, kai įrenginio failai bendrinami per „Wi-Fi“ / LAN.</string>
+    <string name="lan_server_tile_label">Bendrinti failus (LAN)</string>
+    <string name="stop_server">Stabdyti serverį</string>
+</resources>

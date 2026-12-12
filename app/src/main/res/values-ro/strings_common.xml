@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Înapoi</string>
+    <string name="common_continue">Continuă</string>
+    <string name="common_cancel">Anulează</string>
+    <string name="common_dismiss">Închide</string>
+    <string name="common_clear">Șterge</string>
+    <string name="common_empty">Gol</string>
+    <string name="common_reset">Resetează</string>
+    <string name="common_save_folder">Dosar salvare</string>
+    <string name="common_choose_save_folder">Alege dosar salvare</string>
+    <string name="common_change_save_folder">Schimbă dosar salvare</string>
+    <string name="common_use_default_save_folders">Folosește dosarele de salvare implicite</string>
+    <string name="common_use_mobile_data">Utilizează date mobile</string>
+    <string name="common_move_to_recycle_bin">Mută în coșul de reciclare</string>
+    <string name="common_retry_now">Reîncearcă acum</string>
+    <string name="common_disconnect">Deconectează</string>
+    <string name="common_settings">Setări</string>
+    <string name="common_grant">Acordă</string>
+    <string name="common_grant_access">Acordă acces</string>
+    <string name="common_internal_storage">Stocare internă</string>
+    <string name="common_custom_folder_fallback">Dosar personalizat</string>
+    <string name="common_unknown">Necunoscut</string>
+    <string name="common_on">PORNIT</string>
+    <string name="common_off">OPRIT</string>
+    <string name="common_expand">Extinde</string>
+    <string name="common_collapse">Restrânge</string>
+    <string name="common_expand_named">Extinde %1$s</string>
+    <string name="common_collapse_named">Restrânge %1$s</string>
+    <string name="common_toggle_password_visibility">Arată sau ascunde parola</string>
+    <string name="common_toggle_secret_visibility">Arată sau ascunde secretul</string>
+    <string name="common_show_passphrase">Arată fraza de acces</string>
+    <string name="common_hide_passphrase">Ascunde fraza de acces</string>
+    <string name="common_clear_search">Șterge căutarea</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d zi</item>
+        <item quantity="few">%1$d zile</item>
+        <item quantity="other">%1$d zile</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d coloană</item>
+        <item quantity="few">%1$d coloane</item>
+        <item quantity="other">%1$d coloane</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fișier</item>
+        <item quantity="few">%1$d fișiere</item>
+        <item quantity="other">%1$d de fișiere</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d model instalat</item>
+        <item quantity="few">%1$d modele instalate</item>
+        <item quantity="other">%1$d de modele instalate</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d activ</item>
+        <item quantity="few">%1$d active</item>
+        <item quantity="other">%1$d active</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d în așteptare</item>
+        <item quantity="few">%1$d în așteptare</item>
+        <item quantity="other">%1$d în așteptare</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server restaurat</item>
+        <item quantity="few">%1$d servere restaurate</item>
+        <item quantity="other">%1$d de servere restaurate</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Mută fișierele șterse în Coșul de gunoi timp de %1$d zi înainte de ștergerea permanentă</item>
+        <item quantity="few">Mută fișierele șterse în Coșul de gunoi timp de %1$d zile înainte de ștergerea permanentă</item>
+        <item quantity="other">Mută fișierele șterse în Coșul de gunoi timp de %1$d de zile înainte de ștergerea permanentă</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Mută mai întâi fișierele șterse în Coșul de gunoi (păstrate timp de %1$d zi)</item>
+        <item quantity="few">Mută mai întâi fișierele șterse în Coșul de gunoi (păstrate timp de %1$d zile)</item>
+        <item quantity="other">Mută mai întâi fișierele șterse în Coșul de gunoi (păstrate timp de %1$d de zile)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Restaurează fișierele șterse în termen de %1$d zi</item>
+        <item quantity="few">Restaurează fișierele șterse în termen de %1$d zile</item>
+        <item quantity="other">Restaurează fișierele șterse în termen de %1$d de zile</item>
+    </plurals>
+    <string name="error_network_timeout">Conexiunea a expirat înainte ca serverul să răspundă. Verifică-ți conexiunea Wi-Fi sau la internet și asigură-te că serverul este online, apoi încearcă din nou.</string>
+    <string name="error_network_connect">Nu s-a putut conecta la server. Asigură-te că serverul rulează, verifică adresa acestuia în Setări și confirmă că te afli în rețeaua corectă.</string>
+    <string name="error_network_unknown_host">Nu s-a putut găsi acea adresă de server. Verifică-ți conexiunea la internet și verifică adresa serverului în Setări.</string>
+    <string name="error_network_tls">Nu s-a putut stabili o conexiune securizată cu serverul. Verifică certificatul de securitate al serverului sau amprenta digitală fixată în Setări.</string>
+    <string name="error_http_401">Serverul ți-a cerut să te autentifici din nou. Actualizează-ți parola, cheia API sau autentificarea contului în Setări.</string>
+    <string name="error_http_403">Serverul a refuzat accesul la acest element. Verifică dacă contul sau cheia ta API are permisiunea pentru acest dosar sau acțiune.</string>
+    <string name="error_http_404">Fișierul sau dosarul solicitat nu a putut fi găsit pe server. Reîmprospătează dosarul sau verifică calea în Setări.</string>
+    <string name="error_http_413">Acest fișier este mai mare decât permite serverul. Încearcă un fișier mai mic, scade dimensiunea exportului sau conectează-te prin rețeaua Wi-Fi locală.</string>
+    <string name="error_http_429">Au fost trimise prea multe solicitări într-un timp scurt. Așteaptă un moment și încearcă din nou sau ajustează limitele de solicitare în Setări.</string>
+    <string name="error_http_5xx">Serverul a întâmpinat o problemă internă. Așteaptă un minut și încearcă din nou sau verifică starea serverului dacă îl găzduiești tu însuți.</string>
+    <string name="error_http_4xx_generic">Serverul a respins această solicitare. Verifică setările serverului și formatul fișierului, apoi încearcă din nou.</string>
+    <string name="error_storage_full">Dispozitivul tău nu mai are spațiu de stocare pentru a salva acest fișier. Eliberează spațiu sau șterge cache-urile temporare în Setări, apoi încearcă din nou.</string>
+    <string name="error_sha256_mismatch">Fișierul descărcat nu a trecut verificarea de siguranță și a fost eliminat. Verifică-ți conexiunea și descarcă fișierul din nou.</string>
+    <string name="error_onnx_or_device_oom">Dispozitivul tău a rămas fără memorie în timp ce lucra la acest fișier. Închide alte aplicații sau încearcă o imagine mai mică, un clip mai scurt sau un model AI mai ușor.</string>
+    <string name="error_onnx_model_required">Un model AI pe dispozitiv este necesar pentru acest instrument. Deschide Managerul de modele ONNX pentru a descărca sau importa un model compatibil.</string>
+    <string name="error_onnx_init_failed">Modelul AI nu a putut fi deschis. Redescarcă sau reimportă modelul în Managerul de modele ONNX, apoi încearcă din nou.</string>
+    <string name="error_saf_permission_denied">Permisiunea de a accesa acel dosar sau fișier lipsește sau a expirat. Alege din nou Dosarul de salvare sau acordă acces la stocare în Setări.</string>
+    <string name="error_archive_unsafe_path">Această arhivă conține căi de fișiere nesigure și a fost blocată pentru a-ți proteja dispozitivul. Deschide doar arhive din surse în care ai încredere.</string>
+    <string name="error_archive_corrupt">Această arhivă nu a putut fi deschisă deoarece antetul sau datele sale sunt corupte, incomplete sau într-un format neacceptat. Descărcați sau copiați o arhivă intactă și încercați din nou.</string>
+    <string name="error_subsonic_wrong_credentials">Serverul tău de muzică a respins numele de utilizator sau parola. Actualizează datele de conectare în Setări înainte de a încerca din nou.</string>
+    <string name="error_subsonic_token_not_supported">Serverul tău de muzică a respins jetonul de autentificare sau cheia API. Verifică metoda de conectare și datele de autentificare în Setări, apoi încearcă din nou.</string>
+    <string name="error_file_empty">Acest fișier este gol (0 octeți) și nu are conținut utilizabil. Alege o altă copie a fișierului și încearcă din nou.</string>
+    <string name="error_file_not_found">Fișierul respectiv a fost mutat, redenumit sau șters. Selectează din nou fișierul din folderul său curent.</string>
+    <string name="error_backup_wrong_passphrase">Nu s-a putut debloca acest fișier de backup. Verifică dacă parola ta este corectă și dacă fișierul de backup nu a fost deteriorat.</string>
+    <string name="error_backup_invalid_archive">Acest fișier nu este o arhivă de backup 1337 Suite validă sau este incompletă. Alege un fișier .1337backup intact și încearcă din nou.</string>
+    <string name="error_backup_unsupported_version">Acest backup a fost creat cu o versiune mai nouă de 1337 Suite (%1$d). Actualizează aplicația înainte de a restaura acest fișier.</string>
+    <string name="error_backup_too_large">Acest fișier de backup este prea mare pentru a fi deschis în siguranță (maximum 64 MB). Alege un fișier standard de backup al setărilor.</string>
+    <string name="error_kindle_drm_protected">Această carte Kindle este protejată prin criptare DRM și nu poate fi deschisă în 1337 Suite. Folosiți o copie .mobi, .azw3 sau .epub fără DRM.</string>
+    <string name="error_unexpected_fallback">Ceva nu a funcționat corect în timpul finalizării acelei acțiuni. Te rugăm să încerci din nou sau să revizuiești configurația în Setări dacă problema persistă.</string>
+    <string name="notification_channel_name">Procesare Media 1337 Suite</string>
+    <string name="notification_channel_description">Arată progresul în timp real pentru mediile, AI-ul și sarcinile de fișiere 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Redare Audio 1337 Suite</string>
+    <string name="cancel_job">Anulează</string>
+    <string name="lan_server_channel_name">Server de Fișiere LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Notificare activă în timp ce găzduiești fișierele dispozitivului pe Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Găzduire Fișiere (LAN)</string>
+    <string name="stop_server">Oprește Serverul</string>
+</resources>

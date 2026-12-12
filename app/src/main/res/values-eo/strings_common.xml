@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Reen</string>
+    <string name="common_continue">Daŭrigi</string>
+    <string name="common_cancel">Nuligi</string>
+    <string name="common_dismiss">Malakcepti</string>
+    <string name="common_clear">Vakigi</string>
+    <string name="common_empty">Malplena</string>
+    <string name="common_reset">Restarigi</string>
+    <string name="common_save_folder">Konservu Dosierujon</string>
+    <string name="common_choose_save_folder">Elektu Konservan Dosierujon</string>
+    <string name="common_change_save_folder">Ŝanĝu Konservan Dosierujon</string>
+    <string name="common_use_default_save_folders">Uzi Defaŭltajn Konservajn Dosierujojn</string>
+    <string name="common_use_mobile_data">Uzi poŝtelefonajn datumojn</string>
+    <string name="common_move_to_recycle_bin">Movu al Recikla Ujo</string>
+    <string name="common_retry_now">Reprovi Nun</string>
+    <string name="common_disconnect">Malkonekti</string>
+    <string name="common_settings">Agordoj</string>
+    <string name="common_grant">Doni</string>
+    <string name="common_grant_access">Doni Aliron</string>
+    <string name="common_internal_storage">Interna Stoka Spaco</string>
+    <string name="common_custom_folder_fallback">Kutima dosierujo</string>
+    <string name="common_unknown">Nekonata</string>
+    <string name="common_on">EN</string>
+    <string name="common_off">EL</string>
+    <string name="common_expand">Etendi</string>
+    <string name="common_collapse">Korekti</string>
+    <string name="common_expand_named">Etendi %1$s</string>
+    <string name="common_collapse_named">Korekti %1$s</string>
+    <string name="common_toggle_password_visibility">Montri aŭ kaŝi pasvorton</string>
+    <string name="common_toggle_secret_visibility">Montri aŭ kaŝi sekreton</string>
+    <string name="common_show_passphrase">Montri pasfrazon</string>
+    <string name="common_hide_passphrase">Kaŝi pasfrazon</string>
+    <string name="common_clear_search">Vakigi serĉon</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d tago</item>
+        <item quantity="other">%1$d tagoj</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolumno</item>
+        <item quantity="other">%1$d kolumnoj</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d dosiero</item>
+        <item quantity="other">%1$d dosieroj</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d instalita modelo</item>
+        <item quantity="other">%1$d instalitaj modeloj</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiva</item>
+        <item quantity="other">%1$d aktivaj</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d atendanta</item>
+        <item quantity="other">%1$d atendantaj</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d servilo restarigita</item>
+        <item quantity="other">%1$d serviloj restarigitaj</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Movadi forigitajn dosierojn al la Reciklejo dum %1$d tago antaŭ konstanta forigo</item>
+        <item quantity="other">Movadi forigitajn dosierojn al la Reciklejo dum %1$d tagoj antaŭ konstanta forigo</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Unue movi forigitajn dosierojn al la Reciklejo (konservitaj dum %1$d tago)</item>
+        <item quantity="other">Unue movi forigitajn dosierojn al la Reciklejo (konservitaj dum %1$d tagoj)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Restarigi forigitajn dosierojn ene de %1$d tago</item>
+        <item quantity="other">Restarigi forigitajn dosierojn ene de %1$d tagoj</item>
+    </plurals>
+    <string name="error_network_timeout">La konekto eltemiĝis antaŭ ol la servilo respondis. Kontrolu vian Wi-Fi-an aŭ interretan konekton kaj certigu, ke la servilo estas rete, tiam provu denove.</string>
+    <string name="error_network_connect">Ne eblis konekti al la servilo. Certigu, ke la servilo funkcias, kontrolu ĝian adreson en Agordoj, kaj konfirmu, ke vi estas en la ĝusta reto.</string>
+    <string name="error_network_unknown_host">Ne eblis trovi tiun servilan adreson. Kontrolu vian interretan konekton kaj kontrolu la servilan adreson en Agordoj.</string>
+    <string name="error_network_tls">Ne eblis establi sekuran konekton al la servilo. Kontrolu la sekurecan atestilon de la servilo aŭ fiksitan fingrospuron en Agordoj.</string>
+    <string name="error_http_401">La servilo petis vin ensaluti denove. Ĝisdatigu vian pasvorton, API-ŝlosilon aŭ kontan ensaluton en Agordoj.</string>
+    <string name="error_http_403">La servilo rifuzis aliron al ĉi tiu ero. Kontrolu ĉu via konto aŭ API-ŝlosilo havas permeson por ĉi tiu dosierujo aŭ ago.</string>
+    <string name="error_http_404">La petita dosiero aŭ dosierujo ne troveblis sur la servilo. Refreŝigu la dosierujon aŭ kontrolu la vojon en Agordoj.</string>
+    <string name="error_http_413">Ĉi tiu dosiero estas pli granda ol la servilo permesas. Provu pli malgrandan dosieron, malgrandigu la eksportan grandecon, aŭ konektu per via loka Wi-Fi-reto.</string>
+    <string name="error_http_429">Tro multaj petoj estis senditaj en mallonga tempo. Atendu momenton kaj provu denove, aŭ ĝustigu viajn petlimojn en Agordoj.</string>
+    <string name="error_http_5xx">La servilo renkontis internan problemon. Atendu minuton kaj provu denove, aŭ kontrolu la servilan staton se vi mem gastigas ĝin.</string>
+    <string name="error_http_4xx_generic">La servilo malakceptis ĉi tiun peton. Kontrolu viajn servilajn agordojn kaj dosierformaton, tiam provu denove.</string>
+    <string name="error_storage_full">Via aparato ne havas stokan spacon por konservi ĉi tiun dosieron. Liberigu spacon aŭ viŝu provizorajn kaŝmemorojn en Agordoj, tiam provu denove.</string>
+    <string name="error_sha256_mismatch">La elŝutita dosiero ne trapasis sian sekurecan kontrolon kaj estis forĵetita. Kontrolu vian konekton kaj elŝutu la dosieron denove.</string>
+    <string name="error_onnx_or_device_oom">Via aparato elĉerpis memoron dum laborado pri ĉi tiu dosiero. Fermu aliajn programojn aŭ provu pli malgrandan bildon, pli mallongan klipon aŭ pli malpezan AI-modelon.</string>
+    <string name="error_onnx_model_required">AI-modelo suraparata estas necesa por ĉi tiu ilo. Malfermu la ONNX Model-Administrilon por elŝuti aŭ importi kongruan modelon.</string>
+    <string name="error_onnx_init_failed">La AI-modelo ne povis esti malfermita. Re-elŝutu aŭ re-importu la modelon en la ONNX Model-Administrilo, tiam provu denove.</string>
+    <string name="error_saf_permission_denied">Permeso por aliri tiun dosierujon aŭ dosieron mankas aŭ eksvalidiĝis. Elektu Konservan Dosierujon denove aŭ donu stokan aliron en Agordoj.</string>
+    <string name="error_archive_unsafe_path">Ĉi tiu arkivo enhavas nesekurajn dosiervojojn kaj estis blokita por protekti vian aparaton. Nur malfermu arkivojn el fontoj, kiujn vi fidas.</string>
+    <string name="error_archive_corrupt">Ĉi tiu arkivo ne povis esti malfermita ĉar ĝia kaplinio aŭ dateno estas koruptita, nekompleta, aŭ en nesubtenata formato. Elŝutu aŭ kopiu sendifektan arkivon kaj provu denove.</string>
+    <string name="error_subsonic_wrong_credentials">Via muzika servilo malakceptis la uzantnomon aŭ pasvorton. Ĝisdatigu viajn ensalutajn detalojn en Agordoj antaŭ ol provi denove.</string>
+    <string name="error_subsonic_token_not_supported">Via muzika servilo malakceptis la ensalutan ĵetonon aŭ API-ŝlosilon. Kontrolu vian ensalutmetodon kaj akreditaĵojn en Agordoj, tiam provu denove.</string>
+    <string name="error_file_empty">Ĉi tiu dosiero estas malplena (0 bajtoj) kaj havas neniun uzeblan enhavon. Elektu alian kopion de la dosiero kaj provu denove.</string>
+    <string name="error_file_not_found">Tiu dosiero estis movita, renomita aŭ forigita. Elektu la dosieron denove el ĝia nuna dosierujo.</string>
+    <string name="error_backup_wrong_passphrase">Ne eblis malŝlosi ĉi tiun sekurkopian dosieron. Kontrolu, ke via pasfrazo estas ĝusta kaj ke la sekurkopia dosiero ne estis difektita.</string>
+    <string name="error_backup_invalid_archive">Ĉi tiu dosiero ne estas valida 1337 Suite rezervarkivo, aŭ ĝi estas nekompleta. Elektu sendifektan .1337backup-dosieron kaj reprovu.</string>
+    <string name="error_backup_unsupported_version">Ĉi tiu sekurkopio estis kreita per pli nova versio de 1337 Suite (%1$d). Ĝisdatigu la aplikaĵon antaŭ ol restarigi ĉi tiun dosieron.</string>
+    <string name="error_backup_too_large">Ĉi tiu sekurkopiodosiero estas tro granda por malfermi sekure (maksimumo 64 MB). Elektu norman agordan sekurkopiodosieron.</string>
+    <string name="error_kindle_drm_protected">Ĉi tiu Kindle-libro estas protektita per DRM-ĉifrado kaj ne povas esti malfermita en 1337 Suite. Uzu DRM-liberan .mobi-, .azw3-, aŭ .epub-kopion anstataŭe.</string>
+    <string name="error_unexpected_fallback">Io misfunkciis dum plenumado de tiu ago. Bonvolu reprovi, aŭ kontrolu vian agordon en Agordoj se la problemo daŭras.</string>
+    <string name="notification_channel_name">1337 Suite Amaskomunikila Procezaro</string>
+    <string name="notification_channel_description">Montras realtempan progreson por 1337 Suite amaskomunikiloj, AI, kaj dosiertaskoj.</string>
+    <string name="audio_notification_channel_name">1337 Suite Aŭd-reproduktado</string>
+    <string name="cancel_job">Nuligi</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-dosierservilo</string>
+    <string name="lan_server_channel_description">Aktiva sciigo dum gastigado de aparataj dosieroj per Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Gastigi Dosierojn (LAN)</string>
+    <string name="stop_server">Haltigi Servilon</string>
+</resources>

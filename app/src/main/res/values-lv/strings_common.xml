@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Atpakaļ</string>
+    <string name="common_continue">Turpināt</string>
+    <string name="common_cancel">Atcelt</string>
+    <string name="common_dismiss">Noraidīt</string>
+    <string name="common_clear">Notīrīt</string>
+    <string name="common_empty">Tukšs</string>
+    <string name="common_reset">Atiestatīt</string>
+    <string name="common_save_folder">Saglabāšanas mape</string>
+    <string name="common_choose_save_folder">Izvēlēties saglabāšanas mapi</string>
+    <string name="common_change_save_folder">Mainīt saglabāšanas mapi</string>
+    <string name="common_use_default_save_folders">Izmantot noklusējuma saglabāšanas mapes</string>
+    <string name="common_use_mobile_data">Izmantot mobilos datus</string>
+    <string name="common_move_to_recycle_bin">Pārvietot uz miskasti</string>
+    <string name="common_retry_now">Mēģināt vēlreiz</string>
+    <string name="common_disconnect">Atvienot</string>
+    <string name="common_settings">Iestatījumi</string>
+    <string name="common_grant">Piešķirt</string>
+    <string name="common_grant_access">Piešķirt piekļuvi</string>
+    <string name="common_internal_storage">Iekšējā atmiņa</string>
+    <string name="common_custom_folder_fallback">Pielāgota mape</string>
+    <string name="common_unknown">Nezināms</string>
+    <string name="common_on">IESLĒGTS</string>
+    <string name="common_off">IZSLĒGTS</string>
+    <string name="common_expand">Izvērst</string>
+    <string name="common_collapse">Sakļaut</string>
+    <string name="common_expand_named">Izvērst %1$s</string>
+    <string name="common_collapse_named">Sakļaut %1$s</string>
+    <string name="common_toggle_password_visibility">Rādīt vai paslēpt paroli</string>
+    <string name="common_toggle_secret_visibility">Rādīt vai paslēpt noslēpumu</string>
+    <string name="common_show_passphrase">Rādīt ieejas frāzi</string>
+    <string name="common_hide_passphrase">Paslēpt ieejas frāzi</string>
+    <string name="common_clear_search">Notīrīt meklēšanu</string>
+    <plurals name="common_days_count">
+        <item quantity="zero">%1$d dienas</item>
+        <item quantity="one">%1$d diena</item>
+        <item quantity="other">%1$d dienas</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="zero">%1$d kolonnas</item>
+        <item quantity="one">%1$d kolonna</item>
+        <item quantity="other">%1$d kolonnas</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="zero">%1$d faili</item>
+        <item quantity="one">%1$d fails</item>
+        <item quantity="other">%1$d faili</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="zero">%1$d instalēti modeļi</item>
+        <item quantity="one">%1$d instalēts modelis</item>
+        <item quantity="other">%1$d instalēti modeļi</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="zero">%1$d aktīvi</item>
+        <item quantity="one">%1$d aktīvs</item>
+        <item quantity="other">%1$d aktīvi</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="zero">%1$d gaida</item>
+        <item quantity="one">%1$d gaida</item>
+        <item quantity="other">%1$d gaida</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="zero">%1$d serveri atjaunoti</item>
+        <item quantity="one">%1$d serveris atjaunots</item>
+        <item quantity="other">%1$d serveri atjaunoti</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="zero">Pārvietot dzēstos failus uz atkritni uz %1$d dienām pirms pastāvīgas dzēšanas</item>
+        <item quantity="one">Pārvietot dzēstos failus uz atkritni uz %1$d dienu pirms pastāvīgas dzēšanas</item>
+        <item quantity="other">Pārvietot dzēstos failus uz atkritni uz %1$d dienām pirms pastāvīgas dzēšanas</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="zero">Vispirms pārvietot dzēstos failus uz atkritni (tiek glabāti %1$d dienas)</item>
+        <item quantity="one">Vispirms pārvietot dzēstos failus uz atkritni (tiek glabāta %1$d diena)</item>
+        <item quantity="other">Vispirms pārvietot dzēstos failus uz atkritni (tiek glabātas %1$d dienas)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="zero">Atjaunot dzēstos failus %1$d dienu laikā</item>
+        <item quantity="one">Atjaunot dzēstos failus %1$d dienas laikā</item>
+        <item quantity="other">Atjaunot dzēstos failus %1$d dienu laikā</item>
+    </plurals>
+    <string name="error_network_timeout">Savienojuma taimauts pirms servera atbildes. Pārbaudiet savu Wi-Fi vai interneta savienojumu un pārliecinieties, ka serveris ir tiešsaistē, pēc tam mēģiniet vēlreiz.</string>
+    <string name="error_network_connect">Neizdevās izveidot savienojumu ar serveri. Pārliecinieties, ka serveris darbojas, pārbaudiet tā adresi iestatījumos un apstipriniet, ka esat pareizajā tīklā.</string>
+    <string name="error_network_unknown_host">Neizdevās atrast šo servera adresi. Pārbaudiet savu interneta savienojumu un verificējiet servera adresi iestatījumos.</string>
+    <string name="error_network_tls">Neizdevās izveidot drošu savienojumu ar serveri. Pārbaudiet servera drošības sertifikātu vai piesprausto pirkstu nospiedumu iestatījumos.</string>
+    <string name="error_http_401">Serveris lūdza pieteikties vēlreiz. Atjauniniet savu paroli, API atslēgu vai konta pieteikšanās datus iestatījumos.</string>
+    <string name="error_http_403">Serveris liedza piekļuvi šim vienumam. Pārbaudiet, vai jūsu kontam vai API atslēgai ir atļauja piekļūt šai mapei vai darbībai.</string>
+    <string name="error_http_404">Pieprasīto failu vai mapi neizdevās atrast uz servera. Atsvaidziniet mapi vai pārbaudiet ceļu iestatījumos.</string>
+    <string name="error_http_413">Šis fails ir lielāks, nekā serveris atļauj. Mēģiniet izmantot mazāku failu, samaziniet eksportēšanas izmēru vai izveidojiet savienojumu, izmantojot vietējo Wi-Fi tīklu.</string>
+    <string name="error_http_429">Īsā laikā tika nosūtīts pārāk daudz pieprasījumu. Uzgaidiet mirkli un mēģiniet vēlreiz, vai pielāgojiet savus pieprasījumu ierobežojumus iestatījumos.</string>
+    <string name="error_http_5xx">Serverī radās iekšēja kļūda. Uzgaidiet minūti un mēģiniet vēlreiz, vai pārbaudiet servera statusu, ja to mitināt pats.</string>
+    <string name="error_http_4xx_generic">Serveris noraidīja šo pieprasījumu. Pārbaudiet servera iestatījumus un faila formātu, pēc tam mēģiniet vēlreiz.</string>
+    <string name="error_storage_full">Jūsu ierīcē nav pietiekami daudz brīvas vietas, lai saglabātu šo failu. Atbrīvojiet vietu vai iztīriet pagaidu kešatmiņu iestatījumos, pēc tam mēģiniet vēlreiz.</string>
+    <string name="error_sha256_mismatch">Lejupielādētais fails neizturēja drošības pārbaudi un tika izmests. Pārbaudiet savu savienojumu un lejupielādējiet failu vēlreiz.</string>
+    <string name="error_onnx_or_device_oom">Jūsu ierīcei beidzās atmiņa, strādājot ar šo failu. Aizveriet citas lietotnes vai mēģiniet izmantot mazāku attēlu, īsāku klipu vai vieglāku AI modeli.</string>
+    <string name="error_onnx_model_required">Šim rīkam ir nepieciešams uz ierīces esošs AI modelis. Atveriet ONNX Modeļu pārvaldnieku, lai lejupielādētu vai importētu saderīgu modeli.</string>
+    <string name="error_onnx_init_failed">AI modeli neizdevās atvērt. Atkārtoti lejupielādējiet vai importējiet modeli ONNX Modeļu pārvaldniekā, pēc tam mēģiniet vēlreiz.</string>
+    <string name="error_saf_permission_denied">Piekļuve šai mapei vai failam ir pazudusi vai beigusies. Izvēlieties saglabāšanas mapi vēlreiz vai piešķiriet krātuves piekļuvi iestatījumos.</string>
+    <string name="error_archive_unsafe_path">Šis arhīvs satur nedrošus failu ceļus un tika bloķēts, lai aizsargātu jūsu ierīci. Atveriet tikai tos arhīvus, kuru avotiem uzticaties.</string>
+    <string name="error_archive_corrupt">Šo arhīvu nevarēja atvērt, jo tā galvene vai dati ir bojāti, nepilnīgi vai neatbalstītā formātā. Lejupielādējiet vai nokopējiet nebojātu arhīvu un mēģiniet vēlreiz.</string>
+    <string name="error_subsonic_wrong_credentials">Jūsu mūzikas serveris noraidīja lietotājvārdu vai paroli. Pirms mēģināt vēlreiz, atjauniniet savus pieteikšanās datus iestatījumos.</string>
+    <string name="error_subsonic_token_not_supported">Jūsu mūzikas serveris noraidīja pieteikšanās pilnvaru vai API atslēgu. Pārbaudiet savu pierakstīšanās metodi un akreditācijas datus iestatījumos un mēģiniet vēlreiz.</string>
+    <string name="error_file_empty">Šis fails ir tukšs (0 baiti), un tam nav izmantojama satura. Izvēlieties citu faila kopiju un mēģiniet vēlreiz.</string>
+    <string name="error_file_not_found">Šis fails tika pārvietots, pārdēvēts vai izdzēsts. Atlasiet failu vēlreiz no tā pašreizējās mapes.</string>
+    <string name="error_backup_wrong_passphrase">Neizdevās atbloķēt šo rezerves kopijas failu. Pārbaudiet, vai jūsu parole ir pareiza un vai rezerves kopijas fails nav bojāts.</string>
+    <string name="error_backup_invalid_archive">Šis fails nav derīgs 1337 Suite rezerves kopijas arhīvs vai arī tas ir nepilnīgs. Izvēlieties neskartu .1337backup failu un mēģiniet vēlreiz.</string>
+    <string name="error_backup_unsupported_version">Šī rezerves kopija tika izveidota ar jaunāku 1337 Suite versiju (%1$d). Pirms šī faila atjaunošanas atjauniniet lietotni.</string>
+    <string name="error_backup_too_large">Šis rezerves kopijas fails ir pārāk liels, lai to droši atvērtu (maksimāli 64 MB). Izvēlieties standarta iestatījumu rezerves kopijas failu.</string>
+    <string name="error_kindle_drm_protected">Šī Kindle grāmata ir aizsargāta ar DRM šifrēšanu, un to nevar atvērt 1337 Suite. Tā vietā izmantojiet kopiju bez DRM formātā .mobi, .azw3 vai .epub.</string>
+    <string name="error_unexpected_fallback">Kaut kas nogāja greizi, veicot šo darbību. Lūdzu, mēģiniet vēlreiz vai pārskatiet savu konfigurāciju iestatījumos, ja problēma turpinās.</string>
+    <string name="notification_channel_name">1337 Suite multivides apstrāde</string>
+    <string name="notification_channel_description">Rāda reāllaika progresu 1337 Suite multivides, AI un failu darbiem.</string>
+    <string name="audio_notification_channel_name">1337 Suite audio atskaņošana</string>
+    <string name="cancel_job">Atcelt</string>
+    <string name="lan_server_channel_name">1337 Suite LAN failu serveris</string>
+    <string name="lan_server_channel_description">Aktīvs paziņojums, kamēr ierīces faili tiek mitināti Wi-Fi / LAN tīklā.</string>
+    <string name="lan_server_tile_label">Mitināt failus (LAN)</string>
+    <string name="stop_server">Apturēt serveri</string>
+</resources>

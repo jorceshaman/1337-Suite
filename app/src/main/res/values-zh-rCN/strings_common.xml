@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">返回</string>
+    <string name="common_continue">继续</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_dismiss">忽略</string>
+    <string name="common_clear">清除</string>
+    <string name="common_empty">清空</string>
+    <string name="common_reset">重置</string>
+    <string name="common_save_folder">保存文件夹</string>
+    <string name="common_choose_save_folder">选择保存文件夹</string>
+    <string name="common_change_save_folder">更改保存文件夹</string>
+    <string name="common_use_default_save_folders">使用默认保存文件夹</string>
+    <string name="common_use_mobile_data">使用移动数据</string>
+    <string name="common_move_to_recycle_bin">移至回收站</string>
+    <string name="common_retry_now">立即重试</string>
+    <string name="common_disconnect">断开连接</string>
+    <string name="common_settings">设置</string>
+    <string name="common_grant">授予</string>
+    <string name="common_grant_access">授予访问权限</string>
+    <string name="common_internal_storage">内部存储</string>
+    <string name="common_custom_folder_fallback">自定义文件夹</string>
+    <string name="common_unknown">未知</string>
+    <string name="common_on">开</string>
+    <string name="common_off">关</string>
+    <string name="common_expand">展开</string>
+    <string name="common_collapse">折叠</string>
+    <string name="common_expand_named">展开 %1$s</string>
+    <string name="common_collapse_named">折叠 %1$s</string>
+    <string name="common_toggle_password_visibility">显示或隐藏密码</string>
+    <string name="common_toggle_secret_visibility">显示或隐藏密钥</string>
+    <string name="common_show_passphrase">显示口令</string>
+    <string name="common_hide_passphrase">隐藏口令</string>
+    <string name="common_clear_search">清除搜索</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d 列</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d 个文件</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d 个已安装模型</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d 个活动</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d 个等待中</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">%1$d 台服务器已恢复</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">将已删除文件移至回收站并保留 %1$d 天后再永久删除</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">优先将已删除文件移至回收站（保留 %1$d 天）</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">在 %1$d 天内恢复已删除文件</item>
+    </plurals>
+    <string name="error_network_timeout">连接在服务器响应前超时。请检查您的 Wi-Fi 或互联网连接并确保服务器在线，然后重试。</string>
+    <string name="error_network_connect">无法连接到服务器。请确保服务器正在运行，在设置中检查其地址，并确认您处于正确的网络中。</string>
+    <string name="error_network_unknown_host">找不到该服务器地址。请检查您的互联网连接并核实设置中的服务器地址。</string>
+    <string name="error_network_tls">无法与服务器建立安全连接。请检查服务器的安全证书或设置中的固定指纹。</string>
+    <string name="error_http_401">服务器要求您重新登录。请在设置中更新您的密码、API 密钥或账户登录信息。</string>
+    <string name="error_http_403">服务器拒绝了访问此项目的权限。请检查您的账户或 API 密钥是否有权访问此文件夹或执行此操作。</string>
+    <string name="error_http_404">在服务器上找不到请求的文件或文件夹。请刷新文件夹或检查设置中的路径。</string>
+    <string name="error_http_413">此文件大于服务器允许的大小。请尝试较小的文件、降低导出尺寸，或通过本地 Wi-Fi 网络连接。</string>
+    <string name="error_http_429">短时间内发送了过多请求。请稍等片刻后再试，或在“设置”中调整请求限制。</string>
+    <string name="error_http_5xx">服务器遇到内部问题。请等待一分钟后再试；如果是您自行托管，请检查服务器状态。</string>
+    <string name="error_http_4xx_generic">服务器拒绝了此请求。请检查您的服务器设置和文件格式，然后重试。</string>
+    <string name="error_storage_full">您的设备存储空间不足，无法保存此文件。请清理空间或在“设置”中清除临时缓存，然后重试。</string>
+    <string name="error_sha256_mismatch">下载的文件未通过安全检查已被丢弃。请检查您的连接并重新下载文件。</string>
+    <string name="error_onnx_or_device_oom">处理此文件时您的设备内存不足。请关闭其他应用程序，或尝试使用更小的图像、更短的剪辑或更轻量的 AI 模型。</string>
+    <string name="error_onnx_model_required">此工具需要设备端 AI 模型。请打开 ONNX 模型管理器下载或导入兼容模型。</string>
+    <string name="error_onnx_init_failed">无法打开 AI 模型。请在 ONNX 模型管理器中重新下载或导入模型，然后重试。</string>
+    <string name="error_saf_permission_denied">访问该文件夹或文件的权限丢失或已过期。请重新选择保存文件夹或在“设置”中授予存储访问权限。</string>
+    <string name="error_archive_unsafe_path">此归档文件包含不安全的文件路径，为保护您的设备，系统已拦截。请仅打开来自您信任来源的归档文件。</string>
+    <string name="error_archive_corrupt">无法打开此归档文件，因为其标头或数据已损坏、不完整或格式不受支持。请下载或复制一个完整的归档文件，然后重试。</string>
+    <string name="error_subsonic_wrong_credentials">您的音乐服务器拒绝了用户名或密码。请在重试前在“设置”中更新您的登录详情。</string>
+    <string name="error_subsonic_token_not_supported">您的音乐服务器拒绝了登录令牌或 API 密钥。请在重试前在“设置”中检查您的登录方式和凭据。</string>
+    <string name="error_file_empty">此文件为空（0 字节），没有可用内容。请选择该文件的其他副本并重试。</string>
+    <string name="error_file_not_found">该文件已被移动、重命名或删除。请从其当前文件夹中重新选择该文件。</string>
+    <string name="error_backup_wrong_passphrase">无法解锁此备份文件。请检查您的密码是否正确以及备份文件是否损坏。</string>
+    <string name="error_backup_invalid_archive">此文件不是有效的 1337 Suite 备份归档，或文件不完整。请选择一个完整的 .1337backup 文件并重试。</string>
+    <string name="error_backup_unsupported_version">此备份由较新版本的 1337 Suite (%1$d) 创建。请在还原此文件前更新应用程序。</string>
+    <string name="error_backup_too_large">此备份文件过大，无法安全打开（最大 64 MB）。请选择标准的设置备份文件。</string>
+    <string name="error_kindle_drm_protected">此 Kindle 电子书受 DRM 加密保护，无法在 1337 Suite 中打开。请改用无 DRM 的 .mobi、.azw3 或 .epub 副本。</string>
+    <string name="error_unexpected_fallback">完成该操作时出错了。请重试；如果问题持续存在，请在“设置”中检查您的配置。</string>
+    <string name="notification_channel_name">1337 Suite 媒体处理</string>
+    <string name="notification_channel_description">显示 1337 Suite 媒体、AI 和文件任务的实时进度。</string>
+    <string name="audio_notification_channel_name">1337 Suite 音频播放</string>
+    <string name="cancel_job">取消</string>
+    <string name="lan_server_channel_name">1337 Suite 局域网文件服务器</string>
+    <string name="lan_server_channel_description">在 Wi-Fi / 局域网托管设备文件时的活动通知。</string>
+    <string name="lan_server_tile_label">托管文件 (LAN)</string>
+    <string name="stop_server">停止服务器</string>
+</resources>

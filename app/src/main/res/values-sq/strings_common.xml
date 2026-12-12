@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Prapa</string>
+    <string name="common_continue">Vazhdo</string>
+    <string name="common_cancel">Anulo</string>
+    <string name="common_dismiss">Hiq</string>
+    <string name="common_clear">Pastro</string>
+    <string name="common_empty">Zbrazët</string>
+    <string name="common_reset">Rivendos</string>
+    <string name="common_save_folder">Dosja e Ruajtjes</string>
+    <string name="common_choose_save_folder">Zgjidh Dosjen e Ruajtjes</string>
+    <string name="common_change_save_folder">Ndrysho Dosjen e Ruajtjes</string>
+    <string name="common_use_default_save_folders">Përdor Dosjet e Parazgjedhura të Ruajtjes</string>
+    <string name="common_use_mobile_data">Përdor të dhënat celulare</string>
+    <string name="common_move_to_recycle_bin">Lëviz në koshin e riciklimit</string>
+    <string name="common_retry_now">Provo përsëri tani</string>
+    <string name="common_disconnect">Shkëput lidhjen</string>
+    <string name="common_settings">Cilësimet</string>
+    <string name="common_grant">Lejo</string>
+    <string name="common_grant_access">Lejo Qasjen</string>
+    <string name="common_internal_storage">Hapësira Ruajtëse e Brendshme</string>
+    <string name="common_custom_folder_fallback">Dosja e Personalizuar</string>
+    <string name="common_unknown">I panjohur</string>
+    <string name="common_on">NDEZUR</string>
+    <string name="common_off">FIKUR</string>
+    <string name="common_expand">Zgjero</string>
+    <string name="common_collapse">Palos</string>
+    <string name="common_expand_named">Zgjero %1$s</string>
+    <string name="common_collapse_named">Palos %1$s</string>
+    <string name="common_toggle_password_visibility">Shfaq ose fshih fjalëkalimin</string>
+    <string name="common_toggle_secret_visibility">Shfaq ose fshih sekretin</string>
+    <string name="common_show_passphrase">Shfaq frazën e kalimit</string>
+    <string name="common_hide_passphrase">Fshih frazën e kalimit</string>
+    <string name="common_clear_search">Pastro kërkimin</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d ditë</item>
+        <item quantity="other">%1$d ditë</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolonë</item>
+        <item quantity="other">%1$d kolona</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d skedar</item>
+        <item quantity="other">%1$d skedarë</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d model i instaluar</item>
+        <item quantity="other">%1$d modele të instaluara</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiv</item>
+        <item quantity="other">%1$d aktivë</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d në pritje</item>
+        <item quantity="other">%1$d në pritje</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server i restauruar</item>
+        <item quantity="other">%1$d servere të rikthyera</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Lëvizi skedarët e fshirë në koshin e plehrave për %1$d ditë përpara fshirjes së përhershme</item>
+        <item quantity="other">Lëvizi skedarët e fshirë në koshin e plehrave për %1$d ditë përpara fshirjes së përhershme</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Lëvizi fillimisht skedarët e fshirë në koshin e plehrave (mbahen për %1$d ditë)</item>
+        <item quantity="other">Lëvizi fillimisht skedarët e fshirë në koshin e plehrave (mbahen për %1$d ditë)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Rikthe skedarët e fshirë brenda %1$d dite</item>
+        <item quantity="other">Rikthe skedarët e fshirë brenda %1$d ditësh</item>
+    </plurals>
+    <string name="error_network_timeout">Lidhja skadoi përpara se serveri të përgjigjej. Kontrolloni Wi-Fi ose lidhjen tuaj të internetit dhe sigurohuni që serveri të jetë në linjë, pastaj provoni përsëri.</string>
+    <string name="error_network_connect">Nuk mund të lidhej me serverin. Sigurohuni që serveri është duke punuar, kontrolloni adresën e tij te Cilësimet dhe konfirmoni që jeni në rrjetin e duhur.</string>
+    <string name="error_network_unknown_host">Nuk u gjet ajo adresë serveri. Kontrolloni lidhjen tuaj të internetit dhe verifikoni adresën e serverit te Cilësimet.</string>
+    <string name="error_network_tls">Nuk mund të vendosej një lidhje e sigurt me serverin. Kontrolloni certifikatën e sigurisë së serverit ose shenjat e gishtave të fiksuar në Cilësimet.</string>
+    <string name="error_http_401">Serveri ju kërkoi të identifikoheni përsëri. Përditësoni fjalëkalimin, çelësin API ose identifikimin e llogarisë suaj te Cilësimet.</string>
+    <string name="error_http_403">Serveri refuzoi aksesin në këtë artikull. Kontrolloni nëse llogaria ose çelësi juaj API ka leje për këtë dosje ose veprim.</string>
+    <string name="error_http_404">Skedari ose dosja e kërkuar nuk u gjet në server. Rifreskoni dosjen ose kontrolloni shtegun te Cilësimet.</string>
+    <string name="error_http_413">Ky skedar është më i madh se sa lejon serveri. Provoni një skedar më të vogël, ulni madhësinë e eksportit ose lidhuni përmes rrjetit tuaj lokal Wi-Fi.</string>
+    <string name="error_http_429">U dërguan shumë kërkesa në një kohë të shkurtër. Prisni një moment dhe provoni përsëri, ose rregulloni kufijtë e kërkesave tuaja te Cilësimet.</string>
+    <string name="error_http_5xx">Serveri hasi një problem të brendshëm. Prisni një minutë dhe provoni përsëri, ose kontrolloni statusin e serverit nëse e strehoni vetë.</string>
+    <string name="error_http_4xx_generic">Serveri e refuzoi këtë kërkesë. Kontrolloni cilësimet e serverit dhe formatin e skedarit, pastaj provoni përsëri.</string>
+    <string name="error_storage_full">Pajisja juaj nuk ka hapësirë ruajtëse për të ruajtur këtë skedar. Lironi hapësirë ose pastroni memoriat e përkohshme te Cilësimet, pastaj provoni përsëri.</string>
+    <string name="error_sha256_mismatch">Skedari i shkarkuar nuk e kaloi kontrollin e sigurisë dhe u hodh poshtë. Kontrolloni lidhjen tuaj dhe shkarkoni skedarin përsëri.</string>
+    <string name="error_onnx_or_device_oom">Pajisja juaj mbeti pa memorie gjatë punës me këtë skedar. Mbyllni aplikacionet e tjera ose provoni një imazh më të vogël, klip më të shkurtër ose model AI më të lehtë.</string>
+    <string name="error_onnx_model_required">Kërkohet një model AI në pajisje për këtë mjet. Hapni ONNX Menaxherin e Modeleve për të shkarkuar ose importuar një model të pajtueshëm.</string>
+    <string name="error_onnx_init_failed">Modeli AI nuk mund të hapej. Rishkarkoni ose riimportoni modelin në ONNX Menaxherin e Modeleve, pastaj provoni përsëri.</string>
+    <string name="error_saf_permission_denied">Leja për të hyrë në atë dosje ose skedar mungon ose ka skaduar. Zgjidhni Dosjen e Ruajtjes përsëri ose jepni akses në ruajtje te Cilësimet.</string>
+    <string name="error_archive_unsafe_path">Ky arkiv përmban shtigje skedarësh të pasigurta dhe u bllokua për të mbrojtur pajisjen tuaj. Hapni arkivat vetëm nga burime të besueshme.</string>
+    <string name="error_archive_corrupt">Ky arkiv nuk mund të hapet sepse koka ose të dhënat e tij janë të dëmtuara, të paplota ose në një format të pambështetur. Shkarkoni ose kopjoni një arkiv të paprekur dhe provoni përsëri.</string>
+    <string name="error_subsonic_wrong_credentials">Serveri juaj i muzikës refuzoi emrin e përdoruesit ose fjalëkalimin. Përditësoni detajet e hyrjes te Cilësimet përpara se të provoni përsëri.</string>
+    <string name="error_subsonic_token_not_supported">Serveri juaj i muzikës refuzoi shenjën e hyrjes ose çelësin API. Kontrolloni metodën tuaj të identifikimit dhe kredencialet te Cilësimet, pastaj provoni përsëri.</string>
+    <string name="error_file_empty">Ky skedar është bosh (0 bajt) dhe nuk ka përmbajtje të përdorshme. Zgjidhni një kopje tjetër të skedarit dhe provoni përsëri.</string>
+    <string name="error_file_not_found">Ai skedar është zhvendosur, riemërtuar ose fshirë. Zgjidhni skedarin përsëri nga dosja e tij aktuale.</string>
+    <string name="error_backup_wrong_passphrase">Nuk mund të zhbllokohej ky skedar rezervë. Kontrolloni që fjalëkalimi juaj është i saktë dhe që skedari rezervë nuk është dëmtuar.</string>
+    <string name="error_backup_invalid_archive">Ky skedar nuk është një arkiv rezervë i vlefshëm 1337 Suite, ose është jo i plotë. Zgjidhni një skedar të paprekur .1337backup dhe provoni përsëri.</string>
+    <string name="error_backup_unsupported_version">Ky rezervim u krijua me një version më të ri të 1337 Suite (%1$d). Përditësoni aplikacionin përpara se ta rivendosni këtë skedar.</string>
+    <string name="error_backup_too_large">Ky skedar rezervë është shumë i madh për t\'u hapur në mënyrë të sigurt (maksimumi 64 MB). Zgjidhni një skedar rezervë të cilësimeve standarde.</string>
+    <string name="error_kindle_drm_protected">Ky libër Kindle është i mbrojtur nga enkriptimi DRM dhe nuk mund të hapet në 1337 Suite. Përdorni një kopje pa DRM në formatin .mobi, .azw3 ose .epub.</string>
+    <string name="error_unexpected_fallback">Diçka shkoi keq gjatë përfundimit të atij veprimi. Ju lutemi provoni përsëri, ose rishikoni konfigurimin tuaj në Cilësime nëse problemi vazhdon.</string>
+    <string name="notification_channel_name">Përpunimi i Medias 1337 Suite</string>
+    <string name="notification_channel_description">Shfaq progresin në kohë reale për median 1337 Suite, AI dhe punët e skedarëve.</string>
+    <string name="audio_notification_channel_name">Riprodhimi i Audio-s 1337 Suite</string>
+    <string name="cancel_job">Anulo</string>
+    <string name="lan_server_channel_name">Serveri i Skedarëve LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Njoftim aktiv ndërsa strehoni skedarët e pajisjes në Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Streho Skedarët (LAN)</string>
+    <string name="stop_server">Ndalo Serverin</string>
+</resources>

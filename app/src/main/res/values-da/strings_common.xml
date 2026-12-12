@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Tilbage</string>
+    <string name="common_continue">Fortsæt</string>
+    <string name="common_cancel">Annuller</string>
+    <string name="common_dismiss">Afvis</string>
+    <string name="common_clear">Ryd</string>
+    <string name="common_empty">Tom</string>
+    <string name="common_reset">Nulstil</string>
+    <string name="common_save_folder">Gem mappe</string>
+    <string name="common_choose_save_folder">Vælg gem-mappe</string>
+    <string name="common_change_save_folder">Skift gem-mappe</string>
+    <string name="common_use_default_save_folders">Brug standard gem-mapper</string>
+    <string name="common_use_mobile_data">Brug mobildata</string>
+    <string name="common_move_to_recycle_bin">Flyt til papirkurv</string>
+    <string name="common_retry_now">Prøv igen nu</string>
+    <string name="common_disconnect">Afbryd forbindelse</string>
+    <string name="common_settings">Indstillinger</string>
+    <string name="common_grant">Giv</string>
+    <string name="common_grant_access">Giv adgang</string>
+    <string name="common_internal_storage">Internt lager</string>
+    <string name="common_custom_folder_fallback">Brugerdefineret mappe</string>
+    <string name="common_unknown">Ukendt</string>
+    <string name="common_on">TIL</string>
+    <string name="common_off">FRA</string>
+    <string name="common_expand">Udvid</string>
+    <string name="common_collapse">Skjul</string>
+    <string name="common_expand_named">Udvid %1$s</string>
+    <string name="common_collapse_named">Skjul %1$s</string>
+    <string name="common_toggle_password_visibility">Vis eller skjul adgangskode</string>
+    <string name="common_toggle_secret_visibility">Vis eller skjul hemmelighed</string>
+    <string name="common_show_passphrase">Vis adgangssætning</string>
+    <string name="common_hide_passphrase">Skjul adgangssætning</string>
+    <string name="common_clear_search">Ryd søgning</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dage</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolonne</item>
+        <item quantity="other">%1$d kolonner</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d installeret model</item>
+        <item quantity="other">%1$d installerede modeller</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiv</item>
+        <item quantity="other">%1$d aktive</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d venter</item>
+        <item quantity="other">%1$d venter</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server gendannet</item>
+        <item quantity="other">%1$d servere gendannet</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Flyt slettede filer til Papirkurv i %1$d dag før permanent sletning</item>
+        <item quantity="other">Flyt slettede filer til Papirkurv i %1$d dage før permanent sletning</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Flyt først slettede filer til Papirkurv (gemmes i %1$d dag)</item>
+        <item quantity="other">Flyt først slettede filer til Papirkurv (gemmes i %1$d dage)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Gendan slettede filer inden for %1$d dag</item>
+        <item quantity="other">Gendan slettede filer inden for %1$d dage</item>
+    </plurals>
+    <string name="error_network_timeout">Forbindelsen fik timeout, før serveren svarede. Tjek din Wi-Fi- eller internetforbindelse, og sørg for, at serveren er online, og prøv derefter igen.</string>
+    <string name="error_network_connect">Kunne ikke oprette forbindelse til serveren. Sørg for, at serveren kører, tjek dens adresse i Indstillinger, og bekræft, at du er på det rigtige netværk.</string>
+    <string name="error_network_unknown_host">Kunne ikke finde den serveradresse. Tjek din internetforbindelse, og bekræft serveradressen i Indstillinger.</string>
+    <string name="error_network_tls">Kunne ikke oprette en sikker forbindelse til serveren. Tjek serverens sikkerhedscertifikat eller pinned fingeraftryk i Indstillinger.</string>
+    <string name="error_http_401">Serveren bad dig om at logge ind igen. Opdater din adgangskode, API-nøgle eller konto-login i Indstillinger.</string>
+    <string name="error_http_403">Serveren nægtede adgang til dette element. Tjek, at din konto eller API-nøgle har tilladelse til denne mappe eller handling.</string>
+    <string name="error_http_404">Den anmodede fil eller mappe kunne ikke findes på serveren. Opdater mappen, eller tjek stien i Indstillinger.</string>
+    <string name="error_http_413">Denne fil er større, end serveren tillader. Prøv en mindre fil, sænk eksportstørrelsen, eller opret forbindelse via dit lokale Wi-Fi-netværk.</string>
+    <string name="error_http_429">Der blev sendt for mange anmodninger på kort tid. Vent et øjeblik, og prøv igen, eller juster dine anmodningsgrænser i Indstillinger.</string>
+    <string name="error_http_5xx">Serveren løb ind i et internt problem. Vent et øjeblik, og prøv igen, eller tjek serverstatus, hvis du selv hoster den.</string>
+    <string name="error_http_4xx_generic">Serveren afviste denne anmodning. Tjek dine serverindstillinger og filformat, og prøv derefter igen.</string>
+    <string name="error_storage_full">Din enhed har ikke mere lagerplads til at gemme denne fil. Frigør plads eller ryd midlertidige caches i Indstillinger, og prøv derefter igen.</string>
+    <string name="error_sha256_mismatch">Den downloadede fil bestod ikke sikkerhedstjekket og blev kasseret. Tjek din forbindelse, og download filen igen.</string>
+    <string name="error_onnx_or_device_oom">Din enhed løb tør for hukommelse, mens den arbejdede på denne fil. Luk andre apps, eller prøv et mindre billede, kortere klip eller en lettere AI-model.</string>
+    <string name="error_onnx_model_required">En AI-model på enheden er påkrævet til dette værktøj. Åbn ONNX Modelstyring for at downloade eller importere en kompatibel model.</string>
+    <string name="error_onnx_init_failed">AI-modellen kunne ikke åbnes. Gen-download eller gen-importér modellen i ONNX Modelstyring, og prøv derefter igen.</string>
+    <string name="error_saf_permission_denied">Tilladelse til at få adgang til den mappe eller fil mangler eller er udløbet. Vælg Gem mappe igen, eller giv lagertilladelse i Indstillinger.</string>
+    <string name="error_archive_unsafe_path">Dette arkiv indeholder usikre filstier og blev blokeret for at beskytte din enhed. Åbn kun arkiver fra kilder, du har tillid til.</string>
+    <string name="error_archive_corrupt">Dette arkiv kunne ikke åbnes, fordi dets header eller data er beskadiget, ufuldstændig eller i et format, der ikke understøttes. Download eller kopier et intakt arkiv, og prøv igen.</string>
+    <string name="error_subsonic_wrong_credentials">Din musikserver afviste brugernavnet eller adgangskoden. Opdater dine loginoplysninger i Indstillinger, før du prøver igen.</string>
+    <string name="error_subsonic_token_not_supported">Din musikserver afviste login-tokenet eller API-nøglen. Tjek din loginmetode og legitimationsoplysninger i Indstillinger, og prøv derefter igen.</string>
+    <string name="error_file_empty">Denne fil er tom (0 bytes) og har intet anvendeligt indhold. Vælg en anden kopi af filen, og prøv igen.</string>
+    <string name="error_file_not_found">Den fil blev flyttet, omdøbt eller slettet. Vælg filen igen fra dens nuværende mappe.</string>
+    <string name="error_backup_wrong_passphrase">Kunne ikke låse denne backupfil op. Tjek, at din adgangsfrase er korrekt, og at backupfilen ikke var beskadiget.</string>
+    <string name="error_backup_invalid_archive">Denne fil er ikke et gyldigt 1337 Suite backuparkiv, eller den er ufuldstændig. Vælg en intakt .1337backup-fil, og prøv igen.</string>
+    <string name="error_backup_unsupported_version">Denne backup blev oprettet med en nyere version af 1337 Suite (%1$d). Opdater appen, før du gendanner denne fil.</string>
+    <string name="error_backup_too_large">Denne backupfil er for stor til at åbne sikkert (maksimum 64 MB). Vælg en standard indstillings-backupfil.</string>
+    <string name="error_kindle_drm_protected">Denne Kindle-bog er beskyttet af DRM-kryptering og kan ikke åbnes i 1337 Suite. Brug en DRM-fri .mobi-, .azw3- eller .epub-kopi i stedet.</string>
+    <string name="error_unexpected_fallback">Noget gik galt under fuldførelsen af handlingen. Prøv venligst igen, eller gennemgå din konfiguration i Indstillinger, hvis problemet fortsætter.</string>
+    <string name="notification_channel_name">1337 Suite Mediebehandling</string>
+    <string name="notification_channel_description">Viser realtidsfremskridt for 1337 Suite medie-, AI- og filjob.</string>
+    <string name="audio_notification_channel_name">1337 Suite Lydafspilning</string>
+    <string name="cancel_job">Annuller</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-filserver</string>
+    <string name="lan_server_channel_description">Aktiv meddelelse, mens enhedsfiler hostes via Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Host filer (LAN)</string>
+    <string name="stop_server">Stop server</string>
+</resources>

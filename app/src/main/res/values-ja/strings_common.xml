@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">戻る</string>
+    <string name="common_continue">続行</string>
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_dismiss">閉じる</string>
+    <string name="common_clear">クリア</string>
+    <string name="common_empty">空</string>
+    <string name="common_reset">リセット</string>
+    <string name="common_save_folder">保存先フォルダ</string>
+    <string name="common_choose_save_folder">保存先フォルダを選択</string>
+    <string name="common_change_save_folder">保存先フォルダを変更</string>
+    <string name="common_use_default_save_folders">デフォルトの保存先フォルダを使用</string>
+    <string name="common_use_mobile_data">モバイルデータ通信を使用</string>
+    <string name="common_move_to_recycle_bin">ゴミ箱に移動</string>
+    <string name="common_retry_now">今すぐ再試行</string>
+    <string name="common_disconnect">切断</string>
+    <string name="common_settings">設定</string>
+    <string name="common_grant">許可</string>
+    <string name="common_grant_access">アクセスを許可</string>
+    <string name="common_internal_storage">内部ストレージ</string>
+    <string name="common_custom_folder_fallback">カスタムフォルダー</string>
+    <string name="common_unknown">不明</string>
+    <string name="common_on">ON</string>
+    <string name="common_off">OFF</string>
+    <string name="common_expand">展開</string>
+    <string name="common_collapse">折りたたむ</string>
+    <string name="common_expand_named">%1$s を展開</string>
+    <string name="common_collapse_named">%1$s を折りたたむ</string>
+    <string name="common_toggle_password_visibility">パスワードを表示または非表示にする</string>
+    <string name="common_toggle_secret_visibility">シークレットを表示または非表示にする</string>
+    <string name="common_show_passphrase">パスフレーズを表示</string>
+    <string name="common_hide_passphrase">パスフレーズを非表示</string>
+    <string name="common_clear_search">検索をクリア</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d 日</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d 列</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d ファイル</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d 個のインストール済みモデル</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d アクティブ</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d 待機中</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">%1$d 台のサーバーを復元</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">削除されたファイルを %1$d 日間ゴミ箱に移動してから完全に削除する</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">削除されたファイルをまずゴミ箱に移動する (%1$d 日間保持)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">削除されたファイルを %1$d 日以内に復元する</item>
+    </plurals>
+    <string name="error_network_timeout">サーバーからの応答前に接続がタイムアウトしました。Wi-Fi またはインターネット接続を確認し、サーバーがオンラインであることを確認してから再試行してください。</string>
+    <string name="error_network_connect">サーバーに接続できませんでした。サーバーが実行中であること、設定でアドレスが正しいこと、および正しいネットワークに接続されていることを確認してください。</string>
+    <string name="error_network_unknown_host">サーバーアドレスが見つかりませんでした。インターネット接続を確認し、設定でサーバーアドレスを確認してください。</string>
+    <string name="error_network_tls">サーバーへの安全な接続を確立できませんでした。サーバーのセキュリティ証明書または設定内の固定フィンガープリントを確認してください。</string>
+    <string name="error_http_401">サーバーから再サインインを求められました。設定でパスワード、API キー、またはアカウントのサインイン情報を更新してください。</string>
+    <string name="error_http_403">サーバーはこの項目へのアクセスを拒否しました。アカウントまたは API キーにこのフォルダまたは操作の権限があることを確認してください。</string>
+    <string name="error_http_404">要求されたファイルまたはフォルダがサーバー上にありませんでした。フォルダを更新するか、設定でパスを確認してください。</string>
+    <string name="error_http_413">このファイルはサーバーの制限サイズを超えています。より小さいファイルにするか、エクスポートサイズを小さくするか、ローカルWi-Fiネットワークに接続してから再度お試しください。</string>
+    <string name="error_http_429">短時間にリクエストが送信されすぎました。しばらく待ってから再度お試しいただくか、設定でリクエスト制限を調整してください。</string>
+    <string name="error_http_5xx">サーバーで内部エラーが発生しました。1分待ってから再度お試しいただくか、ご自身でホストしている場合はサーバーの状態を確認してください。</string>
+    <string name="error_http_4xx_generic">サーバーがこのリクエストを拒否しました。サーバー設定とファイル形式を確認してから再度お試しください。</string>
+    <string name="error_storage_full">このファイルを保存するためのデバイスのストレージ容量が不足しています。設定で空き容量を増やすか一時キャッシュを消去してから、再度お試しください。</string>
+    <string name="error_sha256_mismatch">ダウンロードされたファイルが安全確認を通過できなかったため破棄されました。接続状態を確認し、再度ファイルをダウンロードしてください。</string>
+    <string name="error_onnx_or_device_oom">このファイルを処理中にデバイスのメモリが不足しました。他のアプリを閉じるか、より小さい画像、短いクリップ、または軽量なAIモデルをお試しください。</string>
+    <string name="error_onnx_model_required">このツールにはオンデバイスAIモデルが必要です。ONNXモデルマネージャーを開いて、互換性のあるモデルをダウンロードまたはインポートしてください。</string>
+    <string name="error_onnx_init_failed">AIモデルを開けませんでした。ONNXモデルマネージャーでモデルを再ダウンロードまたは再インポートしてから、再度お試しください。</string>
+    <string name="error_saf_permission_denied">そのフォルダまたはファイルへのアクセス権限がないか、有効期限が切れています。保存フォルダを再度選択するか、設定でストレージへのアクセス権を付与してください。</string>
+    <string name="error_archive_unsafe_path">このアーカイブには安全でないファイルパスが含まれているため、デバイスを保護するためにブロックされました。信頼できるソースからのアーカイブのみを開いてください。</string>
+    <string name="error_archive_corrupt">アーカイブのヘッダーまたはデータが破損しているか、不完全であるか、またはサポートされていない形式であるため、このアーカイブを開くことができませんでした。完全なアーカイブをダウンロードまたはコピーしてから、再試行してください。</string>
+    <string name="error_subsonic_wrong_credentials">ミュージックサーバーがユーザー名またはパスワードを拒否しました。設定でログイン情報を更新してから再度お試しください。</string>
+    <string name="error_subsonic_token_not_supported">ミュージックサーバーがログイン用トークンまたはAPIキーを拒否しました。設定でサインイン方法と認証情報を確認してから再度お試しください。</string>
+    <string name="error_file_empty">このファイルは空（0バイト）であり、利用可能なコンテンツが含まれていません。別のファイルコピーを選択して再度お試しください。</string>
+    <string name="error_file_not_found">そのファイルは移動、名前変更、または削除されました。現在のフォルダから再度ファイルを選択してください。</string>
+    <string name="error_backup_wrong_passphrase">このバックアップファイルはロック解除できませんでした。パスフレーズが正しいこと、およびバックアップファイルが破損していないことを確認してください。</string>
+    <string name="error_backup_invalid_archive">このファイルは有効な1337 Suiteバックアップアーカイブではないか、不完全です。正常な.1337backupファイルを選択して再度お試しください。</string>
+    <string name="error_backup_unsupported_version">このバックアップは、より新しいバージョンの1337 Suite（%1$d）で作成されています。このファイルを復元する前に、アプリをアップデートしてください。</string>
+    <string name="error_backup_too_large">このバックアップファイルは大きすぎて安全に開けません（最大64MB）。標準設定のバックアップファイルを選択してください。</string>
+    <string name="error_kindle_drm_protected">このKindle本はDRMで保護されており、1337 Suiteでは開くことができません。DRMフリーの.mobi、.azw3、または.epubコピーを使用してください。</string>
+    <string name="error_unexpected_fallback">その操作を完了する際に問題が発生しました。再度お試しいただくか、問題が解決しない場合は設定で構成を確認してください。</string>
+    <string name="notification_channel_name">1337 Suiteメディア処理</string>
+    <string name="notification_channel_description">1337 Suiteのメディア、AI、ファイルジョブのリアルタイムの進捗状況を表示します。</string>
+    <string name="audio_notification_channel_name">1337 Suiteオーディオ再生</string>
+    <string name="cancel_job">キャンセル</string>
+    <string name="lan_server_channel_name">1337 SuiteLANファイルサーバー</string>
+    <string name="lan_server_channel_description">Wi-Fi/LAN上でデバイスファイルをホストしている間のアクティブな通知です。</string>
+    <string name="lan_server_tile_label">ファイルをホスト（LAN）</string>
+    <string name="stop_server">サーバーを停止</string>
+</resources>

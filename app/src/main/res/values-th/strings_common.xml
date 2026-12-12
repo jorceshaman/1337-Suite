@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">ย้อนกลับ</string>
+    <string name="common_continue">ดำเนินการต่อ</string>
+    <string name="common_cancel">ยกเลิก</string>
+    <string name="common_dismiss">ปิด</string>
+    <string name="common_clear">ล้าง</string>
+    <string name="common_empty">ว่างเปล่า</string>
+    <string name="common_reset">รีเซ็ต</string>
+    <string name="common_save_folder">โฟลเดอร์สำหรับบันทึก</string>
+    <string name="common_choose_save_folder">เลือกโฟลเดอร์สำหรับบันทึก</string>
+    <string name="common_change_save_folder">เปลี่ยนโฟลเดอร์สำหรับบันทึก</string>
+    <string name="common_use_default_save_folders">ใช้โฟลเดอร์สำหรับบันทึกตามค่าเริ่มต้น</string>
+    <string name="common_use_mobile_data">ใช้ข้อมูลมือถือ</string>
+    <string name="common_move_to_recycle_bin">ย้ายไปที่ถังขยะ</string>
+    <string name="common_retry_now">ลองใหม่ตอนนี้</string>
+    <string name="common_disconnect">ตัดการเชื่อมต่อ</string>
+    <string name="common_settings">การตั้งค่า</string>
+    <string name="common_grant">ให้สิทธิ์</string>
+    <string name="common_grant_access">ให้สิทธิ์การเข้าถึง</string>
+    <string name="common_internal_storage">ที่เก็บข้อมูลภายใน</string>
+    <string name="common_custom_folder_fallback">โฟลเดอร์กำหนดเอง</string>
+    <string name="common_unknown">ไม่ทราบ</string>
+    <string name="common_on">เปิด</string>
+    <string name="common_off">ปิด</string>
+    <string name="common_expand">ขยาย</string>
+    <string name="common_collapse">ยุบ</string>
+    <string name="common_expand_named">ขยาย %1$s</string>
+    <string name="common_collapse_named">ยุบ %1$s</string>
+    <string name="common_toggle_password_visibility">แสดงหรือซ่อนรหัสผ่าน</string>
+    <string name="common_toggle_secret_visibility">แสดงหรือซ่อนความลับ</string>
+    <string name="common_show_passphrase">แสดงรหัสผ่าน</string>
+    <string name="common_hide_passphrase">ซ่อนรหัสผ่าน</string>
+    <string name="common_clear_search">ล้างการค้นหา</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d วัน</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d คอลัมน์</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d ไฟล์</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d โมเดลที่ติดตั้ง</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d รายการที่ทำงานอยู่</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d รายการที่รอ</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">กู้คืนเซิร์ฟเวอร์แล้ว %1$d รายการ</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">ย้ายไฟล์ที่ลบไปที่ถังขยะเป็นเวลา %1$d วันก่อนลบถาวร</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">ย้ายไฟล์ที่ลบไปที่ถังขยะก่อน (เก็บไว้ %1$d วัน)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">กู้คืนไฟล์ที่ลบภายใน %1$d วัน</item>
+    </plurals>
+    <string name="error_network_timeout">การเชื่อมต่อหมดเวลาก่อนที่เซิร์ฟเวอร์จะตอบกลับ ตรวจสอบ Wi-Fi หรือการเชื่อมต่ออินเทอร์เน็ตของคุณ และตรวจสอบให้แน่ใจว่าเซิร์ฟเวอร์ออนไลน์อยู่ จากนั้นลองใหม่อีกครั้ง</string>
+    <string name="error_network_connect">ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ ตรวจสอบให้แน่ใจว่าเซิร์ฟเวอร์กำลังทำงาน ตรวจสอบที่อยู่ใน Settings และยืนยันว่าคุณอยู่ในเครือข่ายที่ถูกต้อง</string>
+    <string name="error_network_unknown_host">ไม่พบที่อยู่เซิร์ฟเวอร์นั้น ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณและตรวจสอบที่อยู่เซิร์ฟเวอร์ใน Settings</string>
+    <string name="error_network_tls">ไม่สามารถสร้างการเชื่อมต่อที่ปลอดภัยไปยังเซิร์ฟเวอร์ได้ ตรวจสอบใบรับรองความปลอดภัยหรือลายนิ้วมือที่ปักหมุดไว้ของเซิร์ฟเวอร์ใน Settings</string>
+    <string name="error_http_401">เซิร์ฟเวอร์ขอให้คุณลงชื่อเข้าใช้อีกครั้ง อัปเดตรหัสผ่าน คีย์ API หรือการลงชื่อเข้าใช้บัญชีของคุณใน Settings</string>
+    <string name="error_http_403">เซิร์ฟเวอร์ปฏิเสธการเข้าถึงรายการนี้ ตรวจสอบว่าบัญชีหรือคีย์ API ของคุณมีสิทธิ์สำหรับโฟลเดอร์หรือการดำเนินการนี้</string>
+    <string name="error_http_404">ไม่พบไฟล์หรือโฟลเดอร์ที่ร้องขอในเซิร์ฟเวอร์ รีเฟรชโฟลเดอร์หรือตรวจสอบเส้นทางใน Settings</string>
+    <string name="error_http_413">ไฟล์นี้มีขนาดใหญ่เกินกว่าที่เซิร์ฟเวอร์อนุญาต โปรดลองใช้ไฟล์ที่มีขนาดเล็กลง ลดขนาดการส่งออก หรือเชื่อมต่อผ่านเครือข่าย Wi-Fi ในพื้นที่ของคุณ</string>
+    <string name="error_http_429">มีการส่งคำขอมากเกินไปในช่วงเวลาสั้นๆ โปรดรอสักครู่แล้วลองใหม่อีกครั้ง หรือปรับขีดจำกัดคำขอของคุณในการตั้งค่า</string>
+    <string name="error_http_5xx">เซิร์ฟเวอร์พบปัญหาภายใน โปรดรอสักครู่แล้วลองใหม่อีกครั้ง หรือตรวจสอบสถานะเซิร์ฟเวอร์หากคุณโฮสต์ด้วยตนเอง</string>
+    <string name="error_http_4xx_generic">เซิร์ฟเวอร์ปฏิเสธคำขอนี้ โปรดตรวจสอบการตั้งค่าเซิร์ฟเวอร์และรูปแบบไฟล์ของคุณ แล้วลองใหม่อีกครั้ง</string>
+    <string name="error_storage_full">อุปกรณ์ของคุณไม่มีพื้นที่จัดเก็บเพียงพอสำหรับบันทึกไฟล์นี้ โปรดเพิ่มพื้นที่ว่างหรือล้างแคชชั่วคราวในการตั้งค่า แล้วลองใหม่อีกครั้ง</string>
+    <string name="error_sha256_mismatch">ไฟล์ที่ดาวน์โหลดไม่ผ่านการตรวจสอบความปลอดภัยและถูกทิ้งไป โปรดตรวจสอบการเชื่อมต่อของคุณและดาวน์โหลดไฟล์อีกครั้ง</string>
+    <string name="error_onnx_or_device_oom">หน่วยความจำของอุปกรณ์ของคุณหมดขณะทำงานกับไฟล์นี้ โปรดปิดแอปอื่นๆ หรือลองใช้ภาพที่มีขนาดเล็กลง คลิปที่สั้นลง หรือโมเดล AI ที่เบากว่า</string>
+    <string name="error_onnx_model_required">จำเป็นต้องมีโมเดล AI ในอุปกรณ์สำหรับเครื่องมือนี้ โปรดเปิด ONNX Model Manager เพื่อดาวน์โหลดหรือนำเข้าโมเดลที่เข้ากันได้</string>
+    <string name="error_onnx_init_failed">ไม่สามารถเปิดโมเดล AI ได้ โปรดดาวน์โหลดหรือนำเข้าโมเดลใหม่อีกครั้งใน ONNX Model Manager แล้วลองอีกครั้ง</string>
+    <string name="error_saf_permission_denied">สิทธิ์ในการเข้าถึงโฟลเดอร์หรือไฟล์นั้นหายไปหรือหมดอายุแล้ว โปรดเลือกโฟลเดอร์บันทึกอีกครั้งหรือให้สิทธิ์การเข้าถึงพื้นที่จัดเก็บในการตั้งค่า</string>
+    <string name="error_archive_unsafe_path">ไฟล์เก็บถาวรนี้มีเส้นทางไฟล์ที่ไม่ปลอดภัยและถูกบล็อกเพื่อปกป้องอุปกรณ์ของคุณ โปรดเปิดไฟล์เก็บถาวรจากแหล่งที่เชื่อถือได้เท่านั้น</string>
+    <string name="error_archive_corrupt">ไม่สามารถเปิดไฟล์เก็บถาวรนี้ได้เนื่องจากส่วนหัวหรือข้อมูลเสียหาย ไม่สมบูรณ์ หรืออยู่ในรูปแบบที่ไม่รองรับ โปรดดาวน์โหลดหรือคัดลอกไฟล์เก็บถาวรที่สมบูรณ์แล้วลองใหม่อีกครั้ง</string>
+    <string name="error_subsonic_wrong_credentials">เซิร์ฟเวอร์เพลงของคุณปฏิเสธชื่อผู้ใช้หรือรหัสผ่าน โปรดอัปเดตรายละเอียดการเข้าสู่ระบบของคุณในการตั้งค่าก่อนลองอีกครั้ง</string>
+    <string name="error_subsonic_token_not_supported">เซิร์ฟเวอร์เพลงของคุณปฏิเสธโทเค็นการเข้าสู่ระบบหรือคีย์ API โปรดตรวจสอบวิธีการลงชื่อเข้าใช้และข้อมูลรับรองของคุณในการตั้งค่า แล้วลองอีกครั้ง</string>
+    <string name="error_file_empty">ไฟล์นี้ว่างเปล่า (0 ไบต์) และไม่มีเนื้อหาที่ใช้งานได้ โปรดเลือกไฟล์สำเนาอื่นแล้วลองอีกครั้ง</string>
+    <string name="error_file_not_found">ไฟล์นั้นถูกย้าย เปลี่ยนชื่อ หรือลบไปแล้ว โปรดเลือกไฟล์อีกครั้งจากโฟลเดอร์ปัจจุบัน</string>
+    <string name="error_backup_wrong_passphrase">ไม่สามารถปลดล็อกไฟล์สำรองข้อมูลนี้ได้ โปรดตรวจสอบว่ารหัสผ่านของคุณถูกต้องและไฟล์สำรองข้อมูลไม่เสียหาย</string>
+    <string name="error_backup_invalid_archive">ไฟล์นี้ไม่ใช่ไฟล์สำรองข้อมูล 1337 Suite ที่ถูกต้อง หรือไฟล์ไม่สมบูรณ์ โปรดเลือกไฟล์ .1337backup ที่สมบูรณ์แล้วลองอีกครั้ง</string>
+    <string name="error_backup_unsupported_version">การสำรองข้อมูลนี้ถูกสร้างขึ้นด้วย 1337 Suite เวอร์ชันที่ใหม่กว่า (%1$d) โปรดอัปเดตแอปก่อนกู้คืนไฟล์นี้</string>
+    <string name="error_backup_too_large">ไฟล์สำรองข้อมูลนี้มีขนาดใหญ่เกินกว่าที่จะเปิดได้อย่างปลอดภัย (สูงสุด 64 MB) โปรดเลือกไฟล์สำรองข้อมูลการตั้งค่ามาตรฐาน</string>
+    <string name="error_kindle_drm_protected">หนังสือ Kindle นี้ได้รับการป้องกันด้วยการเข้ารหัส DRM และไม่สามารถเปิดใน 1337 Suite ได้ โปรดใช้สำเนา .mobi, .azw3 หรือ .epub ที่ไม่มี DRM แทน</string>
+    <string name="error_unexpected_fallback">มีบางอย่างผิดพลาดขณะดำเนินการดังกล่าว โปรดลองอีกครั้ง หรือตรวจสอบการกำหนดค่าของคุณในการตั้งค่าหากปัญหายังคงอยู่</string>
+    <string name="notification_channel_name">การประมวลผลสื่อ 1337 Suite</string>
+    <string name="notification_channel_description">แสดงความคืบหน้าแบบเรียลไทม์สำหรับสื่อ AI และงานไฟล์ของ 1337 Suite</string>
+    <string name="audio_notification_channel_name">การเล่นเสียง 1337 Suite</string>
+    <string name="cancel_job">ยกเลิก</string>
+    <string name="lan_server_channel_name">เซิร์ฟเวอร์ไฟล์ LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">การแจ้งเตือนที่ใช้งานอยู่ขณะโฮสต์ไฟล์อุปกรณ์บน Wi-Fi / LAN</string>
+    <string name="lan_server_tile_label">โฮสต์ไฟล์ (LAN)</string>
+    <string name="stop_server">หยุดเซิร์ฟเวอร์</string>
+</resources>

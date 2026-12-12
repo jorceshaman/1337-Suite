@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">חזור</string>
+    <string name="common_continue">המשך</string>
+    <string name="common_cancel">ביטול</string>
+    <string name="common_dismiss">סגור</string>
+    <string name="common_clear">נקה</string>
+    <string name="common_empty">ריק</string>
+    <string name="common_reset">איפוס</string>
+    <string name="common_save_folder">תיקיית שמירה</string>
+    <string name="common_choose_save_folder">בחר תיקיית שמירה</string>
+    <string name="common_change_save_folder">שנה תיקיית שמירה</string>
+    <string name="common_use_default_save_folders">השתמש בתיקיות שמירה כברירת מחדל</string>
+    <string name="common_use_mobile_data">השתמש בנתונים סלולריים</string>
+    <string name="common_move_to_recycle_bin">העבר לסל המיחזור</string>
+    <string name="common_retry_now">נסה שוב כעת</string>
+    <string name="common_disconnect">התנתק</string>
+    <string name="common_settings">הגדרות</string>
+    <string name="common_grant">אשר</string>
+    <string name="common_grant_access">אשר גישה</string>
+    <string name="common_internal_storage">אחסון פנימי</string>
+    <string name="common_custom_folder_fallback">תיקייה מותאמת אישית</string>
+    <string name="common_unknown">לא ידוע</string>
+    <string name="common_on">מופעל</string>
+    <string name="common_off">כבוי</string>
+    <string name="common_expand">הרחב</string>
+    <string name="common_collapse">צמצם</string>
+    <string name="common_expand_named">הרחב %1$s</string>
+    <string name="common_collapse_named">צמצם %1$s</string>
+    <string name="common_toggle_password_visibility">הצג או הסתר סיסמה</string>
+    <string name="common_toggle_secret_visibility">הצג או הסתר סוד</string>
+    <string name="common_show_passphrase">הצג משפט סיסמה</string>
+    <string name="common_hide_passphrase">הסתר משפט סיסמה</string>
+    <string name="common_clear_search">נקה חיפוש</string>
+    <plurals name="common_days_count">
+        <item quantity="one">יום %1$d</item>
+        <item quantity="two">%1$d ימים</item>
+        <item quantity="other">%1$d ימים</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">עמודה %1$d</item>
+        <item quantity="two">%1$d עמודות</item>
+        <item quantity="other">%1$d עמודות</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">קובץ %1$d</item>
+        <item quantity="two">%1$d קבצים</item>
+        <item quantity="other">%1$d קבצים</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">מודל %1$d מותקן</item>
+        <item quantity="two">%1$d מודלים מותקנים</item>
+        <item quantity="other">%1$d מודלים מותקנים</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d פעיל</item>
+        <item quantity="two">%1$d פעילים</item>
+        <item quantity="other">%1$d פעילים</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d בהמתנה</item>
+        <item quantity="two">%1$d בהמתנה</item>
+        <item quantity="other">%1$d בהמתנה</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">שרת %1$d שוחזר</item>
+        <item quantity="two">%1$d שרתים שוחזרו</item>
+        <item quantity="other">%1$d שרתים שוחזרו</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">העבר קבצים שנמחקו לסל המיחזור למשך יום %1$d לפני מחיקה לצמיתות</item>
+        <item quantity="two">העבר קבצים שנמחקו לסל המיחזור למשך %1$d ימים לפני מחיקה לצמיתות</item>
+        <item quantity="other">העבר קבצים שנמחקו לסל המיחזור למשך %1$d ימים לפני מחיקה לצמיתות</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">העבר קבצים שנמחקו לסל המיחזור תחילה (נשמרים ליום %1$d)</item>
+        <item quantity="two">העבר קבצים שנמחקו לסל המיחזור תחילה (נשמרים ל-%1$d ימים)</item>
+        <item quantity="other">העבר קבצים שנמחקו לסל המיחזור תחילה (נשמרים ל-%1$d ימים)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">שחזר קבצים שנמחקו תוך יום %1$d</item>
+        <item quantity="two">שחזר קבצים שנמחקו תוך %1$d ימים</item>
+        <item quantity="other">שחזר קבצים שנמחקו תוך %1$d ימים</item>
+    </plurals>
+    <string name="error_network_timeout">זמן ההתחברות פג לפני שהשרת הגיב. בדוק את חיבור ה-Wi-Fi או האינטרנט שלך וודא שהשרת מקוון, ולאחר מכן נסה שוב.</string>
+    <string name="error_network_connect">לא ניתן היה להתחבר לשרת. ודא שהשרת פועל, בדוק את הכתובת שלו בהגדרות, ואשר שאתה נמצא ברשת הנכונה.</string>
+    <string name="error_network_unknown_host">לא ניתן היה למצוא את כתובת השרת הזו. בדוק את חיבור האינטרנט שלך ואמת את כתובת השרת בהגדרות.</string>
+    <string name="error_network_tls">לא ניתן היה ליצור חיבור מאובטח לשרת. בדוק את תעודת האבטחה של השרת או את טביעת האצבע המוצמדת בהגדרות.</string>
+    <string name="error_http_401">השרת ביקש ממך להתחבר שוב. עדכן את הסיסמה, מפתח ה-API או פרטי ההתחברות לחשבון שלך בהגדרות.</string>
+    <string name="error_http_403">השרת סירב לגישה לפריט זה. בדוק שלחשבון או למפתח ה-API שלך יש הרשאה לתיקייה או לפעולה זו.</string>
+    <string name="error_http_404">לא ניתן היה למצוא את הקובץ או התיקייה המבוקשים בשרת. רענן את התיקייה או בדוק את הנתיב בהגדרות.</string>
+    <string name="error_http_413">קובץ זה גדול יותר ממה שהשרת מאפשר. נסה קובץ קטן יותר, הנמך את גודל הייצוא, או התחבר דרך רשת ה-Wi-Fi המקומית שלך.</string>
+    <string name="error_http_429">נשלחו יותר מדי בקשות בזמן קצר. המתן רגע ונסה שוב, או התאם את מגבלות הבקשות שלך בהגדרות.</string>
+    <string name="error_http_5xx">השרת נתקל בבעיה פנימית. המתן דקה ונסה שוב, או בדוק את מצב השרת אם אתה מארח אותו בעצמך.</string>
+    <string name="error_http_4xx_generic">השרת דחה בקשה זו. בדוק את הגדרות השרת ופורמט הקובץ שלך, ולאחר מכן נסה שוב.</string>
+    <string name="error_storage_full">למכשיר שלך אין מספיק שטח אחסון כדי לשמור קובץ זה. פנה מקום או נקה מטמונים זמניים בהגדרות, ולאחר מכן נסה שוב.</string>
+    <string name="error_sha256_mismatch">הקובץ שהורד לא עבר את בדיקת הבטיחות שלו והושלך. בדוק את החיבור שלך והורד את הקובץ שוב.</string>
+    <string name="error_onnx_or_device_oom">למכשיר שלך נגמר הזיכרון בעת העבודה על קובץ זה. סגור אפליקציות אחרות או נסה תמונה קטנה יותר, קליפ קצר יותר או מודל בינה מלאכותית קל יותר.</string>
+    <string name="error_onnx_model_required">עבור כלי זה נדרש מודל בינה מלאכותית מקומי. פתח את מנהל המודלים ONNX כדי להוריד או לייבא מודל תואם.</string>
+    <string name="error_onnx_init_failed">לא ניתן היה לפתוח את מודל הבינה המלאכותית. הורד או ייבא מחדש את המודל בתוך מנהל המודלים ONNX, ולאחר מכן נסה שוב.</string>
+    <string name="error_saf_permission_denied">הרשאה לגישה לתיקייה או לקובץ זה חסרה או פגה. בחר \'תיקיית שמירה\' שוב או הענק הרשאת אחסון בהגדרות.</string>
+    <string name="error_archive_unsafe_path">ארכיון זה מכיל נתיבי קבצים לא בטוחים ונחסם כדי להגן על המכשיר שלך. פתח ארכיונים ממקורות שאתה סומך עליהם בלבד.</string>
+    <string name="error_archive_corrupt">לא ניתן היה לפתוח ארכיון זה מכיוון שהכותרת או הנתונים שלו פגומים, לא שלמים, או בפורמט שאינו נתמך. הורד או העתק ארכיון תקין ונסה שוב.</string>
+    <string name="error_subsonic_wrong_credentials">שרת המוזיקה שלך דחה את שם המשתמש או הסיסמה. עדכן את פרטי ההתחברות שלך בהגדרות לפני שתנסה שוב.</string>
+    <string name="error_subsonic_token_not_supported">שרת המוזיקה שלך דחה את אסימון ההתחברות או את מפתח ה-API. בדוק את שיטת ההתחברות ואת האישורים שלך בהגדרות, ולאחר מכן נסה שוב.</string>
+    <string name="error_file_empty">קובץ זה ריק (0 בתים) ואין לו תוכן שמיש. בחר עותק אחר של הקובץ ונסה שוב.</string>
+    <string name="error_file_not_found">הקובץ הועבר, שונה שמו או נמחק. בחר את הקובץ שוב מהתיקייה הנוכחית שלו.</string>
+    <string name="error_backup_wrong_passphrase">לא ניתן היה לפתוח את קובץ הגיבוי הזה. בדוק שסיסמת הפיענוח שלך נכונה ושהקובץ לא ניזוק.</string>
+    <string name="error_backup_invalid_archive">קובץ זה אינו ארכיון גיבוי תקין של 1337 Suite, או שהוא לא שלם. בחר קובץ .1337backup תקין ונסה שוב.</string>
+    <string name="error_backup_unsupported_version">גיבוי זה נוצר באמצעות גרסה חדשה יותר של 1337 Suite (%1$d). עדכן את האפליקציה לפני שחזור קובץ זה.</string>
+    <string name="error_backup_too_large">קובץ גיבוי זה גדול מדי מכדי להיפתח בבטחה (מקסימום 64 MB). בחר קובץ גיבוי הגדרות סטנדרטי.</string>
+    <string name="error_kindle_drm_protected">ספר Kindle זה מוגן בהצפנת DRM ולא ניתן לפתיחה ב-1337 Suite. השתמש בעותק .mobi, .azw3 או .epub ללא DRM במקום זאת.</string>
+    <string name="error_unexpected_fallback">משהו השתבש במהלך השלמת פעולה זו. אנא נסה שוב, או עיין בהגדרות שלך אם הבעיה נמשכת.</string>
+    <string name="notification_channel_name">עיבוד מדיה 1337 Suite</string>
+    <string name="notification_channel_description">מציג התקדמות בזמן אמת עבור מדיה, AI ומשימות קבצים של 1337 Suite.</string>
+    <string name="audio_notification_channel_name">ניגון אודיו 1337 Suite</string>
+    <string name="cancel_job">ביטול</string>
+    <string name="lan_server_channel_name">שרת קבצים מקומי 1337 Suite</string>
+    <string name="lan_server_channel_description">הודעה פעילה בזמן אירוח קבצי מכשיר ב-Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">אחסון קבצים (LAN)</string>
+    <string name="stop_server">עצור שרת</string>
+</resources>

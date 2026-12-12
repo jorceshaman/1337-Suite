@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="ai_models" />
+        <exclude domain="file" path="recycle_bin" />
+        <exclude domain="file" path="studio_drafts" />
+        <exclude domain="file" path="smb_thumb_packs" />
+        <exclude domain="file" path="batch_specs" />
+        <exclude domain="file" path="activity_payloads" />
+        <exclude domain="file" path="iopaint_batch_masks" />
+        <exclude domain="file" path="soundfonts" />
+        <exclude domain="file" path="datasync_fgs_runtime_24h.json" />
+        <exclude domain="file" path="datastore/remote_server_vault.preferences_pb" />
+        <exclude domain="file" path="datastore/vault_secrets_preferences.preferences_pb" />
+        <exclude domain="file" path="datastore/batch_job_queue_store.preferences_pb" />
+        <exclude domain="database" path="video_editor_offline_gallery.db" />
+        <exclude domain="database" path="video_editor_offline_gallery.db-wal" />
+        <exclude domain="database" path="video_editor_offline_gallery.db-shm" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="ai_models" />
+        <exclude domain="file" path="recycle_bin" />
+        <exclude domain="file" path="studio_drafts" />
+        <exclude domain="file" path="smb_thumb_packs" />
+        <exclude domain="file" path="batch_specs" />
+        <exclude domain="file" path="activity_payloads" />
+        <exclude domain="file" path="iopaint_batch_masks" />
+        <exclude domain="file" path="soundfonts" />
+        <exclude domain="file" path="datasync_fgs_runtime_24h.json" />
+        <exclude domain="file" path="datastore/remote_server_vault.preferences_pb" />
+        <exclude domain="file" path="datastore/vault_secrets_preferences.preferences_pb" />
+        <exclude domain="file" path="datastore/batch_job_queue_store.preferences_pb" />
+        <exclude domain="database" path="video_editor_offline_gallery.db" />
+        <exclude domain="database" path="video_editor_offline_gallery.db-wal" />
+        <exclude domain="database" path="video_editor_offline_gallery.db-shm" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">వెనుకకు</string>
+    <string name="common_continue">కొనసాగించు</string>
+    <string name="common_cancel">రద్దు చేయి</string>
+    <string name="common_dismiss">తీసివేయి</string>
+    <string name="common_clear">క్లియర్</string>
+    <string name="common_empty">ఖాళీ</string>
+    <string name="common_reset">రీసెట్</string>
+    <string name="common_save_folder">సేవ్ ఫోల్డర్</string>
+    <string name="common_choose_save_folder">సేవ్ ఫోల్డర్‌ను ఎంచుకోండి</string>
+    <string name="common_change_save_folder">సేవ్ ఫోల్డర్‌ను మార్చండి</string>
+    <string name="common_use_default_save_folders">డిఫాల్ట్ సేవ్ ఫోల్డర్‌లను ఉపయోగించు</string>
+    <string name="common_use_mobile_data">మొబైల్ డేటాను ఉపయోగించు</string>
+    <string name="common_move_to_recycle_bin">రీసైకిల్ బిన్‌కు తరలించు</string>
+    <string name="common_retry_now">ఇప్పుడే మళ్ళీ ప్రయత్నించు</string>
+    <string name="common_disconnect">డిస్‌కనెక్ట్</string>
+    <string name="common_settings">సెట్టింగ్‌లు</string>
+    <string name="common_grant">అనుమతించు</string>
+    <string name="common_grant_access">యాక్సెస్ అనుమతించు</string>
+    <string name="common_internal_storage">ఇంటర్నల్ స్టోరేజ్</string>
+    <string name="common_custom_folder_fallback">కస్టమ్ ఫోల్డర్</string>
+    <string name="common_unknown">తెలియదు</string>
+    <string name="common_on">ఆన్</string>
+    <string name="common_off">ఆఫ్</string>
+    <string name="common_expand">విస్తరించు</string>
+    <string name="common_collapse">కుదించు</string>
+    <string name="common_expand_named">%1$sను విస్తరించు</string>
+    <string name="common_collapse_named">%1$sను కుదించు</string>
+    <string name="common_toggle_password_visibility">పాస్‌వర్డ్‌ను చూపించు లేదా దాచు</string>
+    <string name="common_toggle_secret_visibility">సీక్రెట్‌ను చూపించు లేదా దాచు</string>
+    <string name="common_show_passphrase">పాస్‌ఫ్రేజ్‌ను చూపించు</string>
+    <string name="common_hide_passphrase">పాస్‌ఫ్రేజ్‌ను దాచు</string>
+    <string name="common_clear_search">సెర్చ్‌ను క్లియర్ చేయి</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d రోజు</item>
+        <item quantity="other">%1$d రోజులు</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d కాలమ్</item>
+        <item quantity="other">%1$d కాలమ్స్</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d ఫైల్</item>
+        <item quantity="other">%1$d ఫైళ్లు</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d ఇన్‌స్టాల్ చేసిన మోడల్</item>
+        <item quantity="other">%1$d ఇన్‌స్టాల్ చేసిన మోడల్స్</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d యాక్టివ్‌</item>
+        <item quantity="other">%1$d యాక్టివ్‌</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d వేచి ఉంది</item>
+        <item quantity="other">%1$d వేచి ఉన్నాయి</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d సర్వర్ పునరుద్ధరించబడింది</item>
+        <item quantity="other">%1$d సర్వర్లు పునరుద్ధరించబడ్డాయి</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">తొలగించబడిన ఫైళ్లను శాశ్వత తొలగింపుకు ముందు %1$d రోజు పాటు రీసైకిల్ బిన్‌కు తరలించండి</item>
+        <item quantity="other">తొలగించబడిన ఫైళ్లను శాశ్వత తొలగింపుకు ముందు %1$d రోజుల పాటు రీసైకిల్ బిన్‌కు తరలించండి</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">తొలగించిన ఫైళ్లను మొదట రీసైకిల్ బిన్‌కు తరలించండి (%1$d రోజు పాటు ఉంచబడుతుంది)</item>
+        <item quantity="other">తొలగించిన ఫైళ్లను మొదట రీసైకిల్ బిన్‌కు తరలించండి (%1$d రోజుల పాటు ఉంచబడుతుంది)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">తొలగించబడిన ఫైళ్లను %1$d రోజులోపు పునరుద్ధరించండి</item>
+        <item quantity="other">తొలగించబడిన ఫైళ్లను %1$d రోజుల్లోపు పునరుద్ధరించండి</item>
+    </plurals>
+    <string name="error_network_timeout">సర్వర్ స్పందించేలోపు కనెక్షన్ సమయం ముగిసింది. మీ Wi-Fi లేదా ఇంటర్నెట్ కనెక్షన్‌ని తనిఖీ చేయండి మరియు సర్వర్ ఆన్‌లైన్‌లో ఉందని నిర్ధారించుకోండి, ఆపై మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_network_connect">సర్వర్‌కు కనెక్ట్ చేయలేకపోయాము. సర్వర్ రన్ అవుతోందని నిర్ధారించుకోండి, సెట్టింగ్‌లలో దాని చిరునామాను తనిఖీ చేయండి మరియు మీరు సరైన నెట్‌వర్క్‌లో ఉన్నారో లేదో నిర్ధారించుకోండి.</string>
+    <string name="error_network_unknown_host">ఆ సర్వర్ చిరునామా కనుగొనబడలేదు. మీ ఇంటర్నెట్ కనెక్షన్‌ని తనిఖీ చేయండి మరియు సెట్టింగ్‌లలో సర్వర్ చిరునామాను సరిచూసుకోండి.</string>
+    <string name="error_network_tls">సర్వర్‌కు సురక్షితమైన కనెక్షన్‌ని ఏర్పాటు చేయలేకపోయాము. సెట్టింగ్‌లలో సర్వర్ యొక్క సెక్యూరిటీ సర్టిఫికేట్ లేదా పిన్ చేసిన ఫింగర్‌ప్రింట్‌ని తనిఖీ చేయండి.</string>
+    <string name="error_http_401">మళ్ళీ సైన్ ఇన్ చేయమని సర్వర్ మిమ్మల్ని అడిగింది. సెట్టింగ్‌లలో మీ పాస్‌వర్డ్, API కీ లేదా ఖాతా సైన్-ఇన్‌ని అప్‌డేట్ చేయండి.</string>
+    <string name="error_http_403">ఈ అంశానికి యాక్సెస్‌ను సర్వర్ నిరాకరించింది. ఈ ఫోల్డర్ లేదా చర్య కోసం మీ ఖాతా లేదా API కీకి అనుమతి ఉందో లేదో తనిఖీ చేయండి.</string>
+    <string name="error_http_404">అభ్యర్థించిన ఫైల్ లేదా ఫోల్డర్ సర్వర్‌లో కనుగొనబడలేదు. ఫోల్డర్‌ను రిఫ్రెష్ చేయండి లేదా సెట్టింగ్‌లలో మార్గాన్ని తనిఖీ చేయండి.</string>
+    <string name="error_http_413">ఈ ఫైల్ సర్వర్ అనుమతించిన దానికంటే పెద్దదిగా ఉంది. చిన్న ఫైల్‌ను ప్రయత్నించండి, ఎగుమతి పరిమాణాన్ని తగ్గించండి లేదా మీ లోకల్ Wi-Fi నెట్‌వర్క్ ద్వారా కనెక్ట్ అవ్వండి.</string>
+    <string name="error_http_429">తక్కువ సమయంలో చాలా ఎక్కువ అభ్యర్థనలు పంపబడ్డాయి. కొంచెం సేపు వేచి ఉండి మళ్ళీ ప్రయత్నించండి లేదా సెట్టింగ్‌లలో మీ అభ్యర్థన పరిమితులను సర్దుబాటు చేయండి.</string>
+    <string name="error_http_5xx">సర్వర్‌లో అంతర్గత సమస్య తలెత్తింది. ఒక నిమిషం వేచి ఉండి మళ్ళీ ప్రయత్నించండి, లేదా మీరే హోస్ట్ చేస్తుంటే సర్వర్ స్థితిని తనిఖీ చేయండి.</string>
+    <string name="error_http_4xx_generic">సర్వర్ ఈ అభ్యర్థనను తిరస్కరించింది. మీ సర్వర్ సెట్టింగ్‌లు మరియు ఫైల్ ఫార్మాట్‌ను తనిఖీ చేసి, ఆపై మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_storage_full">ఈ ఫైల్‌ను సేవ్ చేయడానికి మీ పరికరంలో నిల్వ స్థలం లేదు. సెట్టింగ్‌లలో స్థలాన్ని ఖాళీ చేయండి లేదా తాత్కాలిక కాష్‌లను క్లియర్ చేయండి, ఆపై మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_sha256_mismatch">డౌన్‌లోడ్ చేసిన ఫైల్ దాని భద్రతా తనిఖీని దాటలేదు మరియు విస్మరించబడింది. మీ కనెక్షన్‌ని తనిఖీ చేసి, ఫైల్‌ను మళ్ళీ డౌన్‌లోడ్ చేయండి.</string>
+    <string name="error_onnx_or_device_oom">ఈ ఫైల్‌పై పని చేస్తున్నప్పుడు మీ పరికరంలో మెమరీ అయిపోయింది. ఇతర యాప్‌లను మూసివేయండి లేదా చిన్న ఇమేజ్, తక్కువ నిడివి గల క్లిప్ లేదా తేలికైన AI మోడల్‌ను ప్రయత్నించండి.</string>
+    <string name="error_onnx_model_required">ఈ సాధనం కోసం ఆన్-డివైస్ AI మోడల్ అవసరం. అనుకూల మోడల్‌ను డౌన్‌లోడ్ చేయడానికి లేదా దిగుమతి చేయడానికి ONNX మోడల్ మేనేజర్‌ని తెరవండి.</string>
+    <string name="error_onnx_init_failed">AI మోడల్‌ను తెరవలేకపోయాము. ONNX మోడల్ మేనేజర్‌లో మోడల్‌ను మళ్ళీ డౌన్‌లోడ్ చేయండి లేదా మళ్ళీ దిగుమతి చేయండి, ఆపై మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_saf_permission_denied">ఆ ఫోల్డర్ లేదా ఫైల్‌ని యాక్సెస్ చేయడానికి అనుమతి లేదు లేదా గడువు ముగిసింది. సేవ్ ఫోల్డర్‌ను మళ్ళీ ఎంచుకోండి లేదా సెట్టింగ్‌లలో స్టోరేజ్ యాక్సెస్‌ని మంజూరు చేయండి.</string>
+    <string name="error_archive_unsafe_path">ఈ ఆర్కైవ్ అసురక్షిత ఫైల్ మార్గాలను కలిగి ఉంది మరియు మీ పరికరాన్ని రక్షించడానికి నిరోధించబడింది. మీరు విశ్వసించే మూలాల నుండి మాత్రమే ఆర్కైవ్‌లను తెరవండి.</string>
+    <string name="error_archive_corrupt">ఈ ఆర్కైవ్ హెడర్ లేదా డేటా పాడైపోవడం, అసంపూర్తిగా ఉండటం లేదా మద్దతు లేని ఫార్మాట్‌లో ఉండటం వల్ల దీనిని తెరవలేము. దయచేసి పాడవని ఆర్కైవ్‌ను డౌన్‌లోడ్ చేసి లేదా కాపీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="error_subsonic_wrong_credentials">మీ మ్యూజిక్ సర్వర్ వినియోగదారు పేరు లేదా పాస్‌వర్డ్‌ను తిరస్కరించింది. మళ్ళీ ప్రయత్నించే ముందు సెట్టింగ్‌లలో మీ లాగిన్ వివరాలను అప్‌డేట్ చేయండి.</string>
+    <string name="error_subsonic_token_not_supported">మీ మ్యూజిక్ సర్వర్ లాగిన్ టోకెన్ లేదా API కీని తిరస్కరించింది. సెట్టింగ్‌లలో మీ సైన్-ఇన్ పద్ధతిని మరియు ఆధారాలను తనిఖీ చేసి, ఆపై మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_file_empty">ఈ ఫైల్ ఖాళీగా ఉంది (0 బైట్లు) మరియు ఉపయోగించదగిన కంటెంట్ లేదు. ఫైల్ యొక్క మరొక కాపీని ఎంచుకుని, మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_file_not_found">ఆ ఫైల్ తరలించబడింది, పేరు మార్చబడింది లేదా తొలగించబడింది. దాని ప్రస్తుత ఫోల్డర్ నుండి ఫైల్‌ను మళ్ళీ ఎంచుకోండి.</string>
+    <string name="error_backup_wrong_passphrase">ఈ బ్యాకప్ ఫైల్‌ను అన్‌లాక్ చేయలేకపోయాము. మీ పాస్‌ఫ్రేజ్ సరైనదేనని మరియు బ్యాకప్ ఫైల్ దెబ్బతినలేదని నిర్ధారించుకోండి.</string>
+    <string name="error_backup_invalid_archive">ఈ ఫైల్ చెల్లుబాటు అయ్యే 1337 Suite బ్యాకప్ ఆర్కైవ్ కాదు లేదా ఇది అసంపూర్ణంగా ఉంది. చెక్కుచెదరకుండా ఉన్న .1337backup ఫైల్‌ను ఎంచుకుని, మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_backup_unsupported_version">ఈ బ్యాకప్ 1337 Suite (%1$d) యొక్క సరికొత్త వెర్షన్‌తో సృష్టించబడింది. ఈ ఫైల్‌ను పునరుద్ధరించే ముందు యాప్‌ను అప్‌డేట్ చేయండి.</string>
+    <string name="error_backup_too_large">ఈ బ్యాకప్ ఫైల్ సురక్షితంగా తెరవడానికి చాలా పెద్దదిగా ఉంది (గరిష్టంగా 64 MB). సాధారణ సెట్టింగ్‌ల బ్యాకప్ ఫైల్‌ను ఎంచుకోండి.</string>
+    <string name="error_kindle_drm_protected">ఈ కిండిల్ పుస్తకం DRM ఎన్‌క్రిప్షన్‌తో రక్షించబడింది మరియు 1337 Suiteలో తెరవబడదు. దానికి బదులుగా DRM-రహిత .mobi, .azw3 లేదా .epub కాపీని ఉపయోగించండి.</string>
+    <string name="error_unexpected_fallback">ఆ చర్యను పూర్తి చేసేటప్పుడు ఏదో తప్పు జరిగింది. దయచేసి మళ్ళీ ప్రయత్నించండి లేదా సమస్య కొనసాగితే సెట్టింగ్‌లలో మీ కాన్ఫిగరేషన్‌ను సమీక్షించండి.</string>
+    <string name="notification_channel_name">1337 Suite మీడియా ప్రాసెసింగ్</string>
+    <string name="notification_channel_description">1337 Suite మీడియా, AI మరియు ఫైల్ జాబ్‌ల కోసం నిజ-సమయ పురోగతిని చూపుతుంది.</string>
+    <string name="audio_notification_channel_name">1337 Suite ఆడియో ప్లేబ్యాక్</string>
+    <string name="cancel_job">రద్దు చేయి</string>
+    <string name="lan_server_channel_name">1337 Suite LAN ఫైల్ సర్వర్</string>
+    <string name="lan_server_channel_description">Wi-Fi / LANలో పరికర ఫైల్‌లను హోస్ట్ చేస్తున్నప్పుడు క్రియాశీల నోటిఫికేషన్.</string>
+    <string name="lan_server_tile_label">ఫైల్‌లను హోస్ట్ చేయి (LAN)</string>
+    <string name="stop_server">సర్వర్‌ను ఆపివేయి</string>
+</resources>

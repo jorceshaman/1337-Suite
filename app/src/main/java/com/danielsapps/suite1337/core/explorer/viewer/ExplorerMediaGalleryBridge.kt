@@ -1,0 +1,391 @@
+package com.danielsapps.suite1337.core.explorer.viewer
+
+import android.net.Uri
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerNode
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerProviderType
+import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.media.MediaFamily
+import com.danielsapps.suite1337.core.media.MediaFormatRegistry
+import com.danielsapps.suite1337.core.remote.smb.SmbUriAndHostResolver
+import com.danielsapps.suite1337.core.remote.streaming.RemoteStreamUri
+import java.io.File
+import java.util.Locale
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+
+/**
+ * `O(1)` in-memory session bridge connecting `ExplorerScreen` directly to Gallery's
+ * `MediaViewerScreen` for 45,000–100,000+ item folders.
+ *
+ * Retains ONLY the active folder's `List<ExplorerNode>` reference + a compact primitive
+ * [IntArray] of visual-media indices (`~180 KB` for 45,000 photos) instead of copying 45,000
+ * `ExplorerNode`s, `GalleryMediaItem`s, or URI strings on launch.
+ */
+object ExplorerMediaGalleryBridge {
+    const val SESSION_SCHEME_PREFIX = "explorer_session:"
+    private const val MAX_ACTIVE_SESSIONS = 4
+
+    private val RAW_EXTENSIONS = setOf(
+        "dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "raf", "pef", "srw", "rwl", "nrw"
+    )
+    private val ANIMATED_OR_MODERN_IMAGE_EXTENSIONS = setOf(
+        "gif", "webp", "apng", "avif", "heic", "heif", "jpg", "jpeg", "png", "bmp", "jxl", "tif", "tiff", "psd", "qoi", "ico", "svg"
+    )
+    private val VIDEO_EXTENSIONS = setOf(
+        "mp4", "mkv", "webm", "mov", "avi", "m4v", "3gp", "3g2", "ts", "m2ts", "mts", "flv", "wmv", "mpg", "mpeg", "ogv", "asf", "vob"
+    )
+
+    data class ExplorerViewerReturnOutcome(
+        val sourceTabId: String,
+        val mountId: String,
+        val normalizedFolderPath: String,
+        val lastViewedEntryName: String?,
+        val removedEntryNames: Set<String>
+    )
+
+    class ExplorerViewerSession(
+        val sessionId: String,
+        val sourceTabId: String,
+        val mountId: String,
+        val folderPath: String,
+        val folderEntries: List<ExplorerNode>,
+        val visualIndices: IntArray,
+        val initialIndex: Int,
+        val hasNomediaSentinel: Boolean,
+        val createdAtMs: Long = System.currentTimeMillis()
+    ) {
+        @Volatile
+        var lastViewedEntryName: String? = if (visualIndices.isNotEmpty()) {
+            folderEntries[visualIndices[initialIndex.coerceIn(0, visualIndices.lastIndex)]].name
+        } else null
+
+        val removedEntryNames: MutableSet<String> =
+            java.util.Collections.synchronizedSet(LinkedHashSet())
+
+        val nodes: List<ExplorerNode> = IndexedExplorerNodeList(folderEntries, visualIndices)
+        val lazyMediaItems: List<GalleryMediaItem> = LazyExplorerGalleryItemList(
+            folderEntries, visualIndices, mountId, folderPath, hasNomediaSentinel
+        )
+        val initialItemId: String
+            get() {
+                if (visualIndices.isEmpty()) return ""
+                val entryIdx = visualIndices[initialIndex.coerceIn(0, visualIndices.lastIndex)]
+                return nodeItemId(folderEntries[entryIdx])
+            }
+    }
+
+    private class IndexedExplorerNodeList(
+        private val folderEntries: List<ExplorerNode>,
+        private val visualIndices: IntArray
+    ) : AbstractList<ExplorerNode>() {
+        override val size: Int get() = visualIndices.size
+        override fun get(index: Int): ExplorerNode = folderEntries[visualIndices[index]]
+    }
+
+    private class LazyExplorerGalleryItemList(
+        private val folderEntries: List<ExplorerNode>,
+        private val visualIndices: IntArray,
+        private val mountId: String,
+        private val folderPath: String,
+        private val hasNomedia: Boolean
+    ) : AbstractList<GalleryMediaItem>() {
+        override val size: Int get() = visualIndices.size
+
+        fun pageKey(page: Int): String? =
+            if (page in visualIndices.indices) folderEntries[visualIndices[page]].name else null
+
+        override fun get(index: Int): GalleryMediaItem {
+            val node = folderEntries[visualIndices[index]]
+            val uriStr = canonicalStreamUriFor(node)
+            val parsedUri = uriParserOverrideForTest?.invoke(uriStr)
+                ?: runCatching { Uri.parse(uriStr) }.getOrNull()
+                ?: Uri.fromFile(File(node.path))
+            val ext = node.extension
+            val isVid = isVisualVideo(node)
+            val family = node.mediaFamily ?: if (isVid) MediaFamily.VIDEO else MediaFamily.IMAGE
+            return GalleryMediaItem(
+                id = nodeItemId(node),
+                mediaStoreId = null,
+                uri = parsedUri,
+                displayName = node.name,
+                mimeType = node.mimeType,
+                extension = ext,
+                sizeBytes = node.sizeBytes.coerceAtLeast(0L),
+                width = 0,
+                height = 0,
+                durationMs = 0L,
+                dateModifiedSec = (node.modifiedMs / 1000L).coerceAtLeast(0L),
+                dateTakenMs = node.modifiedMs,
+                bucketId = mountId,
+                bucketName = folderPath.trimEnd('/').substringAfterLast('/').ifBlank { mountId },
+                relativePath = folderPath,
+                isVideo = isVid,
+                isHiddenFile = node.isHidden || hasNomedia,
+                mediaFamily = family
+            )
+        }
+    }
+
+    private val sessions = ConcurrentHashMap<String, ExplorerViewerSession>()
+    private val returnOutcomes = ConcurrentHashMap<String, ExplorerViewerReturnOutcome>()
+    private val insertionOrder = ArrayDeque<String>()
+    private val orderLock = Any()
+
+    private fun outcomeKey(sourceTabId: String, mountId: String, folderPath: String): String =
+        "$sourceTabId|$mountId|${ExplorerPathUtils.normalizePath(folderPath)}"
+
+    private fun syncOutcome(session: ExplorerViewerSession) {
+        if (session.sourceTabId.isBlank()) return
+        val normFolder = ExplorerPathUtils.normalizePath(session.folderPath)
+        val removedSnapshot = synchronized(session.removedEntryNames) {
+            if (session.removedEntryNames.isEmpty()) emptySet() else LinkedHashSet(session.removedEntryNames)
+        }
+        returnOutcomes[outcomeKey(session.sourceTabId, session.mountId, normFolder)] =
+            ExplorerViewerReturnOutcome(
+                sourceTabId = session.sourceTabId,
+                mountId = session.mountId,
+                normalizedFolderPath = normFolder,
+                lastViewedEntryName = session.lastViewedEntryName,
+                removedEntryNames = removedSnapshot
+            )
+    }
+
+    fun recordPageSettled(sessionId: String?, item: GalleryMediaItem?) {
+        val session = getSession(sessionId) ?: return
+        val name = item?.displayName?.takeIf { it.isNotBlank() } ?: return
+        session.lastViewedEntryName = name
+        syncOutcome(session)
+    }
+
+    fun recordViewerClosing(sessionId: String?, currentItem: GalleryMediaItem?) {
+        val session = getSession(sessionId) ?: return
+        currentItem?.displayName?.takeIf { it.isNotBlank() }?.let {
+            session.lastViewedEntryName = it
+        }
+        syncOutcome(session)
+    }
+
+    fun recordEntryRemoved(sessionId: String?, entryName: String?) {
+        if (entryName.isNullOrBlank()) return
+        val session = getSession(sessionId) ?: return
+        session.removedEntryNames.add(entryName)
+        syncOutcome(session)
+    }
+
+    fun consumeReturnOutcome(
+        sourceTabId: String,
+        mountId: String,
+        folderPath: String
+    ): ExplorerViewerReturnOutcome? {
+        if (sourceTabId.isBlank()) return null
+        return returnOutcomes.remove(outcomeKey(sourceTabId, mountId, folderPath))
+    }
+
+    /** Returns `entry.name` directly for `HorizontalPager` keys without materializing [GalleryMediaItem] / `Uri`. */
+    fun pageKeyOrNull(items: List<GalleryMediaItem>, page: Int): String? =
+        (items as? LazyExplorerGalleryItemList)?.pageKey(page)
+
+    fun classifyVisualMedia(
+        fileName: String,
+        extension: String? = null,
+        mimeType: String? = null,
+        isDirectory: Boolean = false
+    ): MediaFamily? {
+        if (isDirectory) return null
+        val ext = extension?.trim()?.takeIf { it.isNotEmpty() }?.lowercase(Locale.US)
+            ?: fileName.substringAfterLast('.', "").trim().lowercase(Locale.US)
+        if (ext.isNotEmpty()) {
+            val spec = MediaFormatRegistry.fromExtension(ext)
+            if (spec?.isImage == true || ext in RAW_EXTENSIONS || ext in ANIMATED_OR_MODERN_IMAGE_EXTENSIONS) {
+                return MediaFamily.IMAGE
+            }
+            if (spec?.isVideo == true || ext in VIDEO_EXTENSIONS) {
+                return MediaFamily.VIDEO
+            }
+        }
+        val cleanMime = mimeType?.trim().orEmpty()
+        return when {
+            cleanMime.startsWith("image/", ignoreCase = true) -> MediaFamily.IMAGE
+            cleanMime.startsWith("video/", ignoreCase = true) -> MediaFamily.VIDEO
+            else -> null
+        }
+    }
+
+    fun isVisualMedia(node: ExplorerNode): Boolean = !node.isDirectory && node.isVisualMedia
+
+    fun isVisualImage(node: ExplorerNode): Boolean = !node.isDirectory && node.isVisualMedia && !node.isVideo
+
+    fun isVisualVideo(node: ExplorerNode): Boolean = !node.isDirectory && node.isVideo
+
+    fun isSessionScope(bucketId: String?): Boolean =
+        bucketId != null && bucketId.startsWith(SESSION_SCHEME_PREFIX)
+
+    /**
+     * Converts an [ExplorerNode] into a safe playback [Uri], using `Uri.fromFile` for direct local
+     * paths so filenames containing `#`, `?`, `%`, or spaces are percent-encoded instead of truncated.
+     */
+    fun toSafeMediaUri(node: ExplorerNode): Uri {
+        if (node.providerType == ExplorerProviderType.LOCAL_DIRECT && node.path.startsWith("/")) {
+            return Uri.fromFile(java.io.File(node.path))
+        }
+        return runCatching { Uri.parse(node.uriString) }.getOrElse { Uri.fromFile(java.io.File(node.path)) }
+    }
+
+    fun nodeItemId(node: ExplorerNode): String = "exp:${node.mountId}:${ExplorerPathUtils.normalizePath(node.path)}"
+
+    fun canonicalStreamUriFor(node: ExplorerNode): String {
+        val normPath = ExplorerPathUtils.normalizePath(node.path)
+        val encPath = encodePathSegments(normPath)
+        val encMount = SmbUriAndHostResolver.encodeSingleUriSegment(node.mountId)
+        return when (node.providerType) {
+            ExplorerProviderType.CRYPTOMATOR -> "cryptomator://$encMount$encPath"
+            ExplorerProviderType.SHIZUKU -> "shizuku://$encMount$encPath"
+            ExplorerProviderType.ROOT -> "root://$encMount$encPath"
+            ExplorerProviderType.ARCHIVE -> "archive://$encMount$encPath"
+            ExplorerProviderType.LOCAL_DIRECT -> if (node.path.isNotBlank()) "file://$encPath" else node.uriString
+            else -> {
+                val scheme = RemoteStreamUri.schemeFor(node.providerType)
+                    ?: node.providerType.name.lowercase(Locale.US)
+                "$scheme://$encMount$encPath"
+            }
+        }
+    }
+
+    private fun encodePathSegments(normPath: String): String =
+        if (normPath == "/") "/" else normPath.split('/').joinToString("/") { seg ->
+            if (seg.isEmpty()) seg else SmbUriAndHostResolver.encodeSingleUriSegment(seg)
+        }
+
+    fun isExplorerCustomStreamUri(uriString: String?): Boolean {
+        if (uriString.isNullOrBlank()) return false
+        val lower = uriString.lowercase(Locale.US)
+        return lower.startsWith("smb://") ||
+            lower.startsWith("sftp://") ||
+            lower.startsWith("ftps://") ||
+            lower.startsWith("webdav://") ||
+            lower.startsWith("nextcloud://") ||
+            lower.startsWith("cloud://") ||
+            lower.startsWith("s3://") ||
+            lower.startsWith("gdrive://") ||
+            lower.startsWith("dropbox://") ||
+            lower.startsWith("onedrive://") ||
+            lower.startsWith("box://") ||
+            lower.startsWith("cryptomator://") ||
+            lower.startsWith("shizuku://") ||
+            lower.startsWith("root://") ||
+            lower.startsWith("archive://")
+    }
+
+    fun parseCustomStreamUri(uriString: String): Pair<String, String>? {
+        val schemeSep = uriString.indexOf("://")
+        if (schemeSep <= 0) return null
+        val rest = uriString.substring(schemeSep + 3)
+        val slash = rest.indexOf('/')
+        if (slash <= 0) return null
+        val mountId = SmbUriAndHostResolver.decodeSingleUriSegment(rest.substring(0, slash))
+        val decodedSegments = rest.substring(slash).split('/').map { SmbUriAndHostResolver.decodeSingleUriSegment(it) }
+        val path = ExplorerPathUtils.normalizePath(decodedSegments.joinToString("/"))
+        return mountId to path
+    }
+
+    /**
+     * Registers a viewer session referencing [folderNodes] directly plus a compact primitive
+     * [IntArray] of visual-media indices (`0` copied `ExplorerNode`s, `0` eager `Uri` strings).
+     */
+    fun createSession(
+        sourceTabId: String,
+        mountId: String,
+        folderPath: String,
+        folderNodes: List<ExplorerNode>,
+        tappedNode: ExplorerNode,
+        hasNomediaSentinel: Boolean
+    ): ExplorerViewerSession? {
+        if (!isVisualMedia(tappedNode)) return null
+        var count = 0
+        for (i in folderNodes.indices) {
+            if (isVisualMedia(folderNodes[i])) count++
+        }
+        if (count == 0) return null
+        val indices = IntArray(count)
+        var out = 0
+        var initialIdx = 0
+        val tappedName = tappedNode.name
+        val tappedMount = tappedNode.mountId
+        val tappedParent = tappedNode.parentPath
+        for (i in folderNodes.indices) {
+            val n = folderNodes[i]
+            if (isVisualMedia(n)) {
+                if (n === tappedNode || (n.name == tappedName && n.mountId == tappedMount && n.parentPath == tappedParent)) {
+                    initialIdx = out
+                }
+                indices[out++] = i
+            }
+        }
+        val sessionId = "$SESSION_SCHEME_PREFIX${UUID.randomUUID()}"
+        val session = ExplorerViewerSession(
+            sessionId = sessionId,
+            sourceTabId = sourceTabId,
+            mountId = mountId,
+            folderPath = folderPath,
+            folderEntries = folderNodes,
+            visualIndices = indices,
+            initialIndex = initialIdx,
+            hasNomediaSentinel = hasNomediaSentinel
+        )
+        synchronized(orderLock) {
+            sessions[sessionId] = session
+            syncOutcome(session)
+            insertionOrder.addLast(sessionId)
+            while (insertionOrder.size > MAX_ACTIVE_SESSIONS) {
+                val evicted = insertionOrder.removeFirst()
+                sessions.remove(evicted)
+            }
+        }
+        return session
+    }
+
+    fun getSession(sessionId: String?): ExplorerViewerSession? {
+        if (sessionId.isNullOrBlank()) return null
+        val found = sessions[sessionId] ?: return null
+        synchronized(orderLock) {
+            if (insertionOrder.remove(sessionId)) insertionOrder.addLast(sessionId)
+        }
+        return found
+    }
+
+    fun releaseSession(sessionId: String?) {
+        if (sessionId.isNullOrBlank()) return
+        synchronized(orderLock) {
+            sessions.remove(sessionId)?.let(::syncOutcome)
+            insertionOrder.remove(sessionId)
+        }
+    }
+
+    fun evictSessionsMatchingPrefix(sourceTabIdPrefix: String) {
+        if (sourceTabIdPrefix.isBlank()) return
+        synchronized(orderLock) {
+            val matching = sessions.entries
+                .filter { it.value.sourceTabId.startsWith(sourceTabIdPrefix) }
+                .map { it.key }
+            for (sessionId in matching) {
+                sessions.remove(sessionId)
+                insertionOrder.remove(sessionId)
+            }
+            returnOutcomes.keys
+                .filter { it.startsWith("$sourceTabIdPrefix|") || it.startsWith(sourceTabIdPrefix) }
+                .forEach { returnOutcomes.remove(it) }
+        }
+    }
+
+    internal var uriParserOverrideForTest: ((String) -> Uri)? = null
+
+    fun clearAllForTest() {
+        uriParserOverrideForTest = null
+        synchronized(orderLock) {
+            sessions.clear()
+            returnOutcomes.clear()
+            insertionOrder.clear()
+        }
+    }
+}

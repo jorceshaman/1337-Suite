@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">ಹಿಂದಕ್ಕೆ</string>
+    <string name="common_continue">ಮುಂದುವರಿಸಿ</string>
+    <string name="common_cancel">ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="common_dismiss">ವಜಾಗೊಳಿಸಿ</string>
+    <string name="common_clear">ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="common_empty">ಖಾಲಿ</string>
+    <string name="common_reset">ಮರುಹೊಂದಿಸಿ</string>
+    <string name="common_save_folder">ಉಳಿಸುವ ಫೋಲ್ಡರ್</string>
+    <string name="common_choose_save_folder">ಉಳಿಸುವ ಫೋಲ್ಡರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="common_change_save_folder">ಉಳಿಸುವ ಫೋಲ್ಡರ್ ಅನ್ನು ಬದಲಾಯಿಸಿ</string>
+    <string name="common_use_default_save_folders">ಡೀಫಾಲ್ಟ್ ಉಳಿಸುವ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಬಳಸಿ</string>
+    <string name="common_use_mobile_data">ಮೊಬೈಲ್ ಡೇಟಾ ಬಳಸಿ</string>
+    <string name="common_move_to_recycle_bin">ರೀಸೈಕಲ್ ಬಿನ್‌ಗೆ ಸರಿಸಿ</string>
+    <string name="common_retry_now">ಈಗಲೇ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="common_disconnect">ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ</string>
+    <string name="common_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="common_grant">ಅನುಮೋದಿಸಿ</string>
+    <string name="common_grant_access">ಪ್ರವೇಶವನ್ನು ಅನುಮೋದಿಸಿ</string>
+    <string name="common_internal_storage">ಆಂತರಿಕ ಸಂಗ್ರಹಣೆ</string>
+    <string name="common_custom_folder_fallback">ಕಸ್ಟಮ್ ಫೋಲ್ಡರ್</string>
+    <string name="common_unknown">ಅಜ್ಞಾತ</string>
+    <string name="common_on">ಆನ್</string>
+    <string name="common_off">ಆಫ್</string>
+    <string name="common_expand">ವಿಸ್ತರಿಸಿ</string>
+    <string name="common_collapse">ಕುಗ್ಗಿಸಿ</string>
+    <string name="common_expand_named">%1$s ಅನ್ನು ವಿಸ್ತರಿಸಿ</string>
+    <string name="common_collapse_named">%1$s ಅನ್ನು ಕುಗ್ಗಿಸಿ</string>
+    <string name="common_toggle_password_visibility">ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ</string>
+    <string name="common_toggle_secret_visibility">ರಹಸ್ಯವನ್ನು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ</string>
+    <string name="common_show_passphrase">ಪಾಸ್‌ಫ್ರೇಸ್ ತೋರಿಸಿ</string>
+    <string name="common_hide_passphrase">ಪಾಸ್‌ಫ್ರೇಸ್ ಮರೆಮಾಡಿ</string>
+    <string name="common_clear_search">ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸಿ</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d ದಿನ</item>
+        <item quantity="other">%1$d ದಿನಗಳು</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d ಕಾಲಮ್</item>
+        <item quantity="other">%1$d ಕಾಲಮ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d ಫೈಲ್</item>
+        <item quantity="other">%1$d ಫೈಲ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಮಾದರಿ</item>
+        <item quantity="other">%1$d ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದ ಮಾದರಿಗಳು</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d ಸಕ್ರಿಯ</item>
+        <item quantity="other">%1$d ಸಕ್ರಿಯ</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d ಕಾಯುತ್ತಿದೆ</item>
+        <item quantity="other">%1$d ಕಾಯುತ್ತಿವೆ</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d ಸರ್ವರ್ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಸರ್ವರ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">ಅಳಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವ ಮೊದಲು %1$d ದಿನದವರೆಗೆ ಮರುಬಳಕೆ ಬಿನ್‌ಗೆ (Recycle Bin) ಸರಿಸಿ</item>
+        <item quantity="other">ಅಳಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸುವ ಮೊದಲು %1$d ದಿನಗಳವರೆಗೆ ಮರುಬಳಕೆ ಬಿನ್‌ಗೆ (Recycle Bin) ಸರಿಸಿ</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">ಮೊದಲು ಅಳಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಮರುಬಳಕೆ ಬಿನ್‌ಗೆ ಸರಿಸಿ (%1$d ದಿನದವರೆಗೆ ಇರಿಸಲಾಗುತ್ತದೆ)</item>
+        <item quantity="other">ಮೊದಲು ಅಳಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಮರುಬಳಕೆ ಬಿನ್‌ಗೆ ಸರಿಸಿ (%1$d ದಿನಗಳವರೆಗೆ ಇರಿಸಲಾಗುತ್ತದೆ)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">%1$d ದಿನದೊಳಗೆ ಅಳಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</item>
+        <item quantity="other">%1$d ದಿನಗಳೊಳಗೆ ಅಳಿಸಿದ ಫೈಲ್‌ಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</item>
+    </plurals>
+    <string name="error_network_timeout">ಸರ್ವರ್ ಪ್ರತಿಕ್ರಿಯಿಸುವ ಮುನ್ನವೇ ಸಂಪರ್ಕದ ಸಮಯ ಮೀರಿದೆ. ನಿಮ್ಮ Wi-Fi ಅಥವಾ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸರ್ವರ್ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_network_connect">ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸರ್ವರ್ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ, ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅದರ ವಿಳಾಸವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ನೀವು ಸರಿಯಾದ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿದ್ದೀರಾ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</string>
+    <string name="error_network_unknown_host">ಆ ಸರ್ವರ್ ವಿಳಾಸವನ್ನು ಕಂಡುಹಿಡಿಯಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸರ್ವರ್ ವಿಳಾಸವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.</string>
+    <string name="error_network_tls">ಸರ್ವರ್‌ಗೆ ಸುರಕ್ಷಿತ ಸಂಪರ್ಕವನ್ನು ಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸರ್ವರ್‌ನ ಭದ್ರತಾ ಪ್ರಮಾಣಪತ್ರ ಅಥವಾ ಪಿನ್ ಮಾಡಿದ ಫಿಂಗರ್‌ಪ್ರಿಂಟ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="error_http_401">ಸರ್ವರ್ ನಿಮ್ಮನ್ನು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಲು ಕೇಳಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್, API ಕೀ ಅಥವಾ ಖಾತೆ ಸೈನ್-ಇನ್ ಅನ್ನು ನವೀಕರಿಸಿ.</string>
+    <string name="error_http_403">ಸರ್ವರ್ ಈ ಐಟಂಗೆ ಪ್ರವೇಶವನ್ನು ನಿರಾಕರಿಸಿದೆ. ಈ ಫೋಲ್ಡರ್ ಅಥವಾ ಕ್ರಿಯೆಗಾಗಿ ನಿಮ್ಮ ಖಾತೆ ಅಥವಾ API ಕೀ ಅನುಮತಿಯನ್ನು ಹೊಂದಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="error_http_404">ವಿನಂತಿಸಿದ ಫೈಲ್ ಅಥವಾ ಫೋಲ್ಡರ್ ಸರ್ವರ್‌ನಲ್ಲಿ ಕಂಡುಬಂದಿಲ್ಲ. ಫೋಲ್ಡರ್ ಅನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಮಾರ್ಗವನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="error_http_413">ಈ ಫೈಲ್ ಸರ್ವರ್ ಅನುಮತಿಸುವುದಕ್ಕಿಂತ ದೊಡ್ಡದಾಗಿದೆ. ಚಿಕ್ಕ ಫೈಲ್ ಅನ್ನು ಪ್ರಯತ್ನಿಸಿ, ರಫ್ತು ಗಾತ್ರವನ್ನು ಕಡಿಮೆ ಮಾಡಿ ಅಥವಾ ನಿಮ್ಮ ಸ್ಥಳೀಯ Wi-Fi ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="error_http_429">ಕಡಿಮೆ ಸಮಯದಲ್ಲಿ ಹೆಚ್ಚಿನ ವಿನಂತಿಗಳನ್ನು ಕಳುಹಿಸಲಾಗಿದೆ. ಸ್ವಲ್ಪ ಸಮಯ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ವಿನಂತಿಯ ಮಿತಿಗಳನ್ನು ಹೊಂದಿಸಿ.</string>
+    <string name="error_http_5xx">ಸರ್ವರ್ ಆಂತರಿಕ ಸಮಸ್ಯೆಯನ್ನು ಎದುರಿಸಿದೆ. ಒಂದು ನಿಮಿಷ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ನೀವು ಅದನ್ನು ನೀವೇ ಹೋಸ್ಟ್ ಮಾಡುತ್ತಿದ್ದರೆ ಸರ್ವರ್ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="error_http_4xx_generic">ಸರ್ವರ್ ಈ ವಿನಂತಿಯನ್ನು ತಿರಸ್ಕರಿಸಿದೆ. ನಿಮ್ಮ ಸರ್ವರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಮತ್ತು ಫೈಲ್ ಫಾರ್ಮ್ಯಾಟ್ ಅನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_storage_full">ಈ ಫೈಲ್ ಅನ್ನು ಉಳಿಸಲು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಸಂಗ್ರಹಣಾ ಸ್ಥಳವಿಲ್ಲ. ಜಾಗವನ್ನು ಮುಕ್ತಗೊಳಿಸಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ತಾತ್ಕಾಲಿಕ ಸಂಗ್ರಹಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_sha256_mismatch">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಫೈಲ್ ಸುರಕ್ಷತಾ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣವಾಗಲಿಲ್ಲ ಮತ್ತು ಅದನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಫೈಲ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+    <string name="error_onnx_or_device_oom">ಈ ಫೈಲ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುವಾಗ ನಿಮ್ಮ ಸಾಧನದ ಮೆಮೊರಿ ಖಾಲಿಯಾಗಿದೆ. ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಮುಚ್ಚಿ ಅಥವಾ ಚಿಕ್ಕ ಚಿತ್ರ, ಸಣ್ಣ ಕ್ಲಿಪ್ ಅಥವಾ ಹಗುರವಾದ AI ಮಾದರಿಯನ್ನು ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_onnx_model_required">ಈ ಉಪಕರಣಕ್ಕಾಗಿ ಆನ್-ಡಿವೈಸ್ AI ಮಾದರಿಯ ಅಗತ್ಯವಿದೆ. ಹೊಂದಾಣಿಕೆಯ ಮಾದರಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಅಥವಾ ಆಮದು ಮಾಡಲು ONNX ಮಾಡೆಲ್ ಮ್ಯಾನೇಜರ್ ಅನ್ನು ತೆರೆಯಿರಿ.</string>
+    <string name="error_onnx_init_failed">AI ಮಾದರಿಯನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. ONNX ಮಾಡೆಲ್ ಮ್ಯಾನೇಜರ್‌ನಲ್ಲಿ ಮಾದರಿಯನ್ನು ಮರು-ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಮರು-ಆಮದು ಮಾಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_saf_permission_denied">ಆ ಫೋಲ್ಡರ್ ಅಥವಾ ಫೈಲ್ ಅನ್ನು ಪ್ರವೇಶಿಸಲು ಅನುಮತಿ ಇಲ್ಲ ಅಥವಾ ಅವಧಿ ಮುಗಿದಿದೆ. ಸೇವ್ ಫೋಲ್ಡರ್ ಅನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಶೇಖರಣಾ ಪ್ರವೇಶವನ್ನು ನೀಡಿ.</string>
+    <string name="error_archive_unsafe_path">ಈ ಆರ್ಕೈವ್ ಅಸುರಕ್ಷಿತ ಫೈಲ್ ಮಾರ್ಗಗಳನ್ನು ಒಳಗೊಂಡಿದೆ ಮತ್ತು ನಿಮ್ಮ ಸಾಧನವನ್ನು ರಕ್ಷಿಸಲು ಅದನ್ನು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ನೀವು ನಂಬುವ ಮೂಲಗಳಿಂದ ಮಾತ್ರ ಆರ್ಕೈವ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ.</string>
+    <string name="error_archive_corrupt">ಈ ಆರ್ಕೈವ್ ಅನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ ಏಕೆಂದರೆ ಇದರ ಹೆಡರ್ ಅಥವಾ ಡೇಟಾ ಭ್ರಷ್ಟವಾಗಿದೆ, ಅಪೂರ್ಣವಾಗಿದೆ ಅಥವಾ ಬೆಂಬಲಿತವಲ್ಲದ ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿದೆ. ಸರಿಯಾದ ಆರ್ಕೈವ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ನಕಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_subsonic_wrong_credentials">ನಿಮ್ಮ ಮ್ಯೂಸಿಕ್ ಸರ್ವರ್ ಬಳಕೆದಾರಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ತಿರಸ್ಕರಿಸಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಲಾಗಿನ್ ವಿವರಗಳನ್ನು ನವೀಕರಿಸಿ.</string>
+    <string name="error_subsonic_token_not_supported">ನಿಮ್ಮ ಮ್ಯೂಸಿಕ್ ಸರ್ವರ್ ಲಾಗಿನ್ ಟೋಕನ್ ಅಥವಾ API ಕೀಯನ್ನು ತಿರಸ್ಕರಿಸಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಸೈನ್-ಇನ್ ವಿಧಾನ ಮತ್ತು ರುಜುವಾತುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_file_empty">ಈ ಫೈಲ್ ಖಾಲಿಯಾಗಿದೆ (0 ಬೈಟ್‌ಗಳು) ಮತ್ತು ಯಾವುದೇ ಬಳಸಬಹುದಾದ ವಿಷಯವನ್ನು ಹೊಂದಿಲ್ಲ. ಫೈಲ್‌ನ ಇನ್ನೊಂದು ಪ್ರತಿಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_file_not_found">ಆ ಫೈಲ್ ಅನ್ನು ಸರಿಸಲಾಗಿದೆ, ಮರುನಾಮಕರಣ ಮಾಡಲಾಗಿದೆ ಅಥವಾ ಅಳಿಸಲಾಗಿದೆ. ಅದರ ಪ್ರಸ್ತುತ ಫೋಲ್ಡರ್‌ನಿಂದ ಫೈಲ್ ಅನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="error_backup_wrong_passphrase">ಈ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಪಾಸ್‌ಫ್ರೇಸ್ ಸರಿಯಾಗಿದೆಯೇ ಮತ್ತು ಬ್ಯಾಕಪ್ ಫೈಲ್ ಹಾನಿಗೊಳಗಾಗಿಲ್ಲವೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="error_backup_invalid_archive">ಈ ಫೈಲ್ ಮಾನ್ಯವಾದ 1337 Suite ಬ್ಯಾಕಪ್ ಆರ್ಕೈವ್ ಅಲ್ಲ, ಅಥವಾ ಇದು ಅಪೂರ್ಣವಾಗಿದೆ. ಸರಿಯಾದ .1337backup ಫೈಲ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="error_backup_unsupported_version">ಈ ಬ್ಯಾಕಪ್ ಅನ್ನು 1337 Suite (%1$d) ನ ಹೊಸ ಆವೃತ್ತಿಯೊಂದಿಗೆ ರಚಿಸಲಾಗಿದೆ. ಈ ಫೈಲ್ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸುವ ಮೊದಲು ಆ್ಯಪ್ ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.</string>
+    <string name="error_backup_too_large">ಈ ಬ್ಯಾಕಪ್ ಫೈಲ್ ತೆರೆಯಲು ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ (ಗರಿಷ್ಠ 64 MB). ಪ್ರಮಾಣಿತ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="error_kindle_drm_protected">ಈ Kindle ಪುಸ್ತಕವು DRM ಎನ್‌ಕ್ರಿಪ್ಶನ್‌ನಿಂದ ರಕ್ಷಿಸಲ್ಪಟ್ಟಿದೆ ಮತ್ತು ಇದನ್ನು 1337 Suite ನಲ್ಲಿ ತೆರೆಯಲಾಗುವುದಿಲ್ಲ. ಬದಲಾಗಿ DRM-ರಹಿತ .mobi, .azw3 ಅಥವಾ .epub ಪ್ರತಿಯನ್ನು ಬಳಸಿ.</string>
+    <string name="error_unexpected_fallback">ಆ ಕ್ರಿಯೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಸಮಸ್ಯೆ ಮುಂದುವರಿದರೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಕಾನ್ಫಿಗರೇಶನ್ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="notification_channel_name">1337 Suite ಮಾಧ್ಯಮ ಸಂಸ್ಕರಣೆ</string>
+    <string name="notification_channel_description">1337 Suite ಮಾಧ್ಯಮ, AI ಮತ್ತು ಫೈಲ್ ಉದ್ಯೋಗಗಳಿಗಾಗಿ ನೈಜ-ಸಮಯದ ಪ್ರಗತಿಯನ್ನು ತೋರಿಸುತ್ತದೆ.</string>
+    <string name="audio_notification_channel_name">1337 Suite ಆಡಿಯೋ ಪ್ಲೇಬ್ಯಾಕ್</string>
+    <string name="cancel_job">ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="lan_server_channel_name">1337 Suite LAN ಫೈಲ್ ಸರ್ವರ್</string>
+    <string name="lan_server_channel_description">Wi-Fi / LAN ನಲ್ಲಿ ಸಾಧನದ ಫೈಲ್‌ಗಳನ್ನು ಹೋಸ್ಟ್ ಮಾಡುವಾಗ ಸಕ್ರಿಯ ಅಧಿಸೂಚನೆ.</string>
+    <string name="lan_server_tile_label">ಫೈಲ್‌ಗಳನ್ನು ಹೋಸ್ಟ್ ಮಾಡಿ (LAN)</string>
+    <string name="stop_server">ಸರ್ವರ್ ನಿಲ್ಲಿಸಿ</string>
+</resources>

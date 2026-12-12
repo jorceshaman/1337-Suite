@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Voltar</string>
+    <string name="common_continue">Continuar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_dismiss">Dispensar</string>
+    <string name="common_clear">Limpar</string>
+    <string name="common_empty">Vazio</string>
+    <string name="common_reset">Repor</string>
+    <string name="common_save_folder">Pasta de Destino</string>
+    <string name="common_choose_save_folder">Escolher Pasta de Destino</string>
+    <string name="common_change_save_folder">Alterar Pasta de Destino</string>
+    <string name="common_use_default_save_folders">Usar Pastas de Destino Padrão</string>
+    <string name="common_use_mobile_data">Usar Dados Móveis</string>
+    <string name="common_move_to_recycle_bin">Mover para a Reciclagem</string>
+    <string name="common_retry_now">Tentar Novamente Agora</string>
+    <string name="common_disconnect">Desligar</string>
+    <string name="common_settings">Definições</string>
+    <string name="common_grant">Conceder</string>
+    <string name="common_grant_access">Conceder Acesso</string>
+    <string name="common_internal_storage">Armazenamento Interno</string>
+    <string name="common_custom_folder_fallback">Pasta personalizada</string>
+    <string name="common_unknown">Desconhecido</string>
+    <string name="common_on">LIGADO</string>
+    <string name="common_off">DESLIGADO</string>
+    <string name="common_expand">Expandir</string>
+    <string name="common_collapse">Recolher</string>
+    <string name="common_expand_named">Expandir %1$s</string>
+    <string name="common_collapse_named">Recolher %1$s</string>
+    <string name="common_toggle_password_visibility">Mostrar ou ocultar palavra-passe</string>
+    <string name="common_toggle_secret_visibility">Mostrar ou ocultar segredo</string>
+    <string name="common_show_passphrase">Mostrar frase-passe</string>
+    <string name="common_hide_passphrase">Ocultar frase-passe</string>
+    <string name="common_clear_search">Limpar pesquisa</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d dias</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d coluna</item>
+        <item quantity="many">%1$d colunas</item>
+        <item quantity="other">%1$d colunas</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d arquivo</item>
+        <item quantity="many">%1$d arquivos</item>
+        <item quantity="other">%1$d arquivos</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d modelo instalado</item>
+        <item quantity="many">%1$d modelos instalados</item>
+        <item quantity="other">%1$d modelos instalados</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d ativo</item>
+        <item quantity="many">%1$d ativos</item>
+        <item quantity="other">%1$d ativos</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d em espera</item>
+        <item quantity="many">%1$d em espera</item>
+        <item quantity="other">%1$d em espera</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d servidor restaurado</item>
+        <item quantity="many">%1$d servidores restaurados</item>
+        <item quantity="other">%1$d servidores restaurados</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Mover arquivos excluídos para a Lixeira por %1$d dia antes da exclusão permanente</item>
+        <item quantity="many">Mover arquivos excluídos para a Lixeira por %1$d dias antes da exclusão permanente</item>
+        <item quantity="other">Mover arquivos excluídos para a Lixeira por %1$d dias antes da exclusão permanente</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Mover arquivos excluídos para a Lixeira primeiro (mantidos por %1$d dia)</item>
+        <item quantity="many">Mover arquivos excluídos para a Lixeira primeiro (mantidos por %1$d dias)</item>
+        <item quantity="other">Mover arquivos excluídos para a Lixeira primeiro (mantidos por %1$d dias)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Restaurar arquivos excluídos dentro de %1$d dia</item>
+        <item quantity="many">Restaurar arquivos excluídos dentro de %1$d dias</item>
+        <item quantity="other">Restaurar arquivos excluídos dentro de %1$d dias</item>
+    </plurals>
+    <string name="error_network_timeout">A conexão expirou antes que o servidor respondesse. Verifique sua conexão Wi-Fi ou com a internet e certifique-se de que o servidor esteja online, depois tente novamente.</string>
+    <string name="error_network_connect">Não foi possível conectar ao servidor. Certifique-se de que o servidor esteja em execução, verifique seu endereço nas Configurações e confirme se você está na rede correta.</string>
+    <string name="error_network_unknown_host">Não foi possível encontrar esse endereço de servidor. Verifique sua conexão com a internet e confirme o endereço do servidor nas Configurações.</string>
+    <string name="error_network_tls">Não foi possível estabelecer uma conexão segura com o servidor. Verifique o certificado de segurança ou a impressão digital fixada do servidor nas Configurações.</string>
+    <string name="error_http_401">O servidor solicitou que você faça login novamente. Atualize sua senha, chave de API ou login de conta nas Configurações.</string>
+    <string name="error_http_403">O servidor negou acesso a este item. Verifique se sua conta ou chave de API tem permissão para esta pasta ou ação.</string>
+    <string name="error_http_404">O arquivo ou pasta solicitado não pôde ser encontrado no servidor. Atualize a pasta ou verifique o caminho nas Configurações.</string>
+    <string name="error_http_413">Este arquivo é maior do que o servidor permite. Tente um arquivo menor, reduza o tamanho da exportação ou conecte-se pela sua rede Wi-Fi local.</string>
+    <string name="error_http_429">Muitas solicitações foram enviadas em pouco tempo. Aguarde um momento e tente novamente, ou ajuste seus limites de solicitação nas Configurações.</string>
+    <string name="error_http_5xx">O servidor encontrou um problema interno. Aguarde um minuto e tente novamente, ou verifique o status do servidor caso você mesmo o hospede.</string>
+    <string name="error_http_4xx_generic">O servidor rejeitou esta solicitação. Verifique as configurações do seu servidor e o formato do arquivo, depois tente novamente.</string>
+    <string name="error_storage_full">Seu dispositivo está sem espaço de armazenamento para salvar este arquivo. Libere espaço ou limpe caches temporários nas Configurações, depois tente novamente.</string>
+    <string name="error_sha256_mismatch">O arquivo baixado não passou na verificação de segurança e foi descartado. Verifique sua conexão e baixe o arquivo novamente.</string>
+    <string name="error_onnx_or_device_oom">Seu dispositivo ficou sem memória ao trabalhar neste arquivo. Feche outros aplicativos ou tente uma imagem menor, um clipe mais curto ou um modelo de IA mais leve.</string>
+    <string name="error_onnx_model_required">Um modelo de IA local é necessário para esta ferramenta. Abra o Gerenciador de Modelos ONNX para baixar ou importar um modelo compatível.</string>
+    <string name="error_onnx_init_failed">O modelo de IA não pôde ser aberto. Baixe ou importe novamente o modelo no Gerenciador de Modelos ONNX e tente novamente.</string>
+    <string name="error_saf_permission_denied">A permissão para acessar aquela pasta ou arquivo está ausente ou expirou. Escolha a Pasta de Salvamento novamente ou conceda acesso ao armazenamento nas Configurações.</string>
+    <string name="error_archive_unsafe_path">Este arquivo contém caminhos inseguros e foi bloqueado para proteger seu dispositivo. Apenas abra arquivos de fontes confiáveis.</string>
+    <string name="error_archive_corrupt">Este arquivo não pôde ser aberto porque seu cabeçalho ou dados estão corrompidos, incompletos ou em um formato não suportado. Baixe ou copie um arquivo intacto e tente novamente.</string>
+    <string name="error_subsonic_wrong_credentials">O seu servidor de música rejeitou o nome de utilizador ou a palavra-passe. Atualize os seus detalhes de início de sessão nas Definições antes de tentar novamente.</string>
+    <string name="error_subsonic_token_not_supported">O seu servidor de música rejeitou o token de início de sessão ou a chave de API. Verifique o seu método de início de sessão e as credenciais nas Definições, depois tente novamente.</string>
+    <string name="error_file_empty">Este ficheiro está vazio (0 bytes) e não contém conteúdo utilizável. Escolha outra cópia do ficheiro e tente novamente.</string>
+    <string name="error_file_not_found">Esse ficheiro foi movido, renomeado ou eliminado. Selecione o ficheiro novamente a partir da sua pasta atual.</string>
+    <string name="error_backup_wrong_passphrase">Não foi possível desbloquear este ficheiro de cópia de segurança. Verifique se a sua frase-passe está correta e se o ficheiro de cópia de segurança não foi danificado.</string>
+    <string name="error_backup_invalid_archive">Este ficheiro não é um arquivo de cópia de segurança 1337 Suite válido, ou está incompleto. Escolha um ficheiro .1337backup intacto e tente novamente.</string>
+    <string name="error_backup_unsupported_version">Esta cópia de segurança foi criada com uma versão mais recente do 1337 Suite (%1$d). Atualize a aplicação antes de restaurar este ficheiro.</string>
+    <string name="error_backup_too_large">Este ficheiro de cópia de segurança é demasiado grande para ser aberto em segurança (máximo 64 MB). Escolha um ficheiro de cópia de segurança de definições padrão.</string>
+    <string name="error_kindle_drm_protected">Este livro Kindle está protegido por criptografia DRM e não pode ser aberto em 1337 Suite. Use uma cópia .mobi, .azw3 ou .epub livre de DRM.</string>
+    <string name="error_unexpected_fallback">Algo correu mal ao concluir essa ação. Por favor, tente novamente ou verifique a sua configuração nas Definições se o problema persistir.</string>
+    <string name="notification_channel_name">Processamento de Multimédia 1337 Suite</string>
+    <string name="notification_channel_description">Mostra o progresso em tempo real para multimédia, IA e trabalhos de ficheiros 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Reprodução de Áudio 1337 Suite</string>
+    <string name="cancel_job">Cancelar</string>
+    <string name="lan_server_channel_name">Servidor de Ficheiros LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Notificação ativa enquanto aloja ficheiros do dispositivo em Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Alojar Ficheiros (LAN)</string>
+    <string name="stop_server">Parar Servidor</string>
+</resources>

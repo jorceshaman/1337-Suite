@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">بازگشت</string>
+    <string name="common_continue">ادامه</string>
+    <string name="common_cancel">لغو</string>
+    <string name="common_dismiss">رد کردن</string>
+    <string name="common_clear">پاک‌سازی</string>
+    <string name="common_empty">خالی</string>
+    <string name="common_reset">بازنشانی</string>
+    <string name="common_save_folder">پوشه ذخیره‌سازی</string>
+    <string name="common_choose_save_folder">انتخاب پوشه ذخیره‌سازی</string>
+    <string name="common_change_save_folder">تغییر پوشه ذخیره‌سازی</string>
+    <string name="common_use_default_save_folders">استفاده از پوشه‌های ذخیره‌سازی پیش‌فرض</string>
+    <string name="common_use_mobile_data">استفاده از داده تلفن همراه</string>
+    <string name="common_move_to_recycle_bin">انتقال به سطل زباله</string>
+    <string name="common_retry_now">تلاش مجدد</string>
+    <string name="common_disconnect">قطع اتصال</string>
+    <string name="common_settings">تنظیمات</string>
+    <string name="common_grant">اعطا</string>
+    <string name="common_grant_access">اعطای دسترسی</string>
+    <string name="common_internal_storage">حافظه داخلی</string>
+    <string name="common_custom_folder_fallback">پوشه سفارشی</string>
+    <string name="common_unknown">ناشناخته</string>
+    <string name="common_on">روشن</string>
+    <string name="common_off">خاموش</string>
+    <string name="common_expand">گسترش</string>
+    <string name="common_collapse">جمع کردن</string>
+    <string name="common_expand_named">گسترش %1$s</string>
+    <string name="common_collapse_named">جمع کردن %1$s</string>
+    <string name="common_toggle_password_visibility">نمایش یا پنهان‌سازی رمز عبور</string>
+    <string name="common_toggle_secret_visibility">نمایش یا پنهان‌سازی متن محرمانه</string>
+    <string name="common_show_passphrase">نمایش عبارت عبور</string>
+    <string name="common_hide_passphrase">پنهان‌سازی عبارت عبور</string>
+    <string name="common_clear_search">پاک کردن جستجو</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d روز</item>
+        <item quantity="other">%1$d روز</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d ستون</item>
+        <item quantity="other">%1$d ستون</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d فایل</item>
+        <item quantity="other">%1$d فایل</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d مدل نصب شده</item>
+        <item quantity="other">%1$d مدل نصب شده</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d فعال</item>
+        <item quantity="other">%1$d فعال</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d در انتظار</item>
+        <item quantity="other">%1$d در انتظار</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d سرور بازیابی شد</item>
+        <item quantity="other">%1$d سرور بازیابی شدند</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">فایل‌های حذف‌شده را قبل از حذف دائمی به مدت %1$d روز به سطل بازیافت منتقل کن</item>
+        <item quantity="other">فایل‌های حذف‌شده را قبل از حذف دائمی به مدت %1$d روز به سطل بازیافت منتقل کن</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">ابتدا فایل‌های حذف‌شده را به سطل بازیافت منتقل کن (برای %1$d روز نگهداری می‌شوند)</item>
+        <item quantity="other">ابتدا فایل‌های حذف‌شده را به سطل بازیافت منتقل کن (برای %1$d روز نگهداری می‌شوند)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">بازیابی فایل‌های حذف‌شده ظرف %1$d روز</item>
+        <item quantity="other">بازیابی فایل‌های حذف‌شده ظرف %1$d روز</item>
+    </plurals>
+    <string name="error_network_timeout">زمان اتصال قبل از پاسخ‌دهی سرور به پایان رسید. اتصال Wi-Fi یا اینترنت خود را بررسی کنید و مطمئن شوید که سرور آنلاین است، سپس دوباره تلاش کنید.</string>
+    <string name="error_network_connect">اتصال به سرور برقرار نشد. مطمئن شوید که سرور در حال اجرا است، آدرس آن را در تنظیمات بررسی کنید و تأیید کنید که در شبکه درستی هستید.</string>
+    <string name="error_network_unknown_host">آن آدرس سرور پیدا نشد. اتصال اینترنت خود را بررسی کنید و آدرس سرور را در تنظیمات تأیید کنید.</string>
+    <string name="error_network_tls">اتصال امن به سرور برقرار نشد. گواهی امنیتی سرور یا اثر انگشت پین‌شده آن را در تنظیمات بررسی کنید.</string>
+    <string name="error_http_401">سرور از شما خواست که دوباره وارد شوید. رمز عبور، کلید API یا ورود به حساب خود را در تنظیمات به‌روزرسانی کنید.</string>
+    <string name="error_http_403">سرور دسترسی به این مورد را رد کرد. بررسی کنید که حساب یا کلید API شما برای این پوشه یا عمل مجوز دارد یا خیر.</string>
+    <string name="error_http_404">فایل یا پوشه درخواستی در سرور پیدا نشد. پوشه را رفرش کنید یا مسیر آن را در تنظیمات بررسی کنید.</string>
+    <string name="error_http_413">این فایل بزرگ‌تر از حد مجاز سرور است. یک فایل کوچک‌تر را امتحان کنید، اندازه خروجی را کاهش دهید، یا از طریق شبکه Wi-Fi محلی خود متصل شوید.</string>
+    <string name="error_http_429">درخواست‌های بیش از حد در زمان کوتاه ارسال شد. لحظه‌ای صبر کنید و دوباره تلاش کنید، یا محدودیت‌های درخواست خود را در تنظیمات تنظیم کنید.</string>
+    <string name="error_http_5xx">سرور با یک مشکل داخلی مواجه شد. یک دقیقه صبر کنید و دوباره تلاش کنید، یا اگر سرور را خودتان میزبانی می‌کنید، وضعیت آن را بررسی کنید.</string>
+    <string name="error_http_4xx_generic">سرور این درخواست را رد کرد. تنظیمات سرور و فرمت فایل خود را بررسی کنید، سپس دوباره تلاش کنید.</string>
+    <string name="error_storage_full">دستگاه شما فضای ذخیره‌سازی کافی برای ذخیره این فایل را ندارد. فضا آزاد کنید یا حافظه‌های کش موقت را در تنظیمات پاک کنید، سپس دوباره تلاش کنید.</string>
+    <string name="error_sha256_mismatch">فایل دانلودشده از بررسی ایمنی عبور نکرد و حذف شد. اتصال خود را بررسی کنید و فایل را دوباره دانلود کنید.</string>
+    <string name="error_onnx_or_device_oom">دستگاه شما هنگام کار بر روی این فایل با کمبود حافظه مواجه شد. برنامه‌های دیگر را ببندید یا یک تصویر کوچک‌تر، کلیپ کوتاه‌تر یا مدل هوش مصنوعی سبک‌تری را امتحان کنید.</string>
+    <string name="error_onnx_model_required">برای این ابزار به یک مدل هوش مصنوعی روی دستگاه نیاز است. برای دانلود یا وارد کردن یک مدل سازگار، ONNX Model Manager را باز کنید.</string>
+    <string name="error_onnx_init_failed">مدل هوش مصنوعی باز نشد. مدل را در ONNX Model Manager دوباره دانلود یا وارد کنید، سپس دوباره تلاش کنید.</string>
+    <string name="error_saf_permission_denied">مجوز دسترسی به آن پوشه یا فایل وجود ندارد یا منقضی شده است. پوشه ذخیره را دوباره انتخاب کنید یا دسترسی ذخیره‌سازی را در تنظیمات اعطا کنید.</string>
+    <string name="error_archive_unsafe_path">این آرشیو حاوی مسیرهای فایل ناامن است و برای محافظت از دستگاه شما مسدود شده است. فقط آرشیوهای منابعی را که به آن‌ها اعتماد دارید باز کنید.</string>
+    <string name="error_archive_corrupt">این آرشیو به دلیل خرابی، ناقص بودن یا پشتیبانی نشدن فرمت سربرگ یا داده‌های آن قابل باز شدن نیست. یک آرشیو سالم را دانلود یا کپی کرده و دوباره امتحان کنید.</string>
+    <string name="error_subsonic_wrong_credentials">سرور موسیقی شما نام کاربری یا رمز عبور را رد کرد. قبل از تلاش مجدد، جزئیات ورود خود را در تنظیمات به‌روزرسانی کنید.</string>
+    <string name="error_subsonic_token_not_supported">سرور موسیقی شما توکن ورود یا کلید API را رد کرد. روش ورود و اعتبارنامه‌های خود را در تنظیمات بررسی کنید، سپس دوباره تلاش کنید.</string>
+    <string name="error_file_empty">این فایل خالی است (۰ بایت) و هیچ محتوای قابل استفاده‌ای ندارد. نسخه دیگری از فایل را انتخاب کرده و دوباره تلاش کنید.</string>
+    <string name="error_file_not_found">آن فایل جابه‌جا، تغییر نام یا حذف شده است. فایل را دوباره از پوشه فعلی آن انتخاب کنید.</string>
+    <string name="error_backup_wrong_passphrase">باز کردن این فایل پشتیبان ممکن نبود. بررسی کنید که عبارت عبور شما صحیح باشد و فایل پشتیبان آسیب ندیده باشد.</string>
+    <string name="error_backup_invalid_archive">این فایل یک آرشیو پشتیبان 1337 Suite معتبر نیست یا ناقص است. یک فایل .1337backup سالم انتخاب کرده و دوباره امتحان کنید.</string>
+    <string name="error_backup_unsupported_version">این نسخه پشتیبان با نسخه جدیدتری از 1337 Suite (%1$d) ایجاد شده است. قبل از بازیابی این فایل، برنامه را به‌روزرسانی کنید.</string>
+    <string name="error_backup_too_large">این فایل پشتیبان برای باز شدن ایمن بسیار بزرگ است (حداکثر 64 مگابایت). یک فایل پشتیبان با تنظیمات استاندارد انتخاب کنید.</string>
+    <string name="error_kindle_drm_protected">این کتاب کیندل توسط رمزنگاری DRM محافظت شده است و نمی‌تواند در 1337 Suite باز شود. به جای آن از یک نسخه .mobi، .azw3 یا .epub بدون DRM استفاده کنید.</string>
+    <string name="error_unexpected_fallback">مشکلی در انجام این عملیات پیش آمد. لطفاً دوباره تلاش کنید، یا اگر مشکل ادامه داشت، تنظیمات خود را در بخش تنظیمات بررسی کنید.</string>
+    <string name="notification_channel_name">پردازش رسانه 1337 Suite</string>
+    <string name="notification_channel_description">نمایش پیشرفت لحظه‌ای برای رسانه، هوش مصنوعی و کارهای فایل 1337 Suite.</string>
+    <string name="audio_notification_channel_name">پخش صوتی 1337 Suite</string>
+    <string name="cancel_job">لغو</string>
+    <string name="lan_server_channel_name">سرور فایل شبکه محلی (LAN) 1337 Suite</string>
+    <string name="lan_server_channel_description">اعلان فعال هنگام میزبانی فایل‌های دستگاه روی Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">میزبانی فایل‌ها (LAN)</string>
+    <string name="stop_server">توقف سرور</string>
+</resources>

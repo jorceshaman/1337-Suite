@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Temporary Smart Share optimized files (evicted after 24h; zero gallery pollution) -->
+    <cache-path
+        name="smart_share"
+        path="smart_share/" />
+    <!-- Staged incoming ACTION_SEND / ACTION_VIEW files (evicted after 24h) -->
+    <cache-path
+        name="incoming_share"
+        path="incoming_share/" />
+    <!-- Scoped handoff files for Wallpaper / External Editor intents -->
+    <cache-path
+        name="external_handoff"
+        path="external_handoff/" />
+    <!-- Managed working cache for editing original Immich assets offline -->
+    <cache-path
+        name="immich_working_cache"
+        path="immich_working_cache/" />
+    <!-- Scoped scratch images/artifacts shared internally (e.g. QR layer into Layer Studio) -->
+    <cache-path
+        name="media_scratch"
+        path="media_scratch/" />
+    <!-- Scoped 1337 Suite export folders on shared storage -->
+    <external-path
+        name="exports_dcim"
+        path="DCIM/1337 Suite/" />
+    <external-path
+        name="exports_movies"
+        path="Movies/1337 Suite/" />
+    <external-path
+        name="exports_pictures"
+        path="Pictures/1337 Suite/" />
+    <external-path
+        name="exports_music"
+        path="Music/1337 Suite/" />
+    <external-path
+        name="exports_download"
+        path="Download/1337 Suite/" />
+    <!-- Full root entries for direct FileProvider APK installation & apk_install_staging/ -->
+    <external-path
+        name="external_storage_root"
+        path="." />
+    <cache-path
+        name="app_cache_root"
+        path="." />
+    <external-cache-path
+        name="external_app_cache_root"
+        path="." />
+    <external-files-path
+        name="external_app_files_root"
+        path="." />
+    <files-path
+        name="app_files_root"
+        path="." />
+</paths>

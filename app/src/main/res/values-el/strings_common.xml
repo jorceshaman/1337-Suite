@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Πίσω</string>
+    <string name="common_continue">Συνέχεια</string>
+    <string name="common_cancel">Ακύρωση</string>
+    <string name="common_dismiss">Απόρριψη</string>
+    <string name="common_clear">Εκκαθάριση</string>
+    <string name="common_empty">Κενό</string>
+    <string name="common_reset">Επαναφορά</string>
+    <string name="common_save_folder">Φάκελος Αποθήκευσης</string>
+    <string name="common_choose_save_folder">Επιλογή Φακέλου Αποθήκευσης</string>
+    <string name="common_change_save_folder">Αλλαγή Φακέλου Αποθήκευσης</string>
+    <string name="common_use_default_save_folders">Χρήση Προεπιλεγμένων Φακέλων Αποθήκευσης</string>
+    <string name="common_use_mobile_data">Χρήση Δεδομένων Κινητής</string>
+    <string name="common_move_to_recycle_bin">Μετακίνηση στον Κάδο Ανακύκλωσης</string>
+    <string name="common_retry_now">Επανάληψη Τώρα</string>
+    <string name="common_disconnect">Αποσύνδεση</string>
+    <string name="common_settings">Ρυθμίσεις</string>
+    <string name="common_grant">Παραχώρηση</string>
+    <string name="common_grant_access">Παραχώρηση Πρόσβασης</string>
+    <string name="common_internal_storage">Εσωτερικός Αποθηκευτικός Χώρος</string>
+    <string name="common_custom_folder_fallback">Προσαρμοσμένος Φάκελος</string>
+    <string name="common_unknown">Άγνωστο</string>
+    <string name="common_on">ΕΝΕΡΓΟ</string>
+    <string name="common_off">ΑΠΕΝΕΡΓΟ</string>
+    <string name="common_expand">Ανάπτυξη</string>
+    <string name="common_collapse">Σύμπτυξη</string>
+    <string name="common_expand_named">Ανάπτυξη %1$s</string>
+    <string name="common_collapse_named">Σύμπτυξη %1$s</string>
+    <string name="common_toggle_password_visibility">Εμφάνιση ή απόκρυψη κωδικού πρόσβασης</string>
+    <string name="common_toggle_secret_visibility">Εμφάνιση ή απόκρυψη μυστικού</string>
+    <string name="common_show_passphrase">Εμφάνιση φράσης πρόσβασης</string>
+    <string name="common_hide_passphrase">Απόκρυψη φράσης πρόσβασης</string>
+    <string name="common_clear_search">Εκκαθάριση αναζήτησης</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d ημέρα</item>
+        <item quantity="other">%1$d ημέρες</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d στήλη</item>
+        <item quantity="other">%1$d στήλες</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d αρχείο</item>
+        <item quantity="other">%1$d αρχεία</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d εγκατεστημένο μοντέλο</item>
+        <item quantity="other">%1$d εγκατεστημένα μοντέλα</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d ενεργό</item>
+        <item quantity="other">%1$d ενεργά</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d σε αναμονή</item>
+        <item quantity="other">%1$d σε αναμονή</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d διακομιστής αποκαταστάθηκε</item>
+        <item quantity="other">%1$d διακομιστές αποκαταστάθηκαν</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Μετακίνηση διαγραμμένων αρχείων στον Κάδο Ανακύκλωσης για %1$d ημέρα πριν από την οριστική διαγραφή</item>
+        <item quantity="other">Μετακίνηση διαγραμμένων αρχείων στον Κάδο Ανακύκλωσης για %1$d ημέρες πριν από την οριστική διαγραφή</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Πρώτα μετακίνηση διαγραμμένων αρχείων στον Κάδο Ανακύκλωσης (διατηρούνται για %1$d ημέρα)</item>
+        <item quantity="other">Πρώτα μετακίνηση διαγραμμένων αρχείων στον Κάδο Ανακύκλωσης (διατηρούνται για %1$d ημέρες)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Αποκατάσταση διαγραμμένων αρχείων εντός %1$d ημέρας</item>
+        <item quantity="other">Αποκατάσταση διαγραμμένων αρχείων εντός %1$d ημερών</item>
+    </plurals>
+    <string name="error_network_timeout">Το χρονικό όριο της σύνδεσης έληξε πριν αποκρίνεται ο διακομιστής. Ελέγξτε τη σύνδεση Wi-Fi ή το διαδίκτυό σας και βεβαιωθείτε ότι ο διακομιστής είναι συνδεδεμένος και, στη συνέχεια, προσπαθήστε ξανά.</string>
+    <string name="error_network_connect">Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Βεβαιωθείτε ότι ο διακομιστής λειτουργεί, ελέγξτε τη διεύθυνσή του στις Ρυθμίσεις και επιβεβαιώστε ότι βρίσκεστε στο σωστό δίκτυο.</string>
+    <string name="error_network_unknown_host">Δεν ήταν δυνατή η εύρεση αυτής της διεύθυνσης διακομιστή. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και επαληθεύστε τη διεύθυνση του διακομιστή στις Ρυθμίσεις.</string>
+    <string name="error_network_tls">Δεν ήταν δυνατή η δημιουργία ασφαλούς σύνδεσης με τον διακομιστή. Ελέγξτε το πιστοποιητικό ασφαλείας του διακομιστή ή το καρφιτσωμένο αποτύπωμα στις Ρυθμίσεις.</string>
+    <string name="error_http_401">Ο διακομιστής σάς ζήτησε να συνδεθείτε ξανά. Ενημερώστε τον κωδικό πρόσβασης, το κλειδί API ή τη σύνδεση λογαριασμού σας στις Ρυθμίσεις.</string>
+    <string name="error_http_403">Ο διακομιστής αρνήθηκε την πρόσβαση σε αυτό το στοιχείο. Ελέγξτε αν ο λογαριασμός σας ή το κλειδί API έχει άδεια για αυτόν τον φάκελο ή την ενέργεια.</string>
+    <string name="error_http_404">Το αρχείο ή ο φάκελος που ζητήσατε δεν βρέθηκε στον διακομιστή. Ανανεώστε τον φάκελο ή ελέγξτε τη διαδρομή στις Ρυθμίσεις.</string>
+    <string name="error_http_413">Αυτό το αρχείο είναι μεγαλύτερο από το επιτρεπτό για τον διακομιστή. Δοκιμάστε ένα μικρότερο αρχείο, μειώστε το μέγεθος εξαγωγής ή συνδεθείτε μέσω του τοπικού σας δικτύου Wi-Fi.</string>
+    <string name="error_http_429">Στάλθηκαν πάρα πολλά αιτήματα σε σύντομο χρονικό διάστημα. Περιμένετε μια στιγμή και προσπαθήστε ξανά ή προσαρμόστε τα όρια αιτημάτων σας στις Ρυθμίσεις.</string>
+    <string name="error_http_5xx">Ο διακομιστής αντιμετώπισε ένα εσωτερικό πρόβλημα. Περιμένετε ένα λεπτό και προσπαθήστε ξανά ή ελέγξτε την κατάσταση του διακομιστή αν τον φιλοξενείτε εσείς ο ίδιος.</string>
+    <string name="error_http_4xx_generic">Ο διακομιστής απέρριψε αυτό το αίτημα. Ελέγξτε τις ρυθμίσεις του διακομιστή και τη μορφή του αρχείου σας και, στη συνέχεια, προσπαθήστε ξανά.</string>
+    <string name="error_storage_full">Η συσκευή σας δεν έχει αρκετό χώρο αποθήκευσης για την αποθήκευση αυτού του αρχείου. Απελευθερώστε χώρο ή διαγράψτε προσωρινές προσωρινές μνήμες στις Ρυθμίσεις και μετά προσπαθήστε ξανά.</string>
+    <string name="error_sha256_mismatch">Το ληφθέν αρχείο δεν πέρασε τον έλεγχο ασφαλείας και απορρίφθηκε. Ελέγξτε τη σύνδεσή σας και κατεβάστε ξανά το αρχείο.</string>
+    <string name="error_onnx_or_device_oom">Η συσκευή σας έμεινε από μνήμη κατά την εργασία σε αυτό το αρχείο. Κλείστε άλλες εφαρμογές ή δοκιμάστε μια μικρότερη εικόνα, ένα συντομότερο κλιπ ή ένα ελαφρύτερο μοντέλο AI.</string>
+    <string name="error_onnx_model_required">Για αυτό το εργαλείο απαιτείται ένα μοντέλο AI στη συσκευή. Ανοίξτε το ONNX Διαχειριστής Μοντέλων για να κατεβάσετε ή να εισαγάγετε ένα συμβατό μοντέλο.</string>
+    <string name="error_onnx_init_failed">Το μοντέλο AI δεν μπόρεσε να ανοίξει. Κατεβάστε ξανά ή εισαγάγετε ξανά το μοντέλο στο ONNX Διαχειριστής Μοντέλων και, στη συνέχεια, προσπαθήστε ξανά.</string>
+    <string name="error_saf_permission_denied">Η άδεια πρόσβασης σε αυτόν τον φάκελο ή αρχείο λείπει ή έχει λήξει. Επιλέξτε ξανά τον Φάκελο Αποθήκευσης ή παραχωρήστε πρόσβαση αποθήκευσης στις Ρυθμίσεις.</string>
+    <string name="error_archive_unsafe_path">Αυτό το αρχείο αρχειοθέτησης περιέχει μη ασφαλείς διαδρομές αρχείων και αποκλείστηκε για την προστασία της συσκευής σας. Ανοίξτε αρχεία μόνο από πηγές που εμπιστεύεστε.</string>
+    <string name="error_archive_corrupt">Δεν ήταν δυνατή η πρόσβαση σε αυτό το αρχείο επειδή η κεφαλίδα ή τα δεδομένα του είναι κατεστραμμένα, ελλιπή ή σε μορφή που δεν υποστηρίζεται. Λήψη ή αντιγραφή ενός άθικτου αρχείου και προσπαθήστε ξανά.</string>
+    <string name="error_subsonic_wrong_credentials">Ο διακομιστής μουσικής σας απέρριψε το όνομα χρήστη ή τον κωδικό πρόσβασης. Ενημερώστε τα στοιχεία σύνδεσής σας στις Ρυθμίσεις πριν προσπαθήσετε ξανά.</string>
+    <string name="error_subsonic_token_not_supported">Ο διακομιστής μουσικής σας απέρριψε το διακριτικό σύνδεσης ή το κλειδί API. Ελέγξτε τη μέθοδο σύνδεσης και τα διαπιστευτήριά σας στις Ρυθμίσεις πριν προσπαθήσετε ξανά.</string>
+    <string name="error_file_empty">Αυτό το αρχείο είναι κενό (0 byte) και δεν έχει χρησιμοποιήσιμο περιεχόμενο. Επιλέξτε ένα άλλο αντίγραφο του αρχείου και προσπαθήστε ξανά.</string>
+    <string name="error_file_not_found">Αυτό το αρχείο μετακινήθηκε, μετονομάστηκε ή διαγράφηκε. Επιλέξτε ξανά το αρχείο από τον τρέχοντα φάκελό του.</string>
+    <string name="error_backup_wrong_passphrase">Δεν ήταν δυνατό το ξεκλείδωμα αυτού του αρχείου αντιγράφου ασφαλείας. Ελέγξτε ότι ο κωδικός πρόσβασης είναι σωστός και ότι το αρχείο αντιγράφου ασφαλείας δεν έχει καταστραφεί.</string>
+    <string name="error_backup_invalid_archive">Αυτό το αρχείο δεν είναι έγκυρο αρχείο αντιγράφου ασφαλείας 1337 Suite ή είναι ελλιπές. Επιλέξτε ένα άθικτο αρχείο .1337backup και δοκιμάστε ξανά.</string>
+    <string name="error_backup_unsupported_version">Αυτό το αντίγραφο ασφαλείας δημιουργήθηκε με νεότερη έκδοση του 1337 Suite (%1$d). Ενημερώστε την εφαρμογή πριν επαναφέρετε αυτό το αρχείο.</string>
+    <string name="error_backup_too_large">Αυτό το αρχείο αντιγράφου ασφαλείας είναι πολύ μεγάλο για ασφαλές άνοιγμα (μέγιστο 64 MB). Επιλέξτε ένα τυπικό αρχείο αντιγράφου ασφαλείας ρυθμίσεων.</string>
+    <string name="error_kindle_drm_protected">Αυτό το βιβλίο Kindle προστατεύεται από κρυπτογράφηση DRM και δεν μπορεί να ανοίξει στο 1337 Suite. Χρησιμοποιήστε αντ\' αυτού ένα αντίγραφο .mobi, .azw3 ή .epub χωρίς DRM.</string>
+    <string name="error_unexpected_fallback">Κάτι πήγε στραβά κατά την ολοκλήρωση αυτής της ενέργειας. Παρακαλούμε δοκιμάστε ξανά ή ελέγξτε τη διαμόρφωσή σας στις Ρυθμίσεις εάν το πρόβλημα επιμένει.</string>
+    <string name="notification_channel_name">Επεξεργασία Πολυμέσων 1337 Suite</string>
+    <string name="notification_channel_description">Εμφανίζει την πρόοδο σε πραγματικό χρόνο για εργασίες πολυμέσων, AI και αρχείων 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Αναπαραγωγή Ήχου 1337 Suite</string>
+    <string name="cancel_job">Ακύρωση</string>
+    <string name="lan_server_channel_name">Διακομιστής Αρχείων LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Ενεργή ειδοποίηση κατά τη φιλοξενία αρχείων συσκευής σε Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Φιλοξενία Αρχείων (LAN)</string>
+    <string name="stop_server">Διακοπή Διακομιστή</string>
+</resources>

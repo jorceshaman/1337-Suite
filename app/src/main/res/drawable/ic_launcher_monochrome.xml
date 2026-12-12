@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome themed icon silhouette strictly within 66dp safe zone (21..87) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M31,28 H77 A5,5 0 0,1 82,33 V75 A5,5 0 0,1 77,80 H31 A5,5 0 0,1 26,75 V33 A5,5 0 0,1 31,28 Z M35,34 A3,3 0 0,0 32,37 V71 A3,3 0 0,0 35,74 H73 A3,3 0 0,0 76,71 V37 A3,3 0 0,0 73,34 H35 Z M28,36 h2.5 v4.5 h-2.5 z M28,45 h2.5 v4.5 h-2.5 z M28,58.5 h2.5 v4.5 h-2.5 z M28,67.5 h2.5 v4.5 h-2.5 z M77.5,36 h2.5 v4.5 h-2.5 z M77.5,45 h2.5 v4.5 h-2.5 z M77.5,58.5 h2.5 v4.5 h-2.5 z M77.5,67.5 h2.5 v4.5 h-2.5 z" />
+    <!-- Centered Play emblem & timeline accent -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M47,42 L68,54 L47,66 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M38,68.5 H70 V71 H38 Z" />
+</vector>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">واپس</string>
+    <string name="common_continue">جاری رکھیں</string>
+    <string name="common_cancel">منسوخ کریں</string>
+    <string name="common_dismiss">مسترد کریں</string>
+    <string name="common_clear">صاف کریں</string>
+    <string name="common_empty">خالی</string>
+    <string name="common_reset">ری سیٹ</string>
+    <string name="common_save_folder">محفوظ فولڈر</string>
+    <string name="common_choose_save_folder">محفوظ فولڈر منتخب کریں</string>
+    <string name="common_change_save_folder">محفوظ فولڈر تبدیل کریں</string>
+    <string name="common_use_default_save_folders">ڈیفالٹ محفوظ فولڈرز استعمال کریں</string>
+    <string name="common_use_mobile_data">موبائل ڈیٹا استعمال کریں</string>
+    <string name="common_move_to_recycle_bin">ریسائیکل بن میں بھیجیں</string>
+    <string name="common_retry_now">ابھی دوبارہ کوشش کریں</string>
+    <string name="common_disconnect">منقطع کریں</string>
+    <string name="common_settings">ترتیبات</string>
+    <string name="common_grant">اجازت دیں</string>
+    <string name="common_grant_access">رسائی کی اجازت دیں</string>
+    <string name="common_internal_storage">انٹرنل اسٹوریج</string>
+    <string name="common_custom_folder_fallback">کسٹم فولڈر</string>
+    <string name="common_unknown">نامعلوم</string>
+    <string name="common_on">آن</string>
+    <string name="common_off">آف</string>
+    <string name="common_expand">پھیلائیں</string>
+    <string name="common_collapse">سمیٹیں</string>
+    <string name="common_expand_named">%1$s پھیلائیں</string>
+    <string name="common_collapse_named">%1$s سمیٹیں</string>
+    <string name="common_toggle_password_visibility">پاس ورڈ دکھائیں یا چھپائیں</string>
+    <string name="common_toggle_secret_visibility">سیکریٹ دکھائیں یا چھپائیں</string>
+    <string name="common_show_passphrase">پاس فریز دکھائیں</string>
+    <string name="common_hide_passphrase">پاس فریز چھپائیں</string>
+    <string name="common_clear_search">تلاش صاف کریں</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d دن</item>
+        <item quantity="other">%1$d دن</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d کالم</item>
+        <item quantity="other">%1$d کالم</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d فائل</item>
+        <item quantity="other">%1$d فائلیں</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d انسٹال شدہ ماڈل</item>
+        <item quantity="other">%1$d انسٹال شدہ ماڈل</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d فعال</item>
+        <item quantity="other">%1$d فعال</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d انتظار میں</item>
+        <item quantity="other">%1$d انتظار میں</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d سرور بحال ہو گیا</item>
+        <item quantity="other">%1$d سرورز بحال کر دیے گئے</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">حذف شدہ فائلیں مستقل طور پر حذف ہونے سے پہلے %1$d دن کے لیے ریسائیکل بن میں منتقل کریں</item>
+        <item quantity="other">حذف شدہ فائلیں مستقل طور پر حذف ہونے سے پہلے %1$d دن کے لیے ریسائیکل بن میں منتقل کریں</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">حذف شدہ فائلیں پہلے ریسائیکل بن میں منتقل کریں (%1$d دن کے لیے رکھی گئیں)</item>
+        <item quantity="other">حذف شدہ فائلیں پہلے ریسائیکل بن میں منتقل کریں (%1$d دن کے لیے رکھی گئیں)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">حذف شدہ فائلیں %1$d دن کے اندر بحال کریں</item>
+        <item quantity="other">حذف شدہ فائلیں %1$d دن کے اندر بحال کریں</item>
+    </plurals>
+    <string name="error_network_timeout">سرور کا جواب دینے سے پہلے کنکشن کا وقت ختم ہو گیا۔ اپنے Wi-Fi یا انٹرنیٹ کنکشن کو چیک کریں اور یقینی بنائیں کہ سرور آن لائن ہے، پھر دوبارہ کوشش کریں۔</string>
+    <string name="error_network_connect">سرور سے رابطہ نہیں ہو سکا۔ یقینی بنائیں کہ سرور چل رہا ہے، ترتیبات (Settings) میں اس کا پتہ چیک کریں، اور تصدیق کریں کہ آپ صحیح نیٹ ورک پر ہیں۔</string>
+    <string name="error_network_unknown_host">وہ سرور ایڈریس نہیں مل سکا۔ اپنے انٹرنیٹ کنکشن کو چیک کریں اور ترتیبات (Settings) میں سرور ایڈریس کی تصدیق کریں۔</string>
+    <string name="error_network_tls">سرور سے محفوظ کنکشن قائم نہیں ہو سکا۔ ترتیبات (Settings) میں سرور کا سیکیورٹی سرٹیفکیٹ یا پنڈ فنگر پرنٹ چیک کریں۔</string>
+    <string name="error_http_401">سرور نے آپ سے دوبارہ سائن ان کرنے کو کہا۔ ترتیبات (Settings) میں اپنا پاس ورڈ، API کلید، یا اکاؤنٹ سائن ان اپ ڈیٹ کریں۔</string>
+    <string name="error_http_403">سرور نے اس آئٹم تک رسائی سے انکار کر دیا۔ چیک کریں کہ آیا آپ کے اکاؤنٹ یا API کلید کے پاس اس فولڈر یا عمل کے لیے اجازت موجود ہے۔</string>
+    <string name="error_http_404">درخواست کردہ فائل یا فولڈر سرور پر نہیں مل سکا۔ فولڈر کو ریفریش کریں یا ترتیبات (Settings) میں پاتھ چیک کریں۔</string>
+    <string name="error_http_413">یہ فائل سرور کی اجازت سے بڑی ہے۔ کوئی چھوٹی فائل آزمائیں، ایکسپورٹ سائز کم کریں، یا اپنے مقامی Wi-Fi نیٹ ورک کے ذریعے کنیکٹ کریں۔</string>
+    <string name="error_http_429">تھوڑے وقت میں بہت زیادہ درخواستیں بھیجی گئیں۔ تھوڑی دیر انتظار کریں اور دوبارہ کوشش کریں، یا ترتیبات (Settings) میں اپنی درخواست کی حدود کو ایڈجسٹ کریں۔</string>
+    <string name="error_http_5xx">سرور کو اندرونی مسئلہ پیش آیا۔ ایک منٹ انتظار کریں اور دوبارہ کوشش کریں، یا اگر آپ خود ہوسٹ کرتے ہیں تو سرور کی حیثیت چیک کریں۔</string>
+    <string name="error_http_4xx_generic">سرور نے اس درخواست کو مسترد کر دیا۔ اپنی سرور سیٹنگز اور فائل فارمیٹ چیک کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="error_storage_full">آپ کے ڈیوائس میں اس فائل کو محفوظ کرنے کے لیے اسٹوریج کی جگہ ختم ہو گئی ہے۔ جگہ خالی کریں یا ترتیبات (Settings) میں عارضی کیچز صاف کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="error_sha256_mismatch">ڈاؤن لوڈ کی گئی فائل اپنی حفاظتی جانچ میں پاس نہیں ہو سکی اور اسے مسترد کر دیا گیا۔ اپنا کنکشن چیک کریں اور فائل دوبارہ ڈاؤن لوڈ کریں۔</string>
+    <string name="error_onnx_or_device_oom">اس فائل پر کام کرتے ہوئے آپ کی ڈیوائس کی میموری ختم ہو گئی۔ دیگر ایپس بند کریں یا کوئی چھوٹی امیج، چھوٹی کلپ، یا ہلکا AI ماڈل آزمائیں۔</string>
+    <string name="error_onnx_model_required">اس ٹول کے لیے آن ڈیوائس AI ماڈل کی ضرورت ہے۔ ہم آہنگ ماڈل ڈاؤن لوڈ یا درآمد کرنے کے لیے ONNX ماڈل مینیجر کھولیں۔</string>
+    <string name="error_onnx_init_failed">AI ماڈل نہیں کھولا جا سکا۔ ONNX ماڈل مینیجر میں ماڈل کو دوبارہ ڈاؤن لوڈ یا درآمد کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="error_saf_permission_denied">اس فولڈر یا فائل تک رسائی کی اجازت غائب ہے یا ختم ہو گئی ہے۔ سیو فولڈر کو دوبارہ منتخب کریں یا ترتیبات (Settings) میں اسٹوریج تک رسائی دیں۔</string>
+    <string name="error_archive_unsafe_path">اس آرکائیو میں غیر محفوظ فائل پاتھ موجود ہیں اور آپ کی ڈیوائس کی حفاظت کے لیے اسے بلاک کر دیا گیا ہے۔ صرف ان ذرائع سے آرکائیوز کھولیں جن پر آپ بھروسہ کرتے ہیں۔</string>
+    <string name="error_archive_corrupt">اس آرکائیو کو کھولا نہیں جا سکا کیونکہ اس کا ہیڈر یا ڈیٹا کرپٹ، نامکمل، یا غیر معاون فارمیٹ میں ہے۔ ایک درست آرکائیو ڈاؤن لوڈ یا کاپی کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="error_subsonic_wrong_credentials">آپ کے میوزک سرور نے صارف نام یا پاس ورڈ مسترد کر دیا۔ دوبارہ کوشش کرنے سے پہلے ترتیبات (Settings) میں اپنی لاگ ان تفصیلات اپ ڈیٹ کریں۔</string>
+    <string name="error_subsonic_token_not_supported">آپ کے میوزک سرور نے لاگ ان ٹوکن یا API کلید مسترد کر دی۔ اپنا سائن ان طریقہ اور اسناد ترتیبات (Settings) میں چیک کریں، پھر دوبارہ کوشش کریں۔</string>
+    <string name="error_file_empty">یہ فائل خالی ہے (0 بائٹس) اور اس میں کوئی استعمال کے قابل مواد نہیں ہے۔ فائل کی دوسری کاپی منتخب کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="error_file_not_found">وہ فائل منتقل، تبدیل نام، یا حذف کر دی گئی تھی۔ فائل کو اس کے موجودہ فولڈر سے دوبارہ منتخب کریں۔</string>
+    <string name="error_backup_wrong_passphrase">اس بیک اپ فائل کو ان لاک نہیں کیا جا سکا۔ چیک کریں کہ آپ کا پاس فریس درست ہے اور یہ کہ بیک اپ فائل خراب نہیں ہوئی تھی۔</string>
+    <string name="error_backup_invalid_archive">یہ فائل ایک درست 1337 Suite بیک اپ آرکائیو نہیں ہے، یا یہ نامکمل ہے۔ ایک درست .1337backup فائل منتخب کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="error_backup_unsupported_version">یہ بیک اپ 1337 Suite (%1$d) کے نئے ورژن کے ساتھ بنایا گیا تھا۔ اس فائل کو بحال کرنے سے پہلے ایپ کو اپ ڈیٹ کریں۔</string>
+    <string name="error_backup_too_large">یہ بیک اپ فائل محفوظ طریقے سے کھولنے کے لیے بہت بڑی ہے (زیادہ سے زیادہ 64 MB)۔ براہ کرم ایک معیاری سیٹنگز بیک اپ فائل منتخب کریں۔</string>
+    <string name="error_kindle_drm_protected">یہ کنڈل کتاب DRM انکرپشن کے ذریعے محفوظ ہے اور اسے 1337 Suite میں نہیں کھولا جا سکتا۔ اس کے بجائے DRM سے پاک .mobi، .azw3، یا .epub کاپی استعمال کریں۔</string>
+    <string name="error_unexpected_fallback">اس عمل کو مکمل کرتے وقت کچھ خرابی پیش آئی۔ براہ کرم دوبارہ کوشش کریں، یا اگر مسئلہ برقرار رہے تو سیٹنگز میں اپنی کنفیگریشن کا جائزہ لیں۔</string>
+    <string name="notification_channel_name">1337 Suite میڈیا پروسیسنگ</string>
+    <string name="notification_channel_description">1337 Suite میڈیا، AI، اور فائل جابز کے لیے ریئل ٹائم پیش رفت دکھاتا ہے۔</string>
+    <string name="audio_notification_channel_name">1337 Suite آڈیو پلے بیک</string>
+    <string name="cancel_job">منسوخ کریں</string>
+    <string name="lan_server_channel_name">1337 Suite LAN فائل سرور</string>
+    <string name="lan_server_channel_description">Wi-Fi / LAN پر ڈیوائس فائلز ہوسٹ کرتے وقت فعال اطلاع۔</string>
+    <string name="lan_server_tile_label">فائلز ہوسٹ کریں (LAN)</string>
+    <string name="stop_server">سرور روکیں</string>
+</resources>

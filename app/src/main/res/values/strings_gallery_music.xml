@@ -1,0 +1,2226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Privacy Lock prompts & errors -->
+    <string name="privacy_lock_prompt_title">Unlock Private Media</string>
+    <string name="privacy_lock_prompt_subtitle">Verify your identity to open hidden folders and the Recycle Bin</string>
+    <string name="privacy_lock_error_no_device_lock">No fingerprint, face unlock, or screen lock is set up on this device.</string>
+
+    <!-- Gallery: shared actions, chips, menus, empty states, permissions, dialogs -->
+    <string name="gallery_action_undo">Undo</string>
+    <string name="gallery_action_select_all">Select All</string>
+    <string name="gallery_action_clear_selection">Clear selection</string>
+    <string name="gallery_action_clear_folder_selection">Clear folder selection</string>
+    <string name="gallery_action_select_all_folders">Select all folders</string>
+    <string name="gallery_action_more_options">More options</string>
+    <string name="gallery_action_sort">Sort</string>
+    <string name="gallery_action_selected_desc">Selected</string>
+    <string name="gallery_action_not_selected_desc">Not selected</string>
+    <string name="gallery_action_favorite">Favorite</string>
+    <string name="gallery_action_compare">Compare</string>
+    <string name="gallery_action_smart_share">Smart Share</string>
+    <string name="gallery_action_move_to">Move to</string>
+    <string name="gallery_action_copy_to">Copy to</string>
+    <string name="gallery_action_rename_date">Rename &amp; Date</string>
+    <string name="gallery_action_convert">Convert</string>
+    <string name="gallery_action_compress">Compress</string>
+    <string name="gallery_action_convert_compress">Convert / Compress</string>
+    <string name="gallery_action_strip_exif">Strip EXIF</string>
+    <string name="gallery_action_ai_enhance">AI Enhance</string>
+    <string name="gallery_action_collage">Collage</string>
+    <string name="gallery_action_stitch">Stitch</string>
+    <string name="gallery_action_watermark">Watermark</string>
+    <string name="gallery_action_slideshow">Slideshow</string>
+    <string name="gallery_action_merge">Merge</string>
+    <string name="gallery_action_move_to_bin_short">Recycle Bin</string>
+    <string name="gallery_action_delete_short">Delete</string>
+    <string name="gallery_delete_permanently">Delete Permanently</string>
+
+    <string name="gallery_switch_to_all_media">Switch to All Media Timeline</string>
+    <string name="gallery_switch_to_folders">Switch to Folders View</string>
+    <string name="gallery_menu_hide_hidden_folders">Hide Hidden Folders (.nomedia)</string>
+    <string name="gallery_menu_show_hidden_folders">Show Hidden Folders (.nomedia)</string>
+    <string name="gallery_menu_manage_folders">Manage Folders (Show / Hide)</string>
+    <string name="gallery_menu_recycle_bin_off">App Recycle Bin (Off)</string>
+    <string name="gallery_menu_app_settings">App Settings</string>
+    <string name="gallery_menu_about_licenses">About &amp; Open Source Licenses</string>
+
+    <string name="gallery_chip_hidden_folders">Hidden Folders</string>
+    <string name="gallery_chip_hidden_folders_hide_desc">Hide folders marked with .nomedia</string>
+    <string name="gallery_chip_hidden_folders_show_desc">Show folders marked with .nomedia</string>
+    <string name="gallery_chip_rollup_ringtones">Group Ringtones</string>
+    <string name="gallery_chip_rollup_subfolders">Group Subfolders</string>
+    <string name="gallery_chip_group_by_type">Group by Type</string>
+    <string name="gallery_filter_all">All</string>
+    <string name="gallery_filter_photos">Photos</string>
+    <string name="gallery_filter_videos">Videos</string>
+    <string name="gallery_filter_gif_animated">GIF / Animated</string>
+    <string name="gallery_filter_raw_dng">RAW / DNG</string>
+    <string name="gallery_filter_motion_photos">Motion Photos</string>
+    <string name="gallery_filter_audio_trackers">Audio &amp; Trackers</string>
+    <string name="gallery_filter_mode_exclude">Exclude Selected</string>
+    <string name="gallery_filter_mode_include">Include Only Selected</string>
+
+    <string name="gallery_empty_folders_title">No matching media folders found</string>
+    <string name="gallery_empty_folders_subtitle">Try choosing a different media filter above, checking hidden folder settings, or showing hidden (.nomedia) folders.</string>
+    <string name="gallery_manage_folders_button">Manage Folders</string>
+    <string name="gallery_section_favorites_pinned">Favorites &amp; Pinned</string>
+    <string name="gallery_section_header_count">%1$s (%2$d)</string>
+    <string name="gallery_hidden_locked_banner">Hidden folders are locked — tap to unlock</string>
+    <string name="gallery_hidden_unlocked_banner">Showing hidden folders (.nomedia — hidden from other gallery apps)</string>
+    <string name="gallery_badge_hidden">Hidden</string>
+    <string name="gallery_favorites_album_name">Favorites</string>
+    <string name="gallery_virtual_album_path">Virtual Album</string>
+    <string name="gallery_fallback_pictures">Pictures</string>
+    <string name="gallery_fallback_movies">Movies</string>
+    <string name="gallery_fallback_music">Music</string>
+    <string name="gallery_fallback_hidden">Hidden</string>
+    <string name="gallery_fallback_storage">Storage</string>
+    <string name="gallery_fallback_folder">Folder</string>
+    <string name="gallery_device_storage_fallback">Device Storage</string>
+    <string name="gallery_shared_storage_fallback">Shared Storage</string>
+    <string name="gallery_empty_media_files">No matching media files</string>
+    <string name="gallery_pin_desc">Pinned</string>
+    <string name="gallery_protected_dup_desc">Protected from Duplicate Scanner</string>
+    <string name="gallery_fast_scroll_desc">Fast scroll</string>
+    <string name="gallery_date_today">Today</string>
+    <string name="gallery_date_yesterday">Yesterday</string>
+    <string name="gallery_date_unknown">Unknown Date</string>
+
+    <!-- Gallery Permission Gate -->
+    <string name="gallery_perm_title">Offline Media Gallery Access</string>
+    <string name="gallery_perm_rationale">Allow read access to browse your device folders, photos, RAW/JXL/TIFF/PSD files, videos, and audio. All gallery browsing, editing, and on-device AI tools run 100% locally — internet access is only used when you choose to download an AI model pack.</string>
+    <string name="gallery_perm_grant">Grant Media Access</string>
+    <string name="gallery_perm_open_settings">Open App Settings</string>
+    <string name="gallery_perm_limited_banner">Limited media access enabled</string>
+    <string name="gallery_perm_manage_access">Manage Access</string>
+
+    <!-- Gallery & Folder Delete / Group Dialogs -->
+    <string name="gallery_group_dialog_title">Group Under Parent Card</string>
+    <string name="gallery_group_dialog_label">Parent card name</string>
+    <string name="gallery_group_dialog_confirm">Group</string>
+    <string name="gallery_delete_items_recycle_body">These items will stay recoverable in the App Recycle Bin for %1$s.</string>
+    <string name="gallery_delete_items_permanent_body">Selected media will be permanently deleted from your device. This cannot be undone.</string>
+    <string name="gallery_delete_folders_recycle_body">All media in the selected folders will move to the App Recycle Bin and remain recoverable for %1$s.</string>
+    <string name="gallery_delete_folders_permanent_body">All media inside the selected folders will be permanently deleted from your device. This cannot be undone.</string>
+
+    <!-- Folder Classification, Rollup & Tag Sheet -->
+    <string name="folder_tag_photos">Photos</string>
+    <string name="folder_tag_videos">Videos</string>
+    <string name="folder_tag_music">Music</string>
+    <string name="folder_tag_keygen_trackers">Keygen / Trackers</string>
+    <string name="folder_tag_audiobooks">Audiobooks</string>
+    <string name="folder_tag_mixed">Mixed</string>
+    <string name="folder_launch_standard">Standard Gallery</string>
+    <string name="folder_launch_audiobook">Audiobook Resume Mode</string>
+    <string name="folder_launch_music">Persistent Music Playlist</string>
+    <string name="folder_rollup_ringtones_notifications">Ringtones &amp; Notifications</string>
+    <string name="folder_rollup_system_tones_path">System tones</string>
+    <string name="folder_rollup_user_group_path">Folder group</string>
+
+    <string name="folder_tag_sheet_title">Set Media Tags</string>
+    <string name="folder_tag_sheet_title_multi">Set Media Tags (%1$d Folders)</string>
+    <string name="folder_tag_sheet_prompt">Select one or combine multiple media tags:</string>
+    <string name="folder_tag_sheet_auto_title">Auto-Detect Classification</string>
+    <string name="folder_tag_sheet_launches_mode">Opening Folder Launches: %1$s</string>
+    <string name="folder_tag_sheet_auto_desc">Automatically identifies Photos, Videos, Music, Keygen / Trackers, Audiobooks, or Mixed folders.</string>
+    <string name="folder_tag_sheet_audiobook_desc">Automatically saves and resumes playback position, chapter markers, and speed for this folder.</string>
+    <string name="folder_tag_sheet_music_desc">Automatically creates a persistent folder playlist with shuffle, repeat, and tracker/MIDI playback.</string>
+    <string name="folder_tag_sheet_standard_desc">Opens in the high-speed thumbnail grid with pinch-to-zoom and fast scrolling.</string>
+    <string name="folder_tag_sheet_reset_auto">Reset to Auto</string>
+    <string name="folder_tag_sheet_use_auto">Use Auto-Detect</string>
+    <string name="folder_tag_sheet_save">Save Media Tags</string>
+    <string name="folder_subtitle_named">Folder: %1$s</string>
+
+    <!-- Folder Multi-Select & Manage Folders Sheet -->
+    <string name="folder_action_set_tags">Set Media Tags</string>
+    <string name="folder_action_ungroup">Ungroup</string>
+    <string name="folder_action_pin">Pin</string>
+    <string name="folder_action_unpin">Unpin</string>
+    <string name="folder_action_pin_to_top">Pin Folder to Top</string>
+    <string name="folder_action_unpin_folder">Unpin Folder</string>
+    <string name="folder_action_hide_exclude">Hide / Exclude</string>
+    <string name="folder_action_protect">Protect</string>
+    <string name="folder_action_unprotect">Unprotect</string>
+    <string name="folder_action_protect_scanner">Protect from Duplicate Scanner</string>
+    <string name="folder_action_unprotect_scanner">Unprotect from Duplicate Scanner</string>
+    <string name="folder_action_reset_cover">Reset Custom Folder Cover</string>
+    <string name="folder_action_auto_tag_ai">Auto-Tag Folder (Offline AI)</string>
+    <string name="folder_action_auto_tag_model_req">Auto-Tag Folder (Model Required)</string>
+    <string name="folder_action_vision_ai_enrich">Vision AI Enrich (Self-Hosted / BYOK)</string>
+    <string name="folder_action_open_explorer">Open in File Explorer</string>
+
+    <string name="folder_manage_title">Manage Folders</string>
+    <string name="folder_manage_reset_all">Reset All</string>
+    <string name="folder_manage_exclude_hint">Turn off any folder to hide it from your Gallery without creating a .nomedia file.</string>
+    <string name="folder_manage_include_hint">Only folders turned on here appear in Folders and All Media views (when none are picked, all appear).</string>
+    <string name="folder_manage_show_hidden_title">Show Hidden Folders (.nomedia)</string>
+    <string name="folder_manage_show_hidden_sub">Include folders marked with .nomedia or starting with a dot</string>
+    <string name="folder_manage_empty">No folders discovered yet.</string>
+    <string name="folder_manage_row_sub">%1$s • %2$s</string>
+
+    <!-- Folder Detail Screen & ViewModel -->
+    <string name="folder_tag_join">%1$s · %2$s</string>
+    <string name="folder_breadcrumbs_root">Folders</string>
+    <string name="folder_detail_search_placeholder">Search in %1$s…</string>
+    <string name="folder_detail_search_desc">Search folder</string>
+    <string name="folder_detail_menu_desc">Folder menu</string>
+    <string name="folder_detail_empty">No matching items in this folder</string>
+    <string name="folder_detail_auto_tag_progress">Tagging photos offline (%1$d/%2$d)</string>
+    <string name="folder_detail_vision_dialog_title">Auto-Tag &amp; Describe Folder</string>
+    <string name="folder_detail_vision_dialog_body">Choose an AI provider to tag photos, add natural-language search descriptions, and read text in %1$s:</string>
+    <string name="folder_detail_vision_start">Start</string>
+    <string name="folder_detail_delete_recycle_body">Selected items in %1$s will stay recoverable in the App Recycle Bin for %2$s.</string>
+    <string name="folder_detail_delete_permanent_body">Selected items in %1$s will be permanently deleted from your device.</string>
+    <string name="folder_detail_audiobook_header_chapter">Audiobook Resume Mode · %1$s</string>
+    <string name="folder_detail_audiobook_ready">Ready to listen</string>
+    <string name="folder_detail_audio_progress_engine">%1$s / %2$s · %3$s</string>
+    <string name="folder_detail_playlist_header">Persistent Playlist · %1$d/%2$d · %3$s</string>
+    <string name="folder_detail_playlist_tap_prompt">Tap Play to start folder playlist</string>
+
+    <string name="folder_status_reset_tags">Reset folder media tags to Auto-Detect</string>
+    <string name="folder_status_updated_tags">Updated folder tags: %1$s</string>
+    <string name="folder_status_pinned">Pinned folder to top</string>
+    <string name="folder_status_unpinned">Unpinned folder</string>
+    <string name="folder_status_protected">Protected folder from Duplicate Scanner</string>
+    <string name="folder_status_unprotected">Removed Duplicate Scanner protection</string>
+    <string name="folder_status_cover_reset">Restored automatic folder cover</string>
+    <string name="folder_status_copy_partial">%1$s (%2$d failed)</string>
+    <string name="folder_status_originals_removed">Original files removed.</string>
+    <string name="folder_status_deletion_cancelled">Deletion cancelled.</string>
+    <string name="folder_status_tagger_model_required">Model required: Install MobileCLIP2-S0 or WD-ViT-Tagger-v3 in the ONNX Model Manager.</string>
+    <string name="folder_status_auto_tag_started">Auto-tagging photos in %1$s offline in the background…</string>
+    <string name="folder_status_vision_running">Running %1$s auto-tagging and descriptions in the background…</string>
+    <string name="folder_status_vision_blocked_nomedia">Blocked by Cloud Privacy Guard: all photos in %1$s are hidden (.nomedia) or locked.</string>
+    <string name="gallery_status_grouped_folders">Grouped %1$s under \"%2$s\"</string>
+    <string name="gallery_status_no_convertible">No convertible photos or videos in the selected folders</string>
+    <string name="gallery_status_no_removable">Selected folders had no removable items</string>
+
+    <!-- Album Picker Sheet -->
+    <string name="album_picker_verb_copy">Copy</string>
+    <string name="album_picker_verb_move">Move</string>
+    <string name="album_picker_move_note">Safely copies items to Pictures/&lt;Album&gt; or Movies/&lt;Album&gt; and verifies them before removing originals.</string>
+    <string name="album_picker_copy_note">Copies selected files safely into Pictures/&lt;Album&gt; or Movies/&lt;Album&gt;.</string>
+    <string name="album_picker_new_folder">+ New Folder</string>
+    <string name="album_picker_new_album_label">New Album Name</string>
+    <string name="album_picker_new_album_hint">e.g. Travel2026</string>
+    <string name="album_picker_preset_name" translatable="false">MediaStudio</string>
+    <string name="album_picker_preset_sub">Pictures/MediaStudio &amp; Movies/MediaStudio</string>
+
+    <!-- Batch Rename & Capture Date Fixer -->
+    <string name="batch_rename_screen_title">Batch Rename &amp; Date Fixer</string>
+    <string name="batch_rename_tab_rename">Batch Rename</string>
+    <string name="batch_rename_tab_date_fix">Fix Capture Dates</string>
+    <string name="batch_rename_pick_media">Pick Photos / Videos</string>
+    <string name="batch_rename_ai_title">AI Smart Filename Suggestions</string>
+    <string name="batch_rename_ai_hint_label">Naming style</string>
+    <string name="batch_rename_ai_style_default">descriptive snake_case with subject and date</string>
+    <string name="batch_rename_ai_generating">Generating AI Filename Suggestions…</string>
+    <string name="batch_rename_pattern_label">Filename Pattern</string>
+    <string name="batch_rename_prefix_label">Prefix</string>
+    <string name="batch_rename_suffix_label">Suffix</string>
+    <string name="batch_rename_find_label">Find</string>
+    <string name="batch_rename_replace_label">Replace</string>
+    <string name="batch_rename_start_index_label">Start Index</string>
+    <string name="batch_rename_preview_row">%1$s  →  %2$s</string>
+    <string name="batch_rename_date_src_title">Date Source</string>
+    <string name="batch_rename_date_src_exif_label">From Camera Capture Date (EXIF)</string>
+    <string name="batch_rename_date_src_exif_sub">Restores gallery timeline dates using each photo\'s embedded camera date</string>
+    <string name="batch_rename_date_src_filename_label">From Filename Timestamp</string>
+    <string name="batch_rename_date_src_filename_sub">Reads dates from filenames like IMG_20240501_143022 or WhatsApp media</string>
+    <string name="batch_rename_date_src_custom_label">Set Custom Date &amp; Time</string>
+    <string name="batch_rename_date_src_custom_sub">Applies one chosen date and time (+1 second per file) to all selected items</string>
+    <string name="batch_rename_custom_date_label">Date &amp; Time (yyyy-MM-dd HH:mm:ss)</string>
+    <string name="batch_rename_write_exif_jpeg">Also save capture date inside JPEG photo metadata</string>
+    <string name="batch_rename_resolved_dates_title">Resolved Dates</string>
+    <string name="batch_rename_date_not_found">Not found (will skip)</string>
+    <string name="batch_rename_resolved_row">%1$s\n→ %2$s</string>
+    <string name="batch_rename_apply_dates">Apply Date Fixes</string>
+    <string name="batch_rename_status_no_timestamps">No valid dates could be found for the selected items.</string>
+    <string name="batch_rename_status_write_denied">Write permission was denied; no files were changed.</string>
+    <string name="batch_rename_status_ai_blocked_private">All selected items are in hidden (.nomedia) or locked folders and were blocked from Cloud AI.</string>
+    <string name="batch_rename_status_ai_quota_reached">Daily or monthly AI limit reached.</string>
+    <string name="batch_rename_status_ai_failed">Could not suggest filenames.</string>
+    <string name="batch_rename_status_ai_skipped_note">" (%1$d private skipped)"</string>
+
+    <!-- Duplicate & Corrupt Scanner -->
+    <string name="health_tab_exact">Exact</string>
+    <string name="health_tab_similar">Similar</string>
+    <string name="health_tab_corrupt">Corrupt</string>
+    <string name="health_severity_zero_byte">Empty (0 Bytes)</string>
+    <string name="health_severity_wrong_ext">Wrong Extension</string>
+    <string name="health_severity_corrupt_header">Corrupt / Incomplete File</string>
+    <string name="health_severity_damaged_stream">Damaged Audio/Video Stream</string>
+    <string name="health_stage_loading_index">Loading gallery index…</string>
+    <string name="health_stage_hashing_quick">Checking exact duplicates (quick pass)…</string>
+    <string name="health_stage_verifying_sha256">Verifying byte-identical copies…</string>
+    <string name="health_stage_fingerprinting_photos">Comparing photo similarity…</string>
+    <string name="health_stage_checking_integrity">Checking file integrity…</string>
+    <string name="health_detail_zero_byte">Empty 0-byte file with no recoverable data</string>
+    <string name="health_detail_unreadable_header">Unreadable or incomplete file header</string>
+    <string name="health_detail_wrong_extension">Named .%1$s, but file data is %2$s</string>
+    <string name="health_detail_decoder_failed">Image decoder could not read dimensions or header</string>
+    <string name="health_detail_truncated_image">Incomplete image file (missing %1$s end marker)</string>
+    <string name="health_detail_unreadable_audio">Unreadable audio container or missing audio track</string>
+    <string name="health_detail_missing_moov">Missing video index (moov atom) or unreadable header</string>
+    <string name="health_detail_deep_corrupt_frames">Deep check found corrupted video or audio frames</string>
+    <string name="health_detail_deep_bitstream_errors">Deep check reported audio or video stream errors</string>
+    <string name="health_reclaim_line">Reclaim %1$s • %2$s</string>
+    <string name="health_action_permanent_delete_label">Permanent Delete</string>
+    <string name="health_categories_title">Scan Categories (toggle independently)</string>
+    <string name="health_cat_exact">Exact Duplicates</string>
+    <string name="health_cat_similar">Similar Photos</string>
+    <string name="health_cat_corrupt">Corrupted Files</string>
+    <string name="health_deep_video_check">Deep video check (slower)</string>
+    <string name="health_action_start_scan">Start Scan</string>
+    <string name="health_action_rescan">Rescan</string>
+    <string name="health_progress_line">%1$s (%2$d/%3$d)</string>
+    <string name="health_rule_prefix">Rule: %1$s</string>
+    <string name="health_tab_exact_count">Exact (%1$d)</string>
+    <string name="health_tab_similar_count">Similar (%1$d)</string>
+    <string name="health_tab_corrupt_count">Corrupt (%1$d)</string>
+    <string name="health_empty_exact">No exact duplicates found.</string>
+    <string name="health_empty_similar">No visually similar burst groups found.</string>
+    <string name="health_empty_corrupt">No corrupted or unreadable media files found.</string>
+    <string name="health_select_zero_byte">Select all empty (0-byte) files</string>
+    <string name="health_group_title">%1$s (%2$s)</string>
+    <string name="health_badge_protected">PROTECTED</string>
+    <string name="health_badge_delete">DELETE</string>
+    <string name="health_badge_keep">KEEP</string>
+    <string name="health_protected_folder_desc">Protected folder</string>
+    <string name="health_open_repair_tool">Open in Repair Tool</string>
+    <string name="health_status_enable_category">Turn on at least one scan category first.</string>
+    <string name="health_status_scan_complete">Scanned %1$d items: %2$d exact groups, %3$d similar groups, %4$d corrupt files.</string>
+    <string name="health_status_scan_interrupted">Scan stopped: %1$s</string>
+    <string name="health_status_scan_cancelled">Scan cancelled.</string>
+    <string name="health_status_delete_failed">Could not delete files: %1$s</string>
+    <string name="health_status_protected_folder">%1$s is a Protected Folder. Manage Protected Folders in Settings to allow deleting from it.</string>
+
+    <!-- GPS Places -->
+    <string name="places_rescan_desc">Rescan GPS locations</string>
+    <string name="places_scanning">Grouping geotagged media offline…</string>
+    <string name="places_error_scan_failed">Could not scan GPS locations.</string>
+    <string name="places_summary_header">%1$s • %2$s</string>
+    <string name="places_summary_subtitle">Groups photos and videos by nearby GPS locations right on your device, with offline coordinate fallback.</string>
+    <string name="places_empty_title">No geotagged photos or videos found</string>
+    <string name="places_empty_subtitle">Photos and videos with GPS location data will appear here grouped by place.</string>
+
+    <!-- Quick Compare -->
+    <string name="compare_title_count">Quick Compare (%1$d)</string>
+    <string name="compare_synced_zoom_sub">Synced Zoom %1$.1fx • Pinch or double-tap</string>
+    <string name="compare_layout_side_by_side">Side by Side</string>
+    <string name="compare_layout_stack_vertically">Stack Vertically</string>
+    <string name="compare_reset_zoom_desc">Reset Zoom</string>
+    <string name="compare_empty_message">No photos left to compare.</string>
+    <string name="compare_removed_from_compare">Removed photo from comparison.</string>
+    <string name="compare_fallback_photo_numbered">Photo %1$d</string>
+    <string name="compare_index_badge">#%1$d</string>
+    <string name="compare_trash_item_desc">Move %1$s to Recycle Bin</string>
+    <string name="compare_delete_item_desc">Delete %1$s</string>
+    <string name="compare_moved_to_bin">Moved %1$s to Recycle Bin</string>
+    <string name="compare_could_not_trash">Could not move %1$s to Recycle Bin</string>
+    <string name="compare_deleted_item">Deleted %1$s</string>
+    <string name="compare_could_not_delete">Could not delete %1$s</string>
+
+    <!-- Recycle Bin -->
+    <string name="recycle_empty_dialog_title">Empty Recycle Bin?</string>
+    <string name="recycle_empty_confirm_action">Empty Recycle Bin</string>
+    <string name="recycle_empty_bin_desc">Empty Recycle Bin</string>
+    <string name="recycle_subtitle_summary">%1$s • %2$s</string>
+    <string name="recycle_off_banner_title">Recycle Bin is currently OFF</string>
+    <string name="recycle_off_banner_body">New deletions are permanent right away. You can still restore or remove previously trashed items below.</string>
+    <string name="recycle_restore_count">Restore (%1$d)</string>
+    <string name="recycle_empty_title">Recycle Bin is empty</string>
+    <string name="recycle_empty_subtitle">Items deleted while Recycle Bin is ON stay recoverable here for %1$s.</string>
+    <string name="recycle_item_meta_expires">%1$s • %2$s</string>
+    <string name="recycle_action_restore">Restore</string>
+    <string name="recycle_status_restored_single">Restored %1$s</string>
+    <string name="recycle_status_restore_failed">Restore failed: %1$s</string>
+    <string name="recycle_status_deleted_single">Permanently deleted %1$s.</string>
+
+    <!-- Offline Search -->
+    <string name="search_input_hint">Filename, folder, camera, DNG, 2026, October 2026, tag…</string>
+    <string name="search_indexing_exif">Indexing camera and capture dates offline…</string>
+    <string name="search_section_formats">Formats &amp; Extensions</string>
+    <string name="search_section_tags">AI &amp; Custom Tags</string>
+    <string name="search_tag_count">%1$s (%2$d)</string>
+    <string name="search_tagger_gate_title">Offline AI Photo Auto-Tagging • Model Required</string>
+    <string name="search_tagger_gate_body">Download or import MobileCLIP2-S0 or WD-ViT-Tagger-v3 to tag photos offline and search by objects, animals, food, or scenes.</string>
+    <string name="search_download_import_model">Download / Import Model</string>
+    <string name="search_offline_hint">All searches run 100% offline on your device. Try searching by filename, folder, camera model (\"Pixel\", \"Canon\"), format (\"JXL\", \"DNG\", \"MKV\"), date (\"2026\", \"October 2026\"), or tags.</string>
+    <string name="search_no_results_title">No matching media found</string>
+    <string name="search_no_results_subtitle">Try fewer keywords or clear active format and tag filters.</string>
+    <string name="search_results_compare_hint">%1$s • Long-press 2–4 photos to Compare</string>
+    <string name="search_badge_ai_tag">AI: %1$s</string>
+    <string name="search_badge_custom_tag">Tag: %1$s</string>
+    <string name="search_badge_ai_caption">AI Description</string>
+    <string name="search_badge_ocr_text">Detected Text</string>
+    <string name="search_scoped_folder_chip">Folder: %1$s</string>
+
+    <!-- Thumbnail Fit & Grid Density -->
+    <string name="thumbnail_fit_label">Thumbnail Fit</string>
+    <string name="thumbnail_fit_squared_crop">Squared (Crop)</string>
+    <string name="thumbnail_fit_squared_short">Squared</string>
+    <string name="thumbnail_fit_no_crop">No Crop (Full Frame)</string>
+    <string name="thumbnail_fit_no_crop_short">No Crop</string>
+    <string name="thumbnail_fit_toggle_to_no_crop_cd">Thumbnail fit: Squared (Crop). Tap for No Crop (Full Frame)</string>
+    <string name="thumbnail_fit_toggle_to_squared_cd">Thumbnail fit: No Crop (Full Frame). Tap for Squared (Crop)</string>
+    <string name="settings_gallery_folder_columns">Folder Grid Columns (1–5)</string>
+    <string name="settings_gallery_media_columns">Media Grid Columns (1–8)</string>
+    <string name="settings_gallery_show_hidden_session_note">Shown for this session only — automatically hides again when you close or leave the app</string>
+
+    <!-- Media Viewer & Info / EXIF Sheet -->
+    <string name="viewer_chooser_wallpaper">Set as Wallpaper / Lock Screen</string>
+    <string name="viewer_no_wallpaper_picker">No wallpaper picker is available on this device.</string>
+    <string name="viewer_chooser_external_edit">Open in External Editor</string>
+    <string name="viewer_no_external_editor">No compatible external editor is installed.</string>
+    <string name="viewer_empty_folder">No items in this folder</string>
+    <string name="viewer_opened_media_bucket">Opened Media</string>
+    <string name="viewer_pip_desc">Picture-in-Picture</string>
+    <string name="viewer_play_background_desc">Play in Background</string>
+    <string name="viewer_info_exif_desc">File Info &amp; Camera Details</string>
+    <string name="viewer_fav_add_desc">Add to Favorites</string>
+    <string name="viewer_fav_remove_desc">Remove from Favorites</string>
+    <string name="viewer_slideshow_start_desc">Slideshow</string>
+    <string name="viewer_slideshow_stop_desc">Stop Slideshow</string>
+    <string name="viewer_slideshow_badge">Slideshow • %1$ds</string>
+    <string name="viewer_slideshow_with_shuffle">%1$s • Shuffle</string>
+    <string name="viewer_slideshow_with_loop">%1$s • Loop</string>
+    <string name="viewer_action_stop">Stop</string>
+    <string name="viewer_transform_mirrored">Mirrored</string>
+    <string name="viewer_transform_save_copy">Save Copy</string>
+    <string name="viewer_motion_photo_badge">Motion Photo</string>
+    <string name="viewer_motion_extract_video">Extract Video</string>
+    <string name="viewer_motion_save_still">Save Still</string>
+
+    <string name="viewer_action_reveal">Reveal</string>
+    <string name="viewer_action_trim_split">Trim / Split</string>
+    <string name="viewer_action_transform">Transform</string>
+    <string name="viewer_action_stabilize_sub">Stabilize / Subs</string>
+    <string name="viewer_action_frame_grab">Frame Grab</string>
+    <string name="viewer_action_rotate_90">Rotate 90°</string>
+    <string name="viewer_action_mirror">Mirror</string>
+    <string name="viewer_action_wallpaper">Wallpaper</string>
+    <string name="viewer_action_scan_qr">Scan QR</string>
+    <string name="viewer_action_color_picker">Color Picker</string>
+    <string name="viewer_action_layer_studio">Layer Studio</string>
+    <string name="viewer_action_ai_studio">AI Studio</string>
+    <string name="viewer_action_ai_enhancer">AI Enhancer</string>
+    <string name="viewer_action_crop_frame">Crop / Frame</string>
+    <string name="viewer_action_external_edit">External Edit</string>
+    <string name="viewer_action_set_cover">Set Cover</string>
+    <string name="viewer_action_repair">Repair</string>
+
+    <string name="viewer_tracks_sheet_title">Audio &amp; Subtitle Tracks</string>
+    <string name="viewer_tracks_audio_heading">Audio Tracks</string>
+    <string name="viewer_tracks_audio_empty">Only the default audio track was found.</string>
+    <string name="viewer_tracks_subtitle_heading">Subtitle Tracks</string>
+    <string name="viewer_tracks_subtitles_off">Off (No Subtitles)</string>
+    <string name="viewer_tracks_subtitles_empty">No embedded subtitle tracks in this file.</string>
+
+    <string name="viewer_slideshow_title">Slideshow Mode</string>
+    <string name="viewer_slideshow_desc">Keeps your screen awake while automatically advancing through this folder.</string>
+    <string name="viewer_slideshow_interval">Slide Interval</string>
+    <string name="viewer_slideshow_seconds_chip">%1$ds</string>
+    <string name="viewer_slideshow_loop_switch">Loop continuously</string>
+    <string name="viewer_slideshow_shuffle_switch">Shuffle order</string>
+    <string name="viewer_slideshow_start_btn">Start Slideshow</string>
+
+    <string name="viewer_qr_detected_title">Detected %1$s</string>
+    <string name="viewer_qr_wifi_network">Wi-Fi Network: %1$s</string>
+    <string name="viewer_qr_wifi_password">Password: %1$s</string>
+    <string name="viewer_qr_clip_label">QR Code</string>
+    <string name="viewer_qr_wifi_clip_label">Wi-Fi Password</string>
+    <string name="viewer_qr_copied_text">Copied decoded text to clipboard.</string>
+    <string name="viewer_qr_copy_text">Copy Text</string>
+    <string name="viewer_qr_open_link_error">Could not open link.</string>
+    <string name="viewer_qr_open_link">Open Link</string>
+    <string name="viewer_qr_copied_wifi_pw">Copied Wi-Fi password.</string>
+    <string name="viewer_qr_copy_wifi_pw">Copy Wi-Fi Password</string>
+
+    <string name="viewer_delete_recycle_title">Move %1$s to Recycle Bin?</string>
+    <string name="viewer_delete_permanent_title">Delete %1$s permanently?</string>
+    <string name="viewer_delete_recycle_body">This file stays recoverable in the App Recycle Bin for %1$s.</string>
+    <string name="viewer_delete_permanent_body">This file will be permanently deleted from your device. This cannot be undone.</string>
+
+    <string name="viewer_tiff_prev_desc">Previous TIFF page</string>
+    <string name="viewer_tiff_next_desc">Next TIFF page</string>
+    <string name="viewer_tiff_page_counter">TIFF Page %1$d / %2$d</string>
+    <string name="viewer_hud_brightness">Brightness %1$d%%</string>
+    <string name="viewer_hud_volume">Volume %1$d%%</string>
+    <string name="viewer_try_repair">Try Repair</string>
+    <string name="viewer_tracks_button_count">Tracks (%1$d)</string>
+    <string name="viewer_tracks_button_default">Audio / Subs</string>
+    <string name="viewer_ab_range">A-B %1$s–%2$s</string>
+    <string name="viewer_ab_start_only">A: %1$s</string>
+    <string name="viewer_ab_loop">A-B Loop</string>
+    <string name="viewer_ab_set_a">Set A</string>
+    <string name="viewer_ab_set_b">Set B</string>
+    <string name="viewer_ab_clear">Clear A-B</string>
+
+    <string name="viewer_status_added_tag">Added tag \"%1$s\"</string>
+    <string name="viewer_status_removed_tag">Removed tag \"%1$s\"</string>
+    <string name="viewer_status_auto_tag_failed">Offline auto-tagging failed.</string>
+    <string name="viewer_status_exif_updated">Updated photo capture date.</string>
+    <string name="viewer_status_unsupported_file">Unsupported file</string>
+    <string name="viewer_status_date_update_failed">Could not update capture date: %1$s</string>
+    <string name="viewer_status_added_fav">Added to Favorites</string>
+    <string name="viewer_status_removed_fav">Removed from Favorites</string>
+    <string name="viewer_status_set_cover">Set as cover for %1$s</string>
+    <string name="viewer_status_decode_transform_failed">Could not decode image to transform.</string>
+    <string name="viewer_status_saved_transform">Saved transformed copy to gallery.</string>
+    <string name="viewer_status_transform_failed">Could not save transformed copy: %1$s</string>
+    <string name="viewer_status_decode_qr_failed">Could not decode photo for QR scanning.</string>
+    <string name="viewer_status_no_qr_found">No QR code or barcode detected in this photo.</string>
+    <string name="viewer_status_qr_failed">QR scan failed: %1$s</string>
+    <string name="viewer_status_motion_video_saved">Saved Motion Photo video clip to Movies/</string>
+    <string name="viewer_status_motion_extract_failed">Could not extract video: %1$s</string>
+    <string name="viewer_status_motion_still_saved">Saved clean still photo to Pictures/</string>
+    <string name="viewer_status_motion_still_failed">Could not save still photo: %1$s</string>
+    <string name="viewer_status_ab_start_set">A-B Loop start (A) set</string>
+    <string name="viewer_status_ab_need_later_b">Move playback past point A before setting B</string>
+    <string name="viewer_status_ab_active">A-B Loop active</string>
+    <string name="viewer_status_copied_to">Copied %1$s to %2$s</string>
+    <string name="viewer_status_copy_failed">Copy failed: %1$s</string>
+    <string name="viewer_status_confirm_move">Copied to %1$s. Confirm removing the original…</string>
+    <string name="viewer_status_moved_to">Moved %1$s to %2$s</string>
+    <string name="viewer_status_move_failed">Move failed: %1$s</string>
+    <string name="viewer_status_backed_up_bin">Backed up to Recycle Bin. Confirm removing the original…</string>
+    <string name="viewer_status_moved_to_bin">Moved %1$s to Recycle Bin</string>
+    <string name="viewer_status_trash_failed">Could not move %1$s to Recycle Bin</string>
+    <string name="viewer_status_deleted">Deleted %1$s</string>
+    <string name="viewer_status_delete_failed">Could not delete %1$s</string>
+    <string name="viewer_status_item_removed">Item removed.</string>
+
+    <!-- Media Info / EXIF Bottom Sheet -->
+    <string name="info_sheet_title">File Info &amp; Camera Details</string>
+    <string name="info_full_inspector">Full Inspector</string>
+    <string name="info_folder_summary">Folder: %1$s (%2$s)</string>
+    <string name="info_captured_date">Captured: %1$s</string>
+    <string name="info_camera_summary">Camera: %1$s</string>
+    <string name="info_exposure_summary">Exposure: %1$s</string>
+    <string name="info_gps_coords">Location: %1$.5f, %2$.5f</string>
+    <string name="info_action_strip_metadata">Remove Location &amp; Camera Info (EXIF)</string>
+    <string name="info_action_edit_exif_date">Edit Capture Date &amp; Time</string>
+    <string name="info_tags_section_title">AI &amp; Custom Tags</string>
+    <string name="info_auto_tagging_progress">Auto-Tagging Photo Offline…</string>
+    <string name="info_auto_tag_button">Auto-Tag Photo (Offline AI)</string>
+    <string name="info_auto_tag_model_required">Auto-Tag Photo • Model Required</string>
+    <string name="info_auto_tag_model_desc">Install MobileCLIP2-S0 or WD-ViT-Tagger-v3 to generate offline searchable photo tags.</string>
+    <string name="info_ai_caption_heading">AI Search Description</string>
+    <string name="info_ai_ocr_heading">Detected Text (OCR)</string>
+    <string name="info_vision_ai_inspect">Vision AI Inspect / OCR (Self-Hosted or BYOK)</string>
+    <string name="info_tags_empty">No AI or custom tags yet. Add tags below or run offline AI tagging so this file appears in Offline Search.</string>
+    <string name="info_ai_tag_confidence">%1$s · %2$d%%</string>
+    <string name="info_ai_tag_desc">AI tag</string>
+    <string name="info_custom_tag_desc">Custom tag</string>
+    <string name="info_remove_tag_desc">Remove tag %1$s</string>
+    <string name="info_add_tag_label">Add tag (e.g. sunset, concert)</string>
+    <string name="info_add_tag_desc">Add tag</string>
+    <string name="info_technical_details_title">File &amp; Codec Details</string>
+    <string name="info_loading_metadata">Reading file info &amp; camera details…</string>
+    <string name="info_basic_metadata_only">Only basic file details are available for this file format.</string>
+    <string name="info_dialog_next_time">Next: Pick Time</string>
+    <string name="info_dialog_capture_time_title">Set Capture Time</string>
+    <string name="info_dialog_save_capture_date">Save Capture Date</string>
+
+    <!-- Smart Share & Incoming Share -->
+    <string name="share_sheet_title">Smart Share (Optimize for App)</string>
+    <string name="share_action_close">Close</string>
+    <string name="share_choose_preset">Choose Target App / Limit</string>
+    <string name="share_whatsapp_safe_toggle">Use safer 16 MB WhatsApp limit</string>
+    <string name="share_strip_metadata_check">Remove GPS &amp; camera info (EXIF) before sharing</string>
+    <string name="share_save_gallery_check">Also save optimized copy to Gallery</string>
+    <string name="share_save_gallery_sub">Off by default — shares from temporary storage without cluttering your library</string>
+    <string name="share_strict_cap_check">Strict size cap (auto-retry with smaller bitrate if oversized)</string>
+    <string name="share_progress_line">%1$s (%2$d/%3$d • %4$d%%)</string>
+    <string name="share_ready_title">Ready to Share • %1$s</string>
+    <string name="share_chooser_named">Share (%1$s)</string>
+    <string name="share_chooser_optimized_media">Share optimized media</string>
+    <string name="share_again">Share Again</string>
+    <string name="share_other_app">Other App</string>
+    <string name="share_try_repair_damaged">Try Repairing Damaged File</string>
+    <string name="share_optimizing_btn">Optimizing…</string>
+    <string name="share_optimize_and_share_btn">Optimize &amp; Share</string>
+
+    <string name="share_status_no_items">No media items selected to share.</string>
+    <string name="share_status_passthrough">Pass-through (%1$s already fits %2$s)…</string>
+    <string name="share_status_preparing">Preparing %1$s for %2$s…</string>
+    <string name="share_status_optimizing">Optimizing %1$s…</string>
+    <string name="share_status_empty_output">Optimization produced an empty file for %1$s.</string>
+    <string name="share_job_summary_title">Smart Share (%1$s): %2$s</string>
+
+    <string name="share_limit_gb_max">%1$.0f GB max</string>
+    <string name="share_limit_mb_max">%1$.0f MB max</string>
+    <string name="share_limit_min_max">%1$dm max</string>
+    <string name="share_limit_min_sec_max">%1$dm %2$ds max</string>
+    <string name="share_limit_sec_max">%1$ds max</string>
+    <string name="share_limit_manual_custom">Manual / Custom limits</string>
+
+    <string name="share_preset_custom_label">None / Custom</string>
+    <string name="share_preset_custom_short">Custom</string>
+    <string name="share_preset_custom_notes">No platform cap; set options manually.</string>
+    <string name="share_preset_discord_free_label">Discord Free (20 MB)</string>
+    <string name="share_preset_discord_free_short">Discord 20MB</string>
+    <string name="share_preset_discord_free_notes">MP4 H.264+AAC or WebP/JPEG sized under 20 MB.</string>
+    <string name="share_preset_discord_nitro_label">Discord Nitro Basic (50 MB)</string>
+    <string name="share_preset_discord_nitro_short">Discord 50MB</string>
+    <string name="share_preset_discord_nitro_notes">MP4 H.264+AAC or WebP/JPEG sized under 50 MB.</string>
+    <string name="share_preset_whatsapp_label">WhatsApp Chat (64 MB)</string>
+    <string name="share_preset_whatsapp_short">WhatsApp</string>
+    <string name="share_preset_whatsapp_notes">64 MB video limit with an optional 16 MB safer fallback toggle.</string>
+    <string name="share_preset_wa_status_label">WhatsApp Status (90s)</string>
+    <string name="share_preset_wa_status_short">WA Status</string>
+    <string name="share_preset_wa_status_notes">Vertical 9:16 video clip up to 90 seconds.</string>
+    <string name="share_preset_gmail_label">Gmail Attachment (25 MB)</string>
+    <string name="share_preset_gmail_short">Gmail 25MB</string>
+    <string name="share_preset_gmail_notes">Fits Gmail\'s 25 MB direct attachment limit.</string>
+    <string name="share_preset_ig_reels_label">Instagram Reels (15m)</string>
+    <string name="share_preset_ig_reels_short">IG Reels</string>
+    <string name="share_preset_ig_reels_notes">Vertical 9:16 Reels, 1080p H.264 + AAC.</string>
+    <string name="share_preset_ig_story_label">Instagram Stories (60s)</string>
+    <string name="share_preset_ig_story_short">IG Story</string>
+    <string name="share_preset_ig_story_notes">Vertical 9:16 Story up to 60 seconds.</string>
+    <string name="share_preset_ig_feed_label">Instagram Feed (4:5)</string>
+    <string name="share_preset_ig_feed_short">IG Feed</string>
+    <string name="share_preset_ig_feed_notes">4:5 Feed framing (30 MB photo / 650 MB video).</string>
+    <string name="share_preset_tiktok_label">TikTok (72 MB / 10m)</string>
+    <string name="share_preset_tiktok_short">TikTok</string>
+    <string name="share_preset_tiktok_notes">72 MB upload limit, vertical 9:16 up to 10 minutes.</string>
+    <string name="share_preset_yt_shorts_label">YouTube Shorts (3m)</string>
+    <string name="share_preset_yt_shorts_short">YT Shorts</string>
+    <string name="share_preset_yt_shorts_notes">Vertical 9:16 clip up to 3 minutes.</string>
+    <string name="share_preset_x_twitter_label">X / Twitter Free (2m 20s)</string>
+    <string name="share_preset_x_twitter_short">X / Twitter</string>
+    <string name="share_preset_x_twitter_notes">512 MB video / 5 MB photo / 15 MB GIF / 2m 20s max.</string>
+    <string name="share_preset_telegram_label">Telegram (2 GB)</string>
+    <string name="share_preset_telegram_short">Telegram</string>
+    <string name="share_preset_telegram_notes">Up to 2 GB with minimal compression.</string>
+    <string name="share_sheet_title_generic">Share</string>
+    <string name="share_resize_preset_label">App Size Preset</string>
+    <string name="share_preset_full_size_label">Full Size (Original)</string>
+    <string name="share_preset_discord_10mb_label">Discord — 10 MB</string>
+    <string name="share_preset_gmail_25mb_label">Gmail / Email — 25 MB</string>
+    <string name="share_preset_whatsapp_16mb_label">WhatsApp / Messenger — 16 MB</string>
+    <string name="share_preset_telegram_50mb_label">Telegram — 50 MB</string>
+    <string name="share_preset_mms_compact_label">MMS / Compact — 1.5 MB</string>
+    <string name="share_preset_custom_target_label">Custom Target Size…</string>
+    <string name="share_custom_size_mb_label">Target size (MB)</string>
+    <string name="share_original_passthrough_note">Original file will be shared with no re-encoding.</string>
+    <string name="share_already_fits_note">Already under the selected limit (%1$s) — no re-encoding needed.</string>
+    <string name="share_non_media_summary">%1$s • %2$s</string>
+    <string name="share_choose_app_heading">Share to App</string>
+    <string name="share_system_sheet_btn">System Share Sheet…</string>
+    <string name="share_no_matching_apps">No matching share apps were found.</string>
+    <string name="share_open_target_error">Could not launch %1$s.</string>
+    <string name="share_direct_btn">Share Now</string>
+
+    <string name="incoming_kind_image">Image</string>
+    <string name="incoming_kind_vector_anim">Vector / Animated Image</string>
+    <string name="incoming_kind_video">Video</string>
+    <string name="incoming_kind_audio">Audio / Tracker / MIDI</string>
+    <string name="incoming_kind_archive">Archive</string>
+    <string name="incoming_kind_text_code">Text / Code</string>
+    <string name="incoming_kind_sqlite">SQLite Database</string>
+    <string name="incoming_kind_apk">Android App (APK)</string>
+    <string name="incoming_kind_onnx">ONNX AI Model</string>
+    <string name="incoming_kind_weights">Custom AI Weights</string>
+    <string name="incoming_kind_binary">Binary File</string>
+
+    <string name="incoming_sheet_title">What would you like to do?</string>
+    <string name="incoming_staging_progress">Preparing shared files offline…</string>
+    <string name="incoming_error_no_supported_media">No supported files were found in what was shared.</string>
+    <string name="incoming_error_open_failed">Could not open shared file.</string>
+    <string name="incoming_error_text_too_large">Shared text is larger than the 4 MB limit.</string>
+    <string name="incoming_error_private_storage_blocked">Access to app-private storage is blocked for shared files.</string>
+    <string name="incoming_file_meta_line">%1$s • .%2$s • %3$s</string>
+
+    <string name="incoming_action_apk_inspect_title">Inspect APK Manifest &amp; Permissions</string>
+    <string name="incoming_action_apk_inspect_sub">View package ID, version, permissions, signing, and code details</string>
+    <string name="incoming_action_apk_browse_title">Browse APK Contents</string>
+    <string name="incoming_action_archive_browse_title">Browse or Extract Archive</string>
+    <string name="incoming_action_archive_browse_sub">View archive entries or extract safely in File Explorer</string>
+    <string name="incoming_action_hex_raw_title">Inspect Raw Bytes in Hex Viewer</string>
+    <string name="incoming_action_hex_raw_sub">Paged binary hex and ASCII offset viewer</string>
+    <string name="incoming_action_sqlite_title">Open in SQLite Table Viewer</string>
+    <string name="incoming_action_sqlite_sub">Inspect tables, run read-only SQL queries, and export CSV/JSON</string>
+    <string name="incoming_action_hex_title">Inspect in Binary Hex Viewer</string>
+    <string name="incoming_action_hex_sub">Paged hex and ASCII inspection</string>
+    <string name="incoming_action_text_title">Open in Text &amp; Code Editor</string>
+    <string name="incoming_action_text_sub">Syntax-highlighted viewer and editor with search, line numbers, and safe save</string>
+    <string name="incoming_action_hex_utf8_sub">Compare UTF-8 text and raw bytes side by side</string>
+    <string name="incoming_action_onnx_import_title">Import into ONNX Model Manager</string>
+    <string name="incoming_action_onnx_import_sub">Verify model graph and register local AI weights for offline studio use</string>
+    <string name="incoming_action_hex_model_title">Inspect Model Header in Hex Viewer</string>
+    <string name="incoming_action_hex_signature_sub">Random-access paged hex and ASCII inspector with file signature check</string>
+    <string name="incoming_action_try_text_title">Try Opening as Text / Code</string>
+    <string name="incoming_action_try_text_sub">Open in the large-file windowed Text &amp; Code Editor</string>
+    <string name="incoming_action_try_player_title">Try Opening in Universal Player</string>
+    <string name="incoming_action_try_player_sub">Try ExoPlayer or LibVLC playback if the file extension is mislabeled</string>
+    <string name="incoming_action_view_photo_title">Open in Full-Screen Photo Viewer</string>
+    <string name="incoming_action_play_media_title">Play Media</string>
+    <string name="incoming_action_view_photo_sub">Zoom, pan, multi-page TIFF, camera details, quick edits, and AI tools</string>
+    <string name="incoming_action_play_media_sub">Open in Universal Hybrid Player (ExoPlayer / LibVLC / MIDI)</string>
+    <string name="incoming_action_studio_title">Open in Media Studio</string>
+    <string name="incoming_action_studio_video_sub">Trim, convert, compress, crop, or extract audio</string>
+    <string name="incoming_action_studio_audio_sub">Open in Audio Lab (MP3/Opus/AAC, volume leveling, trim, target size)</string>
+    <string name="incoming_action_studio_image_sub">Open in Batch Image Studio (convert, resize, strip camera metadata)</string>
+    <string name="incoming_action_ai_enhancer_title">Enhance / Upscale in AI Image Enhancer</string>
+    <string name="incoming_action_ai_enhancer_sub">Super-res 2×–16× / 1080p–8K, portrait face recovery, colorize, or remove background</string>
+    <string name="incoming_action_local_ai_title">Edit in Local ONNX AI Studio</string>
+    <string name="incoming_action_local_ai_sub">Remove background, erase objects, read text, or auto-tag 100% offline</string>
+    <string name="incoming_action_workflow_title">Run in Workflow Pipeline Builder</string>
+    <string name="incoming_action_workflow_sub">Chain local AI, remote GPU, metadata export, and cloud upload presets</string>
+    <string name="incoming_action_smart_share_title">Smart Share &amp; Size Optimizer</string>
+    <string name="incoming_action_smart_share_sub">Auto-compress or trim to fit Discord, WhatsApp, Instagram, X, and more</string>
+    <string name="incoming_action_inspect_meta_title">Inspect File Info &amp; Streams</string>
+    <string name="incoming_action_inspect_meta_sub">View codecs, bitrate, HDR, audio tracks, and camera details</string>
+    <string name="incoming_action_repair_title">Repair Corrupted Media</string>
+    <string name="incoming_action_repair_sub">Fix broken containers, unfinalized MP4s, or damaged photos</string>
+    <string name="incoming_action_upload_remote_title">Upload to Remote Server / Cloud</string>
+    <string name="incoming_action_upload_remote_sub">Queue a background upload to a configured server or cloud drive</string>
+    <string name="incoming_action_saving_copy">Saving Copy…</string>
+    <string name="incoming_action_save_copy_title">Save Copy to App Exports</string>
+    <string name="incoming_action_save_copy_sub">Save a non-destructive copy to your configured %1$s folder</string>
+
+    <!-- Music, Audiobooks, Trackers, MIDI & Universal Player -->
+    <string name="player_active_exo" translatable="false">ExoPlayer</string>
+    <string name="player_active_libvlc" translatable="false">LibVLC</string>
+    <string name="player_active_midi">Android MIDI</string>
+    <string name="player_scale_fit">Fit</string>
+    <string name="player_scale_zoom_fill">Zoom to Fill</string>
+    <string name="player_backend_stream_copy">Stream Copy</string>
+    <string name="player_backend_hw_mediacodec">Hardware MediaCodec</string>
+    <string name="player_backend_sw_mediacodec">Software MediaCodec</string>
+    <string name="player_backend_ffmpeg_sw">FFmpeg Software</string>
+
+    <string name="player_leveling_off_label">Original</string>
+    <string name="player_leveling_off_desc">Original uncolored audio</string>
+    <string name="player_leveling_gentle_label">Gentle</string>
+    <string name="player_leveling_gentle_desc">Smoothly tames loud bursts while keeping natural dynamics</string>
+    <string name="player_leveling_night_label">Night Mode</string>
+    <string name="player_leveling_night_desc">Boosts quiet dialogue and caps loud explosions</string>
+
+    <string name="player_voice_off_label">Original</string>
+    <string name="player_voice_off_desc">Full-range frequency response</string>
+    <string name="player_voice_focus_label">Voice Focus</string>
+    <string name="player_voice_focus_desc">Boosts speech clarity and reduces low rumble</string>
+    <string name="player_voice_noise_label">Noise Eraser</string>
+    <string name="player_voice_noise_desc">Reduces background rumble and hiss while keeping speech clear</string>
+
+    <string name="player_dsp_session_unavailable">Live audio effects work on ExoPlayer and Android audio — tap \"Save Leveled / Cleaned Copy\" to enhance any file.</string>
+    <string name="player_dsp_hal_unavailable">Live audio effects aren\'t supported on this output — tap \"Save Leveled / Cleaned Copy\" to export an enhanced file.</string>
+    <string name="player_dsp_original_audio">Original audio</string>
+    <string name="player_dsp_leveling_prefix">Leveling: %1$s</string>
+    <string name="player_dsp_two_effects">%1$s + %2$s</string>
+    <string name="player_dsp_active_summary">Live effects active · %1$s</string>
+    <string name="player_original_off_option">Original (Off)</string>
+
+    <string name="player_error_vlc_unplayable">LibVLC could not play this file (the file may be corrupted or unsupported).</string>
+    <string name="player_error_midi_unplayable">Android MIDI synthesizer could not play this file.</string>
+    <string name="player_fallback_switched_vlc_reason">Switched to LibVLC: %1$s</string>
+    <string name="player_fallback_auto_vlc_tracks">Auto-switched to LibVLC for %1$s</string>
+    <string name="player_fallback_unsupported_video">unsupported video (%1$s)</string>
+    <string name="player_fallback_unsupported_audio">unsupported audio (%1$s)</string>
+    <string name="player_fallback_styled_subs">styled subtitles (ASS/PGS)</string>
+    <string name="player_fallback_video_generic">video</string>
+    <string name="player_fallback_audio_generic">audio</string>
+    <string name="player_fallback_midi_soundfont">Playing MIDI with LibVLC SoundFont (%1$s)</string>
+    <string name="player_fallback_tracker_modplug">Auto-selected LibVLC (ModPlug) for tracker module</string>
+    <string name="player_fallback_legacy_container">Auto-selected LibVLC for legacy container or codec support</string>
+    <string name="player_fallback_android_midi">Using Android MIDI Synthesizer (Sonivox EAS)</string>
+    <string name="player_fallback_midi_error_vlc">Switched to LibVLC after MIDI synthesizer error</string>
+    <string name="player_fallback_midi_unavailable">MIDI unavailable</string>
+    <string name="player_track_audio_numbered">Audio %1$d</string>
+    <string name="player_track_subtitle_numbered">Subtitle %1$d</string>
+    <string name="player_track_with_channels">%1$s • %2$dch</string>
+    <string name="player_midi_synth_title">Android MIDI Synthesizer</string>
+    <string name="player_engine_auto_badge">%1$s (Auto)</string>
+
+    <string name="player_bg_default_title">Background Audio</string>
+    <string name="player_now_playing_label">Now Playing</string>
+    <string name="player_preparing_playback">Preparing audio playback…</string>
+    <string name="player_audiobook_label">Audiobook</string>
+    <string name="player_bookmark_default_label">Bookmark at %1$s</string>
+    <string name="player_default_playlist_name">My Playlist</string>
+    <string name="player_chapter_default_title">Chapter %1$d</string>
+
+    <string name="player_action_play">Play</string>
+    <string name="player_action_pause">Pause</string>
+    <string name="player_action_resume">Resume</string>
+    <string name="player_action_previous">Previous</string>
+    <string name="player_action_next">Next</string>
+    <string name="player_action_next_track">Next track</string>
+    <string name="player_action_forward_30s_desc">Forward 30 seconds</string>
+    <string name="player_action_close_mini">Close mini player</string>
+    <string name="player_action_play_in_bg_desc">Play in Background</string>
+    <string name="player_action_inspect_file_desc">Inspect File</string>
+    <string name="player_mini_audiobook_sub">%1$s · %2$sx</string>
+    <string name="player_mini_music_sub">%1$s · %2$s</string>
+    <string name="player_mini_with_dsp">%1$s · DSP</string>
+    <string name="player_mini_with_sleep">%1$s · %2$dm</string>
+    <string name="player_now_playing_audiobook_meta">%1$s · %2$s · Audiobook</string>
+
+    <string name="player_screen_title">Universal Media Player</string>
+    <string name="player_open_any_file">Open Any Video or Audio File</string>
+    <string name="player_now_playing_file">Playing: %1$s</string>
+    <string name="player_engine_card_title">Playback Engine</string>
+    <string name="player_engine_active_label">Active: %1$s</string>
+    <string name="player_intro_title">Hybrid ExoPlayer + LibVLC Engine</string>
+    <string name="player_intro_body">Plays MP4, MKV, WebM, HEVC, and AV1 using hardware-accelerated ExoPlayer, and automatically switches to LibVLC for AVI, WMV, FLV, MPEG-2, TS, AC3/DTS/TrueHD audio, tracker modules, and styled SSA/ASS subtitles — 100% offline.</string>
+    <string name="player_retry_libvlc">Retry with LibVLC</string>
+    <string name="player_skip_back_10s_desc">Back 10s</string>
+    <string name="player_skip_forward_10s_desc">Forward 10s</string>
+    <string name="player_speed_title">Playback Speed</string>
+    <string name="player_speed_chip">%1$sx</string>
+    <string name="player_subtitles_off">Off</string>
+
+    <string name="player_nothing_playing">Nothing Playing</string>
+    <string name="player_chapter_banner">Chapter %1$d: %2$s</string>
+    <string name="player_skip_back_15s">-15s</string>
+    <string name="player_skip_forward_30s">+30s</string>
+    <string name="player_action_bookmark">Bookmark</string>
+    <string name="player_shuffle_on">Shuffle On</string>
+    <string name="player_shuffle_off">Shuffle</string>
+    <string name="player_reshuffle">Re-Shuffle</string>
+    <string name="player_repeat_one">Repeat 1</string>
+    <string name="player_repeat_all">Repeat All</string>
+    <string name="player_repeat_off">Repeat Off</string>
+    <string name="player_speed_current_title">Playback Speed (%1$sx)</string>
+    <string name="player_sleep_timer_title">Sleep Timer</string>
+    <string name="player_sleep_timer_remaining">Sleep Timer (%1$s left)</string>
+    <string name="player_sleep_timer_off">Off</string>
+    <string name="player_sleep_timer_minutes_chip">%1$dm</string>
+    <string name="player_dsp_section_title">Real-Time Audio Leveling &amp; Cleanup</string>
+    <string name="player_dsp_leveling_title">Dialogue &amp; Night Volume Leveling</string>
+    <string name="player_dsp_voice_title">Voice Focus &amp; Noise Cleanup (Speakers &amp; Bluetooth)</string>
+    <string name="player_save_leveled_copy">Save Leveled / Cleaned Copy</string>
+    <string name="player_open_chapters_desc">Open Now Playing &amp; Chapters</string>
+    <string name="player_open_effects_desc">Open Now Playing &amp; Audio Effects</string>
+    <string name="player_numbered_item">%1$d. %2$s</string>
+    <string name="player_add_bookmark">Add Bookmark</string>
+    <string name="player_bookmark_sub_chapter">%1$s · %2$s</string>
+    <string name="player_delete_bookmark_desc">Delete bookmark</string>
+    <string name="player_queue_shuffled_header">Shuffled Queue (%1$d/%2$d)</string>
+    <string name="player_queue_ordered_header">Playback Queue (%1$d/%2$d)</string>
+    <string name="player_save_playlist">Save Playlist</string>
+    <string name="player_queue_item_meta">%1$s · %2$s</string>
+    <string name="player_move_up_desc">Move up</string>
+    <string name="player_move_down_desc">Move down</string>
+    <string name="player_dialog_add_bookmark_title">Add Audiobook Bookmark</string>
+    <string name="player_dialog_bookmark_note_label">Note (optional)</string>
+    <string name="player_dialog_bookmark_timestamp_hint">Timestamp %1$s</string>
+    <string name="player_action_save">Save</string>
+    <string name="player_dialog_save_playlist_title">Save Named Playlist</string>
+    <string name="player_dialog_playlist_name_label">Playlist Name</string>
+
+    <!-- Plurals (always positional %1$d when accompanied by extra args) -->
+    <plurals name="gallery_selected_count">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="gallery_selected_folders_count">
+        <item quantity="one">%1$d folder selected</item>
+        <item quantity="other">%1$d folders selected</item>
+    </plurals>
+    <plurals name="gallery_items_count">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <plurals name="gallery_folders_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <plurals name="gallery_subfolders_count">
+        <item quantity="one">%1$d subfolder</item>
+        <item quantity="other">%1$d subfolders</item>
+    </plurals>
+    <plurals name="gallery_delete_items_recycle_title">
+        <item quantity="one">Move %1$d item to Recycle Bin?</item>
+        <item quantity="other">Move %1$d items to Recycle Bin?</item>
+    </plurals>
+    <plurals name="gallery_delete_items_permanent_title">
+        <item quantity="one">Delete %1$d item permanently?</item>
+        <item quantity="other">Delete %1$d items permanently?</item>
+    </plurals>
+    <plurals name="gallery_delete_folders_recycle_title">
+        <item quantity="one">Move %1$d folder to Recycle Bin?</item>
+        <item quantity="other">Move %1$d folders to Recycle Bin?</item>
+    </plurals>
+    <plurals name="gallery_delete_folders_permanent_title">
+        <item quantity="one">Delete all media in %1$d folder?</item>
+        <item quantity="other">Delete all media in %1$d folders?</item>
+    </plurals>
+    <plurals name="gallery_group_folders_summary">
+        <item quantity="one">%1$d folder will appear inside one parent card in Folders View.</item>
+        <item quantity="other">%1$d folders will appear inside one parent card in Folders View.</item>
+    </plurals>
+    <plurals name="gallery_status_added_favorites">
+        <item quantity="one">Added %1$d item to Favorites</item>
+        <item quantity="other">Added %1$d items to Favorites</item>
+    </plurals>
+    <plurals name="gallery_status_removed_favorites">
+        <item quantity="one">Removed %1$d item from Favorites</item>
+        <item quantity="other">Removed %1$d items from Favorites</item>
+    </plurals>
+    <plurals name="gallery_status_copied_to_album">
+        <item quantity="one">Copied %1$d item to %2$s</item>
+        <item quantity="other">Copied %1$d items to %2$s</item>
+    </plurals>
+    <plurals name="gallery_status_confirm_move_to_album">
+        <item quantity="one">Copied %1$d item to %2$s. Confirm removing the original…</item>
+        <item quantity="other">Copied %1$d items to %2$s. Confirm removing the originals…</item>
+    </plurals>
+    <plurals name="gallery_status_moved_to_album">
+        <item quantity="one">Moved %1$d item to %2$s</item>
+        <item quantity="other">Moved %1$d items to %2$s</item>
+    </plurals>
+    <plurals name="gallery_status_backed_up_to_bin">
+        <item quantity="one">Backed up %1$d item to Recycle Bin. Confirm removing the original…</item>
+        <item quantity="other">Backed up %1$d items to Recycle Bin. Confirm removing the originals…</item>
+    </plurals>
+    <plurals name="gallery_status_moved_to_bin">
+        <item quantity="one">Moved %1$d item to Recycle Bin</item>
+        <item quantity="other">Moved %1$d items to Recycle Bin</item>
+    </plurals>
+    <plurals name="gallery_status_deleted_items">
+        <item quantity="one">Deleted %1$d item</item>
+        <item quantity="other">Deleted %1$d items</item>
+    </plurals>
+    <plurals name="gallery_status_deleted_with_failures">
+        <item quantity="one">Deleted %1$d item (%2$d could not be removed)</item>
+        <item quantity="other">Deleted %1$d items (%2$d could not be removed)</item>
+    </plurals>
+    <plurals name="gallery_status_unpacked_groups">
+        <item quantity="one">Removed %1$d folder group</item>
+        <item quantity="other">Removed %1$d folder groups</item>
+    </plurals>
+    <plurals name="gallery_status_reset_folder_tags">
+        <item quantity="one">Reset %1$d folder to Auto-Detect</item>
+        <item quantity="other">Reset %1$d folders to Auto-Detect</item>
+    </plurals>
+    <plurals name="gallery_status_assigned_folder_tags">
+        <item quantity="one">Assigned %2$s to %1$d folder</item>
+        <item quantity="other">Assigned %2$s to %1$d folders</item>
+    </plurals>
+    <plurals name="gallery_status_pinned_folders">
+        <item quantity="one">Pinned %1$d folder to top</item>
+        <item quantity="other">Pinned %1$d folders to top</item>
+    </plurals>
+    <plurals name="gallery_status_unpinned_folders">
+        <item quantity="one">Unpinned %1$d folder</item>
+        <item quantity="other">Unpinned %1$d folders</item>
+    </plurals>
+    <plurals name="gallery_status_hidden_folders">
+        <item quantity="one">Hid %1$d folder from gallery</item>
+        <item quantity="other">Hid %1$d folders from gallery</item>
+    </plurals>
+    <plurals name="gallery_status_restored_folders">
+        <item quantity="one">Restored %1$d folder</item>
+        <item quantity="other">Restored %1$d folders</item>
+    </plurals>
+    <plurals name="gallery_status_protected_folders">
+        <item quantity="one">Protected %1$d folder from Duplicate Scanner</item>
+        <item quantity="other">Protected %1$d folders from Duplicate Scanner</item>
+    </plurals>
+    <plurals name="gallery_status_unprotected_folders">
+        <item quantity="one">Removed Duplicate Scanner protection from %1$d folder</item>
+        <item quantity="other">Removed Duplicate Scanner protection from %1$d folders</item>
+    </plurals>
+    <plurals name="folder_status_cloud_queued">
+        <item quantity="one">Queued %1$d photo for %2$s.</item>
+        <item quantity="other">Queued %1$d photos for %2$s.</item>
+    </plurals>
+
+    <plurals name="album_picker_action_header">
+        <item quantity="one">%2$s %1$d item to…</item>
+        <item quantity="other">%2$s %1$d items to…</item>
+    </plurals>
+
+    <plurals name="batch_rename_change_selection">
+        <item quantity="one">Change Selection (%1$d item)</item>
+        <item quantity="other">Change Selection (%1$d items)</item>
+    </plurals>
+    <plurals name="batch_rename_suggest_smart_names">
+        <item quantity="one">Suggest Smart Names (%1$d item)</item>
+        <item quantity="other">Suggest Smart Names (%1$d items)</item>
+    </plurals>
+    <plurals name="batch_rename_preview_header">
+        <item quantity="one">Live Rename Preview (%1$d item)</item>
+        <item quantity="other">Live Rename Preview (%1$d items)</item>
+    </plurals>
+    <plurals name="batch_rename_apply_btn">
+        <item quantity="one">Apply Batch Rename (%1$d)</item>
+        <item quantity="other">Apply Batch Rename (%1$d)</item>
+    </plurals>
+    <plurals name="batch_rename_status_renamed">
+        <item quantity="one">Renamed %1$d item.</item>
+        <item quantity="other">Renamed %1$d items.</item>
+    </plurals>
+    <plurals name="batch_rename_status_renamed_partial">
+        <item quantity="one">Renamed %1$d item, %2$d failed.</item>
+        <item quantity="other">Renamed %1$d items, %2$d failed.</item>
+    </plurals>
+    <plurals name="batch_rename_status_dates_updated">
+        <item quantity="one">Updated capture date on %1$d item.</item>
+        <item quantity="other">Updated capture dates on %1$d items.</item>
+    </plurals>
+    <plurals name="batch_rename_status_dates_partial">
+        <item quantity="one">Updated %1$d item, %2$d failed.</item>
+        <item quantity="other">Updated %1$d items, %2$d failed.</item>
+    </plurals>
+    <plurals name="batch_rename_status_ai_suggested">
+        <item quantity="one">Suggested %1$d AI filename%2$s (%3$d tokens). Review and tap Apply Batch Rename.</item>
+        <item quantity="other">Suggested %1$d AI filenames%2$s (%3$d tokens). Review and tap Apply Batch Rename.</item>
+    </plurals>
+
+    <plurals name="health_exact_copies">
+        <item quantity="one">Byte-identical (%1$d copy)</item>
+        <item quantity="other">Byte-identical (%1$d copies)</item>
+    </plurals>
+    <plurals name="health_similar_photos">
+        <item quantity="one">Visually similar (%1$d photo)</item>
+        <item quantity="other">Visually similar (%1$d photos)</item>
+    </plurals>
+    <plurals name="health_protected_count">
+        <item quantity="one">%1$d protected</item>
+        <item quantity="other">%1$d protected</item>
+    </plurals>
+    <plurals name="health_status_permanently_deleted">
+        <item quantity="one">Permanently deleted %1$d item.</item>
+        <item quantity="other">Permanently deleted %1$d items.</item>
+    </plurals>
+
+    <plurals name="places_clusters_count">
+        <item quantity="one">%1$d Location Cluster</item>
+        <item quantity="other">%1$d Location Clusters</item>
+    </plurals>
+    <plurals name="places_geotagged_items_count">
+        <item quantity="one">%1$d Geotagged Item</item>
+        <item quantity="other">%1$d Geotagged Items</item>
+    </plurals>
+
+    <plurals name="recycle_empty_dialog_body">
+        <item quantity="one">Permanently delete %1$d item (%2$s)? This cannot be undone.</item>
+        <item quantity="other">Permanently delete all %1$d items (%2$s)? This cannot be undone.</item>
+    </plurals>
+    <plurals name="recycle_expires_days">
+        <item quantity="one">Expires in %1$d day</item>
+        <item quantity="other">Expires in %1$d days</item>
+    </plurals>
+    <plurals name="recycle_status_restored_batch">
+        <item quantity="one">Restored %1$d item to Gallery.</item>
+        <item quantity="other">Restored %1$d items to Gallery.</item>
+    </plurals>
+    <plurals name="recycle_status_restored_partial">
+        <item quantity="one">Restored %1$d item, %2$d failed.</item>
+        <item quantity="other">Restored %1$d items, %2$d failed.</item>
+    </plurals>
+    <plurals name="recycle_status_emptied">
+        <item quantity="one">Emptied Recycle Bin (%1$d item removed).</item>
+        <item quantity="other">Emptied Recycle Bin (%1$d items removed).</item>
+    </plurals>
+
+    <plurals name="search_library_items_count">
+        <item quantity="one">Instant 100%% Offline Search (%1$d item)</item>
+        <item quantity="other">Instant 100%% Offline Search (%1$d items)</item>
+    </plurals>
+    <plurals name="search_results_count">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+
+    <plurals name="viewer_added_ai_tags_count">
+        <item quantity="one">Added %1$d offline AI tag via %2$s (%3$d ms)</item>
+        <item quantity="other">Added %1$d offline AI tags via %2$s (%3$d ms)</item>
+    </plurals>
+
+    <plurals name="incoming_shared_files_summary">
+        <item quantity="one">%1$d shared file (%2$s)</item>
+        <item quantity="other">%1$d shared files (%2$s + %3$d more)</item>
+    </plurals>
+
+    <plurals name="player_audio_tracks_count">
+        <item quantity="one">Audio Tracks (%1$d)</item>
+        <item quantity="other">Audio Tracks (%1$d)</item>
+    </plurals>
+    <plurals name="player_subtitle_tracks_count">
+        <item quantity="one">Subtitles (%1$d)</item>
+        <item quantity="other">Subtitles (%1$d)</item>
+    </plurals>
+    <plurals name="player_chapters_count">
+        <item quantity="one">Chapters (%1$d)</item>
+        <item quantity="other">Chapters (%1$d)</item>
+    </plurals>
+    <plurals name="player_bookmarks_count">
+        <item quantity="one">Bookmarks (%1$d)</item>
+        <item quantity="other">Bookmarks (%1$d)</item>
+    </plurals>
+    <plurals name="player_smart_rewind_notice">
+        <item quantity="one">Smart Rewind: stepped back %1$d second after pause</item>
+        <item quantity="other">Smart Rewind: stepped back %1$d seconds after pause</item>
+    </plurals>
+
+    <!-- 2D Music Surface, Indexed Catalog & Classic Library -->
+    <string name="music_surface_title">Music Surface</string>
+    <string name="music_surface_subtitle">%1$s • %2$s</string>
+    <string name="music_mode_surface">2D Surface</string>
+    <string name="music_mode_classic">Library</string>
+    <string name="music_mode_folders">Folders</string>
+    <string name="music_mode_smart_playlists">Smart</string>
+    <string name="music_mode_equalizer">EQ</string>
+    <string name="music_cloud_artists">Artists</string>
+    <string name="music_cloud_genres">Genres</string>
+    <string name="music_stage_cloud">Tag Cloud</string>
+    <string name="music_stage_wall">Album Wall</string>
+    <string name="music_stage_card">Album Card</string>
+    <string name="music_zoom_badge">%1$.1f×</string>
+    <string name="music_reset_camera">Reset View</string>
+    <string name="music_rescan_library">Rescan Music</string>
+    <string name="music_rescan_in_progress">Scanning music catalog…</string>
+    <string name="music_scope_settings_cd">Music visibility settings</string>
+    <string name="music_search_placeholder">Search artists, albums, songs, genres…</string>
+    <string name="music_unknown_artist">Unknown Artist</string>
+    <string name="music_unknown_album">Unknown Album</string>
+    <string name="music_unknown_genre">Unclassified</string>
+    <string name="music_unknown_year">Unknown Year</string>
+    <string name="music_lossless_badge">Lossless</string>
+    <string name="music_empty_title">No music tracks found yet</string>
+    <string name="music_empty_subtitle">Tap Rescan Music to index songs on your device, or widen your folder and source filters in Music Settings.</string>
+    <string name="music_empty_grant_hint">Allow media access so the music catalog can index local audio files offline.</string>
+    <string name="music_surface_gesture_hint">Pinch to morph artists into albums • Drag to pan • Double-tap to zoom</string>
+
+    <!-- Floating Album Pop-Card & Actions -->
+    <string name="music_action_play">Play</string>
+    <string name="music_action_shuffle">Shuffle</string>
+    <string name="music_action_play_shuffled">Play Shuffled</string>
+    <string name="music_action_play_next">Play Next</string>
+    <string name="music_action_add_to_queue">Add to Queue</string>
+    <string name="music_action_close_card">Close album card</string>
+    <string name="music_rate_stars_cd">Rate %1$d out of 5 stars</string>
+    <string name="music_clear_rating">Clear rating</string>
+    <string name="music_track_num_disc">%1$d.%2$02d</string>
+    <string name="music_track_num_single">%1$d</string>
+    <string name="music_track_meta_line">%1$s • %2$d kbps</string>
+    <string name="music_track_meta_sample">%1$s • %2$d kbps • %3$s</string>
+    <string name="music_track_plays_skips">%1$d plays • %2$d skips</string>
+    <string name="music_track_plays_only">%1$d plays</string>
+    <string name="music_hide_artist">Hide Artist</string>
+    <string name="music_hide_album">Hide Album</string>
+    <string name="music_unhide">Unhide</string>
+    <string name="music_status_artist_hidden">Hid %1$s from music views (disk files untouched).</string>
+    <string name="music_status_album_hidden">Hid %1$s from music views (disk files untouched).</string>
+    <string name="music_status_queued_next">Queued %1$s to play next.</string>
+    <string name="music_status_added_to_queue">Added %1$s to the end of the queue.</string>
+    <string name="music_status_indexed">Indexed %1$s offline.</string>
+    <string name="music_status_remote_synced">Synced %1$s from %2$s.</string>
+    <string name="music_status_scope_reset">Reset music visibility filters.</string>
+    <string name="music_album_meta_year_genre">%1$d • %2$s</string>
+    <string name="music_replaygain_track_badge">RG Track %1$+.1f dB</string>
+    <string name="music_replaygain_album_badge">RG Album %1$+.1f dB</string>
+
+    <!-- Non-Destructive Music Settings / Scope Sheet -->
+    <string name="music_scope_sheet_title">Music Settings &amp; Scope</string>
+    <string name="music_scope_sheet_subtitle">Filter which music shows up without changing or deleting any files on disk.</string>
+    <string name="music_scope_source_header">Music Source</string>
+    <string name="music_source_all">All Music</string>
+    <string name="music_source_local">On Device</string>
+    <string name="music_scope_sync_remote_btn">Sync %1$s</string>
+    <string name="music_scope_folders_header">Indexed Folders</string>
+    <string name="music_scope_folders_hint">Leave all unchecked to include every discovered folder, or pick specific folders to show.</string>
+    <string name="music_scope_hidden_artists_header">Hidden Artists</string>
+    <string name="music_scope_hidden_albums_header">Hidden Albums</string>
+    <string name="music_scope_none_hidden">No hidden artists or albums.</string>
+    <string name="music_scope_reset_all">Reset Scope &amp; Unhide All</string>
+    <string name="music_scope_done">Done</string>
+    <string name="music_scope_folder_restricted">Restricted</string>
+    <string name="music_scope_folder_included">Included</string>
+
+    <!-- Classic Library Tabs & Folders -->
+    <string name="music_tab_artists">Artists</string>
+    <string name="music_tab_albums">Albums</string>
+    <string name="music_tab_songs">Songs</string>
+    <string name="music_tab_genres">Genres</string>
+    <string name="music_tab_years">Years</string>
+    <string name="music_fast_scroll_cd">Fast scroll index</string>
+    <string name="music_folder_row_sub">%1$s • %2$s</string>
+    <string name="music_artist_row_sub">%1$s • %2$s</string>
+
+    <!-- 10-Band Equalizer & Lazy Spectrum Visualizer -->
+    <string name="music_eq_title">10-Band Equalizer &amp; Audio Shaping</string>
+    <string name="music_eq_enable_label">Enable 10-Band Equalizer</string>
+    <string name="music_eq_enable_sub">Attaches lazily only while music is playing through ExoPlayer and detaches immediately when stopped or hidden.</string>
+    <string name="music_eq_presets_label">Presets</string>
+    <string name="music_eq_preset_flat">Flat</string>
+    <string name="music_eq_preset_bass_boost">Bass Boost</string>
+    <string name="music_eq_preset_rock">Rock</string>
+    <string name="music_eq_preset_electronic">Electronic</string>
+    <string name="music_eq_preset_vocal">Vocal</string>
+    <string name="music_eq_preset_classical">Classical</string>
+    <string name="music_eq_preset_headphones">Headphones</string>
+    <string name="music_eq_preset_custom">Custom</string>
+    <string name="music_eq_preamp_label">Preamp Gain: %1$+.1f dB</string>
+    <string name="music_eq_band_gain_label">%1$s: %2$+.1f dB</string>
+    <string name="music_eq_visualizer_label">Live Spectrum Visualizer</string>
+    <string name="music_eq_visualizer_sub">Zero-permission audio tap running strictly while this screen is visible and playing.</string>
+    <string name="music_eq_leveling_section">Dialogue Leveling &amp; Voice Clarity</string>
+    <string name="music_eq_replaygain_label">ReplayGain Mode</string>
+    <string name="music_eq_rg_off">Off</string>
+    <string name="music_eq_rg_track">Track Gain</string>
+    <string name="music_eq_rg_album">Album Gain</string>
+
+    <!-- Smart Playlists & Rule Editor -->
+    <string name="smart_playlists_title">Smart Playlists</string>
+    <string name="smart_playlists_subtitle">Live rule-based collections updated automatically as you listen and rate.</string>
+    <string name="smart_playlist_new_btn">New Smart Playlist</string>
+    <string name="smart_playlist_built_in_section">Built-In Live Playlists</string>
+    <string name="smart_playlist_custom_section">Custom Smart Playlists</string>
+    <string name="smart_playlist_no_custom">Create a custom rule-based playlist using any combination of metadata, ratings, play counts, format, or folders.</string>
+    <string name="smart_playlist_edit_btn">Edit Rules</string>
+    <string name="smart_playlist_duplicate_btn">Copy Rules</string>
+    <string name="smart_playlist_export_m3u8">Export .m3u8</string>
+    <string name="smart_playlist_delete_btn">Delete</string>
+    <string name="smart_playlist_empty_tracks">No tracks currently match these rules.</string>
+    <string name="smart_playlist_export_ok">Exported %1$s (%2$s) to your Save Folder.</string>
+    <string name="smart_playlist_export_failed">Could not export .m3u8 playlist.</string>
+    <string name="smart_playlist_saved_ok">Saved Smart Playlist \"%1$s\".</string>
+    <string name="smart_playlist_deleted_ok">Deleted Smart Playlist \"%1$s\".</string>
+
+    <string name="sp_builtin_most_played_title">Most Played</string>
+    <string name="sp_builtin_most_played_desc">Your top tracks ranked by total play count</string>
+    <string name="sp_builtin_recently_played_title">Recently Played</string>
+    <string name="sp_builtin_recently_played_desc">Tracks you listened to in the last 90 days</string>
+    <string name="sp_builtin_recently_added_title">Recently Added</string>
+    <string name="sp_builtin_recently_added_desc">Newest music added to your catalog</string>
+    <string name="sp_builtin_top_rated_title">Top Rated (4–5★)</string>
+    <string name="sp_builtin_top_rated_desc">Songs rated 4 or 5 stars</string>
+    <string name="sp_builtin_favorites_title">Favorites</string>
+    <string name="sp_builtin_favorites_desc">Every track marked with a heart</string>
+    <string name="sp_builtin_never_played_title">Never Played</string>
+    <string name="sp_builtin_never_played_desc">Unheard tracks waiting to be discovered</string>
+    <string name="sp_builtin_forgotten_gems_title">Forgotten Gems</string>
+    <string name="sp_builtin_forgotten_gems_desc">Favorites, 4–5★, or well-loved tracks unplayed for 30+ days</string>
+    <string name="sp_builtin_lossless_title">Lossless Audio</string>
+    <string name="sp_builtin_lossless_desc">FLAC, WAV, ALAC, AIFF, APE, WV, DSF &amp; other lossless masters</string>
+
+    <!-- Smart Playlist Editor Sheet -->
+    <string name="sp_editor_new_title">New Smart Playlist</string>
+    <string name="sp_editor_edit_title">Edit Smart Playlist</string>
+    <string name="sp_editor_name_label">Playlist Name</string>
+    <string name="sp_editor_default_name">My Smart Playlist</string>
+    <string name="sp_editor_match_all">Match ALL rules</string>
+    <string name="sp_editor_match_any">Match ANY rule</string>
+    <string name="sp_editor_rules_header">Rules</string>
+    <string name="sp_editor_add_rule">Add Rule</string>
+    <string name="sp_editor_remove_rule_cd">Remove rule</string>
+    <string name="sp_editor_field_label">Field</string>
+    <string name="sp_editor_operator_label">Condition</string>
+    <string name="sp_editor_value_label">Value</string>
+    <string name="sp_editor_value_min_label">From</string>
+    <string name="sp_editor_value_max_label">To</string>
+    <string name="sp_editor_days_label">Days</string>
+    <string name="sp_editor_sort_label">Sort Order</string>
+    <string name="sp_editor_max_items_label">Max Tracks (optional)</string>
+    <string name="sp_editor_max_duration_label">Max Duration in Minutes (optional)</string>
+    <string name="sp_editor_live_preview">Live Preview: %1$s</string>
+    <string name="sp_editor_save_btn">Save Playlist</string>
+
+    <string name="sp_field_artist">Artist</string>
+    <string name="sp_field_album">Album</string>
+    <string name="sp_field_genre">Genre</string>
+    <string name="sp_field_year">Year</string>
+    <string name="sp_field_rating">Rating (0–5★)</string>
+    <string name="sp_field_favorite">Favorite</string>
+    <string name="sp_field_play_count">Play Count</string>
+    <string name="sp_field_skip_count">Skip Count</string>
+    <string name="sp_field_last_played">Last Played</string>
+    <string name="sp_field_format">Audio Format</string>
+    <string name="sp_field_bitrate">Bitrate (kbps)</string>
+    <string name="sp_field_duration">Duration (sec)</string>
+    <string name="sp_field_folder">Folder Bucket</string>
+    <string name="sp_field_source">Source</string>
+
+    <string name="sp_op_contains">contains</string>
+    <string name="sp_op_not_contains">does not contain</string>
+    <string name="sp_op_equals">is</string>
+    <string name="sp_op_not_equals">is not</string>
+    <string name="sp_op_starts_with">starts with</string>
+    <string name="sp_op_gte">is at least</string>
+    <string name="sp_op_lte">is at most</string>
+    <string name="sp_op_between">is between</string>
+    <string name="sp_op_is_true">is yes</string>
+    <string name="sp_op_is_false">is no</string>
+    <string name="sp_op_within_days">within last N days</string>
+    <string name="sp_op_not_within_days">older than N days</string>
+    <string name="sp_op_is_never">never played</string>
+    <string name="sp_op_is_lossless">is lossless</string>
+    <string name="sp_op_is_local">is on device</string>
+    <string name="sp_op_is_remote">is from remote server</string>
+
+    <string name="sp_sort_play_count_desc">Most Played</string>
+    <string name="sp_sort_last_played_desc">Recently Played</string>
+    <string name="sp_sort_date_added_desc">Recently Added</string>
+    <string name="sp_sort_rating_desc">Highest Rated</string>
+    <string name="sp_sort_forgotten_gems">Longest Unplayed Gems</string>
+    <string name="sp_sort_artist_album_track">Artist / Album / Track</string>
+    <string name="sp_sort_title_asc">Title (A–Z)</string>
+    <string name="sp_sort_year_desc">Year (Newest)</string>
+    <string name="sp_sort_year_asc">Year (Oldest)</string>
+    <string name="sp_sort_bitrate_desc">Highest Bitrate</string>
+    <string name="sp_sort_duration_desc">Longest Duration</string>
+    <string name="sp_sort_skip_count_asc">Fewest Skips</string>
+
+    <plurals name="music_tracks_count">
+        <item quantity="one">%1$d track</item>
+        <item quantity="other">%1$d tracks</item>
+    </plurals>
+    <plurals name="music_albums_count">
+        <item quantity="one">%1$d album</item>
+        <item quantity="other">%1$d albums</item>
+    </plurals>
+    <plurals name="music_artists_count">
+        <item quantity="one">%1$d artist</item>
+        <item quantity="other">%1$d artists</item>
+    </plurals>
+    <plurals name="music_folders_selected_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <plurals name="music_hidden_count">
+        <item quantity="one">%1$d hidden</item>
+        <item quantity="other">%1$d hidden</item>
+    </plurals>
+
+    <!-- OSS License Summaries (Music Suite) -->
+    <string name="licenses_lib_glance_summary">Resizable Material 3 home-screen music playback widgets (4x1, 4x2, and 4x4).</string>
+    <string name="licenses_lib_music_metadata_apis_summary">Optional user-initiated lookups for synced lyrics and album cover art. Hidden offline and blocked for private folders.</string>
+
+    <!-- Brand / Acronym Non-Translatable Tokens -->
+    <string name="music_brand_lrclib" translatable="false">LRCLIB</string>
+    <string name="music_brand_musicbrainz" translatable="false">MusicBrainz</string>
+    <string name="music_brand_autoeq" translatable="false">AutoEQ</string>
+
+    <!-- Extended 16 Genre Presets & User Presets -->
+    <string name="music_eq_preset_pop">Pop</string>
+    <string name="music_eq_preset_jazz">Jazz</string>
+    <string name="music_eq_preset_hip_hop">Hip-Hop</string>
+    <string name="music_eq_preset_metal">Metal</string>
+    <string name="music_eq_preset_acoustic">Acoustic</string>
+    <string name="music_eq_preset_indie">Indie</string>
+    <string name="music_eq_preset_rnb">R&amp;B / Soul</string>
+    <string name="music_eq_preset_country">Country</string>
+    <string name="music_eq_preset_blues">Blues</string>
+    <string name="music_eq_preset_dance">Dance</string>
+    <string name="music_eq_preset_loudness">Loudness</string>
+    <string name="music_eq_preset_podcast">Podcast</string>
+    <string name="music_eq_preset_reset_flat">Reset Flat</string>
+    <string name="music_eq_user_presets_label">Saved Custom Presets</string>
+    <string name="music_eq_save_user_preset">Save Preset</string>
+    <string name="music_eq_save_preset_dialog_title">Save Custom EQ Preset</string>
+    <string name="music_eq_save_preset_name_label">Preset name</string>
+    <string name="music_eq_delete_preset_cd">Delete preset %1$s</string>
+    <string name="music_eq_no_user_presets">Save your current curve or import an AutoEQ profile to reuse it anytime.</string>
+    <string name="music_eq_autoeq_import">Import AutoEQ</string>
+    <string name="music_eq_autoeq_dialog_title">Import AutoEQ Graphic Curve</string>
+    <string name="music_eq_autoeq_dialog_hint">Paste an EqualizerAPO GraphicEQ line, parametric filters, or pick a .txt / .csv file.</string>
+    <string name="music_eq_autoeq_pick_file">Pick File</string>
+    <string name="music_eq_autoeq_apply">Apply Curve</string>
+    <string name="music_eq_autoeq_imported_ok">Imported AutoEQ curve (%1$d points).</string>
+    <string name="music_eq_autoeq_import_failed">Could not read an AutoEQ curve from that text or file.</string>
+    <string name="music_eq_soft_limiter_label">Soft-Knee Anti-Clip Limiter</string>
+    <string name="music_eq_soft_limiter_sub">Prevents harsh distortion when preamp, EQ bands, or bass boost push peaks high.</string>
+
+    <!-- Tone, Spatial, Balance & Mono -->
+    <string name="music_eq_tone_spatial_title">Tone &amp; Spatial Shaping</string>
+    <string name="music_eq_bass_boost_label">Bass Boost: %1$d%%</string>
+    <string name="music_eq_treble_enhancer_label">Treble Enhancer: %1$d%%</string>
+    <string name="music_eq_virtualizer_label">Stereo Virtualizer: %1$d%%</string>
+    <string name="music_eq_reverb_label">Room Reverb</string>
+    <string name="music_eq_reverb_none">Off</string>
+    <string name="music_eq_reverb_small_room">Small Room</string>
+    <string name="music_eq_reverb_medium_room">Medium Room</string>
+    <string name="music_eq_reverb_large_hall">Large Hall</string>
+    <string name="music_eq_reverb_plate">Plate</string>
+    <string name="music_eq_reverb_studio">Studio</string>
+    <string name="music_eq_channel_title">Channel Balance &amp; Stereo</string>
+    <string name="music_eq_balance_center">Center (0%%)</string>
+    <string name="music_eq_balance_left">Left %1$d%%</string>
+    <string name="music_eq_balance_right">Right %1$d%%</string>
+    <string name="music_eq_balance_reset_center">Center</string>
+    <string name="music_eq_mono_downmix_label">Mono Downmix</string>
+    <string name="music_eq_mono_downmix_sub">Combines left and right channels equally for single-ear or speaker listening.</string>
+
+    <!-- ReplayGain Smart, Peak Guard, Crossfade & Output Profiles -->
+    <string name="music_eq_rg_smart">Smart</string>
+    <string name="music_eq_rg_peak_guard_label">Peak-Clip Guard</string>
+    <string name="music_eq_rg_peak_guard_sub">Caps positive ReplayGain boost below full scale using the track peak value.</string>
+    <string name="music_eq_rg_active_offset">Active loudness trim: %1$+.1f dB</string>
+    <string name="music_eq_transitions_title">Gapless &amp; Crossfade</string>
+    <string name="music_eq_crossfade_off">Crossfade: Off (Gapless)</string>
+    <string name="music_eq_crossfade_seconds">Crossfade: %1$ds</string>
+    <string name="music_eq_crossfade_chip_off">Off</string>
+    <string name="music_eq_crossfade_chip_sec">%1$ds</string>
+    <string name="music_eq_smooth_fade_label">Smooth Pause / Resume Fade</string>
+    <string name="music_eq_smooth_fade_sub">Applies a brief gentle fade so pausing and resuming never clicks.</string>
+    <string name="music_eq_output_profiles_title">Per-Output Audio Profiles</string>
+    <string name="music_eq_output_auto_label">Auto-Switch by Output Device</string>
+    <string name="music_eq_output_auto_sub">Remembers separate EQ, preamp, tone, and balance for each output.</string>
+    <string name="music_eq_output_bt_per_device_label">Separate Profile per Bluetooth Device</string>
+    <string name="music_eq_output_bt_per_device_sub">Keeps distinct curves for different headphones or car stereos.</string>
+    <string name="music_eq_output_active_badge">Active output: %1$s</string>
+    <string name="music_output_speaker">Speaker</string>
+    <string name="music_output_wired_headset">Wired Headset</string>
+    <string name="music_output_bluetooth">Bluetooth</string>
+    <string name="music_output_usb_dac_car">USB DAC / Car</string>
+
+    <!-- Zero-Permission Visualizer & Player Modes -->
+    <string name="music_vis_mode_art">Album Art</string>
+    <string name="music_vis_mode_bars">Bar Spectrum</string>
+    <string name="music_vis_mode_waveform">Waveform</string>
+    <string name="music_vis_mode_lyrics">Lyrics</string>
+    <string name="music_vis_envelope_fallback">Tracker Envelope</string>
+    <string name="music_vis_live_pcm_badge">Live Audio Tap</string>
+    <string name="music_vis_paused_hint">Playback paused — tap Play to animate the visualizer.</string>
+
+    <!-- Synced Lyrics & LRCLIB -->
+    <string name="music_lyrics_title">Synced Lyrics</string>
+    <string name="music_lyrics_empty">No lyrics found in this file or sidecar .lrc yet.</string>
+    <string name="music_lyrics_tap_to_seek_hint">Tap any timestamped line to jump directly to that moment.</string>
+    <string name="music_lyrics_unsynced_badge">Unsynced Text</string>
+    <string name="music_lyrics_source_cache">Saved Local Lyrics</string>
+    <string name="music_lyrics_source_sidecar">Sidecar .lrc File</string>
+    <string name="music_lyrics_source_embedded_synced">Embedded Synced</string>
+    <string name="music_lyrics_source_embedded_text">Embedded Lyrics</string>
+    <string name="music_lyrics_source_lrclib">LRCLIB Synced</string>
+    <string name="music_lyrics_fetch_lrclib">Fetch Synced Lyrics (LRCLIB)</string>
+    <string name="music_lyrics_fetching">Searching LRCLIB…</string>
+    <string name="music_lyrics_fetched_ok">Loaded synced lyrics from LRCLIB.</string>
+    <string name="music_lyrics_fetch_not_found">No matching lyrics found on LRCLIB.</string>
+    <string name="music_lyrics_fetch_failed">Could not fetch lyrics right now.</string>
+    <string name="music_lyrics_offset_label">Sync Offset: %1$+d ms</string>
+    <string name="music_lyrics_offset_reset">0 ms</string>
+    <string name="music_lyrics_offset_step">%1$+d ms</string>
+
+    <!-- Player Skins -->
+    <string name="music_skin_title">Player Theme</string>
+    <string name="music_skin_dynamic_cover">Dynamic Cover</string>
+    <string name="music_skin_classic_dark">Classic Dark Metallic</string>
+    <string name="music_skin_amoled_black">AMOLED Pitch Black</string>
+    <string name="music_skin_blurred_backdrop">Blurred Cover</string>
+
+    <!-- Headset Media Button Mapping -->
+    <string name="music_headset_title">Headset Button Controls</string>
+    <string name="music_headset_subtitle">Customize inline headset and Bluetooth media button presses.</string>
+    <string name="music_headset_double_press">Double-Press</string>
+    <string name="music_headset_triple_press">Triple-Press</string>
+    <string name="music_headset_long_press">Long-Press</string>
+    <string name="music_headset_act_next">Next Track</string>
+    <string name="music_headset_act_prev">Previous Track</string>
+    <string name="music_headset_act_ff30">Forward 30s</string>
+    <string name="music_headset_act_rw15">Rewind 15s</string>
+    <string name="music_headset_act_favorite">Toggle Favorite</string>
+    <string name="music_headset_act_bookmark">Add Bookmark</string>
+    <string name="music_headset_act_repeat">Cycle Repeat</string>
+    <string name="music_headset_act_shuffle">Toggle Shuffle</string>
+    <string name="music_headset_act_eq_preset">Next EQ Preset</string>
+    <string name="music_headset_act_none">Do Nothing</string>
+
+    <!-- Inline Tag Editor & Cover Art Grabber -->
+    <string name="music_tags_edit_track">Edit Tags &amp; Cover</string>
+    <string name="music_tags_edit_album">Edit Album Tags &amp; Cover</string>
+    <string name="music_tags_edit_artist">Edit Artist Tags</string>
+    <string name="music_tags_title_single">Edit Track Tags</string>
+    <string name="music_tags_title_batch">Batch Edit Tags (%1$d Tracks)</string>
+    <string name="music_tags_batch_hint">Leave any field blank to keep each track\'s existing value unchanged.</string>
+    <string name="music_tags_field_title">Title</string>
+    <string name="music_tags_field_artist">Artist</string>
+    <string name="music_tags_field_album_artist">Album Artist</string>
+    <string name="music_tags_field_album">Album</string>
+    <string name="music_tags_field_genre">Genre</string>
+    <string name="music_tags_field_year">Year</string>
+    <string name="music_tags_field_track_num">Track #</string>
+    <string name="music_tags_field_disc_num">Disc #</string>
+    <string name="music_tags_field_lyrics">Lyrics / LRC</string>
+    <string name="music_tags_field_rating">Rating</string>
+    <string name="music_tags_cover_label">Embedded Cover Art</string>
+    <string name="music_tags_pick_cover">Pick Image</string>
+    <string name="music_tags_grab_cover">Search Cover Art (MusicBrainz)</string>
+    <string name="music_tags_grab_searching">Searching MusicBrainz…</string>
+    <string name="music_tags_grab_empty">No matching album covers found.</string>
+    <string name="music_tags_grab_failed">Could not search cover art right now.</string>
+    <string name="music_tags_grab_applied">Selected cover art — tap Save Tags to embed.</string>
+    <string name="music_tags_saving">Writing tags safely…</string>
+    <string name="music_tags_saved_ok">Saved tags to %1$s.</string>
+    <string name="music_tags_saved_partial">Saved tags to %1$d track(s); %2$d could not be updated.</string>
+    <string name="music_tags_write_failed">Could not update file tags.</string>
+    <string name="music_tags_permission_needed">Allow file write access to update tags on this track.</string>
+    <string name="music_tags_save_btn">Save Tags</string>
+    <string name="music_tags_remove_cover">Clear Draft</string>
+    <string name="music_tags_cover_selected">New cover image ready to embed</string>
+
+    <!-- Android Auto / MediaLibraryService Browse Tree -->
+    <string name="music_browse_smart_playlists">Smart Playlists</string>
+    <string name="music_browse_playlists">Playlists</string>
+    <string name="music_browse_albums">Albums</string>
+    <string name="music_browse_artists">Artists</string>
+    <string name="music_browse_favorites">Favorites</string>
+    <string name="music_auto_toggle_favorite">Toggle Favorite</string>
+
+    <!-- Jetpack Glance Widgets -->
+    <string name="widget_music_4x1_label">1337 Music Compact (4×1)</string>
+    <string name="widget_music_4x1_desc">Compact playback bar with artwork, track title, and transport controls.</string>
+    <string name="widget_music_4x2_label">1337 Music Player &amp; Rating (4×2)</string>
+    <string name="widget_music_4x2_desc">Full controls with favorite toggle, 1–5 star rating, shuffle, and repeat.</string>
+    <string name="widget_music_4x4_label">1337 Music Queue &amp; Player (4×4)</string>
+    <string name="widget_music_4x4_desc">Now playing card with rating and scrollable upcoming queue.</string>
+    <string name="widget_music_hidden_title">Music Hidden</string>
+    <string name="widget_music_hidden_sub">Re-enable Music Surface in Settings to use this widget.</string>
+    <string name="widget_music_open_app">Open 1337 Suite</string>
+    <string name="widget_music_idle_title">Tap to play music</string>
+    <string name="widget_music_idle_sub">No active track in queue</string>
+    <string name="widget_music_queue_header">Up Next (%1$d)</string>
+    <string name="widget_music_private_track">Private Track</string>
+    <string name="widget_music_private_sub">Unlock hidden folders in app</string>
+    <string name="widget_music_star_cd">Set %1$d star rating</string>
+
+    <!-- Navidrome / OpenSubsonic Music Integration -->
+    <string name="music_lyrics_source_navidrome">Navidrome Server</string>
+    <string name="navidrome_quality_original">Original (Raw Lossless)</string>
+    <string name="navidrome_quality_opus_128">Opus 128 kbps</string>
+    <string name="navidrome_quality_opus_192">Opus 192 kbps</string>
+    <string name="navidrome_quality_opus_256">Opus 256 kbps</string>
+    <string name="navidrome_quality_mp3_192">MP3 192 kbps</string>
+    <string name="navidrome_quality_mp3_320">MP3 320 kbps</string>
+    <string name="navidrome_quality_aac_192">AAC 192 kbps</string>
+    <string name="music_open_navidrome_btn">Open Navidrome</string>
+    <string name="music_pin_offline_btn">Pin Offline</string>
+    <string name="music_unpin_offline_btn">Unpin Offline</string>
+    <string name="music_download_to_music_btn">Download to Music/1337 Suite</string>
+    <string name="music_instant_mix_btn">Instant Mix</string>
+    <string name="music_navidrome_pin_queued">Queued %1$d track(s) to pin offline</string>
+    <string name="music_navidrome_download_queued">Queued %1$d track(s) for Music/1337 Suite</string>
+    <string name="music_navidrome_mix_started">Started Instant Mix (%1$d tracks)</string>
+    <string name="music_navidrome_mix_empty">No similar songs found on Navidrome.</string>
+    <string name="music_navidrome_auth_paused_banner">Navidrome sign-in paused (Error %1$d) to prevent IP lockouts.</string>
+    <string name="music_navidrome_update_creds_btn">Update Credentials / Retry</string>
+
+    <!-- System Picture-in-Picture RemoteAction Labels -->
+    <string name="pip_action_rewind_10s">Back 10s</string>
+    <string name="pip_action_rewind_10s_cd">Rewind 10 seconds</string>
+    <string name="pip_action_forward_10s">Forward 10s</string>
+    <string name="pip_action_forward_10s_cd">Skip forward 10 seconds</string>
+    <string name="pip_action_play">Play</string>
+    <string name="pip_action_pause">Pause</string>
+
+    <!-- Video-as-Background-Audio Handoff & Cast Action -->
+    <string name="viewer_play_background_audio_btn">Play as Background Audio</string>
+    <string name="player_mini_bg_audio_sub">Background Audio • %1$s</string>
+    <string name="viewer_cast_dlna_cd">Cast via DLNA / UPnP</string>
+    <string name="viewer_cast_dlna_label">Cast</string>
+    <string name="player_cast_dlna_btn">Cast</string>
+    <string name="player_cast_dlna_cd">Cast current track via DLNA / UPnP</string>
+
+    <!-- Brand / Protocol Non-Translatable Tokens (Podcasts, Sync & Stats) -->
+    <string name="music_brand_listenbrainz" translatable="false">ListenBrainz</string>
+    <string name="music_brand_maloja" translatable="false">Maloja</string>
+    <string name="music_brand_gpodder" translatable="false">gPodder</string>
+    <string name="music_brand_opml" translatable="false">OPML</string>
+    <string name="music_brand_podcasting20" translatable="false">Podcasting 2.0</string>
+    <string name="music_brand_rss" translatable="false">RSS</string>
+
+    <!-- Features & Drawer Entries -->
+    <string name="feature_podcasts_title">Podcasts</string>
+    <string name="feature_podcasts_desc">Subscribe to RSS feeds, import or export OPML, play chapters &amp; transcripts, and optionally sync via gPodder or Nextcloud.</string>
+    <string name="drawer_item_podcasts">Podcasts</string>
+    <string name="drawer_sub_podcasts">RSS feeds, OPML, chapters, transcripts, and offline downloads</string>
+
+    <string name="feature_listening_stats_title">Listening Stats &amp; Wrapped</string>
+    <string name="feature_listening_stats_desc">100%% offline listening insights, streaks, hour heatmaps, top charts, and shareable summary cards.</string>
+    <string name="drawer_item_listening_stats">Listening Stats</string>
+    <string name="drawer_sub_listening_stats">Wrapped summary, streaks, heatmaps, and top charts</string>
+
+    <!-- Podcasts Screen, OPML, Chapters, Transcripts & gPodder Sync -->
+    <string name="podcast_screen_title">Podcasts</string>
+    <string name="podcast_tab_shows">Shows</string>
+    <string name="podcast_tab_episodes">Episodes</string>
+    <string name="podcast_tab_downloads">Downloads</string>
+    <string name="podcast_tab_discover">Discover</string>
+    <string name="podcast_add_rss_cd">Add podcast feed URL</string>
+    <string name="podcast_refresh_cd">Refresh all feeds</string>
+    <string name="podcast_sync_settings_cd">Podcast sync and downloads settings</string>
+    <string name="podcast_opml_import_btn">Import OPML</string>
+    <string name="podcast_opml_export_btn">Export OPML</string>
+    <string name="podcast_add_rss_btn">Add Feed URL</string>
+    <string name="podcast_add_rss_title">Subscribe by RSS Feed URL</string>
+    <string name="podcast_add_rss_label">RSS or Atom Feed URL</string>
+    <string name="podcast_add_rss_hint" translatable="false">https://example.com/feed.xml</string>
+    <string name="podcast_subscribe_btn">Subscribe</string>
+    <string name="podcast_subscribed_badge">Subscribed</string>
+    <string name="podcast_unsubscribe_btn">Unsubscribe</string>
+    <string name="podcast_unsubscribe_confirm_title">Unsubscribe from \"%1$s\"?</string>
+    <string name="podcast_unsubscribe_confirm_body">Removes this show and its episode list from this device. Downloaded episode files will also be cleared.</string>
+    <string name="podcast_directory_search_label">Search Podcast Directory</string>
+    <string name="podcast_directory_search_btn">Search</string>
+    <string name="podcast_directory_privacy_note">Directory search only contacts the internet when you tap Search. Subscriptions and RSS refreshes stay direct.</string>
+    <string name="podcast_directory_empty">Enter a show name, topic, or host and tap Search to discover feeds.</string>
+    <string name="podcast_directory_no_results">No podcasts found matching that search.</string>
+    <string name="podcast_empty_shows">No podcast subscriptions yet. Add an RSS feed URL, import an OPML file, or search the directory.</string>
+    <string name="podcast_empty_episodes">No episodes fetched yet. Refresh your shows to load recent episodes.</string>
+    <string name="podcast_empty_downloads">No downloaded episodes yet. Download episodes to listen offline anywhere.</string>
+    <string name="podcast_play_btn">Play</string>
+    <string name="podcast_resume_btn">Resume</string>
+    <string name="podcast_download_btn">Download</string>
+    <string name="podcast_downloading_label">Downloading…</string>
+    <string name="podcast_delete_download_btn">Remove File</string>
+    <string name="podcast_mark_played_btn">Mark Played</string>
+    <string name="podcast_mark_unplayed_btn">Mark Unplayed</string>
+    <string name="podcast_played_badge">Played</string>
+    <string name="podcast_show_notes_btn">Notes &amp; Chapters</string>
+    <string name="podcast_show_notes_title">Show Notes</string>
+    <string name="podcast_show_notes_empty">No show notes included in this episode.</string>
+    <string name="podcast_chapters_title">Chapters</string>
+    <string name="podcast_chapters_empty">No Podcasting 2.0 chapters listed for this episode.</string>
+    <string name="podcast_transcript_title">Transcript</string>
+    <string name="podcast_transcript_load_btn">Load Transcript</string>
+    <string name="podcast_transcript_empty">No transcript available for this episode.</string>
+    <string name="podcast_speed_label">Show Speed (%1$sx)</string>
+    <string name="podcast_speed_chip">%1$sx</string>
+    <string name="podcast_skip_silence_title">Skip Silence</string>
+    <string name="podcast_skip_silence_sub">Automatically trims dead air and long pauses for this show.</string>
+    <string name="podcast_show_auto_download_title">Auto-Download New Episodes</string>
+    <string name="podcast_show_auto_download_sub">Downloads new episodes in the background according to your Wi-Fi and pruning rules.</string>
+    <string name="podcast_sync_sheet_title">Podcast Sync &amp; Storage</string>
+    <string name="podcast_auto_download_wifi_title">Auto-Download on Wi-Fi</string>
+    <string name="podcast_auto_download_wifi_sub">Only runs background episode downloads on standard Wi-Fi unless mobile data is enabled.</string>
+    <string name="podcast_auto_download_charging_title">Only Download While Charging</string>
+    <string name="podcast_prune_label">Delete Played Episode Files</string>
+    <string name="podcast_prune_keep">Keep Forever</string>
+    <string name="podcast_prune_immediately">Immediately</string>
+    <string name="podcast_prune_24h">After 24 Hours</string>
+    <string name="podcast_prune_7d">After 7 Days</string>
+    <string name="podcast_refresh_interval_label">Background Refresh Interval</string>
+    <string name="podcast_refresh_manual">Manual Only</string>
+    <string name="podcast_refresh_hours">%1$dh</string>
+    <string name="podcast_gpodder_section_title">Optional Two-Way Sync (gPodder / Nextcloud)</string>
+    <string name="podcast_gpodder_enable_title">Enable Podcast Sync</string>
+    <string name="podcast_gpodder_provider_v2">gPodder v2</string>
+    <string name="podcast_gpodder_provider_nextcloud">Nextcloud gPodder Sync</string>
+    <string name="podcast_gpodder_use_nextcloud_btn">Use Configured Nextcloud Account</string>
+    <string name="podcast_gpodder_local_url_label">Local Wi-Fi Address (optional)</string>
+    <string name="podcast_gpodder_remote_url_label">Remote Web Address (HTTPS)</string>
+    <string name="podcast_gpodder_username_label">Username</string>
+    <string name="podcast_gpodder_password_label">Password / App Password</string>
+    <string name="podcast_gpodder_device_label">Device ID</string>
+    <string name="podcast_gpodder_save_btn">Save Sync Settings</string>
+    <string name="podcast_gpodder_sync_now_btn">Sync Now</string>
+    <string name="podcast_gpodder_clear_btn">Disconnect</string>
+    <string name="podcast_status_subscribed">Subscribed to \"%1$s\".</string>
+    <string name="podcast_status_unsubscribed">Unsubscribed from \"%1$s\".</string>
+    <string name="podcast_status_opml_imported">Imported %1$d new podcast feed(s) from OPML.</string>
+    <string name="podcast_status_opml_exported">Exported %1$d podcast(s) to %2$s.</string>
+    <string name="podcast_status_opml_failed">Could not import or export that OPML file.</string>
+    <string name="podcast_status_refreshed">Refreshed %1$d podcast feed(s).</string>
+    <string name="podcast_status_downloaded">Downloaded \"%1$s\" for offline listening.</string>
+    <string name="podcast_status_download_removed">Removed downloaded file for \"%1$s\".</string>
+    <string name="podcast_status_gpodder_synced">Synced podcasts: +%1$d added, -%2$d removed, %3$d progress updated.</string>
+    <string name="podcast_status_gpodder_saved">Saved podcast sync settings encrypted.</string>
+    <string name="podcast_status_gpodder_disconnected">Disconnected podcast sync server.</string>
+    <string name="podcast_status_nextcloud_prefilled">Filled server and sign-in details from your Nextcloud account.</string>
+    <string name="podcast_episode_meta_line">%1$s • %2$s</string>
+    <plurals name="podcast_shows_count">
+        <item quantity="one">%1$d show</item>
+        <item quantity="other">%1$d shows</item>
+    </plurals>
+    <plurals name="podcast_episodes_count">
+        <item quantity="one">%1$d episode</item>
+        <item quantity="other">%1$d episodes</item>
+    </plurals>
+    <plurals name="podcast_pending_sync_count">
+        <item quantity="one">%1$d pending sync change</item>
+        <item quantity="other">%1$d pending sync changes</item>
+    </plurals>
+
+    <!-- Opt-In ListenBrainz / Maloja Scrobbling (Music Settings) -->
+    <string name="listenbrainz_section_title">Scrobbling (ListenBrainz / Maloja)</string>
+    <string name="listenbrainz_section_sub">Opt-in listening history reporting across local, tracker, and remote music tracks. Private .nomedia folders are never sent.</string>
+    <string name="listenbrainz_setup_btn">Set Up Scrobbling</string>
+    <string name="listenbrainz_enable_title">Enable Scrobbling</string>
+    <string name="listenbrainz_backend_label">Server Type</string>
+    <string name="listenbrainz_backend_lb">ListenBrainz</string>
+    <string name="listenbrainz_backend_maloja">Maloja</string>
+    <string name="listenbrainz_token_label">User Token / API Key</string>
+    <string name="listenbrainz_local_url_label">Local Wi-Fi Address (optional)</string>
+    <string name="listenbrainz_remote_url_label">Remote Web Address (optional, HTTPS)</string>
+    <string name="listenbrainz_save_validate_btn">Save &amp; Validate</string>
+    <string name="listenbrainz_disconnect_btn">Disconnect</string>
+    <string name="listenbrainz_flush_btn">Send Queued (%1$d)</string>
+    <string name="listenbrainz_status_connected">Connected to %1$s (%2$s)</string>
+    <string name="listenbrainz_status_connected_generic">Connected to %1$s</string>
+    <string name="listenbrainz_status_rate_limited">Rate limit pause active (%1$ds remaining).</string>
+    <string name="listenbrainz_status_flushed">Submitted %1$d queued listen(s).</string>
+    <string name="listenbrainz_status_saved">Scrobbling settings saved encrypted.</string>
+    <string name="listenbrainz_status_disconnected">Scrobbling disabled and token cleared.</string>
+    <plurals name="listenbrainz_pending_count">
+        <item quantity="one">%1$d listen waiting to sync</item>
+        <item quantity="other">%1$d listens waiting to sync</item>
+    </plurals>
+
+    <!-- Offline Listening Stats & Wrapped -->
+    <string name="stats_screen_title">Listening Stats</string>
+    <string name="stats_screen_subtitle">100%% offline listening insights &amp; Wrapped</string>
+    <string name="stats_range_7d">7 Days</string>
+    <string name="stats_range_30d">30 Days</string>
+    <string name="stats_range_year">This Year</string>
+    <string name="stats_range_all">All Time</string>
+    <string name="stats_share_wrapped_btn">Share Wrapped Card</string>
+    <string name="stats_wrapped_hero_title">Your %1$s Wrapped</string>
+    <string name="stats_wrapped_persona_label">Listener Style: %1$s</string>
+    <string name="stats_persona_early_bird">Early Bird</string>
+    <string name="stats_persona_daytime">Daytime Listener</string>
+    <string name="stats_persona_evening">Evening Listener</string>
+    <string name="stats_persona_night_owl">Night Owl</string>
+    <string name="stats_metric_hours">Total Hours</string>
+    <string name="stats_metric_hours_val">%1$.1f h</string>
+    <string name="stats_metric_minutes_val">%1$d m</string>
+    <string name="stats_metric_plays">Total Plays</string>
+    <string name="stats_metric_skip_rate">Skip Rate</string>
+    <string name="stats_metric_discovery_rate">Discovery Rate</string>
+    <string name="stats_metric_percent_val">%1$d%%</string>
+    <string name="stats_metric_current_streak">Current Streak</string>
+    <string name="stats_metric_longest_streak">Best Streak</string>
+    <string name="stats_metric_library_heard">Library Heard</string>
+    <string name="stats_section_streak_heatmap">Daily Streak Heatmap</string>
+    <string name="stats_section_hour_heatmap">24-Hour Listening Clock</string>
+    <string name="stats_hour_axis_start">12 AM</string>
+    <string name="stats_hour_axis_mid">12 PM</string>
+    <string name="stats_hour_axis_end">11 PM</string>
+    <string name="stats_section_top_artists">Top Artists</string>
+    <string name="stats_section_top_albums">Top Albums</string>
+    <string name="stats_section_top_tracks">Top Tracks</string>
+    <string name="stats_section_top_genres">Top Genres</string>
+    <string name="stats_empty_title">No listening history yet</string>
+    <string name="stats_empty_body">Play songs from your Music Library, tracker modules, or remote servers and your offline stats and Wrapped cards will appear here automatically.</string>
+    <string name="stats_rank_label">#%1$d</string>
+    <string name="stats_rank_meta">%1$s • %2$s</string>
+    <string name="stats_wrapped_card_brand" translatable="false">1337 Suite Wrapped</string>
+    <string name="stats_wrapped_card_top_artists">TOP ARTISTS</string>
+    <string name="stats_wrapped_card_top_tracks">TOP TRACKS</string>
+    <string name="stats_wrapped_card_top_genres">TOP GENRES</string>
+    <string name="stats_wrapped_card_footer">100%% Offline • Generated on device</string>
+    <string name="stats_wrapped_share_failed">Could not render your Wrapped summary card.</string>
+    <plurals name="stats_days_streak">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="stats_plays_count">
+        <item quantity="one">%1$d play</item>
+        <item quantity="other">%1$d plays</item>
+    </plurals>
+
+    <!-- OSS License Summary for Open Audio Protocols -->
+    <string name="licenses_lib_audio_open_protocols_summary">Optional user-configured clients for self-hosted Audiobookshelf, Podcasting 2.0 / gPodder Sync, and ListenBrainz / Maloja open APIs.</string>
+
+    <!-- Gallery / Media Viewer document handoffs -->
+    <string name="viewer_action_archive_paperless">Archive to Paperless-ngx</string>
+    <string name="viewer_action_scan_document">Scan as document</string>
+    <string name="gallery_action_archive_paperless">Archive to Paperless-ngx</string>
+    <string name="gallery_action_scan_document">Scan as document</string>
+    <string name="paperless_handoff_none_supported">Paperless-ngx can\'t take these files. Pick PDFs or JPEG, PNG, TIFF, GIF, WebP or BMP photos.</string>
+    <string name="paperless_handoff_stage_failed">Couldn\'t read that file. Check that it still exists, then try again.</string>
+    <plurals name="paperless_upload_queue_remaining">
+        <item quantity="one">%1$d more file waiting</item>
+        <item quantity="other">%1$d more files waiting</item>
+    </plurals>
+    <!-- Labeled Gallery Options Sub-Menu & Multi-Select Short Labels -->
+    <string name="gallery_options_sheet_title">Gallery Options</string>
+    <string name="gallery_options_button_desc">Gallery options</string>
+    <string name="gallery_options_section_view">View &amp; Layout</string>
+    <string name="gallery_options_section_filters">Folders &amp; Filters</string>
+    <string name="gallery_options_section_actions">Folder &amp; Library Actions</string>
+    <string name="gallery_options_sort_by">Sort By…</string>
+    <string name="gallery_options_fit_crop">Squared (Crop)</string>
+    <string name="gallery_options_fit_full">No Crop (Full Frame)</string>
+    <string name="gallery_options_grid_columns">Grid Columns</string>
+    <string name="gallery_options_fewer_columns">Fewer columns</string>
+    <string name="gallery_options_more_columns">More columns</string>
+    <string name="gallery_options_filter_media_types">Filter Media Types…</string>
+    <string name="gallery_options_filter_all">All Media Types</string>
+    <string name="gallery_options_show_hidden">Show Hidden (.nomedia) Folders</string>
+    <string name="gallery_options_eligible_only">Show Eligible Folders Only</string>
+    <string name="folder_category_photos_videos">Photos &amp; Videos</string>
+    <string name="folder_category_music">Music</string>
+    <string name="folder_category_audiobooks">Audiobooks</string>
+    <string name="folder_category_books_docs">Books &amp; Docs</string>
+    <string name="folder_category_mixed">Mixed</string>
+    <string name="folder_category_other">Other</string>
+    <string name="folder_scope_global_app">Entire App (Global)</string>
+    <string name="folder_scope_gallery">Gallery</string>
+    <string name="folder_scope_music">Music</string>
+    <string name="folder_scope_audiobooks">Audiobooks</string>
+    <string name="folder_scope_books_docs">Books &amp; Docs</string>
+    <string name="folder_scope_studio_picker">Studio Picker</string>
+    <string name="folder_scope_search_places">Search &amp; Places</string>
+    <string name="folder_rules_sheet_title">Folder Category &amp; Visibility</string>
+    <string name="folder_rules_category_heading">Folder Category Override</string>
+    <string name="folder_rules_category_desc">Override automatic classification so eligible-folder filters and Sort by Folder Type place this folder correctly.</string>
+    <string name="folder_rules_category_auto">Auto-Detect</string>
+    <string name="folder_rules_visibility_heading">Visibility Rules</string>
+    <string name="folder_rules_visibility_desc">Hide folders globally across the whole app or control visibility per screen. Hiding never deletes files.</string>
+    <string name="folder_rules_mode_default">Default</string>
+    <string name="folder_rules_mode_include">Always Include</string>
+    <string name="folder_rules_mode_exclude">Hide Here</string>
+    <string name="folder_rules_mode_hide_global">Hide Everywhere</string>
+    <string name="folder_rules_action_label">Category &amp; Visibility…</string>
+    <string name="folder_rules_sort_by_type_label">Sort by Folder Type</string>
+    <string name="folder_rules_save_btn">Save Rules</string>
+    <string name="gallery_options_select">Select</string>
+    <string name="gallery_options_create_folder">Create New Folder</string>
+    <string name="gallery_options_find_docs">Find Documents &amp; Receipts</string>
+    <string name="gallery_options_reveal_explorer">Reveal in File Explorer</string>
+    <string name="gallery_action_copy_short">Copy</string>
+    <string name="gallery_action_move_short">Move</string>
+    <string name="gallery_action_share_short">Share</string>
+    <string name="gallery_action_more_actions">More Actions</string>
+
+    <!-- Universal Storage Folder Picker -->
+    <string name="folder_picker_title_copy">Copy to Any Folder</string>
+    <string name="folder_picker_title_move">Move to Any Folder</string>
+    <string name="folder_picker_title_create">Choose Where to Create Folder</string>
+    <string name="folder_picker_internal_storage">Internal Storage</string>
+    <string name="folder_picker_sd_otg">SD / USB (%1$s)</string>
+    <string name="folder_picker_recent_label">Recent</string>
+    <string name="folder_picker_search_hint">Filter folders here…</string>
+    <string name="folder_picker_new_folder_btn">+ New Folder</string>
+    <string name="folder_picker_new_folder_dialog_title">Create New Folder</string>
+    <string name="folder_picker_new_folder_label">Folder Name</string>
+    <string name="folder_picker_create_confirm">Create</string>
+    <string name="folder_picker_copy_here">Copy Here</string>
+    <string name="folder_picker_move_here">Move Here</string>
+    <string name="folder_picker_empty">No subfolders here. Tap + New Folder or pick this folder.</string>
+    <string name="folder_picker_permission_title">Folder Write Access Needed</string>
+    <string name="folder_picker_permission_body">Android requires All Files Access or a folder grant to write directly to %1$s.</string>
+    <string name="folder_picker_grant_all_files">Grant All Files Access</string>
+    <string name="folder_picker_grant_saf_tree">Pick Folder via System (SAF)</string>
+    <string name="folder_picker_create_failed">Could not create folder here. Check storage access and try again.</string>
+    <string name="folder_picker_created_status">Created folder %1$s</string>
+    <string name="folder_picker_up_level">Up</string>
+    <string name="folder_picker_show_hidden">Show Hidden</string>
+    <string name="folder_picker_root_label">Storage</string>
+    <string name="folder_picker_remote_mount">Remote: %1$s</string>
+    <string name="folder_picker_saf_mount">SAF: %1$s</string>
+    <string name="folder_picker_folder_error">Unable to open that folder. Check permissions or connection.</string>
+    <string name="folder_picker_select_folder">Use This Folder</string>
+    <string name="folder_picker_invalid_name">Enter a valid folder name without slashes.</string>
+    <string name="folder_picker_target_summary">%1$d item(s) → %2$s</string>
+    <string name="gallery_create_folder_title">Create New Folder</string>
+    <string name="gallery_create_folder_location">Location: %1$s</string>
+
+    <!-- Native Synth (libopenmpt / TinySoundFont / libgme) -->
+    <string name="synth_active_soundfont">SoundFont: %1$s</string>
+    <string name="synth_subsong_label">Sub-Song</string>
+    <string name="synth_channels_mute_label">Channels (tap to mute)</string>
+    <string name="synth_unmute_all">Unmute All</string>
+
+    <!-- Audiophile PEQ, Bauer bs2b Crossfeed & Bit-Perfect USB DAC -->
+    <string name="dsp_settings_audiophile_title">Audiophile DSP &amp; USB DAC</string>
+    <string name="dsp_peq_title">Unlimited-Band Parametric EQ (PEQ)</string>
+    <string name="dsp_peq_subtitle">%1$d parametric filter band(s) • exact Hz, dB, Q &amp; AutoEQ</string>
+    <string name="dsp_peq_preamp_label">PEQ Preamp Gain</string>
+    <string name="dsp_peq_add_band">Add Band</string>
+    <string name="dsp_peq_clear_bands">Clear All</string>
+    <string name="dsp_peq_remove_band">Remove filter band</string>
+    <string name="dsp_peq_type_low_shelf">Low-Shelf</string>
+    <string name="dsp_peq_type_peaking">Peaking</string>
+    <string name="dsp_peq_type_high_shelf">High-Shelf</string>
+    <string name="dsp_peq_freq_label">Freq (Hz)</string>
+    <string name="dsp_peq_q_label">Q-Factor</string>
+    <string name="dsp_peq_gain_label">Gain</string>
+    <string name="dsp_bs2b_title">Bauer (bs2b) Headphone Crossfeed</string>
+    <string name="dsp_bs2b_subtitle">Reduces headphone stereo fatigue with natural binaural crossfeed.</string>
+    <string name="dsp_bs2b_off">Off</string>
+    <string name="dsp_bs2b_default">Default (700 Hz)</string>
+    <string name="dsp_bs2b_cmoy">CMoy (700 Hz)</string>
+    <string name="dsp_bs2b_jmeier">J.Meier (650 Hz)</string>
+    <string name="dsp_bs2b_custom">Custom</string>
+    <string name="dsp_bs2b_cutoff_label">Cutoff Frequency</string>
+    <string name="dsp_bs2b_feed_label">Crossfeed Level</string>
+    <string name="dsp_usb_dac_title">Bit-Perfect USB DAC Mode</string>
+    <string name="dsp_usb_dac_os_unsupported">Requires Android 14 (API 34) or newer for USB mixer bypass.</string>
+    <string name="dsp_usb_dac_active">Active — lossless bypass on %1$s</string>
+    <string name="dsp_usb_dac_hw_unsupported">Connected USB DAC does not expose bit-perfect mixer mode.</string>
+    <string name="dsp_usb_dac_ready">Ready on %1$s — toggle on for lossless USB bypass.</string>
+    <string name="dsp_usb_dac_disconnected">No USB-C DAC connected (bypass engages when attached).</string>
+
+    <!-- Offline MapLibre Places, GPX/KML & Drag-to-Map Geotagging -->
+    <string name="places_mode_map">Map</string>
+    <string name="places_mode_grid">Grid</string>
+    <string name="places_geotag_btn">Geotag</string>
+    <string name="places_import_track_btn">GPX / KML</string>
+    <string name="places_batch_gpx_btn">Batch Geotag</string>
+    <string name="places_import_pmtiles_btn">PMTiles</string>
+    <string name="places_geotag_tray_hint">Long-press &amp; drag a photo onto the map, or tap Save GPS Tag at crosshair.</string>
+    <string name="places_geotag_save_pin">Save GPS Tag</string>
+    <string name="places_geotag_saved_msg">Saved non-destructive geotagged copy of %1$s</string>
+    <string name="places_track_loaded_msg">Loaded track %1$s (%2$d points)</string>
+    <string name="places_batch_gpx_done">Batch GPX geotag: %1$d saved, %2$d skipped</string>
+    <string name="places_pmtiles_imported">Imported offline region %1$s</string>
+    <string name="gallery_quick_settings_title">Quick Settings</string>
+    <string name="gallery_quick_sort_label">Sort By</string>
+    <string name="gallery_quick_sort_date_taken">Date Taken</string>
+    <string name="gallery_quick_sort_date_modified">Date Modified</string>
+    <string name="gallery_quick_sort_name">Name</string>
+    <string name="gallery_quick_sort_size">File Size</string>
+    <string name="gallery_quick_sort_resolution">Resolution</string>
+    <string name="gallery_quick_sort_ascending">Ascending</string>
+    <string name="gallery_quick_sort_descending">Descending</string>
+    <string name="gallery_quick_media_filter_label">Quick Media Filter</string>
+    <string name="gallery_quick_filter_raw">RAW</string>
+    <string name="gallery_quick_filter_animated">Animated</string>
+    <string name="gallery_quick_more_settings">More Settings…</string>
+    <string name="gallery_more_settings_sheet_title">More Settings</string>
+    <string name="gallery_options_all_gallery_settings">All Gallery Settings…</string>
+    <string name="viewer_reset_zoom_chip">Reset Zoom (1.0x)</string>
+    <plurals name="gallery_status_preparing_move">
+        <item quantity="one">Preparing move (%1$d item)…</item>
+        <item quantity="other">Preparing move (%1$d items)…</item>
+    </plurals>
+    <plurals name="gallery_status_preparing_copy">
+        <item quantity="one">Preparing copy (%1$d item)…</item>
+        <item quantity="other">Preparing copy (%1$d items)…</item>
+    </plurals>
+
+    <!-- Internet Radio Hub, RadioBrowser Catalog, ICY History, DVR, Schedules & Alarms -->
+    <string name="radio_screen_title">Internet Radio</string>
+    <string name="radio_tab_favorites">Favorites &amp; Folders</string>
+    <string name="radio_tab_catalog">50,000+ Catalog</string>
+    <string name="radio_tab_history">Song History</string>
+    <string name="radio_tab_dvr_alarms">DVR &amp; Alarms</string>
+    <string name="radio_meter_wifi_cell">Wi-Fi %1$s • Mobile %2$s</string>
+    <string name="radio_meter_session_detail">Session: %1$s Wi-Fi, %2$s Mobile • 30d: %3$s Wi-Fi, %4$s Mobile</string>
+    <string name="radio_meter_reset_btn">Reset Data Meter</string>
+    <string name="radio_action_add_custom">Add Stream URL</string>
+    <string name="radio_action_import_playlist">Import Playlist</string>
+    <string name="radio_action_export_playlist">Export Playlist</string>
+    <string name="radio_action_cast_cd">Cast station or media</string>
+    <string name="radio_action_settings_cd">Radio quick settings</string>
+    <string name="radio_quick_hide_logos">Hide Station Logos</string>
+    <string name="radio_quick_hide_logos_sub">Saves mobile data and hides remote station favicons</string>
+    <string name="radio_quick_headset_pause">Headset &amp; Pause Behavior</string>
+    <string name="radio_folder_all">All Stations</string>
+    <string name="radio_folder_favorites">Favorites</string>
+    <string name="radio_folder_unfiled">General</string>
+    <string name="radio_folder_subsonic">OpenSubsonic</string>
+    <string name="radio_folder_custom_label">Folder</string>
+    <string name="radio_source_subsonic_badge">Subsonic</string>
+    <string name="radio_source_custom_badge">Custom</string>
+    <string name="radio_source_catalog_badge">RadioBrowser</string>
+    <string name="radio_bitrate_codec_badge">%1$s • %2$d kbps</string>
+    <string name="radio_hls_badge">HLS</string>
+    <string name="radio_eq_preset_label">Bound EQ Preset</string>
+    <string name="radio_eq_preset_none">App Default</string>
+    <string name="radio_action_play">Play</string>
+    <string name="radio_action_stop">Stop</string>
+    <string name="radio_action_record">Record DVR</string>
+    <string name="radio_action_save">Save</string>
+    <string name="radio_action_saved">Saved</string>
+    <string name="radio_action_favorite_cd">Toggle favorite</string>
+    <string name="radio_action_delete_cd">Delete</string>
+    <string name="radio_action_edit_cd">Edit</string>
+    <string name="radio_action_copy_title">Copy</string>
+    <string name="radio_action_search_title">Search</string>
+    <string name="radio_action_chase_play">Chase-Play</string>
+    <string name="radio_action_open_queue">Open Queue</string>
+    <string name="radio_catalog_search_hint">Search 50,000+ stations, tags, cities…</string>
+    <string name="radio_catalog_top_votes">Top Votes</string>
+    <string name="radio_catalog_top_clicks">Top Clicks</string>
+    <string name="radio_catalog_trending">Recently Active</string>
+    <string name="radio_catalog_filter_country">Country</string>
+    <string name="radio_catalog_filter_language">Language</string>
+    <string name="radio_catalog_filter_tag">Genre / Tag</string>
+    <string name="radio_catalog_filter_codec">Codec</string>
+    <string name="radio_catalog_filter_any">Any</string>
+    <string name="radio_catalog_empty">No matching stations found. Try another search or clear filters.</string>
+    <string name="radio_catalog_loading">Searching RadioBrowser mirrors…</string>
+    <string name="radio_catalog_retry">Retry</string>
+    <string name="radio_catalog_load_more">Load More Stations</string>
+    <string name="radio_favorites_empty_title">No saved stations yet</string>
+    <string name="radio_favorites_empty_body">Browse the 50,000+ Catalog tab, add a custom stream URL, or import an .m3u/.m3u8/.pls/.xspf playlist.</string>
+    <string name="radio_history_empty_title">No live track history yet</string>
+    <string name="radio_history_empty_body">Play any Icecast, SHOUTcast, or HLS radio station to automatically record live song title changes.</string>
+    <string name="radio_history_copied">Copied track title to clipboard</string>
+    <string name="radio_history_clear_btn">Clear History</string>
+    <string name="radio_custom_dialog_title">Add Custom Stream URL</string>
+    <string name="radio_custom_name_label">Station Name</string>
+    <string name="radio_custom_url_label">Stream or Playlist URL (http/https)</string>
+    <string name="radio_custom_folder_label">Folder Name (optional)</string>
+    <string name="radio_custom_favicon_label">Logo URL (optional)</string>
+    <string name="radio_custom_url_invalid">Enter a valid http:// or https:// stream URL</string>
+    <string name="radio_edit_station_title">Edit Station</string>
+    <string name="radio_status_saved_station">Saved %1$s</string>
+    <string name="radio_status_imported_count">Imported %1$d stations</string>
+    <string name="radio_status_exported_ok">Exported radio playlist to %1$s</string>
+    <string name="radio_status_export_failed">Could not export radio playlist</string>
+    <string name="radio_status_import_failed">Could not read playlist file</string>
+    <string name="radio_status_playing_live">Streaming %1$s</string>
+    <string name="radio_status_dvr_started">Background DVR recording started for %1$s</string>
+    <string name="radio_status_dvr_stopped">Stopped DVR recording</string>
+    <string name="radio_status_data_saving_paused">Stream stopped to save data — tap Play to reconnect live</string>
+    <string name="radio_dvr_section_title">Independent Background DVR</string>
+    <string name="radio_dvr_active_banner">Recording %1$s • %2$s</string>
+    <string name="radio_dvr_empty">No active background recordings. Tap Record DVR on any station to record silently while using other media.</string>
+    <string name="radio_dvr_sheet_title">Start Live Stream DVR</string>
+    <string name="radio_dvr_container_label">Output Container (-c copy, lossless)</string>
+    <string name="radio_dvr_duration_label">Duration (minutes, 0 = until stopped)</string>
+    <string name="radio_dvr_autosplit_label">Auto-split files on ICY track title change</string>
+    <string name="radio_dvr_autosplit_sub">Creates sanitized Artist - Title files with ID3/Vorbis tags per song</string>
+    <string name="radio_dvr_mute_speaker_label">Silent background recording (don\'t interrupt playback)</string>
+    <string name="radio_dvr_start_btn">Start Recording</string>
+    <string name="radio_dvr_export_folder_note">Exports losslessly to Music/1337 Suite/Radio Recordings</string>
+    <string name="radio_schedules_section_title">Scheduled DVR &amp; Playback Timers</string>
+    <string name="radio_schedule_add_btn">Add Schedule</string>
+    <string name="radio_schedule_empty">No scheduled radio recordings or auto-tune timers configured.</string>
+    <string name="radio_schedule_dialog_title">Schedule Radio Timer</string>
+    <string name="radio_schedule_label_field">Label</string>
+    <string name="radio_schedule_mode_label">Action</string>
+    <string name="radio_schedule_mode_record">Record DVR</string>
+    <string name="radio_schedule_mode_play">Auto-Tune &amp; Play</string>
+    <string name="radio_schedule_mode_both">Record &amp; Auto-Tune</string>
+    <string name="radio_schedule_recurrence_label">Repeat</string>
+    <string name="radio_schedule_once_date">Specific Date</string>
+    <string name="radio_schedule_weekdays">Recurring Weekdays</string>
+    <string name="radio_schedule_time_label">Start Time (%1$02d:%2$02d)</string>
+    <string name="radio_schedule_date_label">Date (%1$s)</string>
+    <string name="radio_schedule_duration_field">Duration (minutes)</string>
+    <string name="radio_schedule_volume_field">Target Volume (%1$d%%)</string>
+    <string name="radio_schedule_summary_once">One-time • %1$s • %2$d min</string>
+    <string name="radio_schedule_summary_repeat">%1$s at %2$02d:%3$02d • %4$d min</string>
+    <string name="radio_alarms_section_title">Fail-Safe Wake-Up Radio Alarms</string>
+    <string name="radio_alarm_add_btn">Add Alarm</string>
+    <string name="radio_alarm_empty">No wake-up radio alarms yet. Alarms automatically fall back to a local tone within 6s if offline.</string>
+    <string name="radio_alarm_dialog_title">Wake-Up Radio Alarm</string>
+    <string name="radio_alarm_exact_perm_banner">Exact alarm permission is recommended for on-time Android 12–17 wake-ups.</string>
+    <string name="radio_alarm_exact_perm_btn">Grant Exact Alarms</string>
+    <string name="radio_alarm_fade_label">Progressive Fade-In</string>
+    <string name="radio_alarm_fade_off">Off (Immediate)</string>
+    <string name="radio_alarm_fade_sec">%1$d seconds</string>
+    <string name="radio_alarm_snooze_label">Snooze Length</string>
+    <string name="radio_alarm_snooze_min">%1$d min</string>
+    <string name="radio_alarm_fallback_label">Offline Fallback Tone (6s Watchdog)</string>
+    <string name="radio_alarm_fallback_bundled">Default System / Bundled Chime</string>
+    <string name="radio_alarm_pick_fallback_btn">Choose Local Audio</string>
+    <string name="radio_alarm_vibrate_label">Vibrate</string>
+    <string name="radio_alarm_default_label">Wake-Up Radio</string>
+    <string name="radio_alarm_notif_channel">Wake-Up Radio Alarms</string>
+    <string name="radio_alarm_notif_title">Alarm: %1$s</string>
+    <string name="radio_alarm_notif_live">Playing live: %1$s</string>
+    <string name="radio_alarm_notif_fallback">Offline fallback tone active</string>
+    <string name="radio_alarm_lock_connecting">Tuning live station (6s fail-safe watchdog armed)…</string>
+    <string name="radio_alarm_lock_live">Live Radio Alarm Active</string>
+    <string name="radio_alarm_lock_fallback">Offline Fallback Tone Active</string>
+    <string name="radio_alarm_btn_snooze">Snooze (+%1$d min)</string>
+    <string name="radio_alarm_btn_dismiss">Dismiss</string>
+    <string name="radio_day_sun">Su</string>
+    <string name="radio_day_mon">Mo</string>
+    <string name="radio_day_tue">Tu</string>
+    <string name="radio_day_wed">We</string>
+    <string name="radio_day_thu">Th</string>
+    <string name="radio_day_fri">Fr</string>
+    <string name="radio_day_sat">Sa</string>
+    <string name="radio_day_daily">Every day</string>
+    <string name="radio_day_once">Once</string>
+    <string name="radio_common_cancel">Cancel</string>
+    <string name="radio_common_save">Save</string>
+    <string name="radio_common_pick_time">Pick Time</string>
+    <string name="radio_common_pick_date">Pick Date</string>
+    <string name="radio_error_empty_url">Station stream URL is empty</string>
+    <string name="radio_dvr_chase_play_title">%1$s (Live DVR Chase-Play)</string>
+    <plurals name="radio_stations_count">
+        <item quantity="one">%1$d station</item>
+        <item quantity="other">%1$d stations</item>
+    </plurals>
+    <plurals name="radio_history_tracks_count">
+        <item quantity="one">%1$d track logged</item>
+        <item quantity="other">%1$d tracks logged</item>
+    </plurals>
+    <plurals name="radio_dvr_splits_count">
+        <item quantity="one">%1$d track split</item>
+        <item quantity="other">%1$d tracks split</item>
+    </plurals>
+
+    <!-- Smart AudioBook Player Parity -->
+    <string name="drawer_item_smart_audiobooks">Smart AudioBooks</string>
+    <string name="drawer_sub_smart_audiobooks">Shelves, timelines, notes &amp; sleep timer</string>
+    <string name="audiobook_library_title">Smart AudioBooks</string>
+    <string name="audiobook_shelf_all">All</string>
+    <string name="audiobook_shelf_new">New</string>
+    <string name="audiobook_shelf_started">Started</string>
+    <string name="audiobook_shelf_finished">Finished</string>
+    <string name="audiobook_empty_shelf">No audiobooks in this shelf yet.</string>
+    <string name="audiobook_empty_library">Open an audiobook folder or chaptered .m4b / .mka file to track multi-file timelines, shelves, and character notes here.</string>
+    <string name="audiobook_open_folder_btn">Browse Audiobook Folder</string>
+    <string name="audiobook_action_play">Play</string>
+    <string name="audiobook_action_resume">Resume</string>
+    <string name="audiobook_action_mark_finished">Mark Finished</string>
+    <string name="audiobook_action_reset_new">Reset to New</string>
+    <string name="audiobook_action_characters">Character Notes</string>
+    <string name="audiobook_action_remove_book">Remove from Library</string>
+    <string name="audiobook_book_progress_label">Book: %1$s / %2$s (%3$d%%)</string>
+    <string name="audiobook_chapter_progress_label">Chapter: %1$s / %2$s</string>
+    <string name="audiobook_track_position_label">Part %1$d of %2$d</string>
+    <string name="audiobook_remaining_label">%1$s left</string>
+    <string name="audiobook_seek_undo_btn">Undo Seek</string>
+    <string name="audiobook_seek_history_btn">Seek History</string>
+    <string name="audiobook_seek_history_title">Playback &amp; Seek History</string>
+    <string name="audiobook_seek_history_empty">No seek jumps recorded yet. Manual scrubs, chapter taps, bookmark jumps, and Smart Rewind appear here.</string>
+    <string name="audiobook_seek_reason_manual">Manual Seek</string>
+    <string name="audiobook_seek_reason_chapter">Chapter Jump</string>
+    <string name="audiobook_seek_reason_bookmark">Bookmark Jump</string>
+    <string name="audiobook_seek_reason_rewind">Smart Rewind</string>
+    <string name="audiobook_seek_reason_skip">Skip Button</string>
+    <string name="audiobook_seek_jump_summary">%1$s → %2$s</string>
+    <string name="audiobook_seek_reverted">Returned to %1$s</string>
+    <string name="audiobook_character_sheet_title">Character Glossary</string>
+    <string name="audiobook_character_empty">No character notes yet. Save names, relationships, or plot reminders tied to timestamps.</string>
+    <string name="audiobook_character_name_label">Character Name</string>
+    <string name="audiobook_character_notes_label">Role / Notes</string>
+    <string name="audiobook_character_timestamp_label">First Heard: %1$s</string>
+    <string name="audiobook_character_use_current">Use Current Time</string>
+    <string name="audiobook_character_add_btn">Save Character Note</string>
+    <string name="audiobook_character_update_btn">Update Note</string>
+    <string name="audiobook_character_cancel_edit">Cancel Edit</string>
+    <string name="audiobook_character_delete_cd">Delete character note</string>
+    <string name="audiobook_character_edit_cd">Edit character note</string>
+    <string name="audiobook_character_jump_cd">Jump to timestamp</string>
+    <string name="audiobook_character_whisper_hint">Saved names also prime future Whisper Read-Along transcription vocabulary.</string>
+    <string name="audiobook_sleep_timer_title">Sleep Timer</string>
+    <string name="audiobook_sleep_preset_label">Timer Mode</string>
+    <string name="audiobook_sleep_preset_off">Off</string>
+    <string name="audiobook_sleep_preset_5m">5 minutes</string>
+    <string name="audiobook_sleep_preset_15m">15 minutes</string>
+    <string name="audiobook_sleep_preset_30m">30 minutes</string>
+    <string name="audiobook_sleep_preset_45m">45 minutes</string>
+    <string name="audiobook_sleep_preset_60m">60 minutes</string>
+    <string name="audiobook_sleep_preset_90m">90 minutes</string>
+    <string name="audiobook_sleep_preset_120m">2 hours</string>
+    <string name="audiobook_sleep_preset_end_chapter">End of Current Chapter / File</string>
+    <string name="audiobook_sleep_active_remaining">Stops in %1$s</string>
+    <string name="audiobook_sleep_active_end_chapter">Stops at end of chapter (%1$s left)</string>
+    <string name="audiobook_sleep_fade_toggle">Gentle 60s Fade-Out</string>
+    <string name="audiobook_sleep_fade_sub">Gradually lowers volume during the final minute</string>
+    <string name="audiobook_sleep_chime_toggle">Fade-Out Warning Chime</string>
+    <string name="audiobook_sleep_chime_sub">Plays a soft chime as the sleep timer ends</string>
+    <string name="audiobook_sleep_shake_toggle">Shake to Extend</string>
+    <string name="audiobook_sleep_shake_sub">Shake gently while timer runs to reset countdown without waking the screen</string>
+    <string name="audiobook_sleep_shake_extended">Sleep timer extended</string>
+    <string name="audiobook_facedown_toggle">Face-Down Auto-Pause</string>
+    <string name="audiobook_facedown_sub">Pauses audiobook when placed face-down on a table</string>
+    <string name="audiobook_facedown_resume_toggle">Auto-Resume on Pickup (15s)</string>
+    <string name="audiobook_facedown_resume_sub">Resumes automatically if picked up within 15 seconds</string>
+    <string name="audiobook_facedown_paused_toast">Paused (placed face-down)</string>
+    <string name="audiobook_settings_section_title">Smart AudioBook Player</string>
+    <string name="audiobook_settings_default_sleep_label">Default Sleep Timer Preset</string>
+    <string name="audiobook_settings_shake_sensitivity_label">Shake Sensitivity</string>
+    <string name="audiobook_shake_sensitivity_gentle">Gentle</string>
+    <string name="audiobook_shake_sensitivity_medium">Medium</string>
+    <string name="audiobook_shake_sensitivity_firm">Firm</string>
+    <string name="audiobook_status_marked_finished">Marked as finished</string>
+    <string name="audiobook_status_reset_new">Reset to New</string>
+    <string name="audiobook_sleep_cancel_btn">Cancel Timer</string>
+    <string name="audiobook_sleep_start_btn">Start Timer</string>
+    <plurals name="audiobook_tracks_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <plurals name="audiobook_chapters_count">
+        <item quantity="one">%1$d chapter</item>
+        <item quantity="other">%1$d chapters</item>
+    </plurals>
+    <plurals name="audiobook_notes_count">
+        <item quantity="one">%1$d note</item>
+        <item quantity="other">%1$d notes</item>
+    </plurals>
+
+    <!-- 3-Section Gallery (Main, Hidden, LAN) & LAN Album Cards -->
+    <string name="gallery_section_all">All</string>
+    <string name="gallery_section_main">Main</string>
+    <string name="gallery_section_hidden">Hidden</string>
+    <string name="gallery_section_lan">LAN</string>
+    <string name="gallery_section_chip_main_count">Main (%1$d)</string>
+    <string name="gallery_section_chip_hidden_count">Hidden (%1$d)</string>
+    <string name="gallery_section_chip_lan_count">LAN (%1$d)</string>
+    <string name="gallery_section_expand_cd">Expand %1$s section</string>
+    <string name="gallery_section_collapse_cd">Collapse %1$s section</string>
+    <plurals name="gallery_section_folder_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <string name="gallery_quick_show_lan_folders_title">Show Network (LAN) Folders</string>
+    <string name="gallery_quick_show_lan_folders_sub">Show included network folders that are not tied to Hidden Folders</string>
+    <string name="lan_gallery_badge_offline_cached">Offline (Cached)</string>
+    <string name="lan_gallery_badge_tied_hidden_cd">Tied to Show Hidden Folders toggle</string>
+    <string name="lan_gallery_card_action_open">Open</string>
+    <string name="lan_gallery_card_action_reveal_explorer">Reveal in File Explorer</string>
+    <string name="lan_gallery_card_action_generate_thumbs">Generate Thumbnails</string>
+    <string name="lan_gallery_card_action_refresh">Refresh</string>
+    <string name="lan_gallery_card_action_edit_settings">Gallery Inclusion Settings…</string>
+    <string name="lan_gallery_card_action_remove">Remove from Gallery</string>
+
+    <!-- Android Auto 5-Tab Browse Tree & Context-Aware Cabin Controls -->
+    <string name="auto_tab_for_you">For You</string>
+    <string name="auto_tab_music">Music</string>
+    <string name="auto_tab_videos_audio">Videos (Audio)</string>
+    <string name="auto_tab_audiobooks_podcasts">Audiobooks &amp; Podcasts</string>
+    <string name="auto_tab_live_radio">Live Radio</string>
+
+    <string name="auto_node_resume_active">Resume Active Queue</string>
+    <string name="auto_node_continue_videos">Continue Listening (Videos)</string>
+    <string name="auto_node_in_progress_books_podcasts">In-Progress Audiobooks &amp; Podcasts</string>
+    <string name="auto_node_recent_radio">Recent Radio Stations</string>
+    <string name="auto_node_recent_music">Recently Played Music</string>
+
+    <string name="auto_node_music_folders">Music Folders</string>
+    <string name="auto_node_trackers_midi_chiptunes">Trackers, MIDI &amp; Chiptunes</string>
+    <string name="auto_node_navidrome">Navidrome Library</string>
+    <string name="auto_node_navidrome_albums">Navidrome Albums</string>
+    <string name="auto_node_navidrome_artists">Navidrome Artists</string>
+    <string name="auto_node_navidrome_favorites">Navidrome Favorites</string>
+
+    <string name="auto_node_video_folders">Video Folders</string>
+    <string name="auto_node_recent_videos">Recent Videos</string>
+    <string name="auto_node_favorite_videos">Favorite Videos</string>
+    <string name="auto_node_remote_videos">Remote Video Audio</string>
+    <string name="auto_node_jellyfin_videos">Jellyfin (Continue Watching &amp; Recent)</string>
+    <string name="auto_node_smb_video_folders">SMB Video Folders</string>
+    <string name="auto_subtitle_audio_only">Audio Only</string>
+
+    <string name="auto_node_books_started">Started / In Progress</string>
+    <string name="auto_node_books_new">New Audiobooks</string>
+    <string name="auto_node_books_all">All Audiobooks</string>
+    <string name="auto_node_podcasts">Podcasts</string>
+    <string name="auto_node_podcasts_recent">Recent &amp; Downloaded Episodes</string>
+    <string name="auto_node_audiobookshelf">Audiobookshelf</string>
+
+    <string name="auto_node_radio_favorites_folders">Favorite Stations &amp; Folders</string>
+    <string name="auto_node_radio_recently_tuned">Recently Tuned</string>
+    <string name="auto_node_radio_top_country">Top &amp; Local Country Stations</string>
+    <string name="auto_node_radio_folder_prefix">Folder: %1$s</string>
+
+    <string name="auto_cmd_shuffle_on">Shuffle On</string>
+    <string name="auto_cmd_shuffle_off">Shuffle Off</string>
+    <string name="auto_cmd_repeat">Repeat</string>
+    <string name="auto_cmd_favorite">Favorite</string>
+    <string name="auto_cmd_favorite_station">Favorite Station</string>
+    <string name="auto_cmd_record_dvr_start">Record Stream (DVR)</string>
+    <string name="auto_cmd_record_dvr_stop">Stop Recording (DVR)</string>
+    <string name="auto_cmd_rewind_15s">Rewind 15s</string>
+    <string name="auto_cmd_ffwd_30s">Forward 30s</string>
+    <string name="auto_cmd_speed_cycle">Speed %1$sx</string>
+    <string name="auto_cmd_cabin_voice_focus_on">Cabin Voice Focus On</string>
+    <string name="auto_cmd_cabin_voice_focus_off">Cabin Voice Focus</string>
+
+    <!-- Audiobook Companion Read-Along & Prose View -->
+    <string name="read_along_follow_along_btn">Follow Along</string>
+    <string name="read_along_view_lines">Lines</string>
+    <string name="read_along_view_prose">Prose Read-Along</string>
+    <string name="read_along_lyrics_source_transcript">Transcript</string>
+    <string name="read_along_lyrics_source_podcast">Podcast Transcript</string>
+</resources>

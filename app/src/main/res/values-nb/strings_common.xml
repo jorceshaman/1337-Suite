@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Tilbake</string>
+    <string name="common_continue">Fortsett</string>
+    <string name="common_cancel">Avbryt</string>
+    <string name="common_dismiss">Avvis</string>
+    <string name="common_clear">Tøm</string>
+    <string name="common_empty">Tom</string>
+    <string name="common_reset">Nullstill</string>
+    <string name="common_save_folder">Lagringsmappe</string>
+    <string name="common_choose_save_folder">Velg lagringsmappe</string>
+    <string name="common_change_save_folder">Endre lagringsmappe</string>
+    <string name="common_use_default_save_folders">Bruk standard lagringsmapper</string>
+    <string name="common_use_mobile_data">Bruk mobildata</string>
+    <string name="common_move_to_recycle_bin">Flytt til papirkurven</string>
+    <string name="common_retry_now">Prøv på nytt nå</string>
+    <string name="common_disconnect">Koble fra</string>
+    <string name="common_settings">Innstillinger</string>
+    <string name="common_grant">Gi tilgang</string>
+    <string name="common_grant_access">Gi tilgang</string>
+    <string name="common_internal_storage">Intern lagring</string>
+    <string name="common_custom_folder_fallback">Tilpasset mappe</string>
+    <string name="common_unknown">Ukjent</string>
+    <string name="common_on">PÅ</string>
+    <string name="common_off">AV</string>
+    <string name="common_expand">Utvid</string>
+    <string name="common_collapse">Skjul</string>
+    <string name="common_expand_named">Utvid %1$s</string>
+    <string name="common_collapse_named">Skjul %1$s</string>
+    <string name="common_toggle_password_visibility">Vis eller skjul passord</string>
+    <string name="common_toggle_secret_visibility">Vis eller skjul hemmelighet</string>
+    <string name="common_show_passphrase">Vis passordfrase</string>
+    <string name="common_hide_passphrase">Skjul passordfrase</string>
+    <string name="common_clear_search">Tøm søk</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dager</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolonne</item>
+        <item quantity="other">%1$d kolonner</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d installert modell</item>
+        <item quantity="other">%1$d installerte modeller</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiv</item>
+        <item quantity="other">%1$d aktive</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d ventende</item>
+        <item quantity="other">%1$d ventende</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server gjenopprettet</item>
+        <item quantity="other">%1$d tjenere gjenopprettet</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Flytt slettede filer til papirkurven i %1$d dag før permanent sletting</item>
+        <item quantity="other">Flytt slettede filer til papirkurven i %1$d dager før permanent sletting</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Flytt slettede filer til papirkurven først (oppbevares i %1$d dag)</item>
+        <item quantity="other">Flytt slettede filer til papirkurven først (oppbevares i %1$d dager)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Gjenopprett slettede filer innen %1$d dag</item>
+        <item quantity="other">Gjenopprett slettede filer innen %1$d dager</item>
+    </plurals>
+    <string name="error_network_timeout">Tilkoblingen ble avbrutt før tjeneren svarte. Sjekk Wi-Fi- eller internettforbindelsen din og sørg for at tjeneren er på nett, og prøv deretter igjen.</string>
+    <string name="error_network_connect">Kunne ikke koble til tjeneren. Sørg for at tjeneren kjører, sjekk adressen i Innstillinger, og bekreft at du er på riktig nettverk.</string>
+    <string name="error_network_unknown_host">Fant ikke tjeneradressen. Sjekk internettforbindelsen din og bekreft tjeneradressen i Innstillinger.</string>
+    <string name="error_network_tls">Kunne ikke opprette en sikker tilkobling til tjeneren. Sjekk tjenerens sikkerhetssertifikat eller pinned fingerprint i Innstillinger.</string>
+    <string name="error_http_401">Tjeneren ba deg logge inn på nytt. Oppdater passordet, API-nøkkelen eller kontopåloggingen din i Innstillinger.</string>
+    <string name="error_http_403">Tjeneren nektet tilgang til dette elementet. Kontroller at kontoen eller API-nøkkelen din har tillatelse til denne mappen eller handlingen.</string>
+    <string name="error_http_404">Den forespurte filen eller mappen ble ikke funnet på tjeneren. Oppdater mappen eller sjekk banen i Innstillinger.</string>
+    <string name="error_http_413">Denne filen er større enn det tjeneren tillater. Prøv en mindre fil, reduser eksportstørrelsen eller koble til via det lokale Wi-Fi-nettverket ditt.</string>
+    <string name="error_http_429">For mange forespørsler ble sendt på kort tid. Vent litt og prøv igjen, eller juster forespørselsgrensene i Innstillinger.</string>
+    <string name="error_http_5xx">Tjeneren fikk et internt problem. Vent et minutt og prøv igjen, eller sjekk tjenerstatusen hvis du er vert for den selv.</string>
+    <string name="error_http_4xx_generic">Tjeneren avviste denne forespørselen. Sjekk tjenerinnstillingene og filformatet, og prøv igjen.</string>
+    <string name="error_storage_full">Enheten din har ikke nok lagringsplass til å lagre denne filen. Frigjør plass eller tøm midlertidige hurtigbuffere i Innstillinger, og prøv deretter igjen.</string>
+    <string name="error_sha256_mismatch">Den nedlastede filen bestod ikke sikkerhetskontrollen og ble forkastet. Sjekk forbindelsen din og last ned filen på nytt.</string>
+    <string name="error_onnx_or_device_oom">Enheten din gikk tom for minne mens den jobbet med denne filen. Lukk andre apper eller prøv et mindre bilde, en kortere klipp eller en lettere KI-modell.</string>
+    <string name="error_onnx_model_required">En KI-modell på enheten er påkrevd for dette verktøyet. Åpne ONNX modellbehandleren for å laste ned eller importere en kompatibel modell.</string>
+    <string name="error_onnx_init_failed">KI-modellen kunne ikke åpnes. Last ned eller importer modellen på nytt i ONNX modellbehandleren, og prøv deretter igjen.</string>
+    <string name="error_saf_permission_denied">Tillatelse til å få tilgang til den mappen eller filen mangler eller er utløpt. Velg lagringsmappe på nytt eller gi lagringstilgang i Innstillinger.</string>
+    <string name="error_archive_unsafe_path">Dette arkivet inneholder usikre filbaner og ble blokkert for å beskytte enheten din. Åpne kun arkiver fra kilder du stoler på.</string>
+    <string name="error_archive_corrupt">Dette arkivet kunne ikke åpnes fordi overskriften eller dataene er korrupte, ufullstendige eller i et format som ikke støttes. Last ned eller kopier et intakt arkiv og prøv igjen.</string>
+    <string name="error_subsonic_wrong_credentials">Musikkserveren din avviste brukernavnet eller passordet. Oppdater påloggingsdetaljene dine i Innstillinger før du prøver igjen.</string>
+    <string name="error_subsonic_token_not_supported">Musikkserveren din avviste påloggingstokenet eller API-nøkkelen. Sjekk påloggingsmetoden og legitimasjonen din i Innstillinger, og prøv deretter igjen.</string>
+    <string name="error_file_empty">Denne filen er tom (0 byte) og har ikke noe brukbart innhold. Velg en annen kopi av filen og prøv igjen.</string>
+    <string name="error_file_not_found">Filen ble flyttet, omdøpt eller slettet. Velg filen på nytt fra den gjeldende mappen.</string>
+    <string name="error_backup_wrong_passphrase">Kunne ikke låse opp denne sikkerhetskopifilen. Sjekk at passordsetningen din er riktig og at sikkerhetskopifilen ikke ble skadet.</string>
+    <string name="error_backup_invalid_archive">Denne filen er ikke et gyldig 1337 Suite-sikkerhetskopieringsarkiv, eller den er ufullstendig. Velg en intakt .1337backup-fil og prøv igjen.</string>
+    <string name="error_backup_unsupported_version">Denne sikkerhetskopien ble opprettet med en nyere versjon av 1337 Suite (%1$d). Oppdater appen før du gjenoppretter denne filen.</string>
+    <string name="error_backup_too_large">Denne sikkerhetskopifilen er for stor til å åpnes på en sikker måte (maksimum 64 MB). Velg en standard sikkerhetskopifil for innstillinger.</string>
+    <string name="error_kindle_drm_protected">Denne Kindle-boken er beskyttet av DRM-kryptering og kan ikke åpnes i 1337 Suite. Bruk en DRM-fri .mobi-, .azw3- eller .epub-kopi i stedet.</string>
+    <string name="error_unexpected_fallback">Noe gikk galt under utførelsen av denne handlingen. Vennligst prøv igjen, eller gå gjennom konfigurasjonen din i Innstillinger hvis problemet vedvarer.</string>
+    <string name="notification_channel_name">1337 Suite mediebehandling</string>
+    <string name="notification_channel_description">Viser fremdrift i sanntid for 1337 Suite-medier, AI og filoppgaver.</string>
+    <string name="audio_notification_channel_name">1337 Suite lydavspilling</string>
+    <string name="cancel_job">Avbryt</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-filtjener</string>
+    <string name="lan_server_channel_description">Aktivt varsel mens du er vert for enhetsfiler via Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Vertsfiler (LAN)</string>
+    <string name="stop_server">Stopp tjener</string>
+</resources>

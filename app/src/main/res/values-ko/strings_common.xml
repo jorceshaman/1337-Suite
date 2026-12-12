@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">뒤로</string>
+    <string name="common_continue">계속</string>
+    <string name="common_cancel">취소</string>
+    <string name="common_dismiss">닫기</string>
+    <string name="common_clear">지우기</string>
+    <string name="common_empty">비어 있음</string>
+    <string name="common_reset">재설정</string>
+    <string name="common_save_folder">저장 폴더</string>
+    <string name="common_choose_save_folder">저장 폴더 선택</string>
+    <string name="common_change_save_folder">저장 폴더 변경</string>
+    <string name="common_use_default_save_folders">기본 저장 폴더 사용</string>
+    <string name="common_use_mobile_data">모바일 데이터 사용</string>
+    <string name="common_move_to_recycle_bin">휴지통으로 이동</string>
+    <string name="common_retry_now">지금 재시도</string>
+    <string name="common_disconnect">연결 해제</string>
+    <string name="common_settings">설정</string>
+    <string name="common_grant">권한 부여</string>
+    <string name="common_grant_access">액세스 권한 부여</string>
+    <string name="common_internal_storage">내부 저장소</string>
+    <string name="common_custom_folder_fallback">사용자 지정 폴더</string>
+    <string name="common_unknown">알 수 없음</string>
+    <string name="common_on">켜짐</string>
+    <string name="common_off">꺼짐</string>
+    <string name="common_expand">확장</string>
+    <string name="common_collapse">축소</string>
+    <string name="common_expand_named">%1$s 확장</string>
+    <string name="common_collapse_named">%1$s 축소</string>
+    <string name="common_toggle_password_visibility">비밀번호 표시 또는 숨기기</string>
+    <string name="common_toggle_secret_visibility">비밀번호 표시 또는 숨기기</string>
+    <string name="common_show_passphrase">암호 표시</string>
+    <string name="common_hide_passphrase">암호 숨기기</string>
+    <string name="common_clear_search">검색 지우기</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d열</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d개 파일</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d개 설치된 모델</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d개 활성</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d개 대기 중</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">%1$d개 서버 복원됨</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">삭제된 파일을 %1$d일 동안 휴지통으로 이동한 후 영구 삭제합니다</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">삭제된 파일을 먼저 휴지통으로 이동합니다 (%1$d일간 보관)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">%1$d일 이내에 삭제된 파일 복구</item>
+    </plurals>
+    <string name="error_network_timeout">서버 응답 전에 연결 시간이 초과되었습니다. Wi-Fi 또는 인터넷 연결을 확인하고 서버가 온라인 상태인지 확인한 후 다시 시도하세요.</string>
+    <string name="error_network_connect">서버에 연결할 수 없습니다. 서버가 실행 중인지 확인하고, 설정에서 주소를 점검하고, 올바른 네트워크에 있는지 확인하세요.</string>
+    <string name="error_network_unknown_host">해당 서버 주소를 찾을 수 없습니다. 인터넷 연결을 확인하고 설정에서 서버 주소를 확인하세요.</string>
+    <string name="error_network_tls">서버에 대한 보안 연결을 설정할 수 없습니다. 설정에서 서버의 보안 인증서나 고정된 지문(fingerprint)을 확인하세요.</string>
+    <string name="error_http_401">서버에서 다시 로그인할 것을 요청했습니다. 설정에서 비밀번호, API 키 또는 계정 정보를 업데이트하세요.</string>
+    <string name="error_http_403">서버에서 이 항목에 대한 액세스를 거부했습니다. 계정이나 API 키에 이 폴더 또는 작업에 대한 권한이 있는지 확인하세요.</string>
+    <string name="error_http_404">요청한 파일이나 폴더를 서버에서 찾을 수 없습니다. 폴더를 새로 고침하거나 설정에서 경로를 확인하세요.</string>
+    <string name="error_http_413">이 파일은 서버에서 허용하는 크기보다 큽니다. 더 작은 파일을 시도하거나, 내보내기 크기를 줄이거나, 로컬 Wi-Fi 네트워크에 연결하세요.</string>
+    <string name="error_http_429">짧은 시간에 너무 많은 요청이 전송되었습니다. 잠시 기다린 후 다시 시도하거나 설정에서 요청 제한을 조정하세요.</string>
+    <string name="error_http_5xx">서버에서 내부 문제가 발생했습니다. 1분 정도 기다린 후 다시 시도하거나, 직접 호스팅하는 경우 서버 상태를 확인하세요.</string>
+    <string name="error_http_4xx_generic">서버가 이 요청을 거부했습니다. 서버 설정과 파일 형식을 확인한 후 다시 시도하세요.</string>
+    <string name="error_storage_full">이 파일을 저장할 기기 저장 공간이 부족합니다. 공간을 확보하거나 설정에서 임시 캐시를 지운 다음 다시 시도하세요.</string>
+    <string name="error_sha256_mismatch">다운로드한 파일이 안전 검사를 통과하지 못해 삭제되었습니다. 연결 상태를 확인하고 파일을 다시 다운로드하세요.</string>
+    <string name="error_onnx_or_device_oom">이 파일로 작업하는 동안 기기 메모리가 부족해졌습니다. 다른 앱을 닫거나 더 작은 이미지, 더 짧은 클립 또는 더 가벼운 AI 모델을 사용해 보세요.</string>
+    <string name="error_onnx_model_required">이 도구에는 온디바이스 AI 모델이 필요합니다. ONNX 모델 관리자를 열어 호환되는 모델을 다운로드하거나 가져오세요.</string>
+    <string name="error_onnx_init_failed">AI 모델을 열 수 없습니다. ONNX 모델 관리자에서 모델을 다시 다운로드하거나 가져온 후 다시 시도하세요.</string>
+    <string name="error_saf_permission_denied">해당 폴더나 파일에 대한 액세스 권한이 없거나 만료되었습니다. 저장 폴더를 다시 선택하거나 설정에서 저장소 액세스 권한을 부여하세요.</string>
+    <string name="error_archive_unsafe_path">이 아카이브에는 안전하지 않은 파일 경로가 포함되어 있어 기기 보호를 위해 차단되었습니다. 신뢰할 수 있는 출처의 아카이브만 여세요.</string>
+    <string name="error_archive_corrupt">이 아카이브의 헤더나 데이터가 손상되었거나, 불완전하거나, 지원되지 않는 형식이기 때문에 열 수 없습니다. 온전한 아카이브를 다시 다운로드하거나 복사한 후 다시 시도하십시오.</string>
+    <string name="error_subsonic_wrong_credentials">음악 서버가 사용자 이름 또는 암호를 거부했습니다. 다시 시도하기 전에 설정에서 로그인 정보를 업데이트하세요.</string>
+    <string name="error_subsonic_token_not_supported">음악 서버가 로그인 토큰 또는 API 키를 거부했습니다. 다시 시도하기 전에 설정에서 로그인 방법과 자격 증명을 확인하세요.</string>
+    <string name="error_file_empty">이 파일은 비어 있으며(0 바이트) 사용할 수 있는 콘텐츠가 없습니다. 다른 파일 사본을 선택하고 다시 시도하세요.</string>
+    <string name="error_file_not_found">파일이 이동, 이름 변경 또는 삭제되었습니다. 현재 폴더에서 파일을 다시 선택하세요.</string>
+    <string name="error_backup_wrong_passphrase">이 백업 파일의 잠금을 해제할 수 없습니다. 암호가 올바른지, 백업 파일이 손상되지 않았는지 확인하세요.</string>
+    <string name="error_backup_invalid_archive">이 파일은 유효한 1337 Suite 백업 아카이브가 아니거나 불완전합니다. 손상되지 않은 .1337backup 파일을 선택하고 다시 시도하세요.</string>
+    <string name="error_backup_unsupported_version">이 백업은 1337 Suite의 최신 버전(%1$d)으로 생성되었습니다. 이 파일을 복원하기 전에 앱을 업데이트하세요.</string>
+    <string name="error_backup_too_large">이 백업 파일이 너무 커서 안전하게 열 수 없습니다(최대 64MB). 표준 설정 백업 파일을 선택하세요.</string>
+    <string name="error_kindle_drm_protected">이 Kindle 도서는 DRM 암호화로 보호되어 1337 Suite에서 열 수 없습니다. 대신 DRM이 없는 .mobi, .azw3 또는 .epub 사본을 사용하십시오.</string>
+    <string name="error_unexpected_fallback">해당 작업을 완료하는 중에 문제가 발생했습니다. 다시 시도하거나, 문제가 지속되면 설정에서 구성을 검토하세요.</string>
+    <string name="notification_channel_name">1337 Suite 미디어 처리</string>
+    <string name="notification_channel_description">1337 Suite 미디어, AI 및 파일 작업의 실시간 진행 상황을 표시합니다.</string>
+    <string name="audio_notification_channel_name">1337 Suite 오디오 재생</string>
+    <string name="cancel_job">취소</string>
+    <string name="lan_server_channel_name">1337 Suite LAN 파일 서버</string>
+    <string name="lan_server_channel_description">Wi-Fi/LAN에서 기기 파일을 호스팅하는 동안 활성화되는 알림입니다.</string>
+    <string name="lan_server_tile_label">파일 호스팅(LAN)</string>
+    <string name="stop_server">서버 중지</string>
+</resources>

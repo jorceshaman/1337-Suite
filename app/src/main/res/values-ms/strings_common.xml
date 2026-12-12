@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Kembali</string>
+    <string name="common_continue">Teruskan</string>
+    <string name="common_cancel">Batal</string>
+    <string name="common_dismiss">Tolak</string>
+    <string name="common_clear">Kosongkan</string>
+    <string name="common_empty">Kosong</string>
+    <string name="common_reset">Tetapkan Semula</string>
+    <string name="common_save_folder">Folder Simpan</string>
+    <string name="common_choose_save_folder">Pilih Folder Simpan</string>
+    <string name="common_change_save_folder">Tukar Folder Simpan</string>
+    <string name="common_use_default_save_folders">Gunakan Folder Simpan Lalai</string>
+    <string name="common_use_mobile_data">Gunakan Data Mudah Alih</string>
+    <string name="common_move_to_recycle_bin">Alih ke Tong Kitar Semula</string>
+    <string name="common_retry_now">Cuba Semula Sekarang</string>
+    <string name="common_disconnect">Putus Sambungan</string>
+    <string name="common_settings">Tetapan</string>
+    <string name="common_grant">Beri</string>
+    <string name="common_grant_access">Beri Akses</string>
+    <string name="common_internal_storage">Storan Dalaman</string>
+    <string name="common_custom_folder_fallback">Folder Tersuai</string>
+    <string name="common_unknown">Tidak diketahui</string>
+    <string name="common_on">HIDUP</string>
+    <string name="common_off">MATI</string>
+    <string name="common_expand">Kembangkan</string>
+    <string name="common_collapse">Runtuhkan</string>
+    <string name="common_expand_named">Kembangkan %1$s</string>
+    <string name="common_collapse_named">Runtuhkan %1$s</string>
+    <string name="common_toggle_password_visibility">Tunjuk atau sembunyikan kata laluan</string>
+    <string name="common_toggle_secret_visibility">Tunjuk atau sembunyikan rahsia</string>
+    <string name="common_show_passphrase">Tunjuk frasa laluan</string>
+    <string name="common_hide_passphrase">Sembunyikan frasa laluan</string>
+    <string name="common_clear_search">Kosongkan carian</string>
+    <plurals name="common_days_count">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="other">%1$d lajur</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="other">%1$d fail</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="other">%1$d model dipasang</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="other">%1$d aktif</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="other">%1$d menunggu</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="other">%1$d pelayan dipulihkan</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="other">Alih fail yang dipadam ke Tong Kitar Semula selama %1$d hari sebelum pemadaman kekal</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="other">Alih fail yang dipadam ke Tong Kitar Semula dahulu (disimpan selama %1$d hari)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="other">Pulihkan fail yang dipadam dalam masa %1$d hari</item>
+    </plurals>
+    <string name="error_network_timeout">Sambungan tamat masa sebelum pelayan memberi respons. Periksa Wi-Fi atau sambungan internet anda dan pastikan pelayan dalam talian, kemudian cuba lagi.</string>
+    <string name="error_network_connect">Tidak dapat menyambung ke pelayan. Pastikan pelayan sedang berjalan, periksa alamatnya dalam Tetapan, dan pastikan anda berada di rangkaian yang betul.</string>
+    <string name="error_network_unknown_host">Tidak dapat mencari alamat pelayan itu. Periksa sambungan internet anda dan sahkan alamat pelayan dalam Tetapan.</string>
+    <string name="error_network_tls">Tidak dapat mewujudkan sambungan selamat ke pelayan. Periksa sijil keselamatan pelayan atau cap jari yang disemat dalam Tetapan.</string>
+    <string name="error_http_401">Pelayan meminta anda untuk log masuk semula. Kemas kini kata laluan, kunci API, atau log masuk akaun anda dalam Tetapan.</string>
+    <string name="error_http_403">Pelayan menafikan akses kepada item ini. Periksa sama ada akaun atau kunci API anda mempunyai kebenaran untuk folder atau tindakan ini.</string>
+    <string name="error_http_404">Fail atau folder yang diminta tidak dapat ditemui pada pelayan. Muat semula folder atau periksa laluan dalam Tetapan.</string>
+    <string name="error_http_413">Fail ini lebih besar daripada yang dibenarkan oleh pelayan. Cuba fail yang lebih kecil, rendahkan saiz eksport, atau sambungkan melalui rangkaian Wi-Fi tempatan anda.</string>
+    <string name="error_http_429">Terlalu banyak permintaan dihantar dalam masa yang singkat. Tunggu sebentar dan cuba lagi, atau laraskan had permintaan anda dalam Tetapan.</string>
+    <string name="error_http_5xx">Pelayan menghadapi masalah dalaman. Tunggu seminit dan cuba lagi, atau semak status pelayan jika anda mengehosnya sendiri.</string>
+    <string name="error_http_4xx_generic">Pelayan menolak permintaan ini. Semak tetapan pelayan dan format fail anda, kemudian cuba lagi.</string>
+    <string name="error_storage_full">Peranti anda kehabisan ruang storan untuk menyimpan fail ini. Kosongkan ruang atau kosongkan cache sementara dalam Tetapan, kemudian cuba lagi.</string>
+    <string name="error_sha256_mismatch">Fail yang dimuat turun tidak melepasi pemeriksaan keselamatannya dan telah dibuang. Semak sambungan anda dan muat turun fail itu sekali lagi.</string>
+    <string name="error_onnx_or_device_oom">Peranti anda kehabisan memori semasa mengerjakan fail ini. Tutup aplikasi lain atau cuba imej yang lebih kecil, klip yang lebih pendek, atau model AI yang lebih ringan.</string>
+    <string name="error_onnx_model_required">Model AI pada peranti diperlukan untuk alat ini. Buka Pengurus Model ONNX untuk memuat turun atau mengimport model yang serasi.</string>
+    <string name="error_onnx_init_failed">Model AI tidak dapat dibuka. Muat turun semula atau import semula model dalam Pengurus Model ONNX, kemudian cuba lagi.</string>
+    <string name="error_saf_permission_denied">Kebenaran untuk mengakses folder atau fail itu tiada atau telah tamat tempoh. Pilih Folder Simpan sekali lagi atau berikan kebenaran storan dalam Tetapan.</string>
+    <string name="error_archive_unsafe_path">Arkib ini mengandungi laluan fail yang tidak selamat dan telah disekat untuk melindungi peranti anda. Hanya buka arkib daripada sumber yang anda percayai.</string>
+    <string name="error_archive_corrupt">Arkib ini tidak dapat dibuka kerana pengepala atau datanya rosak, tidak lengkap, atau dalam format yang tidak disokong. Muat turun atau salin arkib yang utuh dan cuba lagi.</string>
+    <string name="error_subsonic_wrong_credentials">Pelayan muzik anda menolak nama pengguna atau kata laluan. Kemas kini butiran log masuk anda dalam Tetapan sebelum mencuba lagi.</string>
+    <string name="error_subsonic_token_not_supported">Pelayan muzik anda menolak token log masuk atau kunci API. Semak kaedah daftar masuk dan kelayakan anda dalam Tetapan, kemudian cuba lagi.</string>
+    <string name="error_file_empty">Fail ini kosong (0 bait) dan tiada kandungan yang boleh digunakan. Pilih salinan fail yang lain dan cuba lagi.</string>
+    <string name="error_file_not_found">Fail itu telah dialihkan, dinamakan semula, atau dipadamkan. Pilih fail itu sekali lagi daripada folder semasanya.</string>
+    <string name="error_backup_wrong_passphrase">Tidak dapat membuka kunci fail sandaran ini. Semak sama ada frasa laluan anda betul dan fail sandaran tidak rosak.</string>
+    <string name="error_backup_invalid_archive">Fail ini bukan arkib sandaran 1337 Suite yang sah, atau ia tidak lengkap. Pilih fail .1337backup yang utuh dan cuba lagi.</string>
+    <string name="error_backup_unsupported_version">Sandaran ini dicipta dengan versi 1337 Suite yang lebih baharu (%1$d). Kemas kini aplikasi sebelum memulihkan fail ini.</string>
+    <string name="error_backup_too_large">Fail sandaran ini terlalu besar untuk dibuka dengan selamat (maksimum 64 MB). Pilih fail sandaran tetapan standard.</string>
+    <string name="error_kindle_drm_protected">Buku Kindle ini dilindungi oleh penyulitan DRM dan tidak boleh dibuka dalam 1337 Suite. Gunakan salinan .mobi, .azw3, atau .epub tanpa DRM sebaliknya.</string>
+    <string name="error_unexpected_fallback">Sesuatu tidak kena semasa melengkapkan tindakan itu. Sila cuba lagi, atau semak konfigurasi anda dalam Tetapan jika masalah berterusan.</string>
+    <string name="notification_channel_name">Pemprosesan Media 1337 Suite</string>
+    <string name="notification_channel_description">Menunjukkan kemajuan masa nyata untuk media 1337 Suite, AI, dan kerja fail.</string>
+    <string name="audio_notification_channel_name">Main Balik Audio 1337 Suite</string>
+    <string name="cancel_job">Batal</string>
+    <string name="lan_server_channel_name">Pelayan Fail LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Pemberitahuan aktif semasa mengehos fail peranti pada Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Hos Fail (LAN)</string>
+    <string name="stop_server">Hentikan Pelayan</string>
+</resources>

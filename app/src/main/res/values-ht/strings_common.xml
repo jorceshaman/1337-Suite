@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Retounen</string>
+    <string name="common_continue">Kontinye</string>
+    <string name="common_cancel">Anile</string>
+    <string name="common_dismiss">Rejte</string>
+    <string name="common_clear">Efase tout</string>
+    <string name="common_empty">Vid</string>
+    <string name="common_reset">Reyajiste</string>
+    <string name="common_save_folder">Katab Anrejistreman</string>
+    <string name="common_choose_save_folder">Chwazi Katab Anrejistreman</string>
+    <string name="common_change_save_folder">Chanje Katab Anrejistreman</string>
+    <string name="common_use_default_save_folders">Sèvi ak Katab Anrejistreman Default</string>
+    <string name="common_use_mobile_data">Sèvi ak Done Mobil</string>
+    <string name="common_move_to_recycle_bin">Deplase nan Corbeille</string>
+    <string name="common_retry_now">Rekòmanse Koulye a</string>
+    <string name="common_disconnect">Dekonekte</string>
+    <string name="common_settings">Anviwònman</string>
+    <string name="common_grant">Akòde</string>
+    <string name="common_grant_access">Akòde Aksè</string>
+    <string name="common_internal_storage">Depo Entèn</string>
+    <string name="common_custom_folder_fallback">Dosye Pèsonalize</string>
+    <string name="common_unknown">Enkoni</string>
+    <string name="common_on">ON</string>
+    <string name="common_off">OFF</string>
+    <string name="common_expand">Dewoule</string>
+    <string name="common_collapse">Kòlaps</string>
+    <string name="common_expand_named">Dewoule %1$s</string>
+    <string name="common_collapse_named">Kòlaps %1$s</string>
+    <string name="common_toggle_password_visibility">Montre oswa kache modpas</string>
+    <string name="common_toggle_secret_visibility">Montre oswa kache sekrè</string>
+    <string name="common_show_passphrase">Montre fraz sekrè</string>
+    <string name="common_hide_passphrase">Kache fraz sekrè</string>
+    <string name="common_clear_search">Efase rechèch</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d jou</item>
+        <item quantity="other">%1$d jou</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolòn</item>
+        <item quantity="other">%1$d kolòn</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fichye</item>
+        <item quantity="other">%1$d fichye</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d modèl enstale</item>
+        <item quantity="other">%1$d modèl enstale</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktif</item>
+        <item quantity="other">%1$d aktif</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d ap tann</item>
+        <item quantity="other">%1$d ap tann</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d sèvè restore</item>
+        <item quantity="other">%1$d sèvè retabli</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Deplase fichye efase yo nan Corbeille a pou %1$d jou anvan yo efase nèt</item>
+        <item quantity="other">Deplase fichye efase yo nan Corbeille a pou %1$d jou anvan yo efase nèt</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Deplase fichye efase yo nan Corbeille a an premye (konsève pou %1$d jou)</item>
+        <item quantity="other">Deplase fichye efase yo nan Corbeille a an premye (konsève pou %1$d jou)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Retabli fichye efase yo nan lespas %1$d jou</item>
+        <item quantity="other">Retabli fichye efase yo nan lespas %1$d jou</item>
+    </plurals>
+    <string name="error_network_timeout">Koneksyon an te ekspire anvan sèvè a te reponn. Tcheke Wi-Fi oswa koneksyon entènèt ou epi asire sèvè a sou entènèt, epi eseye ankò.</string>
+    <string name="error_network_connect">Pa t kapab konekte ak sèvè a. Asire sèvè a ap fonksyone, tcheke adrès li nan Anviwònman, epi konfime ou sou bon rezo a.</string>
+    <string name="error_network_unknown_host">Pa t kapab jwenn adrès sèvè sa a. Tcheke koneksyon entènèt ou epi verifye adrès sèvè a nan Anviwònman.</string>
+    <string name="error_network_tls">Pa t kapab etabli yon koneksyon sekirize ak sèvè a. Tcheke sètifika sekirite sèvè a oswa anprent dijital ki fikse nan Anviwònman.</string>
+    <string name="error_http_401">Sèvè a mande w pou konekte ankò. Mete ajou modpas ou, kle API, oswa koneksyon kont ou nan Anviwònman.</string>
+    <string name="error_http_403">Sèvè a refize aksè nan atik sa a. Tcheke si kont ou oswa kle API ou gen pèmisyon pou katab oswa aksyon sa a.</string>
+    <string name="error_http_404">Fichye oswa katab yo mande a pa t ka jwenn sou sèvè a. Rafrechi katab la oswa tcheke chemen an nan Anviwònman.</string>
+    <string name="error_http_413">Fichye sa a pi gwo pase sa sèvè a pèmèt. Eseye yon fichye ki pi piti, diminye gwosè ekspòtasyon an, oswa konekte sou rezo Wi-Fi lokal ou a.</string>
+    <string name="error_http_429">Twòp demann te voye nan yon ti tan. Rete tann yon ti moman epi eseye ankò, oswa ajiste limit demann ou yo nan Anviwònman.</string>
+    <string name="error_http_5xx">Sèvè a te rankontre yon pwoblèm entèn. Rete tann yon minit epi eseye ankò, oswa tcheke estati sèvè a si w héberge li tèt ou.</string>
+    <string name="error_http_4xx_generic">Sèvè a te rejte demann sa a. Tcheke anviwònman sèvè w ak fòma fichye a, epi eseye ankò.</string>
+    <string name="error_storage_full">Aparèy ou a pa gen espas depo pou sove fichye sa a. Libere espas oswa netwaye kach tanporè nan Anviwònman, epi eseye ankò.</string>
+    <string name="error_sha256_mismatch">Fichye ou telechaje a pa t pase chèk sekirite li epi yo te jete l. Tcheke koneksyon ou epi telechaje fichye a ankò.</string>
+    <string name="error_onnx_or_device_oom">Aparèy ou a te fini ak memwa pandan w ap travay sou fichye sa a. Fèmen lòt aplikasyon yo oswa eseye yon imaj ki pi piti, yon klip ki pi kout, oswa yon modèl AI ki pi lejè.</string>
+    <string name="error_onnx_model_required">Yon modèl AI sou aparèy la nesesè pou zouti sa a. Louvri ONNX Jesyon Modèl pou telechaje oswa enpòte yon modèl konpatib.</string>
+    <string name="error_onnx_init_failed">Modèl AI a pa t ka louvri. Re-telechaje oswa re-enpòte modèl la nan ONNX Jesyon Modèl, epi eseye ankò.</string>
+    <string name="error_saf_permission_denied">Pèmisyon pou jwenn aksè nan katab oswa fichye sa a manke oswa ekspire. Chwazi Katab Sove a ankò oswa bay aksè depo nan Anviwònman.</string>
+    <string name="error_archive_unsafe_path">Achiv sa a gen chemen fichye ki pa an sekirite epi li te bloke pou pwoteje aparèy ou an. Louvri achiv sèlman nan sous ou fè konfyans.</string>
+    <string name="error_archive_corrupt">Achiv sa a pa t ka louvri paske antèt li oswa done li yo kòwonpi, enkonplè, oswa nan yon fòma ki pa sipòte. Telechaje oswa kopye yon achiv ki entak epi eseye ankò.</string>
+    <string name="error_subsonic_wrong_credentials">Sèvè mizik ou a rejte non itilizatè oswa modpas la. Mete ajou detay koneksyon ou nan Anviwònman anvan ou eseye ankò.</string>
+    <string name="error_subsonic_token_not_supported">Sèvè mizik ou a rejte siy koneksyon an oswa kle API la. Tcheke metòd koneksyon w ak kalifikasyon w nan Anviwònman, epi eseye ankò.</string>
+    <string name="error_file_empty">Fichye sa a vid (0 octet) epi li pa gen okenn kontni ki ka itilize. Chwazi yon lòt kopi fichye a epi eseye ankò.</string>
+    <string name="error_file_not_found">Fichye sa a te deplase, chanje non, oswa efase. Chwazi fichye a ankò nan katab aktyèl li a.</string>
+    <string name="error_backup_wrong_passphrase">Pa t kapab debloke fichye backup sa a. Tcheke si modpas ou kòrèk epi si fichye backup la pa te domaje.</string>
+    <string name="error_backup_invalid_archive">Fichye sa a pa yon achiv backup 1337 Suite ki valab, oswa li enkonplè. Chwazi yon fichye .1337backup ki entak epi eseye ankò.</string>
+    <string name="error_backup_unsupported_version">Backup sa a te kreye avèk yon vèsyon 1337 Suite ki pi resan (%1$d). Mete aplikasyon an ajou anvan ou restore fichye sa a.</string>
+    <string name="error_backup_too_large">Fichye backup sa a twò gwo pou ouvri an sekirite (maksimòm 64 MB). Chwazi yon fichye backup paramèt estanda.</string>
+    <string name="error_kindle_drm_protected">Liv Kindle sa a pwoteje pa chifreman DRM epi li pa ka louvri nan 1337 Suite. Itilize yon kopi .mobi, .azw3, oswa .epub san DRM pito.</string>
+    <string name="error_unexpected_fallback">Yon bagay pa t mache byen pandan w t ap fini aksyon sa a. Tanpri eseye ankò, oswa revize konfigirasyon w nan Paramèt si pwoblèm nan kontinye.</string>
+    <string name="notification_channel_name">Tretman medya 1337 Suite</string>
+    <string name="notification_channel_description">Montre pwogrè an tan reyèl pou medya, AI, ak travay fichye 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Lektur odyo 1337 Suite</string>
+    <string name="cancel_job">Anile</string>
+    <string name="lan_server_channel_name">Sèvè fichye LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Notifikasyon aktif pandan w ap òganize fichye aparèy sou Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Òganize Fichye (LAN)</string>
+    <string name="stop_server">Kanpe Sèvè a</string>
+</resources>

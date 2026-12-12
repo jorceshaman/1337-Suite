@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Enrere</string>
+    <string name="common_continue">Continua</string>
+    <string name="common_cancel">Cancel·la</string>
+    <string name="common_dismiss">Descarta</string>
+    <string name="common_clear">Esborrat</string>
+    <string name="common_empty">Buit</string>
+    <string name="common_reset">Restableix</string>
+    <string name="common_save_folder">Desa la carpeta</string>
+    <string name="common_choose_save_folder">Trieu Desa la carpeta</string>
+    <string name="common_change_save_folder">Canvia la carpeta desa</string>
+    <string name="common_use_default_save_folders">Utilitzeu les carpetes de desar predeterminades</string>
+    <string name="common_use_mobile_data">Utilitzeu dades mòbils</string>
+    <string name="common_move_to_recycle_bin">Mou a la paperera de reciclatge</string>
+    <string name="common_retry_now">Torna-ho a provar ara</string>
+    <string name="common_disconnect">Desconnecteu</string>
+    <string name="common_settings">Configuració</string>
+    <string name="common_grant">Subvenció</string>
+    <string name="common_grant_access">Concedeix accés</string>
+    <string name="common_internal_storage">Emmagatzematge intern</string>
+    <string name="common_custom_folder_fallback">Carpeta personalitzada</string>
+    <string name="common_unknown">Desconegut</string>
+    <string name="common_on">ON</string>
+    <string name="common_off">DESACTIVAT</string>
+    <string name="common_expand">Amplieu</string>
+    <string name="common_collapse">Col·lapse</string>
+    <string name="common_expand_named">Desplega %1$s</string>
+    <string name="common_collapse_named">Replega %1$s</string>
+    <string name="common_toggle_password_visibility">Mostra o amaga la contrasenya</string>
+    <string name="common_toggle_secret_visibility">Mostra o amaga el secret</string>
+    <string name="common_show_passphrase">Mostra la frase de contrasenya</string>
+    <string name="common_hide_passphrase">Amaga la contrasenya</string>
+    <string name="common_clear_search">Esborra la cerca</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d dies</item>
+        <item quantity="other">%1$d dies</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d columna</item>
+        <item quantity="many">%1$d columnes</item>
+        <item quantity="other">%1$d columnes</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fitxer</item>
+        <item quantity="many">%1$d fitxers</item>
+        <item quantity="other">%1$d fitxers</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d model instal·lat</item>
+        <item quantity="many">%1$d models instal·lats</item>
+        <item quantity="other">%1$d models instal·lats</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d actiu</item>
+        <item quantity="many">%1$d actiu</item>
+        <item quantity="other">%1$d actius</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d esperant</item>
+        <item quantity="many">%1$d esperant</item>
+        <item quantity="other">%1$d esperant</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">S\'ha restaurat %1$d servidor</item>
+        <item quantity="many">S\'han restaurat %1$d servidors</item>
+        <item quantity="other">%1$d servidors restaurats</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Mou els fitxers suprimits a la paperera de reciclatge durant %1$d dia abans de la supressió permanent</item>
+        <item quantity="many">Mou els fitxers suprimits a la paperera de reciclatge durant %1$d dies abans de la supressió permanent</item>
+        <item quantity="other">Mou els fitxers suprimits a la paperera de reciclatge durant %1$d dies abans de la supressió permanent</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Mou primer els fitxers suprimits a la paperera de reciclatge (mantinguts durant %1$d dia)</item>
+        <item quantity="many">Mou primer els fitxers suprimits a la paperera de reciclatge (mantinguts durant %1$d dies)</item>
+        <item quantity="other">Mou primer els fitxers suprimits a la paperera de reciclatge (mantinguts durant %1$d dies)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Restaura els fitxers suprimits en %1$d dia</item>
+        <item quantity="many">Restaura els fitxers suprimits en %1$d dies</item>
+        <item quantity="other">Restaura els fitxers suprimits en un termini de %1$d dies</item>
+    </plurals>
+    <string name="error_network_timeout">La connexió s\'ha esgotat abans que el servidor respongués. Comproveu la vostra connexió Wi-Fi o Internet i assegureu-vos que el servidor estigui en línia i, a continuació, torneu-ho a provar.</string>
+    <string name="error_network_connect">No s\'ha pogut connectar al servidor. Assegureu-vos que el servidor s\'està executant, comproveu la seva adreça a Configuració i confirmeu que esteu a la xarxa correcta.</string>
+    <string name="error_network_unknown_host">No s\'ha pogut trobar aquesta adreça del servidor. Comproveu la vostra connexió a Internet i verifiqueu l\'adreça del servidor a Configuració.</string>
+    <string name="error_network_tls">No s\'ha pogut establir una connexió segura amb el servidor. Comproveu el certificat de seguretat del servidor o l\'empremta digital fixada a Configuració.</string>
+    <string name="error_http_401">El servidor us va demanar que torneu a iniciar sessió. Actualitzeu la contrasenya, la clau d\'API o l\'inici de sessió al compte a Configuració.</string>
+    <string name="error_http_403">El servidor ha denegat l\'accés a aquest element. Comproveu que el vostre compte o la clau de l\'API tinguin permís per a aquesta carpeta o acció.</string>
+    <string name="error_http_404">No s\'ha pogut trobar el fitxer o la carpeta sol·licitats al servidor. Actualitzeu la carpeta o comproveu el camí a Configuració.</string>
+    <string name="error_http_413">Aquest fitxer és més gran del que permet el servidor. Proveu un fitxer més petit, reduïu la mida d\'exportació o connecteu-vos a la vostra xarxa Wi-Fi local.</string>
+    <string name="error_http_429">S\'han enviat massa sol·licituds en poc temps. Espereu un moment i torneu-ho a provar o ajusteu els límits de sol·licitud a Configuració.</string>
+    <string name="error_http_5xx">El servidor ha tingut un problema intern. Espereu un minut i torneu-ho a provar o comproveu l\'estat del servidor si l\'allotgeu vosaltres mateixos.</string>
+    <string name="error_http_4xx_generic">El servidor ha rebutjat aquesta sol·licitud. Comproveu la configuració del servidor i el format del fitxer i, a continuació, torneu-ho a provar.</string>
+    <string name="error_storage_full">El vostre dispositiu no té espai d\'emmagatzematge per desar aquest fitxer. Allibera espai o esborra les memòries cau temporals a Configuració i torna-ho a provar.</string>
+    <string name="error_sha256_mismatch">El fitxer descarregat no ha superat la verificació de seguretat i s\'ha descartat. Comproveu la vostra connexió i torneu a baixar el fitxer.</string>
+    <string name="error_onnx_or_device_oom">El vostre dispositiu es va quedar sense memòria mentre treballava en aquest fitxer. Tanca altres aplicacions o prova una imatge més petita, un clip més curt o un model d\'IA més lleuger.</string>
+    <string name="error_onnx_model_required">Es requereix un model d\'IA al dispositiu per a aquesta eina. Obriu el Gestor de models ONNX per descarregar o importar un model compatible.</string>
+    <string name="error_onnx_init_failed">No s\'ha pogut obrir el model d\'IA. Torneu a baixar o importar el model al Gestor de models ONNX i torneu-ho a provar.</string>
+    <string name="error_saf_permission_denied">Falta el permís per accedir a aquesta carpeta o fitxer o ha caducat. Torna a triar Desa la carpeta o concediu accés a l\'emmagatzematge a Configuració.</string>
+    <string name="error_archive_unsafe_path">Aquest arxiu conté camins de fitxer no segurs i s\'ha bloquejat per protegir el vostre dispositiu. Obriu només arxius de fonts de confiança.</string>
+    <string name="error_archive_corrupt">Aquest arxiu no s\'ha pogut obrir perquè la seva capçalera o les seves dades estan malmeses, incompletes o en un format no compatible. Baixeu o copieu un arxiu intacte i torneu-ho a provar.</string>
+    <string name="error_subsonic_wrong_credentials">El vostre servidor de música ha rebutjat el nom d\'usuari o la contrasenya. Actualitza les teves dades d\'inici de sessió a Configuració abans de tornar-ho a provar.</string>
+    <string name="error_subsonic_token_not_supported">El vostre servidor de música ha rebutjat el testimoni d\'inici de sessió o la clau API. Comproveu el vostre mètode d\'inici de sessió i les vostres credencials a Configuració i, a continuació, torneu-ho a provar.</string>
+    <string name="error_file_empty">Aquest fitxer és buit (0 bytes) i no té contingut utilitzable. Trieu una altra còpia del fitxer i torneu-ho a provar.</string>
+    <string name="error_file_not_found">Aquest fitxer s\'ha mogut, s\'ha canviat de nom o s\'ha suprimit. Torneu a seleccionar el fitxer de la seva carpeta actual.</string>
+    <string name="error_backup_wrong_passphrase">No s\'ha pogut desbloquejar aquest fitxer de còpia de seguretat. Comproveu que la vostra frase de contrasenya sigui correcta i que el fitxer de còpia de seguretat no estigui danyat.</string>
+    <string name="error_backup_invalid_archive">Aquest fitxer no és un arxiu de còpia de seguretat 1337 Suite vàlid o està incomplet. Trieu un fitxer .1337backup intacte i torneu-ho a provar.</string>
+    <string name="error_backup_unsupported_version">Aquesta còpia de seguretat es va crear amb una versió més nova de 1337 Suite (%1$d). Actualitza l\'aplicació abans de restaurar aquest fitxer.</string>
+    <string name="error_backup_too_large">Aquest fitxer de còpia de seguretat és massa gran per obrir-se de manera segura (màxim 64 MB). Trieu un fitxer de còpia de seguretat de configuració estàndard.</string>
+    <string name="error_kindle_drm_protected">Aquest llibre Kindle està protegit per xifratge DRM i no es pot obrir a 1337 Suite. Utilitzeu una còpia .mobi, .azw3 o .epub sense DRM.</string>
+    <string name="error_unexpected_fallback">S\'ha produït un error en completar aquesta acció. Torneu-ho a provar o reviseu la vostra configuració a Configuració si el problema continua.</string>
+    <string name="notification_channel_name">1337 Suite Processament de mitjans</string>
+    <string name="notification_channel_description">Mostra el progrés en temps real de les feines de fitxers, AI i mitjans 1337 Suite.</string>
+    <string name="audio_notification_channel_name">1337 Suite Reproducció d\'àudio</string>
+    <string name="cancel_job">Cancel·la</string>
+    <string name="lan_server_channel_name">1337 Suite Servidor de fitxers LAN</string>
+    <string name="lan_server_channel_description">Notificació activa mentre allotja fitxers del dispositiu a Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Fitxers d\'amfitrió (LAN)</string>
+    <string name="stop_server">Atura el servidor</string>
+</resources>

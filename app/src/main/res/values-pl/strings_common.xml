@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Wstecz</string>
+    <string name="common_continue">Kontynuuj</string>
+    <string name="common_cancel">Anuluj</string>
+    <string name="common_dismiss">Odrzuć</string>
+    <string name="common_clear">Wyczyść</string>
+    <string name="common_empty">Pusty</string>
+    <string name="common_reset">Resetuj</string>
+    <string name="common_save_folder">Folder zapisu</string>
+    <string name="common_choose_save_folder">Wybierz folder zapisu</string>
+    <string name="common_change_save_folder">Zmień folder zapisu</string>
+    <string name="common_use_default_save_folders">Użyj domyślnych folderów zapisu</string>
+    <string name="common_use_mobile_data">Użyj danych mobilnych</string>
+    <string name="common_move_to_recycle_bin">Przenieś do kosza</string>
+    <string name="common_retry_now">Ponów teraz</string>
+    <string name="common_disconnect">Rozłącz</string>
+    <string name="common_settings">Ustawienia</string>
+    <string name="common_grant">Przyznaj</string>
+    <string name="common_grant_access">Przyznaj dostęp</string>
+    <string name="common_internal_storage">Pamięć wewnętrzna</string>
+    <string name="common_custom_folder_fallback">Folder niestandardowy</string>
+    <string name="common_unknown">Nieznany</string>
+    <string name="common_on">WŁ.</string>
+    <string name="common_off">WYŁ.</string>
+    <string name="common_expand">Rozwiń</string>
+    <string name="common_collapse">Zwiń</string>
+    <string name="common_expand_named">Rozwiń %1$s</string>
+    <string name="common_collapse_named">Zwiń %1$s</string>
+    <string name="common_toggle_password_visibility">Pokaż lub ukryj hasło</string>
+    <string name="common_toggle_secret_visibility">Pokaż lub ukryj sekret</string>
+    <string name="common_show_passphrase">Pokaż hasło</string>
+    <string name="common_hide_passphrase">Ukryj hasło</string>
+    <string name="common_clear_search">Wyczyść wyszukiwanie</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dzień</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dni</item>
+        <item quantity="other">%1$d dni</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolumna</item>
+        <item quantity="few">%1$d kolumny</item>
+        <item quantity="many">%1$d kolumn</item>
+        <item quantity="other">%1$d kolumn</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d plik</item>
+        <item quantity="few">%1$d pliki</item>
+        <item quantity="many">%1$d plików</item>
+        <item quantity="other">%1$d plików</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d zainstalowany model</item>
+        <item quantity="few">%1$d zainstalowane modele</item>
+        <item quantity="many">%1$d zainstalowanych modeli</item>
+        <item quantity="other">%1$d zainstalowanych modeli</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktywny</item>
+        <item quantity="few">%1$d aktywne</item>
+        <item quantity="many">%1$d aktywnych</item>
+        <item quantity="other">%1$d aktywnych</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d oczekujący</item>
+        <item quantity="few">%1$d oczekujące</item>
+        <item quantity="many">%1$d oczekujących</item>
+        <item quantity="other">%1$d oczekujących</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d serwer przywrócony</item>
+        <item quantity="few">%1$d serwery przywrócone</item>
+        <item quantity="many">%1$d serwerów przywróconych</item>
+        <item quantity="other">%1$d serwerów przywróconych</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Przenoś usunięte pliki do Kosza na %1$d dzień przed trwałym usunięciem</item>
+        <item quantity="few">Przenoś usunięte pliki do Kosza na %1$d dni przed trwałym usunięciem</item>
+        <item quantity="many">Przenoś usunięte pliki do Kosza na %1$d dni przed trwałym usunięciem</item>
+        <item quantity="other">Przenoś usunięte pliki do Kosza na %1$d dni przed trwałym usunięciem</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Najpierw przenoś usunięte pliki do Kosza (przechowywane przez %1$d dzień)</item>
+        <item quantity="few">Najpierw przenoś usunięte pliki do Kosza (przechowywane przez %1$d dni)</item>
+        <item quantity="many">Najpierw przenoś usunięte pliki do Kosza (przechowywane przez %1$d dni)</item>
+        <item quantity="other">Najpierw przenoś usunięte pliki do Kosza (przechowywane przez %1$d dni)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Przywróć usunięte pliki w ciągu %1$d dnia</item>
+        <item quantity="few">Przywróć usunięte pliki w ciągu %1$d dni</item>
+        <item quantity="many">Przywróć usunięte pliki w ciągu %1$d dni</item>
+        <item quantity="other">Przywróć usunięte pliki w ciągu %1$d dni</item>
+    </plurals>
+    <string name="error_network_timeout">Upłynął limit czasu połączenia, zanim serwer odpowiedział. Sprawdź swoje połączenie Wi-Fi lub internetowe i upewnij się, że serwer jest online, a następnie spróbuj ponownie.</string>
+    <string name="error_network_connect">Nie można było połączyć się z serwerem. Upewnij się, że serwer jest uruchomiony, sprawdź jego adres w Ustawieniach i potwierdź, że jesteś w odpowiedniej sieci.</string>
+    <string name="error_network_unknown_host">Nie można było znaleźć tego adresu serwera. Sprawdź połączenie internetowe i zweryfikuj adres serwera w Ustawieniach.</string>
+    <string name="error_network_tls">Nie można było nawiązać bezpiecznego połączenia z serwerem. Sprawdź certyfikat bezpieczeństwa serwera lub przypięty odcisk palca w Ustawieniach.</string>
+    <string name="error_http_401">Serwer poprosił o ponowne zalogowanie. Zaktualizuj hasło, klucz API lub dane logowania do konta w Ustawieniach.</string>
+    <string name="error_http_403">Serwer odmówił dostępu do tego elementu. Sprawdź, czy Twoje konto lub klucz API mają uprawnienia do tego folderu lub czynności.</string>
+    <string name="error_http_404">Żądany plik lub folder nie został znaleziony na serwerze. Odśwież folder lub sprawdź ścieżkę w Ustawieniach.</string>
+    <string name="error_http_413">Ten plik jest większy, niż pozwala na to serwer. Spróbuj użyć mniejszego pliku, zmniejsz rozmiar eksportu lub połącz się przez lokalną sieć Wi-Fi.</string>
+    <string name="error_http_429">W krótkim czasie wysłano zbyt wiele żądań. Poczekaj chwilę i spróbuj ponownie lub dostosuj limity żądań w Ustawieniach.</string>
+    <string name="error_http_5xx">Na serwerze wystąpił problem wewnętrzny. Poczekaj minutę i spróbuj ponownie lub sprawdź status serwera, jeśli hostujesz go samodzielnie.</string>
+    <string name="error_http_4xx_generic">Serwer odrzucił to żądanie. Sprawdź ustawienia serwera oraz format pliku, a następnie spróbuj ponownie.</string>
+    <string name="error_storage_full">Twojemu urządzeniu brakuje miejsca na zapisanie tego pliku. Zwolnij miejsce lub wyczyść pamięć podręczną w Ustawieniach, a następnie spróbuj ponownie.</string>
+    <string name="error_sha256_mismatch">Pobrany plik nie przeszedł kontroli bezpieczeństwa i został odrzucony. Sprawdź połączenie i pobierz plik ponownie.</string>
+    <string name="error_onnx_or_device_oom">Twojemu urządzeniu zabrakło pamięci podczas pracy z tym plikiem. Zamknij inne aplikacje lub spróbuj użyć mniejszego obrazu, krótszego klipu lub lżejszego modelu AI.</string>
+    <string name="error_onnx_model_required">Do tego narzędzia wymagany jest model AI działający na urządzeniu. Otwórz Menedżer Modeli ONNX, aby pobrać lub zaimportować zgodny model.</string>
+    <string name="error_onnx_init_failed">Nie można było otworzyć modelu AI. Pobierz lub zaimportuj model ponownie w Menedżerze Modeli ONNX, a następnie spróbuj ponownie.</string>
+    <string name="error_saf_permission_denied">Uprawnienia dostępu do tego folderu lub pliku wygasły lub ich brakuje. Wybierz ponownie folder zapisu lub przyznaj dostęp do pamięci w Ustawieniach.</string>
+    <string name="error_archive_unsafe_path">To archiwum zawiera niebezpieczne ścieżki plików i zostało zablokowane w celu ochrony urządzenia. Otwieraj tylko archiwa z zaufanych źródeł.</string>
+    <string name="error_archive_corrupt">Tego archiwum nie można otworzyć, ponieważ jego nagłówek lub dane są uszkodzone, niekompletne lub w nieobsługiwanym formacie. Pobierz lub skopiuj nienaruszone archiwum i spróbuj ponownie.</string>
+    <string name="error_subsonic_wrong_credentials">Twój serwer muzyczny odrzucił nazwę użytkownika lub hasło. Zaktualizuj dane logowania w Ustawieniach przed ponowną próbą.</string>
+    <string name="error_subsonic_token_not_supported">Twój serwer muzyczny odrzucił token logowania lub klucz API. Sprawdź metodę logowania i dane uwierzytelniające w Ustawieniach, a następnie spróbuj ponownie.</string>
+    <string name="error_file_empty">Ten plik jest pusty (0 bajtów) i nie zawiera użytecznej zawartości. Wybierz inną kopię pliku i spróbuj ponownie.</string>
+    <string name="error_file_not_found">Ten plik został przeniesiony, zmieniono jego nazwę lub został usunięty. Wybierz plik ponownie z bieżącego folderu.</string>
+    <string name="error_backup_wrong_passphrase">Nie można odblokować tego pliku kopii zapasowej. Sprawdź, czy hasło jest poprawne i czy plik kopii zapasowej nie jest uszkodzony.</string>
+    <string name="error_backup_invalid_archive">Ten plik nie jest poprawnym archiwum kopii zapasowej 1337 Suite lub jest niekompletny. Wybierz nienaruszony plik .1337backup i spróbuj ponownie.</string>
+    <string name="error_backup_unsupported_version">Ta kopia zapasowa została utworzona za pomocą nowszej wersji 1337 Suite (%1$d). Zaktualizuj aplikację przed przywróceniem tego pliku.</string>
+    <string name="error_backup_too_large">Ten plik kopii zapasowej jest zbyt duży, aby można go było bezpiecznie otworzyć (maksymalnie 64 MB). Wybierz standardowy plik kopii zapasowej ustawień.</string>
+    <string name="error_kindle_drm_protected">Ten e-book Kindle jest chroniony szyfrowaniem DRM i nie może zostać otwarty w 1337 Suite. Użyj zamiast tego kopii .mobi, .azw3 lub .epub bez DRM.</string>
+    <string name="error_unexpected_fallback">Coś poszło nie tak podczas wykonywania tej czynności. Spróbuj ponownie lub sprawdź konfigurację w Ustawieniach, jeśli problem będzie się powtarzał.</string>
+    <string name="notification_channel_name">Przetwarzanie mediów 1337 Suite</string>
+    <string name="notification_channel_description">Pokazuje postęp w czasie rzeczywistym dla multimediów, zadań AI i operacji na plikach 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Odtwarzanie dźwięku 1337 Suite</string>
+    <string name="cancel_job">Anuluj</string>
+    <string name="lan_server_channel_name">Serwer plików LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Aktywne powiadomienie podczas udostępniania plików urządzenia przez Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Udostępnij pliki (LAN)</string>
+    <string name="stop_server">Zatrzymaj serwer</string>
+</resources>

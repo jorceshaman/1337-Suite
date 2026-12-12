@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Гръб</string>
+    <string name="common_continue">Продължете</string>
+    <string name="common_cancel">Отказ</string>
+    <string name="common_dismiss">Отхвърляне</string>
+    <string name="common_clear">Ясно</string>
+    <string name="common_empty">Празно</string>
+    <string name="common_reset">Нулиране</string>
+    <string name="common_save_folder">Запазване на папка</string>
+    <string name="common_choose_save_folder">Изберете Запазване на папка</string>
+    <string name="common_change_save_folder">Промяна на папката за запазване</string>
+    <string name="common_use_default_save_folders">Използване на папки за запазване по подразбиране</string>
+    <string name="common_use_mobile_data">Използвайте мобилни данни</string>
+    <string name="common_move_to_recycle_bin">Преместете в кошчето</string>
+    <string name="common_retry_now">Опитайте отново сега</string>
+    <string name="common_disconnect">Прекъснете връзката</string>
+    <string name="common_settings">Настройки</string>
+    <string name="common_grant">Грант</string>
+    <string name="common_grant_access">Предоставяне на достъп</string>
+    <string name="common_internal_storage">Вътрешно хранилище</string>
+    <string name="common_custom_folder_fallback">Персонализирана папка</string>
+    <string name="common_unknown">Неизвестен</string>
+    <string name="common_on">ВКЛ</string>
+    <string name="common_off">ИЗКЛ</string>
+    <string name="common_expand">Разширяване</string>
+    <string name="common_collapse">Свиване</string>
+    <string name="common_expand_named">Разгъване на %1$s</string>
+    <string name="common_collapse_named">Свиване %1$s</string>
+    <string name="common_toggle_password_visibility">Показване или скриване на парола</string>
+    <string name="common_toggle_secret_visibility">Показване или скриване на тайна</string>
+    <string name="common_show_passphrase">Показване на парола</string>
+    <string name="common_hide_passphrase">Скриване на паролата</string>
+    <string name="common_clear_search">Изчистете търсенето</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d ден</item>
+        <item quantity="other">%1$d дни</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d колона</item>
+        <item quantity="other">%1$d колони</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="other">%1$d файла</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d инсталиран модел</item>
+        <item quantity="other">%1$d инсталирани модела</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d активен</item>
+        <item quantity="other">%1$d активни</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d чака</item>
+        <item quantity="other">%1$d чакащи</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d сървър възстановен</item>
+        <item quantity="other">Възстановени %1$d сървъра</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Преместете изтритите файлове в кошчето за %1$d ден преди окончателно изтриване</item>
+        <item quantity="other">Преместете изтритите файлове в кошчето за %1$d дни преди окончателно изтриване</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Първо преместете изтритите файлове в кошчето (запазва се %1$d ден)</item>
+        <item quantity="other">Първо преместете изтритите файлове в кошчето (запазва се %1$d дни)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Възстановете изтритите файлове в рамките на %1$d ден</item>
+        <item quantity="other">Възстановяване на изтрити файлове в рамките на %1$d дни</item>
+    </plurals>
+    <string name="error_network_timeout">Връзката изтече, преди сървърът да отговори. Проверете вашата Wi-Fi или интернет връзка и се уверете, че сървърът е онлайн, след което опитайте отново.</string>
+    <string name="error_network_connect">Не може да се свърже със сървъра. Уверете се, че сървърът работи, проверете адреса му в Настройки и потвърдете, че сте в правилната мрежа.</string>
+    <string name="error_network_unknown_host">Не можах да намеря този адрес на сървъра. Проверете вашата интернет връзка и проверете адреса на сървъра в Настройки.</string>
+    <string name="error_network_tls">Не може да се установи защитена връзка със сървъра. Проверете сертификата за сигурност на сървъра или фиксирания пръстов отпечатък в Настройки.</string>
+    <string name="error_http_401">Сървърът ви помоли да влезете отново. Актуализирайте своята парола, API ключ или влизане в акаунт в Настройки.</string>
+    <string name="error_http_403">Сървърът отказа достъп до този елемент. Проверете дали вашият акаунт или API ключ има разрешение за тази папка или действие.</string>
+    <string name="error_http_404">Исканият файл или папка не може да бъде намерен на сървъра. Обновете папката или проверете пътя в Настройки.</string>
+    <string name="error_http_413">Този файл е по-голям, отколкото позволява сървърът. Опитайте с по-малък файл, намалете експортирания размер или се свържете през вашата локална Wi-Fi мрежа.</string>
+    <string name="error_http_429">Твърде много заявки бяха изпратени за кратко време. Изчакайте малко и опитайте отново или коригирайте лимитите на заявките си в Настройки.</string>
+    <string name="error_http_5xx">Сървърът се натъкна на вътрешен проблем. Изчакайте малко и опитайте отново или проверете състоянието на сървъра, ако го хоствате сами.</string>
+    <string name="error_http_4xx_generic">Сървърът отхвърли тази заявка. Проверете настройките на вашия сървър и файловия формат, след което опитайте отново.</string>
+    <string name="error_storage_full">Вашето устройство няма място за съхранение, за да запази този файл. Освободете място или изчистете временните кешове в Настройки, след което опитайте отново.</string>
+    <string name="error_sha256_mismatch">Изтегленият файл не премина проверката за безопасност и беше изхвърлен. Проверете връзката си и изтеглете файла отново.</string>
+    <string name="error_onnx_or_device_oom">Устройството ви изчерпа паметта, докато работи върху този файл. Затворете други приложения или опитайте с по-малко изображение, по-къс клип или по-лек AI модел.</string>
+    <string name="error_onnx_model_required">За този инструмент е необходим AI модел на устройството. Отворете ONNX Model Manager, за да изтеглите или импортирате съвместим модел.</string>
+    <string name="error_onnx_init_failed">AI моделът не можа да бъде отворен. Изтеглете отново или повторно импортирайте модела в ONNX Model Manager, след което опитайте отново.</string>
+    <string name="error_saf_permission_denied">Разрешението за достъп до тази папка или файл липсва или е изтекло. Изберете отново Запазване на папка или дайте достъп до хранилището в Настройки.</string>
+    <string name="error_archive_unsafe_path">Този архив съдържа опасни файлови пътища и е блокиран, за да защити вашето устройство. Отваряйте архиви само от източници, на които имате доверие.</string>
+    <string name="error_archive_corrupt">Този архив не можа да бъде отворен, тъй като неговият заглавен блок или данни са повредени, непълни или в неподдържан формат. Изтеглете или копирайте цял архив и опитайте отново.</string>
+    <string name="error_subsonic_wrong_credentials">Вашият музикален сървър отхвърли потребителското име или паролата. Актуализирайте данните си за вход в Настройки, преди да опитате отново.</string>
+    <string name="error_subsonic_token_not_supported">Вашият музикален сървър отхвърли токена за влизане или API ключа. Проверете метода си за влизане и идентификационните данни в Настройки, след което опитайте отново.</string>
+    <string name="error_file_empty">Този файл е празен (0 байта) и няма използваемо съдържание. Изберете друго копие на файла и опитайте отново.</string>
+    <string name="error_file_not_found">Този файл е преместен, преименуван или изтрит. Изберете файла отново от текущата му папка.</string>
+    <string name="error_backup_wrong_passphrase">Не може да отключи този архивен файл. Проверете дали вашата парола е правилна и дали резервният файл не е повреден.</string>
+    <string name="error_backup_invalid_archive">Този файл не е валиден резервен архив 1337 Suite или е непълен. Изберете непокътнат файл .1337backup и опитайте отново.</string>
+    <string name="error_backup_unsupported_version">Този архив е създаден с по-нова версия на 1337 Suite (%1$d). Актуализирайте приложението, преди да възстановите този файл.</string>
+    <string name="error_backup_too_large">Този архивен файл е твърде голям, за да се отвори безопасно (максимум 64 MB). Изберете архивен файл със стандартни настройки.</string>
+    <string name="error_kindle_drm_protected">Тази книга за Kindle е защитена чрез DRM криптиране и не може да бъде отворена в 1337 Suite. Използвайте копие без DRM във формат .mobi, .azw3 или .epub.</string>
+    <string name="error_unexpected_fallback">Нещо се обърка при завършване на това действие. Моля, опитайте отново или прегледайте конфигурацията си в Настройки, ако проблемът продължава.</string>
+    <string name="notification_channel_name">1337 Suite Обработка на медии</string>
+    <string name="notification_channel_description">Показва напредъка в реално време за 1337 Suite медии, AI и файлови задания.</string>
+    <string name="audio_notification_channel_name">1337 Suite Възпроизвеждане на аудио</string>
+    <string name="cancel_job">Отказ</string>
+    <string name="lan_server_channel_name">1337 Suite LAN файлов сървър</string>
+    <string name="lan_server_channel_description">Активно известяване, докато хоствате файлове на устройството в Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Хост файлове (LAN)</string>
+    <string name="stop_server">Спрете сървъра</string>
+</resources>

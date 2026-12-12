@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Atrás</string>
+    <string name="common_continue">Continuar</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_dismiss">Descartar</string>
+    <string name="common_clear">Limpar</string>
+    <string name="common_empty">Baleiro</string>
+    <string name="common_reset">Restabelecer</string>
+    <string name="common_save_folder">Cartafol de gardado</string>
+    <string name="common_choose_save_folder">Escoller cartafol de gardado</string>
+    <string name="common_change_save_folder">Cambiar cartafol de gardado</string>
+    <string name="common_use_default_save_folders">Usar cartafoles de gardado predeterminados</string>
+    <string name="common_use_mobile_data">Usar datos móbiles</string>
+    <string name="common_move_to_recycle_bin">Mover ao lixo</string>
+    <string name="common_retry_now">Tentar de novo agora</string>
+    <string name="common_disconnect">Desconectar</string>
+    <string name="common_settings">Configuración</string>
+    <string name="common_grant">Conceder</string>
+    <string name="common_grant_access">Conceder acceso</string>
+    <string name="common_internal_storage">Almacenamento interno</string>
+    <string name="common_custom_folder_fallback">Cartafol personalizado</string>
+    <string name="common_unknown">Descoñecido</string>
+    <string name="common_on">ON</string>
+    <string name="common_off">OFF</string>
+    <string name="common_expand">Expandir</string>
+    <string name="common_collapse">Contraer</string>
+    <string name="common_expand_named">Expandir %1$s</string>
+    <string name="common_collapse_named">Contraer %1$s</string>
+    <string name="common_toggle_password_visibility">Amosar ou agochar o contrasinal</string>
+    <string name="common_toggle_secret_visibility">Amosar ou agochar o segredo</string>
+    <string name="common_show_passphrase">Amosar frase de paso</string>
+    <string name="common_hide_passphrase">Agochar frase de paso</string>
+    <string name="common_clear_search">Limpar busca</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d columna</item>
+        <item quantity="other">%1$d columnas</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d ficheiro</item>
+        <item quantity="other">%1$d ficheiros</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d modelo instalado</item>
+        <item quantity="other">%1$d modelos instalados</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d activo</item>
+        <item quantity="other">%1$d activos</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d agardando</item>
+        <item quantity="other">%1$d agardando</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d servidor restaurado</item>
+        <item quantity="other">%1$d servidores restaurados</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Mover os ficheiros eliminados ao Reciclar durante %1$d día antes da eliminación permanente</item>
+        <item quantity="other">Mover os ficheiros eliminados ao Reciclar durante %1$d días antes da eliminación permanente</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Mover primeiro os ficheiros eliminados ao Reciclar (mantidos durante %1$d día)</item>
+        <item quantity="other">Mover primeiro os ficheiros eliminados ao Reciclar (mantidos durante %1$d días)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Restaurar ficheiros eliminados nun prazo de %1$d día</item>
+        <item quantity="other">Restaurar ficheiros eliminados nun prazo de %1$d días</item>
+    </plurals>
+    <string name="error_network_timeout">A conexión esgotouse antes de que o servidor respondese. Comprobe a súa conexión Wi-Fi ou a internet e asegúrese de que o servidor estea en liña, logo tente de novo.</string>
+    <string name="error_network_connect">Non foi posible conectar co servidor. Asegúrese de que o servidor estea en execución, comprobe o seu enderezo en Configuración e confirme que está na rede correcta.</string>
+    <string name="error_network_unknown_host">Non se puido atopar ese enderezo de servidor. Comprobe a súa conexión a internet e verifique o enderezo do servidor en Configuración.</string>
+    <string name="error_network_tls">Non se puido establecer unha conexión segura co servidor. Comprobe o certificado de seguridade do servidor ou a pegada dixital fixada en Configuración.</string>
+    <string name="error_http_401">O servidor pediulle que iniciase sesión de novo. Actualice o seu contrasinal, clave API ou inicio de sesión da conta en Configuración.</string>
+    <string name="error_http_403">O servidor denegou o acceso a este elemento. Comprobe que a súa conta ou clave API teña permiso para este cartafol ou acción.</string>
+    <string name="error_http_404">Non se puido atopar o ficheiro ou cartafol solicitado no servidor. Actualice o cartafol ou comprobe a ruta en Configuración.</string>
+    <string name="error_http_413">Este ficheiro é maior do que permite o servidor. Tente cun ficheiro máis pequeno, reduza o tamaño de exportación ou conéctese a través da súa rede Wi-Fi local.</string>
+    <string name="error_http_429">Enviáronse demasiadas solicitudes nun curto período de tempo. Agarde un momento e tente de novo, ou axuste os límites de solicitude en Configuración.</string>
+    <string name="error_http_5xx">O servidor atopou un problema interno. Agarde un minuto e tente de novo, ou comprobe o estado do servidor se o aloxa vostede mesmo.</string>
+    <string name="error_http_4xx_generic">O servidor rexeitou esta solicitude. Comprobe a configuración do servidor e o formato do ficheiro, logo tente de novo.</string>
+    <string name="error_storage_full">O seu dispositivo non ten espazo de almacenamento para gardar este ficheiro. Libere espazo ou limpe as cachés temporais en Configuración, logo tente de novo.</string>
+    <string name="error_sha256_mismatch">O ficheiro descargado non pasou o control de seguridade e foi descartado. Comprobe a súa conexión e descargue o ficheiro de novo.</string>
+    <string name="error_onnx_or_device_oom">O seu dispositivo quedou sen memoria mentres traballaba neste ficheiro. Peche outras aplicacións ou tente cunha imaxe máis pequena, un clip máis curto ou un modelo de IA máis lixeiro.</string>
+    <string name="error_onnx_model_required">Requírese un modelo de IA no dispositivo para esta ferramenta. Abra o ONNX Xestor de modelos para descargar ou importar un modelo compatible.</string>
+    <string name="error_onnx_init_failed">Non se puido abrir o modelo de IA. Volva descargar ou importar o modelo no ONNX Xestor de modelos, logo tente de novo.</string>
+    <string name="error_saf_permission_denied">O permiso para acceder a ese cartafol ou ficheiro falta ou caducou. Escolla de novo o cartafol de gardado ou conceda acceso ao almacenamento en Configuración.</string>
+    <string name="error_archive_unsafe_path">Este arquivo contén rutas de ficheiro inseguras e foi bloqueado para protexer o seu dispositivo. Abra só arquivos de fontes nas que confíe.</string>
+    <string name="error_archive_corrupt">Este arquivo non puido abrirse porque a súa cabeceira ou os seus datos están corrompidos, incompletos ou nun formato non compatible. Descargue ou copie un arquivo intacto e ténteo de novo.</string>
+    <string name="error_subsonic_wrong_credentials">O seu servidor de música rexeitou o nome de usuario ou contrasinal. Actualice os seus datos de inicio de sesión en Configuración antes de intentar de novo.</string>
+    <string name="error_subsonic_token_not_supported">O seu servidor de música rexeitou o token de inicio de sesión ou a clave API. Comprobe o seu método de inicio de sesión e credenciais en Configuración, logo tente de novo.</string>
+    <string name="error_file_empty">Este ficheiro está baleiro (0 bytes) e non ten contido utilizable. Escolla outra copia do ficheiro e tente de novo.</string>
+    <string name="error_file_not_found">Ese ficheiro foi movido, renomeado ou eliminado. Seleccione o ficheiro de novo dende o seu cartafol actual.</string>
+    <string name="error_backup_wrong_passphrase">Non se puido desbloquear este ficheiro de copia de seguridade. Comprobe que a súa frase de contrasinal é correcta e que o ficheiro de copia de seguridade non estaba danado.</string>
+    <string name="error_backup_invalid_archive">Este ficheiro non é un arquivo de copia de seguridade 1337 Suite válido, ou está incompleto. Escolla un ficheiro .1337backup intacto e ténteo de novo.</string>
+    <string name="error_backup_unsupported_version">Esta copia de seguridade foi creada cunha versión máis recente de 1337 Suite (%1$d). Actualice a aplicación antes de restaurar este ficheiro.</string>
+    <string name="error_backup_too_large">Este ficheiro de copia de seguridade é demasiado grande para abrilo con seguridade (máximo 64 MB). Escolla un ficheiro de copia de seguridade de configuración estándar.</string>
+    <string name="error_kindle_drm_protected">Este libro Kindle está protexido por cifrado DRM e non se pode abrir en 1337 Suite. Usa unha copia .mobi, .azw3 ou .epub sen DRM no seu lugar.</string>
+    <string name="error_unexpected_fallback">Algo saíu mal ao completar esa acción. Ténteo de novo ou revise a súa configuración en Axustes se o problema persiste.</string>
+    <string name="notification_channel_name">Procesamento de contido multimedia 1337 Suite</string>
+    <string name="notification_channel_description">Amosa o progreso en tempo real para contido multimedia, IA e tarefas de ficheiros de 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Reprodución de audio 1337 Suite</string>
+    <string name="cancel_job">Cancelar</string>
+    <string name="lan_server_channel_name">Servidor de ficheiros LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Notificación activa mentres se aloxan ficheiros do dispositivo en Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Aloxar ficheiros (LAN)</string>
+    <string name="stop_server">Deter servidor</string>
+</resources>

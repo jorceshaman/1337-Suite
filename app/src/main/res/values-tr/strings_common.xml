@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Geri</string>
+    <string name="common_continue">Devam et</string>
+    <string name="common_cancel">İptal</string>
+    <string name="common_dismiss">Kapat</string>
+    <string name="common_clear">Temizle</string>
+    <string name="common_empty">Boş</string>
+    <string name="common_reset">Sıfırla</string>
+    <string name="common_save_folder">Kaydetme Klasörü</string>
+    <string name="common_choose_save_folder">Kaydetme Klasörünü Seç</string>
+    <string name="common_change_save_folder">Kaydetme Klasörünü Değiştir</string>
+    <string name="common_use_default_save_folders">Varsayılan Kaydetme Klasörlerini Kullan</string>
+    <string name="common_use_mobile_data">Mobil Veri Kullan</string>
+    <string name="common_move_to_recycle_bin">Çöp Kutusuna Taşı</string>
+    <string name="common_retry_now">Şimdi Yeniden Dene</string>
+    <string name="common_disconnect">Bağlantıyı kes</string>
+    <string name="common_settings">Ayarlar</string>
+    <string name="common_grant">İzin ver</string>
+    <string name="common_grant_access">Erişim İzni Ver</string>
+    <string name="common_internal_storage">Dahili Depolama</string>
+    <string name="common_custom_folder_fallback">Özel Klasör</string>
+    <string name="common_unknown">Bilinmiyor</string>
+    <string name="common_on">AÇIK</string>
+    <string name="common_off">KAPALI</string>
+    <string name="common_expand">Genişlet</string>
+    <string name="common_collapse">Daralt</string>
+    <string name="common_expand_named">%1$s genişlet</string>
+    <string name="common_collapse_named">%1$s daralt</string>
+    <string name="common_toggle_password_visibility">Şifreyi göster veya gizle</string>
+    <string name="common_toggle_secret_visibility">Gizli anahtarı göster veya gizle</string>
+    <string name="common_show_passphrase">Parolayı göster</string>
+    <string name="common_hide_passphrase">Parolayı gizle</string>
+    <string name="common_clear_search">Aramayı temizle</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d sütun</item>
+        <item quantity="other">%1$d sütun</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d dosya</item>
+        <item quantity="other">%1$d dosya</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d yüklü model</item>
+        <item quantity="other">%1$d yüklü model</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d etkin</item>
+        <item quantity="other">%1$d etkin</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d bekliyor</item>
+        <item quantity="other">%1$d bekliyor</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d sunucu geri yüklendi</item>
+        <item quantity="other">%1$d sunucu geri yüklendi</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Silinen dosyaları kalıcı olarak silinmeden önce %1$d gün boyunca Geri Dönüşüm Kutusu\'na taşı</item>
+        <item quantity="other">Silinen dosyaları kalıcı olarak silinmeden önce %1$d gün boyunca Geri Dönüşüm Kutusu\'na taşı</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Silinen dosyaları önce Geri Dönüşüm Kutusu\'na taşı (%1$d gün boyunca saklanır)</item>
+        <item quantity="other">Silinen dosyaları önce Geri Dönüşüm Kutusu\'na taşı (%1$d gün boyunca saklanır)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Silinen dosyaları %1$d gün içinde geri yükle</item>
+        <item quantity="other">Silinen dosyaları %1$d gün içinde geri yükle</item>
+    </plurals>
+    <string name="error_network_timeout">Sunucu yanıt vermeden bağlantı zaman aşımına uğradı. Wi-Fi veya internet bağlantınızı kontrol edin, sunucunun çevrimiçi olduğundan emin olun ve ardından tekrar deneyin.</string>
+    <string name="error_network_connect">Sunucuya bağlanılamadı. Sunucunun çalıştığından emin olun, Ayarlar\'dan adresini kontrol edin ve doğru ağda olduğunuzu doğrulayın.</string>
+    <string name="error_network_unknown_host">Sunucu adresi bulunamadı. İnternet bağlantınızı kontrol edin ve Ayarlar\'daki sunucu adresini doğrulayın.</string>
+    <string name="error_network_tls">Sunucuya güvenli bir bağlantı kurulamadı. Ayarlar\'daki sunucu güvenlik sertifikasını veya sabitlenmiş parmak izini kontrol edin.</string>
+    <string name="error_http_401">Sunucu tekrar giriş yapmanızı istedi. Ayarlar\'dan parolanızı, API anahtarınızı veya hesap giriş bilgilerinizi güncelleyin.</string>
+    <string name="error_http_403">Sunucu bu öğeye erişimi reddetti. Hesabınızın veya API anahtarınızın bu klasör veya işlem için izni olup olmadığını kontrol edin.</string>
+    <string name="error_http_404">İstenen dosya veya klasör sunucuda bulunamadı. Klasörü yenileyin veya Ayarlar\'daki yolu kontrol edin.</string>
+    <string name="error_http_413">Bu dosya sunucunun izin verdiğinden daha büyük. Daha küçük bir dosya deneyin, dışa aktarma boyutunu düşürün veya yerel Wi-Fi ağınız üzerinden bağlanın.</string>
+    <string name="error_http_429">Kısa sürede çok fazla istek gönderildi. Biraz bekleyip tekrar deneyin veya Ayarlar\'dan istek limitlerinizi ayarlayın.</string>
+    <string name="error_http_5xx">Sunucuda dahili bir sorun oluştu. Bir dakika bekleyip tekrar deneyin veya kendi sunucunuzu barındırıyorsanız sunucu durumunu kontrol edin.</string>
+    <string name="error_http_4xx_generic">Sunucu bu isteği reddetti. Sunucu ayarlarınızı ve dosya biçiminizi kontrol edip tekrar deneyin.</string>
+    <string name="error_storage_full">Cihazınızda bu dosyayı kaydetmek için yeterli depolama alanı yok. Ayarlar\'dan yer açın veya geçici önbellekleri temizleyin, ardından tekrar deneyin.</string>
+    <string name="error_sha256_mismatch">İndirilen dosya güvenlik kontrolünü geçemedi ve atıldı. Bağlantınızı kontrol edin ve dosyayı tekrar indirin.</string>
+    <string name="error_onnx_or_device_oom">Bu dosya üzerinde çalışırken cihazınızın belleği tükendi. Diğer uygulamaları kapatın veya daha küçük bir görsel, daha kısa bir klip ya da daha hafif bir yapay zeka modeli deneyin.</string>
+    <string name="error_onnx_model_required">Bu araç için cihaz üzerinde çalışan bir yapay zeka modeli gereklidir. Uyumlu bir model indirmek veya içe aktarmak için ONNX Model Yöneticisini açın.</string>
+    <string name="error_onnx_init_failed">Yapay zeka modeli açılamadı. ONNX Model Yöneticisi\'nde modeli yeniden indirin veya içe aktarın, ardından tekrar deneyin.</string>
+    <string name="error_saf_permission_denied">O klasöre veya dosyaya erişim izni eksik ya da süresi dolmuş. Kayıt Klasörünü yeniden seçin veya Ayarlar\'dan depolama izni verin.</string>
+    <string name="error_archive_unsafe_path">Bu arşiv güvenli olmayan dosya yolları içeriyor ve cihazınızı korumak için engellendi. Yalnızca güvendiğiniz kaynaklardan gelen arşivleri açın.</string>
+    <string name="error_archive_corrupt">Bu arşiv, üst bilgisi veya verisi bozuk, eksik ya da desteklenmeyen bir biçimde olduğu için açılamadı. Sağlam bir arşiv indirin veya kopyalayın ve tekrar deneyin.</string>
+    <string name="error_subsonic_wrong_credentials">Müzik sunucunuz kullanıcı adını veya parolayı reddetti. Tekrar denemeden önce Ayarlar\'dan giriş bilgilerinizi güncelleyin.</string>
+    <string name="error_subsonic_token_not_supported">Müzik sunucunuz giriş jetonunu veya API anahtarını reddetti. Ayarlar\'dan giriş yönteminizi ve kimlik bilgilerinizi kontrol edip tekrar deneyin.</string>
+    <string name="error_file_empty">Bu dosya boş (0 bayt) ve kullanılabilecek hiçbir içeriği yok. Dosyanın başka bir kopyasını seçip tekrar deneyin.</string>
+    <string name="error_file_not_found">Dosya taşınmış, yeniden adlandırılmış veya silinmiş. Dosyayı mevcut klasöründen tekrar seçin.</string>
+    <string name="error_backup_wrong_passphrase">Bu yedekleme dosyası kilidi açılamadı. Parolanızın doğru olduğundan ve yedekleme dosyasının hasar görmediğinden emin olun.</string>
+    <string name="error_backup_invalid_archive">Bu dosya geçerli bir 1337 Suite yedekleme arşivi değil veya eksik. Bozulmamış bir .1337backup dosyası seçin ve tekrar deneyin.</string>
+    <string name="error_backup_unsupported_version">Bu yedek, 1337 Suite uygulamasının daha yeni bir sürümü (%1$d) ile oluşturulmuş. Bu dosyayı geri yüklemeden önce uygulamayı güncelleyin.</string>
+    <string name="error_backup_too_large">Bu yedekleme dosyası güvenli bir şekilde açılmak için çok büyük (maksimum 64 MB). Standart bir ayar yedekleme dosyası seçin.</string>
+    <string name="error_kindle_drm_protected">Bu Kindle kitabı DRM şifrelemesi ile korunmaktadır ve 1337 Suite içinde açılamaz. Bunun yerine DRM içermeyen bir .mobi, .azw3 veya .epub kopyası kullanın.</string>
+    <string name="error_unexpected_fallback">Bu işlem tamamlanırken bir hata oluştu. Lütfen tekrar deneyin veya sorun devam ederse Ayarlar kısmından yapılandırmanızı gözden geçirin.</string>
+    <string name="notification_channel_name">1337 Suite Medya İşleme</string>
+    <string name="notification_channel_description">1337 Suite medya, yapay zeka ve dosya işleri için gerçek zamanlı ilerlemeyi gösterir.</string>
+    <string name="audio_notification_channel_name">1337 Suite Ses Oynatma</string>
+    <string name="cancel_job">İptal</string>
+    <string name="lan_server_channel_name">1337 Suite LAN Dosya Sunucusu</string>
+    <string name="lan_server_channel_description">Cihaz dosyalarını Wi-Fi / LAN üzerinde barındırırken etkin bildirim.</string>
+    <string name="lan_server_tile_label">Dosyaları Barındır (LAN)</string>
+    <string name="stop_server">Sunucuyu Durdur</string>
+</resources>

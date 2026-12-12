@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Terug</string>
+    <string name="common_continue">Doorgaan</string>
+    <string name="common_cancel">Annuleren</string>
+    <string name="common_dismiss">Sluiten</string>
+    <string name="common_clear">Wissen</string>
+    <string name="common_empty">Leeg</string>
+    <string name="common_reset">Resetten</string>
+    <string name="common_save_folder">Opslagmap</string>
+    <string name="common_choose_save_folder">Kies opslagmap</string>
+    <string name="common_change_save_folder">Opslagmap wijzigen</string>
+    <string name="common_use_default_save_folders">Standaard opslagmappen gebruiken</string>
+    <string name="common_use_mobile_data">Mobiele data gebruiken</string>
+    <string name="common_move_to_recycle_bin">Naar prullenbak verplaatsen</string>
+    <string name="common_retry_now">Nu opnieuw proberen</string>
+    <string name="common_disconnect">Verbinding verbreken</string>
+    <string name="common_settings">Instellingen</string>
+    <string name="common_grant">Toestaan</string>
+    <string name="common_grant_access">Toegang verlenen</string>
+    <string name="common_internal_storage">Interne opslag</string>
+    <string name="common_custom_folder_fallback">Aangepaste map</string>
+    <string name="common_unknown">Onbekend</string>
+    <string name="common_on">AAN</string>
+    <string name="common_off">UIT</string>
+    <string name="common_expand">Uitvouwen</string>
+    <string name="common_collapse">Samenvouwen</string>
+    <string name="common_expand_named">Uitvouwen %1$s</string>
+    <string name="common_collapse_named">Samenvouwen %1$s</string>
+    <string name="common_toggle_password_visibility">Wachtwoord tonen of verbergen</string>
+    <string name="common_toggle_secret_visibility">Geheim tonen of verbergen</string>
+    <string name="common_show_passphrase">Wachtwoordzin tonen</string>
+    <string name="common_hide_passphrase">Wachtwoordzin verbergen</string>
+    <string name="common_clear_search">Zoekopdracht wissen</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolom</item>
+        <item quantity="other">%1$d kolommen</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d bestand</item>
+        <item quantity="other">%1$d bestanden</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d geïnstalleerd model</item>
+        <item quantity="other">%1$d geïnstalleerde modellen</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d actief</item>
+        <item quantity="other">%1$d actief</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d wachtend</item>
+        <item quantity="other">%1$d wachtend</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server hersteld</item>
+        <item quantity="other">%1$d servers hersteld</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Verplaats verwijderde bestanden naar de Prullenbak gedurende %1$d dag vóór definitieve verwijdering</item>
+        <item quantity="other">Verplaats verwijderde bestanden naar de Prullenbak gedurende %1$d dagen vóór definitieve verwijdering</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Verplaats verwijderde bestanden eerst naar de Prullenbak (bewaard voor %1$d dag)</item>
+        <item quantity="other">Verplaats verwijderde bestanden eerst naar de Prullenbak (bewaard voor %1$d dagen)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Herstel verwijderde bestanden binnen %1$d dag</item>
+        <item quantity="other">Herstel verwijderde bestanden binnen %1$d dagen</item>
+    </plurals>
+    <string name="error_network_timeout">De verbinding is verbroken voordat de server reageerde. Controleer uw wifi- of internetverbinding en zorg dat de server online is, en probeer het dan opnieuw.</string>
+    <string name="error_network_connect">Kon geen verbinding maken met de server. Zorg dat de server actief is, controleer het adres in Instellingen en bevestig dat u op het juiste netwerk zit.</string>
+    <string name="error_network_unknown_host">Kon dat serveradres niet vinden. Controleer uw internetverbinding en verifieer het serveradres in Instellingen.</string>
+    <string name="error_network_tls">Kon geen beveiligde verbinding met de server tot stand brengen. Controleer het beveiligingscertificaat of de pinned fingerprint van de server in Instellingen.</string>
+    <string name="error_http_401">De server heeft u gevraagd opnieuw in te loggen. Werk uw wachtwoord, API-sleutel of accountaanmelding bij in Instellingen.</string>
+    <string name="error_http_403">De server heeft de toegang tot dit item geweigerd. Controleer of uw account of API-sleutel toestemming heeft voor deze map of actie.</string>
+    <string name="error_http_404">Het opgevraagde bestand of de opgevraagde map kon niet worden gevonden op de server. Ververs de map of controleer het pad in Instellingen.</string>
+    <string name="error_http_413">Dit bestand is groter dan de server toestaat. Probeer een kleiner bestand, verlaag de exportgrootte of maak verbinding via uw lokale wifinetwerk.</string>
+    <string name="error_http_429">Er zijn in korte tijd te veel verzoeken verzonden. Wacht even en probeer het opnieuw, of pas uw verzoeklimieten aan in Instellingen.</string>
+    <string name="error_http_5xx">De server heeft een intern probleem ondervonden. Wacht een minuut en probeer het opnieuw, of controleer de serverstatus als u deze zelf host.</string>
+    <string name="error_http_4xx_generic">De server heeft dit verzoek afgewezen. Controleer uw serverinstellingen en bestandsindeling en probeer het opnieuw.</string>
+    <string name="error_storage_full">Uw apparaat heeft onvoldoende opslagruimte om dit bestand op te slaan. Maak ruimte vrij of wis tijdelijke caches in Instellingen en probeer het opnieuw.</string>
+    <string name="error_sha256_mismatch">Het gedownloade bestand is niet door de veiligheidscontrole gekomen en is verwijderd. Controleer uw verbinding en download het bestand opnieuw.</string>
+    <string name="error_onnx_or_device_oom">Uw apparaat kwam geheugen tekort tijdens het werken aan dit bestand. Sluit andere apps of probeer een kleinere afbeelding, kortere clip of lichter AI-model.</string>
+    <string name="error_onnx_model_required">Een on-device AI-model is vereist voor deze tool. Open de ONNX Modelbeheerder om een compatibel model te downloaden of te importeren.</string>
+    <string name="error_onnx_init_failed">Het AI-model kon niet worden geopend. Download of importeer het model opnieuw in de ONNX Modelbeheerder en probeer het opnieuw.</string>
+    <string name="error_saf_permission_denied">Toestemming voor toegang tot die map of dat bestand ontbreekt of is verlopen. Kies de Opslagmap opnieuw of verleen opslagtoegang in Instellingen.</string>
+    <string name="error_archive_unsafe_path">Dit archief bevat onveilige bestandspaden en is geblokkeerd om uw apparaat te beschermen. Open alleen archieven van bronnen die u vertrouwt.</string>
+    <string name="error_archive_corrupt">Dit archief kon niet worden geopend omdat de header of gegevens beschadigd, onvolledig of in een niet-ondersteunde indeling zijn. Download of kopieer een intact archief en probeer het opnieuw.</string>
+    <string name="error_subsonic_wrong_credentials">Uw muziekserver heeft de gebruikersnaam of het wachtwoord geweigerd. Werk uw inloggegevens bij in Instellingen voordat u het opnieuw probeert.</string>
+    <string name="error_subsonic_token_not_supported">Uw muziekserver heeft het inlogtoken of de API-sleutel geweigerd. Controleer uw inlogmethode en inloggegevens in Instellingen en probeer het opnieuw.</string>
+    <string name="error_file_empty">Dit bestand is leeg (0 bytes) en heeft geen bruikbare inhoud. Kies een ander exemplaar van het bestand en probeer het opnieuw.</string>
+    <string name="error_file_not_found">Dat bestand is verplaatst, hernoemd of verwijderd. Selecteer het bestand opnieuw vanuit de huidige map.</string>
+    <string name="error_backup_wrong_passphrase">Kon dit reservekopiebestand niet ontgrendelen. Controleer of uw wachtzin correct is en of het reservekopiebestand niet beschadigd is.</string>
+    <string name="error_backup_invalid_archive">Dit bestand is geen geldig 1337 Suite back-uparchief, of het is incompleet. Kies een intact .1337backup-bestand en probeer het opnieuw.</string>
+    <string name="error_backup_unsupported_version">Deze back-up is gemaakt met een nieuwere versie van 1337 Suite (%1$d). Update de app voordat je dit bestand herstelt.</string>
+    <string name="error_backup_too_large">Dit back-upbestand is te groot om veilig te openen (maximaal 64 MB). Kies een standaard back-upbestand voor instellingen.</string>
+    <string name="error_kindle_drm_protected">Dit Kindle-boek is beveiligd met DRM-encryptie en kan niet worden geopend in 1337 Suite. Gebruik in plaats daarvan een DRM-vrij .mobi-, .azw3- of .epub-exemplaar.</string>
+    <string name="error_unexpected_fallback">Er is iets misgegaan bij het voltooien van die actie. Probeer het opnieuw of controleer je configuratie in Instellingen als het probleem zich blijft voordoen.</string>
+    <string name="notification_channel_name">1337 Suite Mediaverwerking</string>
+    <string name="notification_channel_description">Toont de voortgang in real-time voor 1337 Suite media, AI en bestandstaken.</string>
+    <string name="audio_notification_channel_name">1337 Suite Audio afspelen</string>
+    <string name="cancel_job">Annuleren</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-bestandsserver</string>
+    <string name="lan_server_channel_description">Actieve melding tijdens het hosten van apparaatbestanden via Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Bestanden hosten (LAN)</string>
+    <string name="stop_server">Server stoppen</string>
+</resources>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Späť</string>
+    <string name="common_continue">Pokračovať</string>
+    <string name="common_cancel">Zrušiť</string>
+    <string name="common_dismiss">Zrušiť</string>
+    <string name="common_clear">Vymazať</string>
+    <string name="common_empty">Prázdne</string>
+    <string name="common_reset">Obnoviť</string>
+    <string name="common_save_folder">Priečinok ukladania</string>
+    <string name="common_choose_save_folder">Vybrať priečinok ukladania</string>
+    <string name="common_change_save_folder">Zmeniť priečinok ukladania</string>
+    <string name="common_use_default_save_folders">Použiť predvolené priečinky ukladania</string>
+    <string name="common_use_mobile_data">Použiť mobilné dáta</string>
+    <string name="common_move_to_recycle_bin">Presunúť do koša</string>
+    <string name="common_retry_now">Skúsiť znova</string>
+    <string name="common_disconnect">Odpojiť</string>
+    <string name="common_settings">Nastavenia</string>
+    <string name="common_grant">Udeliť</string>
+    <string name="common_grant_access">Udeliť prístup</string>
+    <string name="common_internal_storage">Interné úložisko</string>
+    <string name="common_custom_folder_fallback">Vlastný priečinok</string>
+    <string name="common_unknown">Neznáme</string>
+    <string name="common_on">ZAP</string>
+    <string name="common_off">VYP</string>
+    <string name="common_expand">Rozbaliť</string>
+    <string name="common_collapse">Zbaliť</string>
+    <string name="common_expand_named">Rozbaliť %1$s</string>
+    <string name="common_collapse_named">Zbaliť %1$s</string>
+    <string name="common_toggle_password_visibility">Zobraziť alebo skryť heslo</string>
+    <string name="common_toggle_secret_visibility">Zobraziť alebo skryť tajný kľúč</string>
+    <string name="common_show_passphrase">Zobraziť prístupovú frázu</string>
+    <string name="common_hide_passphrase">Skryť prístupovú frázu</string>
+    <string name="common_clear_search">Vymazať vyhľadávanie</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d deň</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dní</item>
+        <item quantity="other">%1$d dní</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d stĺpec</item>
+        <item quantity="few">%1$d stĺpce</item>
+        <item quantity="many">%1$d stĺpcov</item>
+        <item quantity="other">%1$d stĺpcov</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d súbor</item>
+        <item quantity="few">%1$d súbory</item>
+        <item quantity="many">%1$d súborov</item>
+        <item quantity="other">%1$d súborov</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d nainštalovaný model</item>
+        <item quantity="few">%1$d nainštalované modely</item>
+        <item quantity="many">%1$d nainštalovaných modelov</item>
+        <item quantity="other">%1$d nainštalovaných modelov</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktívny</item>
+        <item quantity="few">%1$d aktívne</item>
+        <item quantity="many">%1$d aktívnych</item>
+        <item quantity="other">%1$d aktívnych</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d čaká</item>
+        <item quantity="few">%1$d čakajú</item>
+        <item quantity="many">%1$d čaká</item>
+        <item quantity="other">%1$d čaká</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server obnovený</item>
+        <item quantity="few">%1$d servery obnovené</item>
+        <item quantity="many">%1$d serverov obnovených</item>
+        <item quantity="other">%1$d serverov obnovených</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Presunúť odstránené súbory do Koša na %1$d deň pred trvalým odstránením</item>
+        <item quantity="few">Presunúť odstránené súbory do Koša na %1$d dni pred trvalým odstránením</item>
+        <item quantity="many">Presunúť odstránené súbory do Koša na %1$d dní pred trvalým odstránením</item>
+        <item quantity="other">Presunúť odstránené súbory do Koša na %1$d dní pred trvalým odstránením</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Najskôr presunúť odstránené súbory do Koša (uchovávané %1$d deň)</item>
+        <item quantity="few">Najskôr presunúť odstránené súbory do Koša (uchovávané %1$d dni)</item>
+        <item quantity="many">Najskôr presunúť odstránené súbory do Koša (uchovávané %1$d dní)</item>
+        <item quantity="other">Najskôr presunúť odstránené súbory do Koša (uchovávané %1$d dní)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Obnoviť odstránené súbory do %1$d dňa</item>
+        <item quantity="few">Obnoviť odstránené súbory do %1$d dní</item>
+        <item quantity="many">Obnoviť odstránené súbory do %1$d dní</item>
+        <item quantity="other">Obnoviť odstránené súbory do %1$d dní</item>
+    </plurals>
+    <string name="error_network_timeout">Časový limit pripojenia vypršal skôr, než server odpovedal. Skontrolujte svoje Wi-Fi alebo internetové pripojenie a uistite sa, že server je online, a potom to skúste znova.</string>
+    <string name="error_network_connect">Nepodarilo sa pripojiť k serveru. Uistite sa, že server beží, skontrolujte jeho adresu v Nastaveniach a potvrďte, že ste v správnej sieti.</string>
+    <string name="error_network_unknown_host">Nepodarilo sa nájsť túto adresu servera. Skontrolujte internetové pripojenie a overte adresu servera v Nastaveniach.</string>
+    <string name="error_network_tls">Nepodarilo sa nadviazať zabezpečené pripojenie k serveru. Skontrolujte bezpečnostný certifikát servera alebo pripnutý odtlačok v Nastaveniach.</string>
+    <string name="error_http_401">Server vás požiadal o opätovné prihlásenie. Aktualizujte svoje heslo, kľúč API alebo prihlásenie k účtu v Nastaveniach.</string>
+    <string name="error_http_403">Server zamietol prístup k tejto položke. Skontrolujte, či má váš účet alebo kľúč API oprávnenie pre tento priečinok alebo akciu.</string>
+    <string name="error_http_404">Požadovaný súbor alebo priečinok sa na serveri nepodarilo nájsť. Obnovte priečinok alebo skontrolujte cestu v Nastaveniach.</string>
+    <string name="error_http_413">Tento súbor je väčší, než server povoľuje. Skúste menší súbor, znížte veľkosť exportu alebo sa pripojte cez lokálnu Wi-Fi sieť.</string>
+    <string name="error_http_429">V krátkom čase bolo odoslaných príliš veľa požiadaviek. Chvíľu počkajte a skúste to znova, alebo upravte limity požiadaviek v Nastaveniach.</string>
+    <string name="error_http_5xx">Na serveri nastal interný problém. Počkajte minútu a skúste to znova, alebo skontrolujte stav servera, ak ho prevádzkujete sami.</string>
+    <string name="error_http_4xx_generic">Server túto požiadavku odmietol. Skontrolujte nastavenia servera a formát súboru a potom to skúste znova.</string>
+    <string name="error_storage_full">Vaše zariadenie nemá dostatok úložného priestoru na uloženie tohto súboru. Uvoľnite miesto alebo vymažte dočasné vyrovnávacie pamäte v Nastaveniach a potom to skúste znova.</string>
+    <string name="error_sha256_mismatch">Stiahnutý súbor neprešiel bezpečnostnou kontrolou a bol zahodený. Skontrolujte svoje pripojenie a súbor stiahnite znova.</string>
+    <string name="error_onnx_or_device_oom">Vášmu zariadeniu došla pamäť počas práce s týmto súborom. Zatvorte ostatné aplikácie alebo skúste menší obrázok, kratší klip či ľahší model AI.</string>
+    <string name="error_onnx_model_required">Pre tento nástroj je potrebný model AI v zariadení. Otvorte ONNX Model Manager na stiahnutie alebo importovanie kompatibilného modelu.</string>
+    <string name="error_onnx_init_failed">Model AI sa nepodarilo otvoriť. Znova stiahnite alebo importujte model v ONNX Model Manager a skúste to znova.</string>
+    <string name="error_saf_permission_denied">Povolenie na prístup k tomuto priečinku alebo súboru chýba alebo vypršalo. Znova vyberte priečinok na ukladanie alebo udeľte prístup k úložisku v Nastaveniach.</string>
+    <string name="error_archive_unsafe_path">Tento archív obsahuje nebezpečné cesty k súborom a bol zablokovaný na ochranu vášho zariadenia. Otvárajte iba archívy zo zdrojov, ktorým dôverujete.</string>
+    <string name="error_archive_corrupt">Tento archív sa nepodarilo otvoriť, pretože jeho hlavička alebo dáta sú poškodené, neúplné alebo vo formáte, ktorý nie je podporovaný. Stiahnite alebo skopírujte nepoškodený archív a skúste to znova.</string>
+    <string name="error_subsonic_wrong_credentials">Váš hudobný server odmietol používateľské meno alebo heslo. Pred opätovným pokusom aktualizujte svoje prihlasovacie údaje v Nastaveniach.</string>
+    <string name="error_subsonic_token_not_supported">Váš hudobný server odmietol prihlasovací token alebo kľúč API. Skontrolujte metódu prihlásenia a poverenia v Nastaveniach a potom to skúste znova.</string>
+    <string name="error_file_empty">Tento súbor je prázdny (0 bajtov) a nemá žiadny použiteľný obsah. Vyberte inú kópiu súboru a skúste to znova.</string>
+    <string name="error_file_not_found">Tento súbor bol presunutý, premenovaný alebo odstránený. Znova vyberte súbor z jeho aktuálneho priečinka.</string>
+    <string name="error_backup_wrong_passphrase">Tento záložný súbor sa nepodarilo odomknúť. Skontrolujte, či je vaše prístupové heslo správne a či záložný súbor nie je poškodený.</string>
+    <string name="error_backup_invalid_archive">Tento súbor nie je platný záložný archív 1337 Suite alebo je neúplný. Vyberte neporušený súbor .1337backup a skúste to znova.</string>
+    <string name="error_backup_unsupported_version">Táto záloha bola vytvorená novšou verziou 1337 Suite (%1$d). Pred obnovením tohto súboru aktualizujte aplikáciu.</string>
+    <string name="error_backup_too_large">Tento záložný súbor je príliš veľký na bezpečné otvorenie (maximum 64 MB). Vyberte štandardný súbor zálohy nastavení.</string>
+    <string name="error_kindle_drm_protected">Táto kniha Kindle je chránená šifrovaním DRM a nemožno ju otvoriť v 1337 Suite. Použite namiesto nej kópiu bez DRM vo formáte .mobi, .azw3 alebo .epub.</string>
+    <string name="error_unexpected_fallback">Pri dokončovaní tejto akcie sa niečo pokazilo. Skúste to znova alebo skontrolujte konfiguráciu v Nastaveniach, ak problém pretrváva.</string>
+    <string name="notification_channel_name">Spracovanie médií 1337 Suite</string>
+    <string name="notification_channel_description">Zobrazuje priebeh médií, AI a súborových úloh 1337 Suite v reálnom čase.</string>
+    <string name="audio_notification_channel_name">Prehrávanie zvuku 1337 Suite</string>
+    <string name="cancel_job">Zrušiť</string>
+    <string name="lan_server_channel_name">Súborový server LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Aktívne upozornenie počas hosťovania súborov zariadenia cez Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Hostiť súbory (LAN)</string>
+    <string name="stop_server">Zastaviť server</string>
+</resources>

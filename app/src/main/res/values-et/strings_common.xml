@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Tagasi</string>
+    <string name="common_continue">Jätka</string>
+    <string name="common_cancel">Loobu</string>
+    <string name="common_dismiss">Loobu</string>
+    <string name="common_clear">Tühjenda</string>
+    <string name="common_empty">Tühi</string>
+    <string name="common_reset">Lähtesta</string>
+    <string name="common_save_folder">Salvestuskaust</string>
+    <string name="common_choose_save_folder">Vali salvestuskaust</string>
+    <string name="common_change_save_folder">Muuda salvestuskausta</string>
+    <string name="common_use_default_save_folders">Kasuta vaikesalvestuskaustu</string>
+    <string name="common_use_mobile_data">Kasuta mobiilset andmesidet</string>
+    <string name="common_move_to_recycle_bin">Liiguta prügikasti</string>
+    <string name="common_retry_now">Proovi uuesti</string>
+    <string name="common_disconnect">Katkesta ühendus</string>
+    <string name="common_settings">Seaded</string>
+    <string name="common_grant">Luba</string>
+    <string name="common_grant_access">Anna juurdepääs</string>
+    <string name="common_internal_storage">Sisemine mälu</string>
+    <string name="common_custom_folder_fallback">Kohandatud kaust</string>
+    <string name="common_unknown">Teadmata</string>
+    <string name="common_on">SEES</string>
+    <string name="common_off">VÄLJAS</string>
+    <string name="common_expand">Laienda</string>
+    <string name="common_collapse">Ahenda</string>
+    <string name="common_expand_named">Laienda %1$s</string>
+    <string name="common_collapse_named">Ahenda %1$s</string>
+    <string name="common_toggle_password_visibility">Näita või peida parool</string>
+    <string name="common_toggle_secret_visibility">Näita või peida saladus</string>
+    <string name="common_show_passphrase">Näita paroolifraasi</string>
+    <string name="common_hide_passphrase">Peida paroolifraas</string>
+    <string name="common_clear_search">Tühjenda otsing</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d päev</item>
+        <item quantity="other">%1$d päeva</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d veerg</item>
+        <item quantity="other">%1$d veergu</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fail</item>
+        <item quantity="other">%1$d faili</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d installitud mudel</item>
+        <item quantity="other">%1$d installitud mudelit</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiivne</item>
+        <item quantity="other">%1$d aktiivset</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d ootel</item>
+        <item quantity="other">%1$d ootel</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server taastatud</item>
+        <item quantity="other">%1$d serverit taastatud</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Teisalda kustutatud failid %1$d päevaks prügikasti enne jäädavalt kustutamist</item>
+        <item quantity="other">Teisalda kustutatud failid %1$d päevaks prügikasti enne jäädavalt kustutamist</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Teisalda kustutatud failid esmalt prügikasti (säilitatakse %1$d päev)</item>
+        <item quantity="other">Teisalda kustutatud failid esmalt prügikasti (säilitatakse %1$d päeva)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Taasta kustutatud failid %1$d päeva jooksul</item>
+        <item quantity="other">Taasta kustutatud failid %1$d päeva jooksul</item>
+    </plurals>
+    <string name="error_network_timeout">Ühenduse aegumine enne serveri vastust. Kontrolli oma Wi-Fi- või internetiühendust ja veendu, et server on võrgus, seejärel proovi uuesti.</string>
+    <string name="error_network_connect">Serveriga ei saanud ühendust luua. Veendu, et server töötab, kontrolli selle aadressi sätetes ja veendu, et oled õiges võrgus.</string>
+    <string name="error_network_unknown_host">Seda serveri aadressi ei leitud. Kontrolli oma internetiühendust ja kontrolli serveri aadressi sätetes.</string>
+    <string name="error_network_tls">Turvalist ühendust serveriga ei õnnestunud luua. Kontrolli serveri turvasertifikaati või kinnitatud sõrmejälge sätetes.</string>
+    <string name="error_http_401">Server palus uuesti sisse logida. Värskenda oma parooli, API-võtit või konto sisselogimist sätetes.</string>
+    <string name="error_http_403">Server keelas juurdepääsu sellele üksusele. Kontrolli, kas su kontol või API-võtmel on selle kausta või toimingu jaoks luba.</string>
+    <string name="error_http_404">Soovitud faili või kausta ei leitud serverist. Värskenda kausta või kontrolli teed sätetes.</string>
+    <string name="error_http_413">See fail on suurem, kui server lubab. Proovi väiksemat faili, vähenda ekspordi suurust või loo ühendus oma kohaliku Wi-Fi-võrgu kaudu.</string>
+    <string name="error_http_429">Lühikese aja jooksul saadeti liiga palju päringuid. Oota hetk ja proovi uuesti või kohanda oma päringulimiite sätetes.</string>
+    <string name="error_http_5xx">Serveris tekkis sisemine tõrge. Oota minut ja proovi uuesti või kontrolli serveri olekut, kui majutad seda ise.</string>
+    <string name="error_http_4xx_generic">Server lükkas selle päringu tagasi. Kontrolli oma serveri sätteid ja failivormingut, seejärel proovi uuesti.</string>
+    <string name="error_storage_full">Sinu seadmes pole faili salvestamiseks piisavalt ruumi. Vabasta ruumi või tühjenda ajutised vahemälud sätetes, seejärel proovi uuesti.</string>
+    <string name="error_sha256_mismatch">Allalaaditud fail ei läbinud turvakontrolli ja visati ära. Kontrolli oma ühendust ja laadi fail uuesti alla.</string>
+    <string name="error_onnx_or_device_oom">Sinu seadme mälumaht sai failiga töötamisel otsa. Sulge muud rakendused või proovi väiksemat pilti, lühemat klippi või kergemat AI-mudelit.</string>
+    <string name="error_onnx_model_required">Selle tööriista jaoks on vajalik seadmesisene AI-mudel. Ava ONNX mudelihaldur, et laadida alla või importida ühilduv mudel.</string>
+    <string name="error_onnx_init_failed">AI-mudelit ei saanud avada. Laadi mudel uuesti alla või impordi uuesti ONNX mudelihalduris, seejärel proovi uuesti.</string>
+    <string name="error_saf_permission_denied">Juurdepääsuluba sellele kaustale või failile puudub või on aegunud. Vali uuesti salvestuskaust või anna sätetes salvestusruumile juurdepääs.</string>
+    <string name="error_archive_unsafe_path">See arhiiv sisaldab ebaturvalisi failiteid ja see blokeeriti sinu seadme kaitsmiseks. Ava ainult usaldusväärsetest allikatest pärit arhiive.</string>
+    <string name="error_archive_corrupt">Seda arhiivi ei saanud avada, kuna selle päis või andmed on rikutud, puudulikud või toetamata vormingus. Laadige alla või kopeerige terve arhiiv ja proovige uuesti.</string>
+    <string name="error_subsonic_wrong_credentials">Sinu muusikaserver lükkas kasutajanime või parooli tagasi. Värskenda enne uuesti proovimist oma sisselogimisandmeid sätetes.</string>
+    <string name="error_subsonic_token_not_supported">Sinu muusikaserver lükkas sisselogimistoimingu või API-võtme tagasi. Kontrolli oma sisselogimismeetodit ja mandaate sätetes, seejärel proovi uuesti.</string>
+    <string name="error_file_empty">See fail on tühi (0 baiti) ja sellel puudub kasutatav sisu. Vali failist teine koopia ja proovi uuesti.</string>
+    <string name="error_file_not_found">See fail teisaldati, nimetati ümber või kustutati. Vali fail uuesti selle praegusest kaustast.</string>
+    <string name="error_backup_wrong_passphrase">Seda varufaili ei saanud avada. Kontrolli, kas su parool on õige ja et varufail pole kahjustatud.</string>
+    <string name="error_backup_invalid_archive">See fail ei ole kehtiv 1337 Suite varundusarhiiv või see on puudulik. Valige terve .1337backup-fail ja proovige uuesti.</string>
+    <string name="error_backup_unsupported_version">See varukoopia on loodud 1337 Suite uuema versiooniga (%1$d). Värskendage rakendust enne selle faili taastamist.</string>
+    <string name="error_backup_too_large">See varufail on turvaliseks avamiseks liiga suur (maksimaalselt 64 MB). Valige standardne seadete varufail.</string>
+    <string name="error_kindle_drm_protected">See Kindle\'i raamat on kaitstud DRM-krüpteeringuga ja seda ei saa avada rakenduses 1337 Suite. Kasutage selle asemel DRM-vaba .mobi, .azw3 või .epub koopiat.</string>
+    <string name="error_unexpected_fallback">Selle toimingu sooritamisel läks midagi valesti. Proovige uuesti või kontrollige oma seadeid menüüs Seaded, kui probleem püsib.</string>
+    <string name="notification_channel_name">1337 Suite meediumitöötlus</string>
+    <string name="notification_channel_description">Näitab 1337 Suite meediumi-, AI- ja failitoimingute reaalajas edenemist.</string>
+    <string name="audio_notification_channel_name">1337 Suite heli taasesitus</string>
+    <string name="cancel_job">Loobu</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-failiserver</string>
+    <string name="lan_server_channel_description">Aktiivne teavitus seadme failide majutamisel Wi-Fi / LAN-võrgus.</string>
+    <string name="lan_server_tile_label">Majuta faile (LAN)</string>
+    <string name="stop_server">Peata server</string>
+</resources>

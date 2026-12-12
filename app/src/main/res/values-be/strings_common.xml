@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_continue">Працягнуць</string>
+    <string name="common_cancel">Адмена</string>
+    <string name="common_dismiss">Адхіліць</string>
+    <string name="common_clear">Ясна</string>
+    <string name="common_empty">Пусты</string>
+    <string name="common_reset">Скід</string>
+    <string name="common_save_folder">Папка захавання</string>
+    <string name="common_choose_save_folder">Абярыце Захаваць папку</string>
+    <string name="common_change_save_folder">Змяніць тэчку захавання</string>
+    <string name="common_use_default_save_folders">Выкарыстоўваць папкі захавання па змаўчанні</string>
+    <string name="common_use_mobile_data">Выкарыстоўвайце мабільную перадачу даных</string>
+    <string name="common_move_to_recycle_bin">Перамясціць у кошык</string>
+    <string name="common_retry_now">Паўтарыце зараз</string>
+    <string name="common_disconnect">Адключыце</string>
+    <string name="common_settings">Налады</string>
+    <string name="common_grant">Грант</string>
+    <string name="common_grant_access">Даць доступ</string>
+    <string name="common_internal_storage">Унутраная памяць</string>
+    <string name="common_custom_folder_fallback">Карыстальніцкая папка</string>
+    <string name="common_unknown">Невядома</string>
+    <string name="common_on">УКЛ</string>
+    <string name="common_off">ВЫКЛ</string>
+    <string name="common_expand">Разгарнуць</string>
+    <string name="common_collapse">Згарнуць</string>
+    <string name="common_expand_named">Разгарнуць %1$s</string>
+    <string name="common_collapse_named">Згарнуць %1$s</string>
+    <string name="common_toggle_password_visibility">Паказаць або схаваць пароль</string>
+    <string name="common_toggle_secret_visibility">Паказаць або схаваць сакрэт</string>
+    <string name="common_show_passphrase">Паказаць фразу-пароль</string>
+    <string name="common_hide_passphrase">Схаваць фразу-пароль</string>
+    <string name="common_clear_search">Ачысціць пошук</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d дзень</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d дзён</item>
+        <item quantity="other">%1$d дзён</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d слупок</item>
+        <item quantity="few">%1$d слупкі</item>
+        <item quantity="many">%1$d слупкоў</item>
+        <item quantity="other">%1$d слупкоў</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файлы</item>
+        <item quantity="many">%1$d файлаў</item>
+        <item quantity="other">%1$d файлаў</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d усталяваная мадэль</item>
+        <item quantity="few">%1$d устаноўленыя мадэлі</item>
+        <item quantity="many">%1$d усталяваных мадэляў</item>
+        <item quantity="other">%1$d усталяваных мадэляў</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d актыўны</item>
+        <item quantity="few">%1$d актыўныя</item>
+        <item quantity="many">%1$d актыўных</item>
+        <item quantity="other">%1$d актыўных</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d чакае</item>
+        <item quantity="few">%1$d чаканне</item>
+        <item quantity="many">%1$d чаканне</item>
+        <item quantity="other">%1$d чакаюць</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d сервер адноўлены</item>
+        <item quantity="few">Адноўлены %1$d серверы</item>
+        <item quantity="many">Адноўлена %1$d сервераў</item>
+        <item quantity="other">Адноўлена %1$d сервераў</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Перамясціце выдаленыя файлы ў кошык на %1$d дзень перад выдаленнем назаўсёды</item>
+        <item quantity="few">Перамясціце выдаленыя файлы ў кошык на %1$d дні перад выдаленнем назаўсёды</item>
+        <item quantity="many">Перамясціце выдаленыя файлы ў кошык на %1$d дзён перад выдаленнем назаўсёды</item>
+        <item quantity="other">Перамясціце выдаленыя файлы ў кошык на %1$d дзён перад выдаленнем назаўсёды</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Спачатку перамясціць выдаленыя файлы ў кошык (захоўваецца %1$d дзень)</item>
+        <item quantity="few">Спачатку перамясціць выдаленыя файлы ў кошык (захоўваецца %1$d дні)</item>
+        <item quantity="many">Спачатку перамясціць выдаленыя файлы ў кошык (захоўваецца %1$d дзён)</item>
+        <item quantity="other">Спачатку перамясціць выдаленыя файлы ў кошык (захоўваецца %1$d дзён)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Аднавіць выдаленыя файлы на працягу %1$d дня</item>
+        <item quantity="few">Аднавіць выдаленыя файлы на працягу %1$d дзён</item>
+        <item quantity="many">Аднавіць выдаленыя файлы на працягу %1$d дзён</item>
+        <item quantity="other">Аднавіць выдаленыя файлы на працягу %1$d дзён</item>
+    </plurals>
+    <string name="error_network_timeout">Час чакання злучэння скончыўся да адказу сервера. Праверце Wi-Fi або інтэрнэт-злучэнне і ўпэўніцеся, што сервер у сетцы, затым паспрабуйце яшчэ раз.</string>
+    <string name="error_network_connect">Не атрымалася падлучыцца да сервера. Пераканайцеся, што сервер запушчаны, праверце яго адрас у наладах і пераканайцеся, што вы знаходзіцеся ў правільнай сетцы.</string>
+    <string name="error_network_unknown_host">Немагчыма знайсці гэты адрас сервера. Праверце інтэрнэт-злучэнне і спраўдзіце адрас сервера ў наладах.</string>
+    <string name="error_network_tls">Не атрымалася ўсталяваць бяспечнае злучэнне з серверам. Праверце сертыфікат бяспекі сервера або замацаваны адбітак пальца ў наладах.</string>
+    <string name="error_http_401">Сервер папрасіў вас увайсці яшчэ раз. Абнавіце пароль, ключ API або ўваход у ўліковы запіс у наладах.</string>
+    <string name="error_http_403">Сервер забараніў доступ да гэтага элемента. Праверце, ці мае ваш уліковы запіс або ключ API дазвол на гэтую папку або дзеянне.</string>
+    <string name="error_http_404">Запытаны файл або папка не знойдзены на серверы. Абнавіце папку або праверце шлях у наладах.</string>
+    <string name="error_http_413">Гэты файл большы, чым дазваляе сервер. Паспрабуйце файл меншага памеру, зменшце памер экспарту або падключыцеся праз лакальную сетку Wi-Fi.</string>
+    <string name="error_http_429">За кароткі час было адпраўлена занадта шмат запытаў. Пачакайце крыху і паўтарыце спробу або наладзьце ліміты запытаў у наладах.</string>
+    <string name="error_http_5xx">Сервер сутыкнуўся з унутранай праблемай. Пачакайце хвіліну і паўтарыце спробу або праверце стан сервера, калі вы размяшчаеце яго самастойна.</string>
+    <string name="error_http_4xx_generic">Сервер адхіліў гэты запыт. Праверце налады сервера і фармат файла, затым паўтарыце спробу.</string>
+    <string name="error_storage_full">На вашай прыладзе не хапае месца для захавання гэтага файла. Вызваліце ​​месца або ачысціце часовыя кэшы ў Наладах, а потым паўтарыце спробу.</string>
+    <string name="error_sha256_mismatch">Спампаваны файл не прайшоў праверку бяспекі і быў адхілены. Праверце падключэнне і загрузіце файл яшчэ раз.</string>
+    <string name="error_onnx_or_device_oom">Падчас працы над гэтым файлам у вашай прылады скончылася памяць. Зачыніце іншыя праграмы або паспрабуйце меншы відарыс, карацейшы кліп або больш лёгкую мадэль штучнага інтэлекту.</string>
+    <string name="error_onnx_model_required">Для гэтага інструмента патрабуецца мадэль AI на прыладзе. Адкрыйце менеджэр мадэляў ONNX, каб спампаваць або імпартаваць сумяшчальную мадэль.</string>
+    <string name="error_onnx_init_failed">Не ўдалося адкрыць мадэль AI. Паўторна спампуйце або паўторна імпартуйце мадэль у ONNX Дыспетчар мадэляў, а потым паўтарыце спробу.</string>
+    <string name="error_saf_permission_denied">Дазвол на доступ да гэтай папкі або файла адсутнічае або скончыўся. Зноў абярыце \"Захаваць папку\" або дайце доступ да сховішча ў наладах.</string>
+    <string name="error_archive_unsafe_path">Гэты архіў змяшчае небяспечныя шляхі да файлаў і быў заблакіраваны для абароны вашай прылады. Адкрывайце толькі архівы з крыніц, якім давяраеце.</string>
+    <string name="error_archive_corrupt">Гэты архіў не атрымалася адкрыць, таму што яго загаловак ці даныя пашкоджаныя, няпоўныя або ў непадтрымоўваным фармаце. Спампуйце або скапіруйце цэлы архіў і паспрабуйце яшчэ раз.</string>
+    <string name="error_subsonic_wrong_credentials">Ваш музычны сервер адхіліў імя карыстальніка або пароль. Перад паўторнай спробай абнавіце свае дадзеныя для ўваходу ў Наладах.</string>
+    <string name="error_subsonic_token_not_supported">Ваш музычны сервер адхіліў маркер ўваходу або ключ API. Праверце спосаб уваходу і ўліковыя даныя ў наладах, а потым паўтарыце спробу.</string>
+    <string name="error_file_empty">Гэты файл пусты (0 байтаў) і не мае карыснага змесціва. Выберыце іншую копію файла і паўтарыце спробу.</string>
+    <string name="error_file_not_found">Гэты файл быў перамешчаны, перайменаваны або выдалены. Абярыце файл яшчэ раз з бягучай тэчкі.</string>
+    <string name="error_backup_wrong_passphrase">Не ўдалося разблакіраваць гэты файл рэзервовай копіі. Праверце, ці правільная ваша парольная фраза і што файл рэзервовай копіі не пашкоджаны.</string>
+    <string name="error_backup_invalid_archive">Гэты файл не з\'яўляецца сапраўдным рэзервовым архівам 1337 Suite, або ён няпоўны. Выберыце непашкоджаны файл .1337backup і паўтарыце спробу.</string>
+    <string name="error_backup_unsupported_version">Гэта рэзервовая копія была створана з больш новай версіяй 1337 Suite (%1$d). Абнавіце праграму перад аднаўленнем гэтага файла.</string>
+    <string name="error_backup_too_large">Гэты файл рэзервовай копіі занадта вялікі для бяспечнага адкрыцця (максімум 64 МБ). Выберыце стандартны файл рэзервовай копіі налад.</string>
+    <string name="error_kindle_drm_protected">Гэтая кніга Kindle абаронена шыфраваннем DRM і не можа быць адкрыта ў 1337 Suite. Выкарыстоўвайце копію ў фармаце .mobi, .azw3 або .epub без DRM.</string>
+    <string name="error_unexpected_fallback">Падчас выканання гэтага дзеяння нешта пайшло не так. Паўтарыце спробу або праверце канфігурацыю ў наладах, калі праблема не знікне.</string>
+    <string name="notification_channel_name">1337 Suite Апрацоўка мультымедыя</string>
+    <string name="notification_channel_description">Паказвае прагрэс у рэжыме рэальнага часу для 1337 Suite медыя, штучнага інтэлекту і заданняў файлаў.</string>
+    <string name="audio_notification_channel_name">1337 Suite Прайграванне аўдыя</string>
+    <string name="cancel_job">Адмена</string>
+    <string name="lan_server_channel_name">1337 Suite Файлавы сервер LAN</string>
+    <string name="lan_server_channel_description">Актыўнае апавяшчэнне падчас размяшчэння файлаў прылады па Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Файлы хоста (LAN)</string>
+    <string name="stop_server">Спыніць сервер</string>
+</resources>

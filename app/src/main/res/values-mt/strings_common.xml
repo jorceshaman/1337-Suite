@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Lura</string>
+    <string name="common_continue">Kompli</string>
+    <string name="common_cancel">Ikkanċella</string>
+    <string name="common_dismiss">Warrab</string>
+    <string name="common_clear">Ċara</string>
+    <string name="common_empty">Vojt</string>
+    <string name="common_reset">Irrisettja</string>
+    <string name="common_save_folder">Folder tas-Save</string>
+    <string name="common_choose_save_folder">Agħżel il-Folder tas-Save</string>
+    <string name="common_change_save_folder">Biddel il-Folder tas-Save</string>
+    <string name="common_use_default_save_folders">Uża Folders tas-Save Default</string>
+    <string name="common_use_mobile_data">Uża Dejta Mobbli</string>
+    <string name="common_move_to_recycle_bin">Mexxi għal Recycle Bin</string>
+    <string name="common_retry_now">Erġa\' pprova issa</string>
+    <string name="common_disconnect">Skonnetta</string>
+    <string name="common_settings">Settings</string>
+    <string name="common_grant">Agħti</string>
+    <string name="common_grant_access">Agħti Aċċess</string>
+    <string name="common_internal_storage">Ħażna Interna</string>
+    <string name="common_custom_folder_fallback">Folder Personalizzat</string>
+    <string name="common_unknown">Mhux magħruf</string>
+    <string name="common_on">ON</string>
+    <string name="common_off">OFF</string>
+    <string name="common_expand">Espandi</string>
+    <string name="common_collapse">Kollassa</string>
+    <string name="common_expand_named">Espandi %1$s</string>
+    <string name="common_collapse_named">Kollassa %1$s</string>
+    <string name="common_toggle_password_visibility">Uri jew aħbi l-password</string>
+    <string name="common_toggle_secret_visibility">Uri jew aħbi s-sigriet</string>
+    <string name="common_show_passphrase">Uri l-passphrase</string>
+    <string name="common_hide_passphrase">Aħbi l-passphrase</string>
+    <string name="common_clear_search">Naddaf it-tfittxija</string>
+    <plurals name="common_days_count">
+        <item quantity="one">ġurnata %1$d</item>
+        <item quantity="two">jumejn %1$d</item>
+        <item quantity="few">%1$d ijiem</item>
+        <item quantity="many">%1$d-il jum</item>
+        <item quantity="other">%1$d jum</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">kolonna %1$d</item>
+        <item quantity="two">żewġ kolonni %1$d</item>
+        <item quantity="few">%1$d kolonni</item>
+        <item quantity="many">%1$d-il kolonna</item>
+        <item quantity="other">%1$d kolonna</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">fajl %1$d</item>
+        <item quantity="two">żewġ fajls %1$d</item>
+        <item quantity="few">%1$d fajls</item>
+        <item quantity="many">%1$d-il fajl</item>
+        <item quantity="other">%1$d fajl</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">mudell %1$d installat</item>
+        <item quantity="two">żewġ mudelli %1$d installati</item>
+        <item quantity="few">%1$d mudelli installati</item>
+        <item quantity="many">%1$d-il mudell installat</item>
+        <item quantity="other">%1$d mudell installat</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d attiv</item>
+        <item quantity="two">%1$d attivi</item>
+        <item quantity="few">%1$d attivi</item>
+        <item quantity="many">%1$d-il attiv</item>
+        <item quantity="other">%1$d attiv</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d fil-kju</item>
+        <item quantity="two">%1$d fil-kju</item>
+        <item quantity="few">%1$d fil-kju</item>
+        <item quantity="many">%1$d-il fil-kju</item>
+        <item quantity="other">%1$d fil-kju</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">server %1$d restawrat</item>
+        <item quantity="two">żewġ servers %1$d restawrati</item>
+        <item quantity="few">%1$d servers restawrati</item>
+        <item quantity="many">%1$d-il server restawrat</item>
+        <item quantity="other">%1$d server restawrat</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Mexxi l-fajls imħassra fir-Recycle Bin għal ġurnata %1$d qabel it-tħassir permanenti</item>
+        <item quantity="two">Mexxi l-fajls imħassra fir-Recycle Bin għal jumejn %1$d qabel it-tħassir permanenti</item>
+        <item quantity="few">Mexxi l-fajls imħassra fir-Recycle Bin għal %1$d ijiem qabel it-tħassir permanenti</item>
+        <item quantity="many">Mexxi l-fajls imħassra fir-Recycle Bin għal %1$d-il jum qabel it-tħassir permanenti</item>
+        <item quantity="other">Mexxi l-fajls imħassra fir-Recycle Bin għal %1$d jum qabel it-tħassir permanenti</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Mexxi l-fajls imħassra fir-Recycle Bin l-ewwel (miżmuma għal ġurnata %1$d)</item>
+        <item quantity="two">Mexxi l-fajls imħassra fir-Recycle Bin l-ewwel (miżmuma għal jumejn %1$d)</item>
+        <item quantity="few">Mexxi l-fajls imħassra fir-Recycle Bin l-ewwel (miżmuma għal %1$d ijiem)</item>
+        <item quantity="many">Mexxi l-fajls imħassra fir-Recycle Bin l-ewwel (miżmuma għal %1$d-il jum)</item>
+        <item quantity="other">Mexxi l-fajls imħassra fir-Recycle Bin l-ewwel (miżmuma għal %1$d jum)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Irrestawra l-fajls imħassra fi żmien ġurnata %1$d</item>
+        <item quantity="two">Irrestawra l-fajls imħassra fi żmien jumejn %1$d</item>
+        <item quantity="few">Irrestawra l-fajls imħassra fi żmien %1$d ijiem</item>
+        <item quantity="many">Irrestawra l-fajls imħassra fi żmien %1$d-il jum</item>
+        <item quantity="other">Irrestawra l-fajls imħassra fi żmien %1$d jum</item>
+    </plurals>
+    <string name="error_network_timeout">Il-konnessjoni skadiet qabel ma rrisponda s-server. Iċċekkja l-Wi-Fi jew il-konnessjoni tal-internet tiegħek u kun żgur li s-server huwa online, imbagħad erġa\' pprova.</string>
+    <string name="error_network_connect">Ma stajniex nikkonnettjaw mas-server. Kun żgur li s-server qed jaħdem, iċċekkja l-indirizz tiegħu fis-Settings, u kkonferma li qiegħed fuq in-netwerk it-tajjeb.</string>
+    <string name="error_network_unknown_host">Ma stajniex insibu dak l-indirizz tas-server. Iċċekkja l-konnessjoni tal-internet tiegħek u vverifika l-indirizz tas-server fis-Settings.</string>
+    <string name="error_network_tls">Ma stajniex nistabbilixxu konnessjoni sigura mas-server. Iċċekkja ċ-ċertifikat tas-sigurtà tas-server jew il-marka tas-swaba\' ppinned fis-Settings.</string>
+    <string name="error_http_401">Is-server talabek terġa\' tidħol. Aġġorna l-password, iċ-ċavetta API, jew id-dħul fil-kont tiegħek fis-Settings.</string>
+    <string name="error_http_403">Is-server ċaħad l-aċċess għal dan l-oġġett. Iċċekkja li l-kont jew iċ-ċavetta API tiegħek għandhom permess għal din il-folder jew azzjoni.</string>
+    <string name="error_http_404">Il-fajl jew folder mitlub ma setax jinstab fuq is-server. Aġġorna l-folder jew iċċekkja l-passaġġ fis-Settings.</string>
+    <string name="error_http_413">Dan il-fajl huwa akbar milli jippermetti s-server. Ipprova fajl iżgħar, naqqas id-daqs tal-esportazzjoni, jew ikkonnettja permezz tan-netwerk Wi-Fi lokali tiegħek.</string>
+    <string name="error_http_429">Intbagħtu wisq talbiet fi żmien qasir. Stenna ftit u erġa\' pprova, jew aġġusta l-limiti tat-talbiet tiegħek fis-Settings.</string>
+    <string name="error_http_5xx">Is-server iltaqa\' ma\' problema interna. Stenna minuta u erġa\' pprova, jew iċċekkja l-istatus tas-server jekk tospitah int stess.</string>
+    <string name="error_http_4xx_generic">Is-server irrifjuta din it-talba. Iċċekkja s-settings tas-server u l-format tal-fajl tiegħek, imbagħad erġa\' pprova.</string>
+    <string name="error_storage_full">It-tagħmir tiegħek m\'għandux spazju fil-ħażna biex issalva dan il-fajl. Illibera spazju jew neħħi l-caches temporanji fis-Settings, imbagħad erġa\' pprova.</string>
+    <string name="error_sha256_mismatch">Il-fajl imniżżel ma għaddiex mill-kontroll tas-sigurtà u ġie mwarrab. Iċċekkja l-konnessjoni tiegħek u niżżel il-fajl mill-ġdid.</string>
+    <string name="error_onnx_or_device_oom">It-tagħmir tiegħek spiċċalu l-memorja waqt li kien qed jaħdem fuq dan il-fajl. Agħlaq applikazzjonijiet oħra jew ipprova immaġni iżgħar, klipp iqsar, jew mudell AI eħfef.</string>
+    <string name="error_onnx_model_required">Huwa meħtieġ mudell AI fuq it-tagħmir għal din l-għodda. Iftaħ il- ONNX Model Manager biex tniżżel jew timporta mudell kompatibbli.</string>
+    <string name="error_onnx_init_failed">Il-mudell AI ma setax jinfetaħ. Erġa\' niżżel jew erġa\' importa l-mudell fil- ONNX Model Manager, imbagħad erġa\' pprova.</string>
+    <string name="error_saf_permission_denied">Il-permess biex taċċessa dak il-folder jew fajl huwa nieqes jew skada. Agħżel il-Folder tas-Save mill-ġdid jew agħti aċċess għall-ħażna fis-Settings.</string>
+    <string name="error_archive_unsafe_path">Dan l-arkivju fih mogħdijiet ta\' fajls mhux sikuri u ġie mblukkat biex jipproteġi t-tagħmir tiegħek. Iftaħ biss arkivji minn sorsi li tafda.</string>
+    <string name="error_archive_corrupt">Dan l-arkivju ma setax jinfetaħ minħabba li l-header jew id-data tiegħu huma korrotti, mhux kompluti, jew f\'format mhux appoġġjat. Niżżel jew ikkopja arkivju intatt u erġa\' pprova.</string>
+    <string name="error_subsonic_wrong_credentials">Is-server tal-mużika tiegħek irrifjuta l-username jew il-password. Aġġorna d-dettalji tal-login tiegħek fis-Settings qabel ma terġa\' tipprova.</string>
+    <string name="error_subsonic_token_not_supported">Is-server tal-mużika tiegħek irrifjuta t-token tal-login jew l-API key. Iċċekkja l-metodu ta\' dħul u l-kredenzjali tiegħek fis-Settings, imbagħad erġa\' pprova.</string>
+    <string name="error_file_empty">Dan il-fajl huwa vojt (0 bytes) u m\'għandu l-ebda kontenut li jista\' jintuża. Agħżel kopja oħra tal-fajl u erġa\' pprova.</string>
+    <string name="error_file_not_found">Dak il-fajl ġie mċaqlaq, imsemmi mill-ġdid, jew imħassar. Agħżel il-fajl mill-ġdid mill-folder attwali tiegħu.</string>
+    <string name="error_backup_wrong_passphrase">Ma stajtx nisblokka dan il-fajl ta\' backup. Iċċekkja li l-passphrase tiegħek hija korretta u li l-fajl ta\' backup ma ġiex imħassar.</string>
+    <string name="error_backup_invalid_archive">Dan il-fajl mhuwiex arkivju ta\' backup 1337 Suite validu, jew mhuwiex komplut. Agħżel fajl .1337backup intatt u erġa\' pprova.</string>
+    <string name="error_backup_unsupported_version">Dan il-backup inħoloq b\'verżjoni aktar ġdida ta\' 1337 Suite (%1$d). Aġġorna l-app qabel ma tirrestawra dan il-fajl.</string>
+    <string name="error_backup_too_large">Dan il-fajl ta\' backup huwa kbir wisq biex jinfetaħ b\'mod sigur (massimu 64 MB). Agħżel fajl ta\' backup tas-settings standard.</string>
+    <string name="error_kindle_drm_protected">Dan il-ktieb Kindle huwa protett b\'kriptaġġ DRM u ma jistax jinfetaħ f\'1337 Suite. Uża kopja .mobi, .azw3, jew .epub mingħajr DRM minflok.</string>
+    <string name="error_unexpected_fallback">Xi ħaġa marret ħażin waqt it-tlestija ta\' dik l-azzjoni. Jekk jogħġbok erġa\' pprova, jew irrevedi l-konfigurazzjoni tiegħek fis-Settings jekk il-problema tkompli.</string>
+    <string name="notification_channel_name">Ipproċessar tal-Midja 1337 Suite</string>
+    <string name="notification_channel_description">Juri l-progress f\'ħin reali għall-midja, AI, u xogħlijiet tal-fajls 1337 Suite.</string>
+    <string name="audio_notification_channel_name">Daqq tal-Awdjo 1337 Suite</string>
+    <string name="cancel_job">Ikkanċella</string>
+    <string name="lan_server_channel_name">Server tal-Fajls LAN 1337 Suite</string>
+    <string name="lan_server_channel_description">Notifika attiva waqt li qed jiġu ospitati fajls tat-tagħmir fuq Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Ospita Fajls (LAN)</string>
+    <string name="stop_server">Waqqaf is-Server</string>
+</resources>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Til baka</string>
+    <string name="common_continue">Halda áfram</string>
+    <string name="common_cancel">Hætta við</string>
+    <string name="common_dismiss">Vísa frá</string>
+    <string name="common_clear">Hreinsa</string>
+    <string name="common_empty">Tómt</string>
+    <string name="common_reset">Endurstilla</string>
+    <string name="common_save_folder">Vistunarmappa</string>
+    <string name="common_choose_save_folder">Veldu vistunarmöppu</string>
+    <string name="common_change_save_folder">Breyta vistunarmöppu</string>
+    <string name="common_use_default_save_folders">Nota sjálfgefnar vistunarmöppur</string>
+    <string name="common_use_mobile_data">Nota farsímagögn</string>
+    <string name="common_move_to_recycle_bin">Færa í ruslatunnu</string>
+    <string name="common_retry_now">Reyna aftur núna</string>
+    <string name="common_disconnect">Aftengja</string>
+    <string name="common_settings">Stillingar</string>
+    <string name="common_grant">Veita</string>
+    <string name="common_grant_access">Veita aðgang</string>
+    <string name="common_internal_storage">Innri geymsla</string>
+    <string name="common_custom_folder_fallback">Sérsniðin mappa</string>
+    <string name="common_unknown">Óþekkt</string>
+    <string name="common_on">KVEIKT</string>
+    <string name="common_off">SLÖKKT</string>
+    <string name="common_expand">Stækka</string>
+    <string name="common_collapse">Minnka</string>
+    <string name="common_expand_named">Stækka %1$s</string>
+    <string name="common_collapse_named">Minnka %1$s</string>
+    <string name="common_toggle_password_visibility">Sýna eða fela lykilorð</string>
+    <string name="common_toggle_secret_visibility">Sýna eða fela leyndarmál</string>
+    <string name="common_show_passphrase">Sýna lykilorðasetningu</string>
+    <string name="common_hide_passphrase">Fela lykilorðasetningu</string>
+    <string name="common_clear_search">Hreinsa leit</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dagur</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d dálkur</item>
+        <item quantity="other">%1$d dálkar</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d skrá</item>
+        <item quantity="other">%1$d skrár</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d uppsett líkan</item>
+        <item quantity="other">%1$d uppsett líkön</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d virkt</item>
+        <item quantity="other">%1$d virk</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d í bið</item>
+        <item quantity="other">%1$d í bið</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d miðlari endurheimtur</item>
+        <item quantity="other">%1$d netþjónar endurheimtir</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Færa eyddar skrár í ruslið í %1$d dag áður en þeim er eytt varanlega</item>
+        <item quantity="other">Færa eyddar skrár í ruslið í %1$d daga áður en þeim er eytt varanlega</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Færa eyddar skrár fyrst í ruslið (geymdar í %1$d dag)</item>
+        <item quantity="other">Færa eyddar skrár fyrst í ruslið (geymdar í %1$d daga)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Endurheimta eyddar skrár innan %1$d dags</item>
+        <item quantity="other">Endurheimta eyddar skrár innan %1$d daga</item>
+    </plurals>
+    <string name="error_network_timeout">Tíminn rann út áður en netþjónninn svaraði. Athugaðu Wi-Fi eða internettenginguna og vertu viss um að netþjónninn sé tengdur og reyndu síðan aftur.</string>
+    <string name="error_network_connect">Gat ekki tengst netþjóninum. Gakktu úr skugga um að netþjónninn sé í gangi, athugaðu vistfang hans í Stillingum og staðfestu að þú sért á réttu neti.</string>
+    <string name="error_network_unknown_host">Fann ekki það vistfang netþjóns. Athugaðu internettenginguna og staðfestu vistfang netþjónsins í Stillingum.</string>
+    <string name="error_network_tls">Gat ekki komið á öruggri tengingu við netþjóninn. Athugaðu öryggisskilríki eða fingrafar netþjónsins í Stillingum.</string>
+    <string name="error_http_401">Netþjónninn bað þig um að skrá þig inn aftur. Uppfærðu lykilorð, API-lykil eða notandareikning í Stillingum.</string>
+    <string name="error_http_403">Netþjónninn neitaði aðgangi að þessu atriði. Athugaðu hvort reikningurinn þinn eða API-lykill hafi heimild fyrir þessari möppu eða aðgerð.</string>
+    <string name="error_http_404">Ekki fannst umbeðin skrá eða mappa á netþjóninum. Endurnýjaðu möppuna eða athugaðu slóðina í Stillingum.</string>
+    <string name="error_http_413">Þessi skrá er stærri en netþjónninn leyfir. Prófaðu minni skrá, minnkaðu útflutningsstærðina eða tengstu í gegnum staðbundið Wi-Fi net.</string>
+    <string name="error_http_429">Of margar beiðnir voru sendar á stuttum tíma. Bíddu augnablik og reyndu aftur, eða breyttu beiðnimörkum í Stillingum.</string>
+    <string name="error_http_5xx">Netþjónninn lenti í innra vandamáli. Bíddu í mínútu og reyndu aftur, eða athugaðu stöðu netþjónsins ef þú hýsir hann sjálfur.</string>
+    <string name="error_http_4xx_generic">Netþjónninn hafnaði þessari beiðni. Athugaðu stillingar netþjónsins og skráarsnið og reyndu aftur.</string>
+    <string name="error_storage_full">Tækið þitt er laust við geymslupláss til að vista þessa skrá. Losaðu um pláss eða hreinsaðu tímabundnar skyndiminni í Stillingum og reyndu aftur.</string>
+    <string name="error_sha256_mismatch">Niðurhalaða skráin stóðst ekki öryggisskoðun og var eytt. Athugaðu tenginguna og hlaðið skránni niður aftur.</string>
+    <string name="error_onnx_or_device_oom">Tækið þitt varð minnislaust við vinnslu á þessari skrá. Lokaðu öðrum öppum eða prófaðu minni mynd, styttra myndskeið eða léttara gervigreindarlíkan.</string>
+    <string name="error_onnx_model_required">Gervigreindarlíkan í tækinu er krafist fyrir þetta tól. Opnaðu ONNX Líkanastjóra til að hlaða niður eða flytja inn samhæft líkan.</string>
+    <string name="error_onnx_init_failed">Ekki var hægt að opna gervigreindarlíkanið. Hladdu niður eða fluttu inn líkanið aftur í ONNX Líkanastjóra og reyndu síðan aftur.</string>
+    <string name="error_saf_permission_denied">Heimild til að opna þá möppu eða skrá vantar eða er útrunnin. Veldu vistunarmöppu aftur eða veittu aðgang að geymslu í Stillingum.</string>
+    <string name="error_archive_unsafe_path">Þetta skjalasafn inniheldur óöruggar skráarslóðir og var lokað til að vernda tækið þitt. Opnaðu aðeins skjalasöfn frá aðilum sem þú treystir.</string>
+    <string name="error_archive_corrupt">Ekki var hægt að opna þetta skjalasafn vegna þess að haus þess eða gögn eru skemmd, ófullkomin eða á sniði sem ekki er stutt. Sæktu eða afritaðu óskemmt skjalasafn og reyndu aftur.</string>
+    <string name="error_subsonic_wrong_credentials">Tónlistarþjónninn þinn hafnaði notandanafninu eða lykilorðinu. Uppfærðu innskráningarupplýsingar í Stillingum áður en þú reynir aftur.</string>
+    <string name="error_subsonic_token_not_supported">Tónlistarþjónninn þinn hafnaði innskráningar-tákninu eða API-lykli. Athugaðu innskráningaraðferðina og skilríkin í Stillingum og reyndu síðan aftur.</string>
+    <string name="error_file_empty">Þessi skrá er tóm (0 bæti) og hefur ekkert nothæft efni. Veldu annað eintak af skránni og reyndu aftur.</string>
+    <string name="error_file_not_found">Sú skrá var færð, endurnefnd eða eytt. Veldu skrána aftur úr núverandi möppu.</string>
+    <string name="error_backup_wrong_passphrase">Gat ekki opnað þessa afritunarskrá. Athugaðu hvort lykilorðið sé rétt og að afritunarskráin sé ekki skemmd.</string>
+    <string name="error_backup_invalid_archive">Þessi skrá er ekki gilt 1337 Suite öryggisafrit, eða hún er ófullgerð. Veldu heila .1337backup skrá og reyndu aftur.</string>
+    <string name="error_backup_unsupported_version">Þetta öryggisafrit var búið til með nýrri útgáfu af 1337 Suite (%1$d). Uppfærðu forritið áður en þú endurheimtir þessa skrá.</string>
+    <string name="error_backup_too_large">Þessi öryggisafritsskrá er of stór til að opna á öruggan hátt (hámark 64 MB). Veldu staðlaða öryggisafritsskrá.</string>
+    <string name="error_kindle_drm_protected">Þessi Kindle-bók er varin með DRM-dulkóðun og ekki er hægt að opna hana í 1337 Suite. Notaðu DRM-laust .mobi-, .azw3- eða .epub-eintak í staðinn.</string>
+    <string name="error_unexpected_fallback">Eitthvað fór úrskeiðis við að klára þá aðgerð. Vinsamlegast reyndu aftur, eða skoðaðu stillingarnar þínar ef vandamálið er viðvarandi.</string>
+    <string name="notification_channel_name">1337 Suite fjölmiðlavinnsla</string>
+    <string name="notification_channel_description">Sýnir framvindu í rauntíma fyrir 1337 Suite miðlun, gervigreind og skráarverk.</string>
+    <string name="audio_notification_channel_name">1337 Suite hljóðspilun</string>
+    <string name="cancel_job">Hætta við</string>
+    <string name="lan_server_channel_name">1337 Suite staðarnetsþjónn</string>
+    <string name="lan_server_channel_description">Virk tilkynning á meðan verið er að hýsa tækjaskrár á Wi-Fi / staðarneti.</string>
+    <string name="lan_server_tile_label">Hýsa skrár (staðarnet)</string>
+    <string name="stop_server">Stöðva þjón</string>
+</resources>

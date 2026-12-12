@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Tillbaka</string>
+    <string name="common_continue">Fortsätt</string>
+    <string name="common_cancel">Avbryt</string>
+    <string name="common_dismiss">Avvisa</string>
+    <string name="common_clear">Rensa</string>
+    <string name="common_empty">Tom</string>
+    <string name="common_reset">Återställ</string>
+    <string name="common_save_folder">Spara mapp</string>
+    <string name="common_choose_save_folder">Välj spara-mapp</string>
+    <string name="common_change_save_folder">Ändra spara-mapp</string>
+    <string name="common_use_default_save_folders">Använd standardmappar för lagring</string>
+    <string name="common_use_mobile_data">Använd mobildata</string>
+    <string name="common_move_to_recycle_bin">Flytta till papperskorgen</string>
+    <string name="common_retry_now">Försök igen nu</string>
+    <string name="common_disconnect">Koppla från</string>
+    <string name="common_settings">Inställningar</string>
+    <string name="common_grant">Bevilja</string>
+    <string name="common_grant_access">Bevilja åtkomst</string>
+    <string name="common_internal_storage">Intern lagring</string>
+    <string name="common_custom_folder_fallback">Anpassad mapp</string>
+    <string name="common_unknown">Okänd</string>
+    <string name="common_on">PÅ</string>
+    <string name="common_off">AV</string>
+    <string name="common_expand">Expandera</string>
+    <string name="common_collapse">Kollapsa</string>
+    <string name="common_expand_named">Expandera %1$s</string>
+    <string name="common_collapse_named">Kollapsa %1$s</string>
+    <string name="common_toggle_password_visibility">Visa eller dölj lösenord</string>
+    <string name="common_toggle_secret_visibility">Visa eller dölj hemlighet</string>
+    <string name="common_show_passphrase">Visa lösenfras</string>
+    <string name="common_hide_passphrase">Dölj lösenfras</string>
+    <string name="common_clear_search">Rensa sökning</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d kolumn</item>
+        <item quantity="other">%1$d kolumner</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d installerad modell</item>
+        <item quantity="other">%1$d installerade modeller</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiv</item>
+        <item quantity="other">%1$d aktiva</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d väntande</item>
+        <item quantity="other">%1$d väntande</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server återställd</item>
+        <item quantity="other">%1$d servrar återställda</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Flytta raderade filer till Papperskorgen i %1$d dag innan permanent radering</item>
+        <item quantity="other">Flytta raderade filer till Papperskorgen i %1$d dagar innan permanent radering</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Flytta raderade filer till Papperskorgen först (behålls i %1$d dag)</item>
+        <item quantity="other">Flytta raderade filer till Papperskorgen först (behålls i %1$d dagar)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Återställ raderade filer inom %1$d dag</item>
+        <item quantity="other">Återställ raderade filer inom %1$d dagar</item>
+    </plurals>
+    <string name="error_network_timeout">Anslutningen avbröts innan servern svarade. Kontrollera din Wi-Fi- eller internetanslutning och se till att servern är online, försök sedan igen.</string>
+    <string name="error_network_connect">Det gick inte att ansluta till servern. Se till att servern körs, kontrollera dess adress i Inställningar och bekräfta att du är på rätt nätverk.</string>
+    <string name="error_network_unknown_host">Det gick inte att hitta den serveradressen. Kontrollera din internetanslutning och verifiera serveradressen i Inställningar.</string>
+    <string name="error_network_tls">Det gick inte att upprätta en säker anslutning till servern. Kontrollera serverns säkerhetscertifikat eller fastlåsta fingeravtryck i Inställningar.</string>
+    <string name="error_http_401">Servern bad dig logga in igen. Uppdatera ditt lösenord, din API-nyckel eller kontoinloggning i Inställningar.</string>
+    <string name="error_http_403">Servern nekade åtkomst till detta objekt. Kontrollera att ditt konto eller din API-nyckel har behörighet för denna mapp eller åtgärd.</string>
+    <string name="error_http_404">Den begärda filen eller mappen kunde inte hittas på servern. Uppdatera mappen eller kontrollera sökvägen i Inställningar.</string>
+    <string name="error_http_413">Den här filen är större än vad servern tillåter. Prova en mindre fil, minska exportstorleken eller anslut via ditt lokala Wi-Fi-nätverk.</string>
+    <string name="error_http_429">För många förfrågningar skickades under en kort tid. Vänta en stund och försök igen, eller justera dina förfrågningsgränser i Inställningar.</string>
+    <string name="error_http_5xx">Servern stötte på ett internt problem. Vänta en minut och försök igen, eller kontrollera serverstatusen om du själv är värd för den.</string>
+    <string name="error_http_4xx_generic">Servern avvisade denna förfrågan. Kontrollera dina serverinställningar och filformat, försök sedan igen.</string>
+    <string name="error_storage_full">Din enhet har slut på lagringsutrymme för att spara den här filen. Frigör utrymme eller rensa temporära cacher i Inställningar, försök sedan igen.</string>
+    <string name="error_sha256_mismatch">Den nedladdade filen klarade inte säkerhetskontrollen och kasserades. Kontrollera din anslutning och ladda ner filen igen.</string>
+    <string name="error_onnx_or_device_oom">Din enhet fick slut på minne när den arbetade med denna fil. Stäng andra appar eller prova en mindre bild, kortare klipp eller en lättare AI-modell.</string>
+    <string name="error_onnx_model_required">En AI-modell på enheten krävs för detta verktyg. Öppna ONNX Modellhanteraren för att ladda ner eller importera en kompatibel modell.</string>
+    <string name="error_onnx_init_failed">AI-modellen kunde inte öppnas. Ladda ner eller importera modellen på nytt i ONNX Modellhanteraren, försök sedan igen.</string>
+    <string name="error_saf_permission_denied">Behörighet att få åtkomst till den mappen eller filen saknas eller har gått ut. Välj Spara mapp igen eller bevilja lagringsåtkomst i Inställningar.</string>
+    <string name="error_archive_unsafe_path">Detta arkiv innehåller osäkra filsökvägar och blockerades för att skydda din enhet. Öppna endast arkiv från källor du litar på.</string>
+    <string name="error_archive_corrupt">Det gick inte att öppna arkivet eftersom dess huvud eller data är korrupt, ofullständigt eller i ett format som inte stöds. Ladda ner eller kopiera ett intakt arkiv och försök igen.</string>
+    <string name="error_subsonic_wrong_credentials">Din musikserver avvisade användarnamnet eller lösenordet. Uppdatera dina inloggningsuppgifter i Inställningar innan du försöker igen.</string>
+    <string name="error_subsonic_token_not_supported">Din musikserver avvisade inloggningstoken eller API-nyckeln. Kontrollera din inloggningsmetod och dina referenser i Inställningar, försök sedan igen.</string>
+    <string name="error_file_empty">Denna fil är tom (0 bytes) och har inget användbart innehåll. Välj en annan kopia av filen och försök igen.</string>
+    <string name="error_file_not_found">Den filen har flyttats, döpts om eller raderats. Välj filen igen från dess nuvarande mapp.</string>
+    <string name="error_backup_wrong_passphrase">Det gick inte att låsa upp denna säkerhetskopia. Kontrollera att din lösenfras är korrekt och att säkerhetskopian inte är skadad.</string>
+    <string name="error_backup_invalid_archive">Denna fil är inte ett giltigt 1337 Suite-säkerhetskopieringsarkiv, eller så är den ofullständig. Välj en intakt .1337backup-fil och försök igen.</string>
+    <string name="error_backup_unsupported_version">Denna säkerhetskopia skapades med en nyare version av 1337 Suite (%1$d). Uppdatera appen innan du återställer den här filen.</string>
+    <string name="error_backup_too_large">Denna säkerhetskopia är för stor för att öppnas på ett säkert sätt (max 64 MB). Välj en standardfil för inställningssäkerhetskopiering.</string>
+    <string name="error_kindle_drm_protected">Denna Kindle-bok är skyddad av DRM-kryptering och kan inte öppnas i 1337 Suite. Använd en DRM-fri .mobi-, .azw3- eller .epub-kopia istället.</string>
+    <string name="error_unexpected_fallback">Något gick fel när åtgärden slutfördes. Försök igen eller granska din konfiguration i Inställningar om problemet kvarstår.</string>
+    <string name="notification_channel_name">1337 Suite Mediahantering</string>
+    <string name="notification_channel_description">Visar förlopp i realtid för 1337 Suite-media, AI och filjobb.</string>
+    <string name="audio_notification_channel_name">1337 Suite Ljuduppspelning</string>
+    <string name="cancel_job">Avbryt</string>
+    <string name="lan_server_channel_name">1337 Suite LAN-filserver</string>
+    <string name="lan_server_channel_description">Aktiv avisering medan enhetsfiler delas via Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Värdfiler (LAN)</string>
+    <string name="stop_server">Stoppa server</string>
+</resources>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Natrag</string>
+    <string name="common_continue">Nastavi</string>
+    <string name="common_cancel">Odustani</string>
+    <string name="common_dismiss">Odbaci</string>
+    <string name="common_clear">Očisti</string>
+    <string name="common_empty">Prazno</string>
+    <string name="common_reset">Ponovno postavi</string>
+    <string name="common_save_folder">Mapa za spremanje</string>
+    <string name="common_choose_save_folder">Odaberite mapu za spremanje</string>
+    <string name="common_change_save_folder">Promijenite mapu za spremanje</string>
+    <string name="common_use_default_save_folders">Koristi zadane mape za spremanje</string>
+    <string name="common_use_mobile_data">Koristi mobilne podatke</string>
+    <string name="common_move_to_recycle_bin">Premjesti u koš za smeće</string>
+    <string name="common_retry_now">Pokušaj ponovo sada</string>
+    <string name="common_disconnect">Odspoji</string>
+    <string name="common_settings">Postavke</string>
+    <string name="common_grant">Odobri</string>
+    <string name="common_grant_access">Odobri pristup</string>
+    <string name="common_internal_storage">Interna memorija</string>
+    <string name="common_custom_folder_fallback">Prilagođena mapa</string>
+    <string name="common_unknown">Nepoznato</string>
+    <string name="common_on">UKLJUČENO</string>
+    <string name="common_off">ISKLJUČENO</string>
+    <string name="common_expand">Proširi</string>
+    <string name="common_collapse">Sažmi</string>
+    <string name="common_expand_named">Proširi %1$s</string>
+    <string name="common_collapse_named">Sažmi %1$s</string>
+    <string name="common_toggle_password_visibility">Prikaži ili sakrij lozinku</string>
+    <string name="common_toggle_secret_visibility">Prikaži ili sakrij tajnu</string>
+    <string name="common_show_passphrase">Prikaži lozinku</string>
+    <string name="common_hide_passphrase">Sakrij lozinku</string>
+    <string name="common_clear_search">Očisti pretragu</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d dan</item>
+        <item quantity="few">%1$d dana</item>
+        <item quantity="other">%1$d dana</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d stupac</item>
+        <item quantity="few">%1$d stupca</item>
+        <item quantity="other">%1$d stupaca</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d datoteka</item>
+        <item quantity="few">%1$d datoteke</item>
+        <item quantity="other">%1$d datoteka</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d instalirani model</item>
+        <item quantity="few">%1$d instalirana modela</item>
+        <item quantity="other">%1$d instaliranih modela</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktivan</item>
+        <item quantity="few">%1$d aktivna</item>
+        <item quantity="other">%1$d aktivnih</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d na čekanju</item>
+        <item quantity="few">%1$d na čekanju</item>
+        <item quantity="other">%1$d na čekanju</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d poslužitelj vraćen</item>
+        <item quantity="few">%1$d poslužitelja vraćena</item>
+        <item quantity="other">%1$d poslužitelja vraćeno</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Premjesti izbrisane datoteke u Koš za smeće na %1$d dan prije trajnog brisanja</item>
+        <item quantity="few">Premjesti izbrisane datoteke u Koš za smeće na %1$d dana prije trajnog brisanja</item>
+        <item quantity="other">Premjesti izbrisane datoteke u Koš za smeće na %1$d dana prije trajnog brisanja</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Prvo premjesti izbrisane datoteke u Koš za smeće (čuvaju se %1$d dan)</item>
+        <item quantity="few">Prvo premjesti izbrisane datoteke u Koš za smeće (čuvaju se %1$d dana)</item>
+        <item quantity="other">Prvo premjesti izbrisane datoteke u Koš za smeće (čuvaju se %1$d dana)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Vrati izbrisane datoteke unutar %1$d dana</item>
+        <item quantity="few">Vrati izbrisane datoteke unutar %1$d dana</item>
+        <item quantity="other">Vrati izbrisane datoteke unutar %1$d dana</item>
+    </plurals>
+    <string name="error_network_timeout">Vrijeme čekanja veze isteklo je prije nego što je poslužitelj odgovorio. Provjerite svoju Wi-Fi ili internetsku vezu i provjerite je li poslužitelj na mreži, a zatim pokušajte ponovno.</string>
+    <string name="error_network_connect">Nije se bilo moguće povezati s poslužiteljem. Provjerite radi li poslužitelj, provjerite njegovu adresu u Postavkama i potvrdite da ste na ispravnoj mreži.</string>
+    <string name="error_network_unknown_host">Nije bilo moguće pronaći tu adresu poslužitelja. Provjerite internetsku vezu i provjerite adresu poslužitelja u Postavkama.</string>
+    <string name="error_network_tls">Nije bilo moguće uspostaviti sigurnu vezu s poslužiteljem. Provjerite sigurnosni certifikat poslužitelja ili prikvačeni otisak u Postavkama.</string>
+    <string name="error_http_401">Poslužitelj je zatražio ponovnu prijavu. Ažurirajte svoju lozinku, API ključ ili prijavu na račun u Postavkama.</string>
+    <string name="error_http_403">Poslužitelj je odbio pristup ovoj stavci. Provjerite ima li vaš račun ili API ključ dopuštenje za ovu mapu ili radnju.</string>
+    <string name="error_http_404">Tražena datoteka ili mapa nije pronađena na poslužitelju. Osvježite mapu ili provjerite putanju u Postavkama.</string>
+    <string name="error_http_413">Ova je datoteka veća nego što poslužitelj dopušta. Pokušajte s manjom datotekom, smanjite veličinu izvoza ili se povežite putem lokalne Wi-Fi mreže.</string>
+    <string name="error_http_429">Poslano je previše zahtjeva u kratkom vremenu. Pričekajte trenutak i pokušajte ponovno ili prilagodite ograničenja zahtjeva u Postavkama.</string>
+    <string name="error_http_5xx">Poslužitelj je naišao na unutarnji problem. Pričekajte minutu i pokušajte ponovno ili provjerite status poslužitelja ako ga sami hostate.</string>
+    <string name="error_http_4xx_generic">Poslužitelj je odbio ovaj zahtjev. Provjerite postavke poslužitelja i format datoteke, a zatim pokušajte ponovno.</string>
+    <string name="error_storage_full">Vašem uređaju nedostaje prostora za pohranu za spremanje ove datoteke. Oslobodite prostor ili očistite privremene predmemorije u Postavkama, a zatim pokušajte ponovno.</string>
+    <string name="error_sha256_mismatch">Preuzeta datoteka nije prošla sigurnosnu provjeru i odbačena je. Provjerite vezu i ponovno preuzmite datoteku.</string>
+    <string name="error_onnx_or_device_oom">Vašem uređaju ponestalo je memorije tijekom rada na ovoj datoteci. Zatvorite druge aplikacije ili pokušajte s manjom slikom, kraćim isječkom ili lakšim AI modelom.</string>
+    <string name="error_onnx_model_required">Za ovaj alat potreban je AI model na uređaju. Otvorite ONNX Upravitelj modela za preuzimanje ili uvoz kompatibilnog modela.</string>
+    <string name="error_onnx_init_failed">AI model nije bilo moguće otvoriti. Ponovno preuzmite ili ponovno uvezite model u ONNX Upravitelj modela, a zatim pokušajte ponovno.</string>
+    <string name="error_saf_permission_denied">Dopuštenje za pristup toj mapi ili datoteci nedostaje ili je isteklo. Ponovno odaberite Mapu za spremanje ili dodijelite pristup pohrani u Postavkama.</string>
+    <string name="error_archive_unsafe_path">Ova arhiva sadrži nesigurne putanje datoteka i blokirana je radi zaštite vašeg uređaja. Otvarajte samo arhive iz izvora kojima vjerujete.</string>
+    <string name="error_archive_corrupt">Ova arhiva se nije mogla otvoriti jer je njezino zaglavlje ili podatak oštećen, nepotpun ili u nepodržanom formatu. Preuzmite ili kopirajte cjelovitu arhivu i pokušajte ponovo.</string>
+    <string name="error_subsonic_wrong_credentials">Vaš glazbeni poslužitelj odbio je korisničko ime ili lozinku. Ažurirajte svoje podatke za prijavu u postavkama prije ponovnog pokušaja.</string>
+    <string name="error_subsonic_token_not_supported">Vaš glazbeni poslužitelj odbio je token za prijavu ili API ključ. Provjerite svoj način prijave i vjerodajnice u postavkama, a zatim pokušajte ponovno.</string>
+    <string name="error_file_empty">Ova datoteka je prazna (0 bajtova) i nema iskoristivog sadržaja. Odaberite drugu kopiju datoteke i pokušajte ponovno.</string>
+    <string name="error_file_not_found">Ta datoteka je premještena, preimenovana ili izbrisana. Ponovno odaberite datoteku iz njezine trenutne mape.</string>
+    <string name="error_backup_wrong_passphrase">Nije bilo moguće otključati ovu sigurnosnu kopiju. Provjerite je li vaša lozinka točna i da datoteka sigurnosne kopije nije oštećena.</string>
+    <string name="error_backup_invalid_archive">Ova datoteka nije valjana 1337 Suite arhiva sigurnosne kopije ili je nepotpuna. Odaberite cjelovitu .1337backup datoteku i pokušajte ponovno.</string>
+    <string name="error_backup_unsupported_version">Ova sigurnosna kopija stvorena je novijom verzijom 1337 Suite (%1$d). Ažurirajte aplikaciju prije vraćanja ove datoteke.</string>
+    <string name="error_backup_too_large">Ova datoteka sigurnosne kopije prevelika je za sigurno otvaranje (najviše 64 MB). Odaberite standardnu datoteku sigurnosne kopije postavki.</string>
+    <string name="error_kindle_drm_protected">Ova Kindle knjiga je zaštićena DRM enkripcijom i ne može se otvoriti u 1337 Suite. Umjesto toga koristite .mobi, .azw3 ili .epub kopiju bez DRM-a.</string>
+    <string name="error_unexpected_fallback">Nešto je pošlo po zlu tijekom dovršavanja te radnje. Molimo pokušajte ponovno ili pregledajte svoju konfiguraciju u postavkama ako se problem nastavi.</string>
+    <string name="notification_channel_name">1337 Suite obrada medija</string>
+    <string name="notification_channel_description">Prikazuje napredak u stvarnom vremenu za 1337 Suite medije, AI i datotečne zadatke.</string>
+    <string name="audio_notification_channel_name">1337 Suite audio reprodukcija</string>
+    <string name="cancel_job">Odustani</string>
+    <string name="lan_server_channel_name">1337 Suite LAN datotečni poslužitelj</string>
+    <string name="lan_server_channel_description">Aktivna obavijest tijekom hostiranja datoteka uređaja putem Wi-Fi / LAN veze.</string>
+    <string name="lan_server_tile_label">Hostiranje datoteka (LAN)</string>
+    <string name="stop_server">Zaustavi poslužitelj</string>
+</resources>

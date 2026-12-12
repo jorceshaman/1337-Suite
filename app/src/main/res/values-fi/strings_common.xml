@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Takaisin</string>
+    <string name="common_continue">Jatka</string>
+    <string name="common_cancel">Peruuta</string>
+    <string name="common_dismiss">Hylkää</string>
+    <string name="common_clear">Tyhjennä</string>
+    <string name="common_empty">Tyhjä</string>
+    <string name="common_reset">Palauta</string>
+    <string name="common_save_folder">Tallennuskansio</string>
+    <string name="common_choose_save_folder">Valitse tallennuskansio</string>
+    <string name="common_change_save_folder">Vaihda tallennuskansio</string>
+    <string name="common_use_default_save_folders">Käytä oletustallennuskansioita</string>
+    <string name="common_use_mobile_data">Käytä mobiilidataa</string>
+    <string name="common_move_to_recycle_bin">Siirrä roskakoriin</string>
+    <string name="common_retry_now">Yritä uudelleen nyt</string>
+    <string name="common_disconnect">Katkaise yhteys</string>
+    <string name="common_settings">Asetukset</string>
+    <string name="common_grant">Myönnä</string>
+    <string name="common_grant_access">Myönnä pääsy</string>
+    <string name="common_internal_storage">Sisäinen tallennustila</string>
+    <string name="common_custom_folder_fallback">Mukautettu kansio</string>
+    <string name="common_unknown">Tuntematon</string>
+    <string name="common_on">PÄÄLLÄ</string>
+    <string name="common_off">POIS</string>
+    <string name="common_expand">Laajenna</string>
+    <string name="common_collapse">Tiivistä</string>
+    <string name="common_expand_named">Laajenna %1$s</string>
+    <string name="common_collapse_named">Tiivistä %1$s</string>
+    <string name="common_toggle_password_visibility">Näytä tai piilota salasana</string>
+    <string name="common_toggle_secret_visibility">Näytä tai piilota salaisuus</string>
+    <string name="common_show_passphrase">Näytä salasana</string>
+    <string name="common_hide_passphrase">Piilota salasana</string>
+    <string name="common_clear_search">Tyhjennä haku</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d päivä</item>
+        <item quantity="other">%1$d päivää</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d sarake</item>
+        <item quantity="other">%1$d saraketta</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d tiedosto</item>
+        <item quantity="other">%1$d tiedostoa</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d asennettu malli</item>
+        <item quantity="other">%1$d asennettua mallia</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d aktiivinen</item>
+        <item quantity="other">%1$d aktiivista</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d odottaa</item>
+        <item quantity="other">%1$d odottaa</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d palvelin palautettu</item>
+        <item quantity="other">%1$d palvelinta palautettu</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Siirrä poistetut tiedostot roskakoriin %1$d päiväksi ennen pysyvää poistoa</item>
+        <item quantity="other">Siirrä poistetut tiedostot roskakoriin %1$d päiväksi ennen pysyvää poistoa</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Siirrä poistetut tiedostot ensin roskakoriin (säilytetään %1$d päivän)</item>
+        <item quantity="other">Siirrä poistetut tiedostot ensin roskakoriin (säilytetään %1$d päivää)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Palauta poistetut tiedostot %1$d päivän kuluessa</item>
+        <item quantity="other">Palauta poistetut tiedostot %1$d päivän kuluessa</item>
+    </plurals>
+    <string name="error_network_timeout">Yhteys aikakatkaistiin ennen kuin palvelin vastasi. Tarkista Wi-Fi- tai internetyhteytesi ja varmista, että palvelin on verkossa, ja yritä sitten uudelleen.</string>
+    <string name="error_network_connect">Palvelimeen ei saatu yhteyttä. Varmista, että palvelin on käynnissä, tarkista sen osoite Asetuksista ja varmista, että olet oikeassa verkossa.</string>
+    <string name="error_network_unknown_host">Palvelimen osoitetta ei löytynyt. Tarkista internetyhteytesi ja varmista palvelimen osoite Asetuksista.</string>
+    <string name="error_network_tls">Suojattua yhteyttä palvelimeen ei voitu muodostaa. Tarkista palvelimen suojausvarmenne tai kiinnitetty sormenjälki Asetuksista.</string>
+    <string name="error_http_401">Palvelin pyysi kirjautumaan uudelleen. Päivitä salasanasi, API-avaimesi tai tilin kirjautumistiedot Asetuksista.</string>
+    <string name="error_http_403">Palvelin esti pääsyn tähän kohteeseen. Tarkista, että tililläsi tai API-avaimellasi on käyttöoikeus tähän kansioon tai toimintoon.</string>
+    <string name="error_http_404">Pyydettyä tiedostoa tai kansiota ei löytynyt palvelimelta. Päivitä kansio tai tarkista polku Asetuksista.</string>
+    <string name="error_http_413">Tämä tiedosto on suurempi kuin palvelin sallii. Kokeile pienempää tiedostoa, pienennä vientikokoa tai muodosta yhteys paikallisen Wi-Fi-verkon kautta.</string>
+    <string name="error_http_429">Lyhyessä ajassa lähetettiin liian monta pyyntöä. Odota hetki ja yritä uudelleen tai säädä pyyntörajojasi Asetuksissa.</string>
+    <string name="error_http_5xx">Palvelimella ilmeni sisäinen ongelma. Odota minuutti ja yritä uudelleen tai tarkista palvelimen tila, jos ylläpidät sitä itse.</string>
+    <string name="error_http_4xx_generic">Palvelin hylkäsi tämän pyynnön. Tarkista palvelinasetuksesi ja tiedostomuoto ja yritä sitten uudelleen.</string>
+    <string name="error_storage_full">Laitteessasi ei ole riittävästi tallennustilaa tämän tiedoston tallentamiseen. Vapauta tilaa tai tyhjennä väliaikaiset välimuistit Asetuksista ja yritä sitten uudelleen.</string>
+    <string name="error_sha256_mismatch">Ladattu tiedosto ei läpäissyt turvatarkistusta, ja se hylättiin. Tarkista yhteytesi ja lataa tiedosto uudelleen.</string>
+    <string name="error_onnx_or_device_oom">Laitteestasi loppui muisti tätä tiedostoa käsiteltäessä. Sulje muut sovellukset tai kokeile pienempää kuvaa, lyhyempää leikettä tai kevyempää tekoälymallia.</string>
+    <string name="error_onnx_model_required">Tämä työkalu vaatii laitteessa olevan tekoälymallin. Avaa ONNX-mallienhallinta ladataksesi tai tuodaksesi yhteensopivan mallin.</string>
+    <string name="error_onnx_init_failed">Tekoälymallia ei voitu avata. Lataa tai tuo malli uudelleen ONNX-mallienhallinnassa ja yritä sitten uudelleen.</string>
+    <string name="error_saf_permission_denied">Käyttöoikeus kyseiseen kansioon tai tiedostoon puuttuu tai on vanhentunut. Valitse tallennuskansio uudelleen tai myönnä tallennusoikeus Asetuksissa.</string>
+    <string name="error_archive_unsafe_path">Tämä arkisto sisältää vaarallisia tiedostopolkuja, ja se on estetty laitteesi suojaamiseksi. Avaa vain luotettavista lähteistä peräisin olevia arkistoja.</string>
+    <string name="error_archive_corrupt">Tätä arkistoa ei voitu avata, koska sen otsikko tai data on vioittunut, puutteellinen tai muodossa, jota ei tueta. Lataa tai kopioi ehjä arkisto ja yritä uudelleen.</string>
+    <string name="error_subsonic_wrong_credentials">Musiikkipalvelimesi hylkäsi käyttäjätunnuksen tai salasanan. Päivitä kirjautumistietosi Asetuksista ennen kuin yrität uudelleen.</string>
+    <string name="error_subsonic_token_not_supported">Musiikkipalvelimesi hylkäsi kirjautumistunnisteen tai API-avaimen. Tarkista kirjautumistapasi ja valtuustietosi Asetuksista ja yritä sitten uudelleen.</string>
+    <string name="error_file_empty">Tiedosto on tyhjä (0 tavua), eikä siinä ole käyttökelpoista sisältöä. Valitse tiedostosta toinen kopio ja yritä uudelleen.</string>
+    <string name="error_file_not_found">Tiedosto on siirretty, nimetty uudelleen tai poistettu. Valitse tiedosto uudelleen sen nykyisestä kansiosta.</string>
+    <string name="error_backup_wrong_passphrase">Varmuuskopiotiedostoa ei voitu avata. Tarkista, että salalauseesi on oikein ja ettei varmuuskopiotiedosto ole vioittunut.</string>
+    <string name="error_backup_invalid_archive">Tämä tiedosto ei ole kelvollinen 1337 Suite-varmuuskopioarkisto tai se on puutteellinen. Valitse ehjä .1337backup-tiedosto ja yritä uudelleen.</string>
+    <string name="error_backup_unsupported_version">Tämä varmuuskopio on luotu uudemmalla 1337 Suite-versiolla (%1$d). Päivitä sovellus ennen tämän tiedoston palauttamista.</string>
+    <string name="error_backup_too_large">Tämä varmuuskopiotiedosto on liian suuri avattavaksi turvallisesti (enintään 64 Mt). Valitse tavallinen asetusten varmuuskopiotiedosto.</string>
+    <string name="error_kindle_drm_protected">Tämä Kindle-kirja on suojattu DRM-salauksella, eikä sitä voi avata sovelluksessa 1337 Suite. Käytä sen sijaan DRM-vapaata .mobi-, .azw3- tai .epub-versiota.</string>
+    <string name="error_unexpected_fallback">Jokin meni pieleen toimintoa suoritettaessa. Yritä uudelleen tai tarkista määritykset asetuksista, jos ongelma jatkuu.</string>
+    <string name="notification_channel_name">1337 Suite-mediakäsittely</string>
+    <string name="notification_channel_description">Näyttää reaaliaikaisen edistymisen 1337 Suite-medialle, tekoälylle ja tiedostotehtäville.</string>
+    <string name="audio_notification_channel_name">1337 Suite-äänen toisto</string>
+    <string name="cancel_job">Peruuta</string>
+    <string name="lan_server_channel_name">1337 Suite-lähiverkkotiedostopalvelin</string>
+    <string name="lan_server_channel_description">Aktiivinen ilmoitus laitteen tiedostojen jakamisesta Wi-Fi-/lähiverkossa.</string>
+    <string name="lan_server_tile_label">Jaa tiedostoja (lähiverkko)</string>
+    <string name="stop_server">Pysäytä palvelin</string>
+</resources>

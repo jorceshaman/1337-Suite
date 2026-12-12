@@ -1,0 +1,80 @@
+package com.danielsapps.suite1337.ui.settings
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.danielsapps.suite1337.R
+import com.danielsapps.suite1337.core.settings.AppSettings
+import com.danielsapps.suite1337.core.settings.HiddenFoldersAutoHidePolicy
+import com.danielsapps.suite1337.ui.settings.components.SettingsDropdownRow
+
+@Composable
+fun videoAutoHideDelayLabel(seconds: Int): String =
+    if (seconds <= 0) {
+        stringResource(R.string.settings_video_autohide_never)
+    } else if (seconds == AppSettings.DEFAULT_VIDEO_CONTROLS_AUTO_HIDE_SECONDS) {
+        stringResource(R.string.settings_video_autohide_seconds_default, seconds)
+    } else {
+        stringResource(R.string.settings_video_autohide_seconds, seconds)
+    }
+
+@Composable
+fun hiddenFoldersPolicyTitle(policy: HiddenFoldersAutoHidePolicy): String =
+    when (policy) {
+        HiddenFoldersAutoHidePolicy.ON_COMPLETELY_CLOSED ->
+            stringResource(R.string.settings_nomedia_policy_closed_title)
+        HiddenFoldersAutoHidePolicy.ON_BACKGROUND ->
+            stringResource(R.string.settings_nomedia_policy_background_title)
+        HiddenFoldersAutoHidePolicy.NEVER_MANUAL_ONLY ->
+            stringResource(R.string.settings_nomedia_policy_manual_title)
+    }
+
+@Composable
+fun hiddenFoldersPolicyDescription(policy: HiddenFoldersAutoHidePolicy): String =
+    when (policy) {
+        HiddenFoldersAutoHidePolicy.ON_COMPLETELY_CLOSED ->
+            stringResource(R.string.settings_nomedia_policy_closed_sub)
+        HiddenFoldersAutoHidePolicy.ON_BACKGROUND ->
+            stringResource(R.string.settings_nomedia_policy_background_sub)
+        HiddenFoldersAutoHidePolicy.NEVER_MANUAL_ONLY ->
+            stringResource(R.string.settings_nomedia_policy_manual_sub)
+    }
+
+@Composable
+internal fun VideoControlsAutoHideDelayCard(
+    currentSeconds: Int,
+    onSelectSeconds: (Int) -> Unit
+) {
+    val options = AppSettings.VIDEO_CONTROLS_AUTO_HIDE_OPTIONS
+    val labels = options.associateWith { videoAutoHideDelayLabel(it) }
+    SettingsSectionCard(title = stringResource(R.string.settings_video_autohide_title)) {
+        SettingsDropdownRow(
+            title = stringResource(R.string.settings_video_autohide_title),
+            subtitle = stringResource(R.string.settings_video_autohide_sub),
+            options = options,
+            selectedOption = options.firstOrNull { it == currentSeconds }
+                ?: AppSettings.DEFAULT_VIDEO_CONTROLS_AUTO_HIDE_SECONDS,
+            optionLabel = { labels[it] ?: it.toString() },
+            onOptionSelected = onSelectSeconds
+        )
+    }
+}
+
+@Composable
+internal fun HiddenFoldersAutoHidePolicyCard(
+    selectedPolicy: HiddenFoldersAutoHidePolicy,
+    onSelectPolicy: (HiddenFoldersAutoHidePolicy) -> Unit
+) {
+    val titles = HiddenFoldersAutoHidePolicy.entries.associateWith { hiddenFoldersPolicyTitle(it) }
+    val descs = HiddenFoldersAutoHidePolicy.entries.associateWith { hiddenFoldersPolicyDescription(it) }
+    SettingsSectionCard(title = stringResource(R.string.settings_nomedia_policy_title)) {
+        SettingsDropdownRow(
+            title = stringResource(R.string.settings_nomedia_policy_title),
+            subtitle = stringResource(R.string.settings_nomedia_policy_sub),
+            options = HiddenFoldersAutoHidePolicy.entries,
+            selectedOption = selectedPolicy,
+            optionLabel = { titles[it] ?: it.name },
+            optionSubtitle = { descs[it] },
+            onOptionSelected = onSelectPolicy
+        )
+    }
+}

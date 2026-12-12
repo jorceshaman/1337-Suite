@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">पीछे</string>
+    <string name="common_continue">जारी रखें</string>
+    <string name="common_cancel">रद्द करें</string>
+    <string name="common_dismiss">खारिज करें</string>
+    <string name="common_clear">साफ़ करें</string>
+    <string name="common_empty">खाली</string>
+    <string name="common_reset">रीसेट</string>
+    <string name="common_save_folder">सहेजने का फ़ोल्डर</string>
+    <string name="common_choose_save_folder">सहेजने का फ़ोल्डर चुनें</string>
+    <string name="common_change_save_folder">सहेजने का फ़ोल्डर बदलें</string>
+    <string name="common_use_default_save_folders">डिफ़ॉल्ट सेव फ़ोल्डरों का उपयोग करें</string>
+    <string name="common_use_mobile_data">मोबाइल डेटा का उपयोग करें</string>
+    <string name="common_move_to_recycle_bin">रीसायकल बिन में ले जाएं</string>
+    <string name="common_retry_now">अभी पुनः प्रयास करें</string>
+    <string name="common_disconnect">डिस्कनेक्ट करें</string>
+    <string name="common_settings">सेटिंग्स</string>
+    <string name="common_grant">अनुदान</string>
+    <string name="common_grant_access">एक्सेस प्रदान करें</string>
+    <string name="common_internal_storage">इंटरनल स्टोरेज</string>
+    <string name="common_custom_folder_fallback">कस्टम फ़ोल्डर</string>
+    <string name="common_unknown">अज्ञात</string>
+    <string name="common_on">चालू</string>
+    <string name="common_off">बंद</string>
+    <string name="common_expand">विस्तार करें</string>
+    <string name="common_collapse">संक्षिप्त करें</string>
+    <string name="common_expand_named">विस्तार करें %1$s</string>
+    <string name="common_collapse_named">संक्षिप्त करें %1$s</string>
+    <string name="common_toggle_password_visibility">पासवर्ड दिखाएं या छिपाएं</string>
+    <string name="common_toggle_secret_visibility">सीक्रेट दिखाएं या छिपाएं</string>
+    <string name="common_show_passphrase">पासफ़्रेज़ दिखाएं</string>
+    <string name="common_hide_passphrase">पासफ़्रेज़ छिपाएं</string>
+    <string name="common_clear_search">खोज साफ़ करें</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d कॉलम</item>
+        <item quantity="other">%1$d कॉलम</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d फ़ाइल</item>
+        <item quantity="other">%1$d फ़ाइलें</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d इंस्टॉल किया गया मॉडल</item>
+        <item quantity="other">%1$d इंस्टॉल किए गए मॉडल</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d सक्रिय</item>
+        <item quantity="other">%1$d सक्रिय</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d प्रतीक्षा में</item>
+        <item quantity="other">%1$d प्रतीक्षा में</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d सर्वर रिस्टोर किया गया</item>
+        <item quantity="other">%1$d सर्वर रिस्टोर किए गए</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">हटाई गई फ़ाइलों को स्थायी रूप से हटाने से पहले %1$d दिन के लिए रीसायकल बिन में ले जाएं</item>
+        <item quantity="other">हटाई गई फ़ाइलों को स्थायी रूप से हटाने से पहले %1$d दिनों के लिए रीसायकल बिन में ले जाएं</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">हटाई गई फ़ाइलों को पहले रीसायकल बिन में ले जाएं (%1$d दिन के लिए रखा गया)</item>
+        <item quantity="other">हटाई गई फ़ाइलों को पहले रीसायकल बिन में ले जाएं (%1$d दिनों के लिए रखा गया)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">हटाई गई फ़ाइलों को %1$d दिन के भीतर रिस्टोर करें</item>
+        <item quantity="other">हटाई गई फ़ाइलों को %1$d दिनों के भीतर रिस्टोर करें</item>
+    </plurals>
+    <string name="error_network_timeout">सर्वर द्वारा प्रतिक्रिया देने से पहले कनेक्शन का समय समाप्त हो गया। अपने वाई-फ़ाई या इंटरनेट कनेक्शन की जाँच करें और सुनिश्चित करें कि सर्वर ऑनलाइन है, फिर पुनः प्रयास करें।</string>
+    <string name="error_network_connect">सर्वर से कनेक्ट नहीं हो सका। सुनिश्चित करें कि सर्वर चल रहा है, सेटिंग्स में उसका पता देखें, और पुष्टि करें कि आप सही नेटवर्क पर हैं।</string>
+    <string name="error_network_unknown_host">वह सर्वर पता नहीं मिल सका। अपने इंटरनेट कनेक्शन की जाँच करें और सेटिंग्स में सर्वर पते को सत्यापित करें।</string>
+    <string name="error_network_tls">सर्वर से सुरक्षित कनेक्शन स्थापित नहीं किया जा सका। सेटिंग्स में सर्वर के सुरक्षा प्रमाणपत्र या पिन किए गए फ़िंगरप्रिंट की जाँच करें।</string>
+    <string name="error_http_401">सर्वर ने आपसे फिर से साइन इन करने के लिए कहा। सेटिंग्स में अपना पासवर्ड, एपीआई कुंजी या खाता साइन-इन अपडेट करें।</string>
+    <string name="error_http_403">सर्वर ने इस आइटम तक पहुँचने से इनकार कर दिया। जाँचें कि क्या आपके खाते या एपीआई कुंजी के पास इस फ़ोल्डर या कार्रवाई के लिए अनुमति है।</string>
+    <string name="error_http_404">अनुरोधित फ़ाइल या फ़ोल्डर सर्वर पर नहीं मिल सका। फ़ोल्डर को रिफ्रेश करें या सेटिंग्स में पथ की जाँच करें।</string>
+    <string name="error_http_413">यह फ़ाइल सर्वर द्वारा अनुमत आकार से बड़ी है। छोटी फ़ाइल आज़माएँ, निर्यात आकार कम करें, या अपने स्थानीय वाई-फ़ाई नेटवर्क पर कनेक्ट करें।</string>
+    <string name="error_http_429">कम समय में बहुत अधिक अनुरोध भेजे गए थे। थोड़ी देर प्रतीक्षा करें और पुनः प्रयास करें, या सेटिंग्स में अपनी अनुरोध सीमा समायोजित करें।</string>
+    <string name="error_http_5xx">सर्वर को आंतरिक समस्या का सामना करना पड़ा। एक मिनट प्रतीक्षा करें और पुनः प्रयास करें, या यदि आप इसे स्वयं होस्ट करते हैं तो सर्वर स्थिति की जाँच करें।</string>
+    <string name="error_http_4xx_generic">सर्वर ने इस अनुरोध को अस्वीकार कर दिया। अपनी सर्वर सेटिंग्स और फ़ाइल स्वरूप की जाँच करें, फिर पुनः प्रयास करें।</string>
+    <string name="error_storage_full">इस फ़ाइल को सहेजने के लिए आपके डिवाइस में स्टोरेज स्पेस समाप्त हो गया है। स्थान खाली करें या सेटिंग्स में अस्थायी कैश साफ़ करें, फिर पुनः प्रयास करें।</string>
+    <string name="error_sha256_mismatch">डाउनलोड की गई फ़ाइल अपनी सुरक्षा जाँच में विफल रही और उसे हटा दिया गया। अपने कनेक्शन की जाँच करें और फ़ाइल को फिर से डाउनलोड करें।</string>
+    <string name="error_onnx_or_device_oom">इस फ़ाइल पर काम करते समय आपके डिवाइस की मेमोरी समाप्त हो गई। अन्य ऐप्स बंद करें या छोटी छवि, छोटा क्लिप या हल्का एआई मॉडल आज़माएँ।</string>
+    <string name="error_onnx_model_required">इस टूल के लिए ऑन-डिवाइस एआई मॉडल आवश्यक है। संगत मॉडल डाउनलोड या आयात करने के लिए ONNX मॉडल मैनेजर खोलें।</string>
+    <string name="error_onnx_init_failed">एआई मॉडल नहीं खोला जा सका। ONNX मॉडल मैनेजर में मॉडल को पुनः डाउनलोड या पुनः आयात करें, फिर पुनः प्रयास करें।</string>
+    <string name="error_saf_permission_denied">उस फ़ोल्डर या फ़ाइल तक पहुँचने की अनुमति गायब है या समाप्त हो गई है। सेव फ़ोल्डर फिर से चुनें या सेटिंग्स में स्टोरेज एक्सेस प्रदान करें।</string>
+    <string name="error_archive_unsafe_path">इस आर्काइव में असुरक्षित फ़ाइल पथ हैं और आपके डिवाइस की सुरक्षा के लिए इसे ब्लॉक कर दिया गया है। केवल उन स्रोतों से आर्काइव खोलें जिन पर आप भरोसा करते हैं।</string>
+    <string name="error_archive_corrupt">यह संग्रह नहीं खोला जा सका क्योंकि इसका हेडर या डेटा दूषित, अधूरा, या असमर्थित प्रारूप में है। एक सही संग्रह डाउनलोड या कॉपी करें और पुनः प्रयास करें।</string>
+    <string name="error_subsonic_wrong_credentials">आपके म्यूज़िक सर्वर ने उपयोगकर्ता नाम या पासवर्ड को अस्वीकार कर दिया। पुनः प्रयास करने से पहले सेटिंग्स में अपने लॉगिन विवरण अपडेट करें।</string>
+    <string name="error_subsonic_token_not_supported">आपके म्यूज़िक सर्वर ने लॉगिन टोकन या एपीआई कुंजी को अस्वीकार कर दिया। अपनी साइन-इन विधि और क्रेडेंशियल्स की सेटिंग्स में जाँच करें, फिर पुनः प्रयास करें।</string>
+    <string name="error_file_empty">यह फ़ाइल खाली (0 बाइट्स) है और इसमें कोई उपयोगी सामग्री नहीं है। फ़ाइल की दूसरी कॉपी चुनें और पुनः प्रयास करें।</string>
+    <string name="error_file_not_found">वह फ़ाइल हटा दी गई, उसका नाम बदल दिया गया या उसे स्थानांतरित कर दिया गया। अपने वर्तमान फ़ोल्डर से फ़ाइल को फिर से चुनें।</string>
+    <string name="error_backup_wrong_passphrase">इस बैकअप फ़ाइल को अनलॉक नहीं किया जा सका। जाँचें कि आपका पासफ़्रेज़ सही है और बैकअप फ़ाइल क्षतिग्रस्त नहीं हुई है।</string>
+    <string name="error_backup_invalid_archive">यह फ़ाइल एक मान्य 1337 Suite बैकअप संग्रह नहीं है, या यह अधूरी है। एक अक्षुण्ण .1337backup फ़ाइल चुनें और पुनः प्रयास करें।</string>
+    <string name="error_backup_unsupported_version">यह बैकअप 1337 Suite (%1$d) के नए संस्करण के साथ बनाया गया था। इस फ़ाइल को पुनर्स्थापित करने से पहले ऐप को अपडेट करें।</string>
+    <string name="error_backup_too_large">यह बैकअप फ़ाइल सुरक्षित रूप से खोलने के लिए बहुत बड़ी है (अधिकतम 64 MB)। एक मानक सेटिंग्स बैकअप फ़ाइल चुनें।</string>
+    <string name="error_kindle_drm_protected">यह Kindle पुस्तक DRM एन्क्रिप्शन द्वारा संरक्षित है और इसे 1337 Suite में नहीं खोला जा सकता। इसके बजाय DRM-मुक्त .mobi, .azw3, या .epub कॉपी का उपयोग करें।</string>
+    <string name="error_unexpected_fallback">उस क्रिया को पूरा करते समय कुछ गलत हो गया। कृपया पुनः प्रयास करें, या यदि समस्या बनी रहती है तो सेटिंग्स में अपने कॉन्फ़िगरेशन की समीक्षा करें।</string>
+    <string name="notification_channel_name">1337 Suite मीडिया प्रोसेसिंग</string>
+    <string name="notification_channel_description">1337 Suite मीडिया, AI, और फ़ाइल कार्यों के लिए वास्तविक समय की प्रगति दिखाता है।</string>
+    <string name="audio_notification_channel_name">1337 Suite ऑडियो प्लेबैक</string>
+    <string name="cancel_job">रद्द करें</string>
+    <string name="lan_server_channel_name">1337 Suite LAN फ़ाइल सर्वर</string>
+    <string name="lan_server_channel_description">Wi-Fi / LAN पर डिवाइस फ़ाइलों को होस्ट करते समय सक्रिय सूचना।</string>
+    <string name="lan_server_tile_label">फ़ाइलें होस्ट करें (LAN)</string>
+    <string name="stop_server">सर्वर रोकें</string>
+</resources>

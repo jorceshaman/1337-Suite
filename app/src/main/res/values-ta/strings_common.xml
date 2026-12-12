@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">பின்னால்</string>
+    <string name="common_continue">தொடரவும்</string>
+    <string name="common_cancel">ரத்துசெய்</string>
+    <string name="common_dismiss">நீக்கு</string>
+    <string name="common_clear">தெளிவுபடுத்து</string>
+    <string name="common_empty">காலியாக</string>
+    <string name="common_reset">மீட்டமை</string>
+    <string name="common_save_folder">கோப்புறையைச் சேமி</string>
+    <string name="common_choose_save_folder">சேமிப்பு கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="common_change_save_folder">சேமிப்பு கோப்புறையை மாற்றவும்</string>
+    <string name="common_use_default_save_folders">இயல்புநிலை சேமிப்பு கோப்புறைகளைப் பயன்படுத்தவும்</string>
+    <string name="common_use_mobile_data">மொபைல் தரவைப் பயன்படுத்து</string>
+    <string name="common_move_to_recycle_bin">குப்பைத் தொட்டிக்கு நகர்த்தவும்</string>
+    <string name="common_retry_now">இப்போதே மீண்டும் முயற்சிக்கவும்</string>
+    <string name="common_disconnect">துண்டிக்கவும்</string>
+    <string name="common_settings">அமைப்புகள்</string>
+    <string name="common_grant">அனுமதி</string>
+    <string name="common_grant_access">அனுமதி வழங்கவும்</string>
+    <string name="common_internal_storage">உள் சேமிப்பு</string>
+    <string name="common_custom_folder_fallback">தனிப்பயன் கோப்புறை</string>
+    <string name="common_unknown">தெரியாதது</string>
+    <string name="common_on">ஆன்</string>
+    <string name="common_off">ஆஃப்</string>
+    <string name="common_expand">விரிவாக்கு</string>
+    <string name="common_collapse">சுருக்கு</string>
+    <string name="common_expand_named">%1$s-ஐ விரிவாக்கு</string>
+    <string name="common_collapse_named">%1$s-ஐ சுருக்கு</string>
+    <string name="common_toggle_password_visibility">கடவுச்சொல்லைக் காட்டு அல்லது மறை</string>
+    <string name="common_toggle_secret_visibility">ரகசியத்தைக் காட்டு அல்லது மறை</string>
+    <string name="common_show_passphrase">கடவுச்சொற்றொடரைக் காட்டு</string>
+    <string name="common_hide_passphrase">கடவுச்சொற்றொடரை மறை</string>
+    <string name="common_clear_search">தேடலை அழி</string>
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d நாள்</item>
+        <item quantity="other">%1$d நாட்கள்</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d நெடுவரிசை</item>
+        <item quantity="other">%1$d நெடுவரிசைகள்</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d கோப்பு</item>
+        <item quantity="other">%1$d கோப்புகள்</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d நிறுவப்பட்ட மாதிரி</item>
+        <item quantity="other">%1$d நிறுவப்பட்ட மாதிரிகள்</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d செயலில் உள்ளது</item>
+        <item quantity="other">%1$d செயலில் உள்ளன</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d காத்திருப்பு</item>
+        <item quantity="other">%1$d காத்திருப்புகள்</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d சேவையகம் மீட்டமைக்கப்பட்டது</item>
+        <item quantity="other">%1$d சேவையகங்கள் மீட்டமைக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">நீக்கப்பட்ட கோப்புகளை நிரந்தரமாக நீக்குவதற்கு முன்பு %1$d நாள் வரை மறுசுழற்சித் தொட்டியில் (Recycle Bin) வைத்திருக்கவும்</item>
+        <item quantity="other">நீக்கப்பட்ட கோப்புகளை நிரந்தரமாக நீக்குவதற்கு முன்பு %1$d நாட்கள் வரை மறுசுழற்சித் தொட்டியில் (Recycle Bin) வைத்திருக்கவும்</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">நீக்கப்பட்ட கோப்புகளை முதலில் மறுசுழற்சித் தொட்டிக்கு நகர்த்தவும் (%1$d நாள் வைத்திருக்கப்படும்)</item>
+        <item quantity="other">நீக்கப்பட்ட கோப்புகளை முதலில் மறுசுழற்சித் தொட்டிக்கு நகர்த்தவும் (%1$d நாட்கள் வைத்திருக்கப்படும்)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">நீக்கப்பட்ட கோப்புகளை %1$d நாளுக்குள் மீட்டெடுக்கவும்</item>
+        <item quantity="other">நீக்கப்பட்ட கோப்புகளை %1$d நாட்களுக்குள் மீட்டெடுக்கவும்</item>
+    </plurals>
+    <string name="error_network_timeout">சேவையகம் பதிலளிப்பதற்கு முன்பே இணைப்பு காலாவதியாகிவிட்டது. உங்கள் வைஃபை (Wi-Fi) அல்லது இணைய இணைப்பைச் சரிபார்த்து, சேவையகம் ஆன்லைனில் உள்ளதா என்பதை உறுதிசெய்துவிட்டு மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_network_connect">சேவையகத்துடன் இணைக்க முடியவில்லை. சேவையகம் இயங்குகிறதா என்பதை உறுதிப்படுத்தவும், அமைப்புகளில் அதன் முகவரியைச் சரிபார்க்கவும், மேலும் நீங்கள் சரியான நெட்வொர்க்கில் இருக்கிறீர்களா என்பதை உறுதிப்படுத்தவும்.</string>
+    <string name="error_network_unknown_host">அந்தச் சேவையக முகவரியைக் கண்டறிய முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து, அமைப்புகளில் சேவையக முகவரியைச் சரிபார்க்கவும்.</string>
+    <string name="error_network_tls">சேவையகத்துடன் பாதுகாப்பான இணைப்பை ஏற்படுத்த முடியவில்லை. அமைப்புகளில் சேவையகத்தின் பாதுகாப்புச் சான்றிதழ் அல்லது பிணைக்கப்பட்ட கைரேகையைச் சரிபார்க்கவும்.</string>
+    <string name="error_http_401">மீண்டும் உள்நுழையுமாறு சேவையகம் கேட்டுள்ளது. அமைப்புகளில் உங்கள் கடவுச்சொல், ஏபிஐ (API) விசை அல்லது கணக்கு உள்நுழைவைப் புதுப்பிக்கவும்.</string>
+    <string name="error_http_403">இந்த உருப்படிக்கான அணுகலைச் சேவையகம் மறுத்துவிட்டது. இந்தக் கோப்புறை அல்லது செயலுக்கான அனுமதி உங்கள் கணக்கு அல்லது ஏபிஐ (API) விசையிடம் உள்ளதா என்று சரிபார்க்கவும்.</string>
+    <string name="error_http_404">கோரப்பட்ட கோப்பு அல்லது கோப்புறையைச் சேவையகத்தில் கண்டறிய முடியவில்லை. கோப்புறையைப் புதுப்பிக்கவும் அல்லது அமைப்புகளில் உள்ள பாதையைச் சரிபார்க்கவும்.</string>
+    <string name="error_http_413">இந்தக் கோப்பு சேவையகம் அனுமதிக்கும் அளவை விடப் பெரியது. சிறிய கோப்பை முயற்சிக்கவும், ஏற்றுமதி அளவைக் குறைக்கவும் அல்லது உங்கள் உள்ளூர் வைஃபை (Wi-Fi) பிணையத்தின் வழியாக இணைக்கவும்.</string>
+    <string name="error_http_429">குறுகிய காலத்தில் அதிகப்படியான கோரிக்கைகள் அனுப்பப்பட்டுள்ளன. சிறிது நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும், அல்லது அமைப்புகளில் உங்கள் கோரிக்கை வரம்புகளைச் சரிசெய்யவும்.</string>
+    <string name="error_http_5xx">சேவையகத்தில் உள்நாட்டுச் சிக்கல் ஏற்பட்டுள்ளது. ஒரு நிமிடம் காத்திருந்து மீண்டும் முயற்சிக்கவும், அல்லது நீங்களே ஹோஸ்ட் செய்பவர் என்றால் சேவையக நிலையைச் சரிபார்க்கவும்.</string>
+    <string name="error_http_4xx_generic">இந்தக் கோரிக்கையைச் சேவையகம் நிராகரித்தது. உங்கள் சேவையக அமைப்புகள் மற்றும் கோப்பு வடிவத்தைச் சரிபார்த்துவிட்டு மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_storage_full">இந்தக் கோப்பைச் சேமிப்பதற்கான சேமிப்பக இடம் உங்கள் சாதனத்தில் இல்லை. அமைப்புகளில் இடத்தை விடுவிக்கவும் அல்லது தற்காலிகத் தற்காலிகச் சேமிப்புகளை (caches) அழிக்கவும், பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_sha256_mismatch">பதிவிறக்கப்பட்ட கோப்பு அதன் பாதுகாப்புச் சோதனையில் தேர்ச்சி பெறவில்லை மற்றும் நிராகரிக்கப்பட்டது. உங்கள் இணைப்பைச் சரிபார்த்து, கோப்பை மீண்டும் பதிவிறக்கவும்.</string>
+    <string name="error_onnx_or_device_oom">இந்தக் கோப்பில் வேலை செய்யும்போது உங்கள் சாதனத்தில் நினைவகம் முடிந்துவிட்டது. பிற செயலிகளை மூடவும் அல்லது சிறிய படம், குறுகிய கிளிப் அல்லது இலகுவான ஏஐ (AI) மாதிரியை முயற்சிக்கவும்.</string>
+    <string name="error_onnx_model_required">இந்தக் கருவிக்கு ஆன்-டிவைஸ் ஏஐ (AI) மாதிரி தேவைப்படுகிறது. இணக்கமான மாதிரியைப் பதிவிறக்க அல்லது இறக்குமதி செய்ய ONNX மாடல் மேனேஜரைத் திறக்கவும்.</string>
+    <string name="error_onnx_init_failed">ஏஐ (AI) மாதிரியைத் திறக்க முடியவில்லை. ONNX மாடல் மேனேஜரில் மாதிரியை மீண்டும் பதிவிறக்கவும் அல்லது மீண்டும் இறக்குமதி செய்யவும், பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_saf_permission_denied">அந்தக் கோப்புறை அல்லது கோப்பை அணுகுவதற்கான அனுமதி விடுபட்டுள்ளது அல்லது காலாவதியாகிவிட்டது. சேமிப்புக் கோப்புறையை மீண்டும் தேர்வு செய்யவும் அல்லது அமைப்புகளில் சேமிப்பக அணுகலை வழங்கவும்.</string>
+    <string name="error_archive_unsafe_path">இந்தக் காப்பகத்தில் பாதுகாப்பற்ற கோப்புப் பாதைகள் உள்ளன, மேலும் உங்கள் சாதனத்தைப் பாதுகாக்க இது தடுக்கப்பட்டது. நீங்கள் நம்பும் மூலங்களிலிருந்து வரும் காப்பகங்களை மட்டுமே திறக்கவும்.</string>
+    <string name="error_archive_corrupt">இந்தக் காப்பகத்தைத் திறக்க முடியவில்லை, ஏனெனில் அதன் தலைப்பு அல்லது தரவு சிதைந்துள்ளது, முழுமையற்றது அல்லது ஆதரிக்கப்படாத வடிவத்தில் உள்ளது. சிதையாத காப்பகத்தைப் பதிவிறக்கவும் அல்லது நகலெடுத்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_subsonic_wrong_credentials">உங்கள் மியூசிக் சர்வர் பயனர் பெயர் அல்லது கடவுச்சொல்லை நிராகரித்தது. மீண்டும் முயற்சிக்கும் முன் அமைப்புகளில் உங்கள் உள்நுழைவு விவரங்களைப் புதுப்பிக்கவும்.</string>
+    <string name="error_subsonic_token_not_supported">உங்கள் மியூசிக் சர்வர் உள்நுழைவு டோக்கன் அல்லது ஏபிஐ (API) விசையை நிராகரித்தது. அமைப்புகளில் உங்கள் உள்நுழைவு முறை மற்றும் சான்றுகளைச் சரிபார்த்துவிட்டு மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_file_empty">இந்தக் கோப்பு காலியாக உள்ளது (0 பைட்டுகள்) மற்றும் பயன்படுத்தக்கூடிய உள்ளடக்கத்தைக் கொண்டிருக்கவில்லை. கோப்பின் மற்றொரு நகலைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_file_not_found">அந்தக் கோப்பு நகர்த்தப்பட்டது, மறுபெயரிடப்பட்டது அல்லது நீக்கப்பட்டது. அதன் தற்போதைய கோப்புறையிலிருந்து கோப்பை மீண்டும் தேர்ந்தெடுக்கவும்.</string>
+    <string name="error_backup_wrong_passphrase">இந்த காப்புப்பிரதி கோப்பைத் திறக்க முடியவில்லை. உங்கள் கடவுச்சொல் (passphrase) சரியாக உள்ளதா மற்றும் காப்புப்பிரதி கோப்பு சேதமடையவில்லை என்பதைச் சரிபார்க்கவும்.</string>
+    <string name="error_backup_invalid_archive">இந்தக் கோப்பு செல்லுபடியாகும் 1337 Suite காப்புப்பிரதி காப்பகம் அல்ல அல்லது அது முழுமையற்றது. சிதையாத .1337backup கோப்பைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="error_backup_unsupported_version">இந்தக் காப்புப்பிரதி 1337 Suite (%1$d) இன் புதிய பதிப்பால் உருவாக்கப்பட்டது. இந்தக் கோப்பை மீட்டெடுக்கும் முன் பயன்பாட்டைப் புதுப்பிக்கவும்.</string>
+    <string name="error_backup_too_large">இந்தக் காப்புப்பிரதிக் கோப்பு பாதுகாப்பாகத் திறக்க முடியாத அளவுக்குப் பெரியதாக உள்ளது (அதிகபட்சம் 64 MB). ஒரு நிலையான அமைப்புகள் காப்புப்பிரதிக் கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="error_kindle_drm_protected">இந்த கிண்டில் புத்தகம் DRM குறியாக்கத்தால் பாதுகாக்கப்பட்டுள்ளது மற்றும் 1337 Suite இல் திறக்க முடியாது. அதற்கு பதிலாக DRM இல்லாத .mobi, .azw3, அல்லது .epub பிரதியைப் பயன்படுத்தவும்.</string>
+    <string name="error_unexpected_fallback">அந்தச் செயலை முடிக்கும்போது ஏதோ தவறு நிகழ்ந்தது. தயவுசெய்து மீண்டும் முயற்சிக்கவும், அல்லது சிக்கல் தொடர்ந்தால் அமைப்புகளில் உங்கள் உள்ளமைவைச் சரிபார்க்கவும்.</string>
+    <string name="notification_channel_name">1337 Suite மீடியா செயலாக்கம்</string>
+    <string name="notification_channel_description">1337 Suite மீடியா, AI மற்றும் கோப்புப் பணிகளுக்கான நிகழ்நேர முன்னேற்றத்தைக் காட்டுகிறது.</string>
+    <string name="audio_notification_channel_name">1337 Suite ஆடியோ பிளேபேக்</string>
+    <string name="cancel_job">ரத்துசெய்</string>
+    <string name="lan_server_channel_name">1337 Suite LAN கோப்பு சேவையகம்</string>
+    <string name="lan_server_channel_description">Wi-Fi / LAN இல் சாதனக் கோப்புகளை ஹோஸ்ட் செய்யும் போது செயலில் உள்ள அறிவிப்பு.</string>
+    <string name="lan_server_tile_label">கோப்புகளை ஹோஸ்ட் செய்யவும் (LAN)</string>
+    <string name="stop_server">சேவையகத்தை நிறுத்து</string>
+</resources>

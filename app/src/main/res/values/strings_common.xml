@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Non-translatable brand names, codecs, protocols, and model/tool identifiers -->
+    <string name="brand_hevc" translatable="false">HEVC</string>
+    <string name="brand_av1" translatable="false">AV1</string>
+    <string name="brand_flac" translatable="false">FLAC</string>
+    <string name="brand_opus" translatable="false">Opus</string>
+    <string name="brand_onnx" translatable="false">ONNX</string>
+    <string name="brand_smb" translatable="false">SMB</string>
+    <string name="brand_sftp" translatable="false">SFTP</string>
+    <string name="brand_ftps" translatable="false">FTPS</string>
+    <string name="brand_webdav" translatable="false">WebDAV</string>
+    <string name="brand_immich" translatable="false">Immich</string>
+    <string name="brand_navidrome" translatable="false">Navidrome</string>
+    <string name="brand_nextcloud" translatable="false">Nextcloud</string>
+    <string name="brand_jellyfin" translatable="false">Jellyfin</string>
+    <string name="brand_audiobookshelf" translatable="false">Audiobookshelf</string>
+    <string name="brand_paperless_ngx" translatable="false">Paperless-ngx</string>
+    <string name="brand_opds" translatable="false">OPDS</string>
+    <string name="brand_localsend" translatable="false">LocalSend</string>
+    <string name="brand_comfyui" translatable="false">ComfyUI</string>
+    <string name="brand_iopaint" translatable="false">IOPaint</string>
+    <string name="brand_snapotter" translatable="false">SnapOtter</string>
+    <string name="brand_cryptomator" translatable="false">Cryptomator</string>
+
+    <!-- Shared verb actions, navigation labels, and accessibility descriptions -->
+    <string name="common_back">Back</string>
+    <string name="common_continue">Continue</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_dismiss">Dismiss</string>
+    <string name="common_clear">Clear</string>
+    <string name="common_empty">Empty</string>
+    <string name="common_reset">Reset</string>
+    <string name="common_save_folder">Save Folder</string>
+    <string name="common_choose_save_folder">Choose Save Folder</string>
+    <string name="common_change_save_folder">Change Save Folder</string>
+    <string name="common_use_default_save_folders">Use Default Save Folders</string>
+    <string name="common_use_mobile_data">Use Mobile Data</string>
+    <string name="common_move_to_recycle_bin">Move to Recycle Bin</string>
+    <string name="common_retry_now">Retry Now</string>
+    <string name="common_disconnect">Disconnect</string>
+    <string name="common_settings">Settings</string>
+    <string name="common_grant">Grant</string>
+    <string name="common_grant_access">Grant Access</string>
+    <string name="common_internal_storage">Internal Storage</string>
+    <string name="common_custom_folder_fallback">Custom Folder</string>
+    <string name="common_unknown">Unknown</string>
+    <string name="common_on">ON</string>
+    <string name="common_off">OFF</string>
+    <string name="common_expand">Expand</string>
+    <string name="common_collapse">Collapse</string>
+    <string name="common_expand_named">Expand %1$s</string>
+    <string name="common_collapse_named">Collapse %1$s</string>
+    <string name="common_toggle_password_visibility">Show or hide password</string>
+    <string name="common_toggle_secret_visibility">Show or hide secret</string>
+    <string name="common_show_passphrase">Show passphrase</string>
+    <string name="common_hide_passphrase">Hide passphrase</string>
+    <string name="common_clear_search">Clear search</string>
+
+    <!-- Shared plurals (strictly positional format arguments) -->
+    <plurals name="common_days_count">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="common_columns_count">
+        <item quantity="one">%1$d column</item>
+        <item quantity="other">%1$d columns</item>
+    </plurals>
+    <plurals name="common_files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <plurals name="common_models_installed_count">
+        <item quantity="one">%1$d installed model</item>
+        <item quantity="other">%1$d installed models</item>
+    </plurals>
+    <plurals name="nav_queue_active_count">
+        <item quantity="one">%1$d active</item>
+        <item quantity="other">%1$d active</item>
+    </plurals>
+    <plurals name="nav_queue_waiting_count">
+        <item quantity="one">%1$d waiting</item>
+        <item quantity="other">%1$d waiting</item>
+    </plurals>
+    <plurals name="backup_restored_servers_count">
+        <item quantity="one">%1$d server restored</item>
+        <item quantity="other">%1$d servers restored</item>
+    </plurals>
+    <plurals name="setup_recycle_bin_card_subtitle">
+        <item quantity="one">Move deleted files to the Recycle Bin for %1$d day before permanent deletion</item>
+        <item quantity="other">Move deleted files to the Recycle Bin for %1$d days before permanent deletion</item>
+    </plurals>
+    <plurals name="settings_recycle_bin_on_subtitle">
+        <item quantity="one">Move deleted files to the Recycle Bin first (kept for %1$d day)</item>
+        <item quantity="other">Move deleted files to the Recycle Bin first (kept for %1$d days)</item>
+    </plurals>
+    <plurals name="home_recycle_bin_on_subtitle">
+        <item quantity="one">Restore deleted files within %1$d day</item>
+        <item quantity="other">Restore deleted files within %1$d days</item>
+    </plurals>
+
+    <!-- User-friendly error mapper messages (what happened + what to do next) -->
+    <string name="error_network_timeout">The connection timed out before the server responded. Check your Wi-Fi or internet connection and make sure the server is online, then try again.</string>
+    <string name="error_network_connect">Could not connect to the server. Make sure the server is running, check its address in Settings, and confirm you are on the right network.</string>
+    <string name="error_network_unknown_host">Could not find that server address. Check your internet connection and verify the server address in Settings.</string>
+    <string name="error_network_tls">Could not establish a secure connection to the server. Check the server\'s security certificate or pinned fingerprint in Settings.</string>
+    <string name="error_http_401">The server asked you to sign in again. Update your password, API key, or account sign-in in Settings.</string>
+    <string name="error_http_403">The server denied access to this item. Check that your account or API key has permission for this folder or action.</string>
+    <string name="error_http_404">The requested file or folder could not be found on the server. Refresh the folder or check the path in Settings.</string>
+    <string name="error_http_413">This file is larger than the server allows. Try a smaller file, lower the export size, or connect over your local Wi-Fi network.</string>
+    <string name="error_http_429">Too many requests were sent in a short time. Wait a moment and try again, or adjust your request limits in Settings.</string>
+    <string name="error_http_5xx">The server ran into an internal problem. Wait a minute and try again, or check the server status if you host it yourself.</string>
+    <string name="error_http_4xx_generic">The server rejected this request. Check your server settings and file format, then try again.</string>
+    <string name="error_storage_full">Your device is out of storage space to save this file. Free up space or clear temporary caches in Settings, then try again.</string>
+    <string name="error_sha256_mismatch">The downloaded file did not pass its safety check and was discarded. Check your connection and download the file again.</string>
+    <string name="error_onnx_or_device_oom">Your device ran out of memory while working on this file. Close other apps or try a smaller image, shorter clip, or lighter AI model.</string>
+    <string name="error_onnx_model_required">An on-device AI model is required for this tool. Open the ONNX Model Manager to download or import a compatible model.</string>
+    <string name="error_onnx_init_failed">The AI model could not be opened. Re-download or re-import the model in the ONNX Model Manager, then try again.</string>
+    <string name="error_saf_permission_denied">Permission to access that folder or file is missing or expired. Choose Save Folder again or grant storage access in Settings.</string>
+    <string name="error_archive_unsafe_path">This archive contains unsafe file paths and was blocked to protect your device. Only open archives from sources you trust.</string>
+    <string name="error_archive_corrupt">This archive could not be opened because its header or data is corrupted, incomplete, or in an unsupported format. Download or copy an intact archive and try again.</string>
+    <string name="error_subsonic_wrong_credentials">Your music server rejected the username or password. Update your login details in Settings before trying again.</string>
+    <string name="error_subsonic_token_not_supported">Your music server rejected the login token or API key. Check your sign-in method and credentials in Settings, then try again.</string>
+    <string name="error_file_empty">This file is empty (0 bytes) and has no usable content. Choose another copy of the file and try again.</string>
+    <string name="error_file_not_found">That file was moved, renamed, or deleted. Select the file again from its current folder.</string>
+    <string name="error_backup_wrong_passphrase">Could not unlock this backup file. Check that your passphrase is correct and that the backup file was not damaged.</string>
+    <string name="error_backup_invalid_archive">This file is not a valid 1337 Suite backup archive, or it is incomplete. Choose an intact .1337backup file and try again.</string>
+    <string name="error_backup_unsupported_version">This backup was created with a newer version of 1337 Suite (%1$d). Update the app before restoring this file.</string>
+    <string name="error_backup_too_large">This backup file is too large to open safely (maximum 64 MB). Choose a standard settings backup file.</string>
+    <string name="error_kindle_drm_protected">This Kindle book is protected by DRM encryption and cannot be opened in 1337 Suite. Use a DRM-free .mobi, .azw3, or .epub copy instead.</string>
+    <string name="error_unexpected_fallback">Something went wrong while completing that action. Please try again, or review your configuration in Settings if the problem continues.</string>
+
+    <!-- Notification channels, tiles, and core action labels (moved from strings.xml) -->
+    <string name="notification_channel_name">1337 Suite Media Processing</string>
+    <string name="notification_channel_description">Shows real-time progress for 1337 Suite media, AI, and file jobs.</string>
+    <string name="audio_notification_channel_name">1337 Suite Audio Playback</string>
+    <string name="cancel_job">Cancel</string>
+    <string name="lan_server_channel_name">1337 Suite LAN File Server</string>
+    <string name="lan_server_channel_description">Active notification while hosting device files on Wi-Fi / LAN.</string>
+    <string name="lan_server_tile_label">Host Files (LAN)</string>
+    <string name="stop_server">Stop Server</string>
+</resources>
