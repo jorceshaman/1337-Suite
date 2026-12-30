@@ -2652,6 +2652,37 @@
     <plurals name="transfer_stage_completed_copied">
         <item quantity="other">Đã sao chép %1$d mục</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="other">Đã di chuyển %1$s tệp (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="other">Đã sao chép %1$s tệp (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="other">Đã di chuyển %1$s tệp</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="other">Đã sao chép %1$s tệp</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="other">Đã di chuyển %1$d thư mục (%2$s+ tệp • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="other">Đã sao chép %1$d thư mục (%2$s+ tệp • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="other">Đã di chuyển %1$d thư mục (%2$s+ tệp)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="other">Đã sao chép %1$d thư mục (%2$s+ tệp)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="other">Đã di chuyển %1$d thư mục trên máy chủ</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="other">Đã sao chép %1$d thư mục trên máy chủ</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Đã hoàn tất trên máy chủ</string>
     <string name="transfer_stage_failed_title">Chuyển tệp thất bại: %1$s</string>
     <string name="transfer_stage_technical_details">Thông tin chi tiết kỹ thuật</string>
     <string name="transfer_stage_dismiss">Bỏ qua</string>

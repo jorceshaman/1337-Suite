@@ -2334,4 +2334,13 @@
     <string name="crop_saving_progress">Ag sábháil íomhá bearrtha…</string>
     <string name="crop_replace_confirm_title">Athchuir an bhuníomhá?</string>
     <string name="crop_replace_confirm_body">Fhorscríobh %1$s leis an íomhá bearrtha agus rothlaithe?</string>
+    <string name="crop_apply_dialog_title">Cuir Bearradh i bhFeidhm</string>
+    <string name="crop_apply_dialog_body">Sábháil %1$s mar chóip bharrtha san fhillteán céanna nó cuir in ionad an chomhaid bhunaidh?</string>
+    <string name="studio_staging_remote_progress">Ag íoslódáil ó stóras cianda… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Ag íoslódáil ó stóras cianda… (%1$s)</string>
+    <string name="studio_export_destination_label">Ceann scríbe sábhála</string>
+    <string name="studio_export_dest_default">Fillteán Easpórtála réamhshocraithe</string>
+    <string name="studio_export_dest_remote_source">Fillteán cianda foinse (%1$s)</string>
+    <string name="studio_remote_saved_back">Sábháladh go fillteán cianda: %1$s</string>
+    <string name="studio_remote_upload_failed">Easpórtáladh go háitiúil, ach theip ar uaslódáil chuig an bhfillteán cianda: %1$s</string>
 </resources>

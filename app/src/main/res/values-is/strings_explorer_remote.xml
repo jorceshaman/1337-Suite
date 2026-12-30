@@ -2727,6 +2727,47 @@
         <item quantity="one">Afritaði %1$d atriði</item>
         <item quantity="other">Afritaði %1$d atriði</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Færði %1$s skrá (%2$s)</item>
+        <item quantity="other">Færði %1$s skrár (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Afritaði %1$s skrá (%2$s)</item>
+        <item quantity="other">Afritaði %1$s skrár (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Færði %1$s skrá</item>
+        <item quantity="other">Færði %1$s skrár</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Afritaði %1$s skrá</item>
+        <item quantity="other">Afritaði %1$s skrár</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Færði %1$d möppu (%2$s+ skrár • %3$s)</item>
+        <item quantity="other">Færði %1$d möppur (%2$s+ skrár • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Afritaði %1$d möppu (%2$s+ skrár • %3$s)</item>
+        <item quantity="other">Afritaði %1$d möppur (%2$s+ skrár • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Færði %1$d möppu (%2$s+ skrár)</item>
+        <item quantity="other">Færði %1$d möppur (%2$s+ skrár)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Afritaði %1$d möppu (%2$s+ skrár)</item>
+        <item quantity="other">Afritaði %1$d möppur (%2$s+ skrár)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Færði %1$d möppu á netþjóni</item>
+        <item quantity="other">Færði %1$d möppur á netþjóni</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Afritaði %1$d möppu á netþjóni</item>
+        <item quantity="other">Afritaði %1$d möppur á netþjóni</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Lokið á netþjóni</string>
     <string name="transfer_stage_failed_title">Flutningur mistókst: %1$s</string>
     <string name="transfer_stage_technical_details">Tæknilegar upplýsingar</string>
     <string name="transfer_stage_dismiss">Vísa frá</string>

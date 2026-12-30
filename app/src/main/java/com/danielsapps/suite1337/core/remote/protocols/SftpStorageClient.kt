@@ -430,16 +430,35 @@ class SftpStorageClient(
         targetParentPath: String,
         targetName: String?,
         overwrite: Boolean
-    ): ExplorerNode? {
-        if (sourceClient.mountId != mountId) return null
+    ): ExplorerNode? = moveOnServerWithStats(sourceClient, sourcePath, targetParentPath, targetName, overwrite).node
+
+    override suspend fun moveOnServerWithStats(
+        sourceClient: RemoteProtocolStorageClient,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean?,
+        sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult {
+        if (sourceClient.mountId != mountId) return com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
         return withSftpClient { sftp, lease ->
             val normSrc = ExplorerPathUtils.normalizePath(sourcePath)
             val normDstParent = ExplorerPathUtils.normalizePath(targetParentPath)
             val cleanName = ExplorerPathUtils.validateSingleName(
-                targetName ?: normSrc.substringAfterLast('/').ifBlank { return@withSftpClient null }
+                targetName ?: normSrc.substringAfterLast('/').ifBlank {
+                    return@withSftpClient com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+                }
             )
             val dstVirtual = ExplorerPathUtils.joinPath(normDstParent, cleanName)
-            if (normSrc == dstVirtual) return@withSftpClient stat(dstVirtual)
+            if (normSrc == dstVirtual) {
+                val node = stat(dstVirtual) ?: return@withSftpClient com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+                val bytes = if (node.isDirectory) 0L else maxOf(node.sizeBytes, sourceSizeBytesHint)
+                return@withSftpClient com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult(
+                    node, com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, if (node.isDirectory) 0 else 1, if (node.isDirectory) 1 else 0, bytes)
+                )
+            }
             if (ExplorerPathUtils.isSameOrDescendantPath(normSrc, dstVirtual)) {
                 throw IOException("Cannot move a folder into itself or a subfolder.")
             }
@@ -448,17 +467,17 @@ class SftpStorageClient(
             SftpAuthAndHostKeySupport.ensureRemoteParentDirs(sftp, dstRemote)
             val attrs = sftp.lstat(srcRemote)
             val isDir = attrs.type == FileMode.Type.DIRECTORY
-            SftpAuthAndHostKeySupport.moveSftpWithDirectoryMerge(sftp, srcRemote, dstRemote, overwrite)
-            RemoteEndpointHelper.toExplorerNode(
-                mountId = mountId,
-                scheme = scheme,
-                providerType = providerType,
-                virtualPath = dstVirtual,
-                name = cleanName,
-                isDirectory = isDir,
-                sizeBytes = if (isDir) 0L else attrs.size.coerceAtLeast(0L),
+            val stats = SftpAuthAndHostKeySupport.moveSftpWithDirectoryMerge(
+                sftp = sftp, srcRemote = srcRemote, dstRemote = dstRemote, overwrite = overwrite,
+                sourceSizeBytesHint = sourceSizeBytesHint, onProgress = onProgress
+            )
+            val node = RemoteEndpointHelper.toExplorerNode(
+                mountId = mountId, scheme = scheme, providerType = providerType,
+                virtualPath = dstVirtual, name = cleanName, isDirectory = isDir,
+                sizeBytes = if (isDir) 0L else maxOf(attrs.size.coerceAtLeast(0L), sourceSizeBytesHint),
                 lastModifiedMs = attrs.mtime * 1000L
             )
+            com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult(node, stats)
         }
     }
 

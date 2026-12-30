@@ -32,9 +32,13 @@ import com.danielsapps.suite1337.core.media.WatermarkPosition
 import com.danielsapps.suite1337.core.player.AudioLevelingMode
 import com.danielsapps.suite1337.core.player.VoiceFocusMode
 import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
+import com.danielsapps.suite1337.core.explorer.fs.MountRegistry
+import com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator
 import com.danielsapps.suite1337.core.storage.ScopedMediaStorage
+import com.danielsapps.suite1337.core.studio.StudioRemoteStagingHelper
 import com.danielsapps.suite1337.core.studio.color.LutEntryInfo
 import com.danielsapps.suite1337.core.studio.color.LutRepository
+import com.danielsapps.suite1337.core.studio.photo.UniversalPhotoStreamResolver
 import com.danielsapps.suite1337.core.ui.UiText
 import com.danielsapps.suite1337.core.ui.UserFriendlyErrorMapper
 import com.danielsapps.suite1337.data.presets.CustomFfmpegPreset
@@ -64,7 +68,9 @@ class MediaStudioViewModel(
     private val onEnqueueBackgroundJob: (MediaJob) -> Unit,
     private val recentMediaProvider: RecentMediaProvider? = null,
     private val imageSizeProbe: (suspend (Uri, Long?, ImageOutputFormat, Int, Int?) -> EstimatedSizeResult)? = null,
-    private val lutRepository: LutRepository? = null
+    private val lutRepository: LutRepository? = null,
+    private val mountRegistry: MountRegistry? = null,
+    private val remoteStorageCoordinator: RemoteStorageCoordinator? = null
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -131,7 +137,7 @@ class MediaStudioViewModel(
         if (initialPanel != StudioPanel.SLIDESHOW && initialBatchUris.size > 1 && initialUri == null) {
             _state.update { it.copy(batchUris = initialBatchUris.take(MAX_BATCH)) }
         }
-        if (targetUri != null && _state.value.inputUri != targetUri) {
+        if (targetUri != null && _state.value.inputUri != targetUri && _state.value.remoteOrigin?.originalUri != targetUri) {
             selectInputUri(targetUri, keepBatch = initialBatchUris.size > 1 && initialUri == null)
         }
     }
@@ -151,14 +157,81 @@ class MediaStudioViewModel(
     fun consumeScrollTarget() { _state.update { it.copy(scrollTarget = null) } }
     fun setActivePanel(panel: StudioPanel) { updateAndRecompute { it.copy(activePanel = panel) } }
 
+    fun setSaveExportToRemoteSourceFolder(enabled: Boolean) {
+        _state.update { it.copy(saveExportToRemoteSourceFolder = enabled) }
+    }
+
     fun selectInputUri(uri: Uri, keepBatch: Boolean = false) {
+        if (UniversalPhotoStreamResolver.isRemoteExplorerUri(uri.toString())) {
+            inspectJob?.cancel()
+            imageEstimateJob?.cancel()
+            val fallbackName = uri.lastPathSegment?.substringAfterLast('/')?.ifBlank { "remote_media" } ?: "remote_media"
+            _state.update {
+                it.copy(
+                    inputUri = uri,
+                    displayName = fallbackName,
+                    isInspecting = false,
+                    isStagingRemoteSource = true,
+                    remoteStageProgressPercent = 0,
+                    remoteStageBytesCopied = 0L,
+                    remoteStageTotalBytes = 0L,
+                    remoteOrigin = null,
+                    saveExportToRemoteSourceFolder = false,
+                    metadata = null,
+                    outputUri = null,
+                    errorMessage = null,
+                    statusMessage = null
+                )
+            }
+            inspectJob = viewModelScope.launch {
+                val staged = runCatching {
+                    StudioRemoteStagingHelper.stageRemoteUriToIncomingShare(
+                        uri = uri,
+                        storage = storage,
+                        mountRegistry = mountRegistry,
+                        remoteStorageCoordinator = remoteStorageCoordinator,
+                        onProgress = { copied, total, pct ->
+                            _state.update { cur ->
+                                cur.copy(
+                                    remoteStageBytesCopied = copied,
+                                    remoteStageTotalBytes = total,
+                                    remoteStageProgressPercent = pct
+                                )
+                            }
+                        }
+                    )
+                }.getOrElse { err ->
+                    _state.update {
+                        it.copy(
+                            isStagingRemoteSource = false,
+                            errorMessage = UserFriendlyErrorMapper.map(err)
+                        )
+                    }
+                    return@launch
+                }
+                val (stagedFile, origin) = staged
+                _state.update {
+                    it.copy(
+                        isStagingRemoteSource = false,
+                        remoteStageProgressPercent = 100,
+                        remoteOrigin = origin,
+                        saveExportToRemoteSourceFolder = false
+                    )
+                }
+                selectInputUri(Uri.fromFile(stagedFile), keepBatch = keepBatch)
+            }
+            return
+        }
         storage.tryTakePersistableReadPermission(uri)
         val fallbackName = storage.resolveDisplayName(uri)
         inspectJob?.cancel()
         imageEstimateJob?.cancel()
+        val keepOrigin = _state.value.remoteOrigin.takeIf { it != null && uri.scheme == "file" && !_state.value.isStagingRemoteSource }
         updateAndRecompute {
             it.copy(
-                inputUri = uri, displayName = fallbackName, isInspecting = true, metadata = null,
+                inputUri = uri, displayName = keepOrigin?.remoteFileName ?: fallbackName, isInspecting = true,
+                isStagingRemoteSource = false, remoteOrigin = keepOrigin,
+                metadata = null,
                 waveformPeaks = emptyList(), isLoadingWaveform = true, keptSegments = emptyList(),
                 cutUndoStack = emptyList(), selectionStartMs = 0L, selectionEndMs = 0L,
                 outputUri = null, errorMessage = null, statusMessage = null,
@@ -617,13 +690,37 @@ class MediaStudioViewModel(
                 when (progress) {
                     is MediaProgress.Queued -> _state.update { it.copy(isExporting = true, statusMessage = UiText.StringResource(R.string.studio_vm_queued_progress, job.summaryTitle)) }
                     is MediaProgress.Running -> _state.update { it.copy(isExporting = true, progressPercent = progress.percent.coerceIn(0, 100), statusMessage = UiText.DynamicString(progress.statusMessage.orEmpty())) }
-                    is MediaProgress.Success -> _state.update {
-                        it.copy(
-                            isExporting = false, progressPercent = 100, outputUri = progress.outputUri,
-                            statusMessage = if (progress.wasRemuxed) UiText.StringResource(R.string.studio_vm_exported_copy)
-                            else UiText.StringResource(R.string.studio_vm_exported_normal, progress.engineUsed.displayName),
-                            lastFfmpegLog = storage.getString(R.string.studio_vm_log_completed, progress.engineUsed.displayName, progress.outputUri.toString())
-                        )
+                    is MediaProgress.Success -> {
+                        val origin = _state.value.remoteOrigin
+                        val saveBack = _state.value.saveExportToRemoteSourceFolder && origin != null
+                        if (saveBack && origin != null) {
+                            val uploadRes = StudioRemoteStagingHelper.uploadExportBackToRemoteFolder(
+                                context = storage.appContextForExport(),
+                                exportedUri = progress.outputUri,
+                                origin = origin,
+                                mountRegistry = mountRegistry,
+                                remoteStorageCoordinator = remoteStorageCoordinator
+                            )
+                            _state.update {
+                                it.copy(
+                                    isExporting = false, progressPercent = 100, outputUri = progress.outputUri,
+                                    statusMessage = uploadRes.fold(
+                                        onSuccess = { name -> UiText.StringResource(R.string.studio_remote_saved_back, name) },
+                                        onFailure = { err -> UiText.StringResource(R.string.studio_remote_upload_failed, err.message ?: "error") }
+                                    ),
+                                    lastFfmpegLog = storage.getString(R.string.studio_vm_log_completed, progress.engineUsed.displayName, progress.outputUri.toString())
+                                )
+                            }
+                        } else {
+                            _state.update {
+                                it.copy(
+                                    isExporting = false, progressPercent = 100, outputUri = progress.outputUri,
+                                    statusMessage = if (progress.wasRemuxed) UiText.StringResource(R.string.studio_vm_exported_copy)
+                                    else UiText.StringResource(R.string.studio_vm_exported_normal, progress.engineUsed.displayName),
+                                    lastFfmpegLog = storage.getString(R.string.studio_vm_log_completed, progress.engineUsed.displayName, progress.outputUri.toString())
+                                )
+                            }
+                        }
                     }
                     is MediaProgress.Error -> _state.update {
                         it.copy(
@@ -654,12 +751,15 @@ class MediaStudioViewModel(
             settingsPreferences: AppSettingsPreferences, presetRepository: PresetRepository,
             onEnqueueBackgroundJob: (MediaJob) -> Unit, recentMediaProvider: RecentMediaProvider? = null,
             imageSizeProbe: (suspend (Uri, Long?, ImageOutputFormat, Int, Int?) -> EstimatedSizeResult)? = null,
-            lutRepository: LutRepository? = null
+            lutRepository: LutRepository? = null,
+            mountRegistry: MountRegistry? = null,
+            remoteStorageCoordinator: RemoteStorageCoordinator? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = MediaStudioViewModel(
                 engine, streamInspector, storage, settingsPreferences, presetRepository,
-                onEnqueueBackgroundJob, recentMediaProvider, imageSizeProbe, lutRepository
+                onEnqueueBackgroundJob, recentMediaProvider, imageSizeProbe, lutRepository,
+                mountRegistry, remoteStorageCoordinator
             ) as T
         }
     }

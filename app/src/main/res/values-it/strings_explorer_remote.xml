@@ -2802,6 +2802,57 @@
         <item quantity="many">Copiati %1$d elementi</item>
         <item quantity="other">Copiati %1$d elementi</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Spostato %1$s file (%2$s)</item>
+        <item quantity="many">Spostati %1$s file (%2$s)</item>
+        <item quantity="other">Spostati %1$s file (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Copiato %1$s file (%2$s)</item>
+        <item quantity="many">Copiati %1$s file (%2$s)</item>
+        <item quantity="other">Copiati %1$s file (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Spostato %1$s file</item>
+        <item quantity="many">Spostati %1$s file</item>
+        <item quantity="other">Spostati %1$s file</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Copiato %1$s file</item>
+        <item quantity="many">Copiati %1$s file</item>
+        <item quantity="other">Copiati %1$s file</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Spostata %1$d cartella (%2$s+ file • %3$s)</item>
+        <item quantity="many">Spostate %1$d cartelle (%2$s+ file • %3$s)</item>
+        <item quantity="other">Spostate %1$d cartelle (%2$s+ file • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Copiata %1$d cartella (%2$s+ file • %3$s)</item>
+        <item quantity="many">Copiate %1$d cartelle (%2$s+ file • %3$s)</item>
+        <item quantity="other">Copiate %1$d cartelle (%2$s+ file • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Spostata %1$d cartella (%2$s+ file)</item>
+        <item quantity="many">Spostate %1$d cartelle (%2$s+ file)</item>
+        <item quantity="other">Spostate %1$d cartelle (%2$s+ file)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Copiata %1$d cartella (%2$s+ file)</item>
+        <item quantity="many">Copiate %1$d cartelle (%2$s+ file)</item>
+        <item quantity="other">Copiate %1$d cartelle (%2$s+ file)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Spostata %1$d cartella sul server</item>
+        <item quantity="many">Spostate %1$d cartelle sul server</item>
+        <item quantity="other">Spostate %1$d cartelle sul server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Copiata %1$d cartella sul server</item>
+        <item quantity="many">Copiate %1$d cartelle sul server</item>
+        <item quantity="other">Copiate %1$d cartelle sul server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Completato sul server</string>
     <string name="transfer_stage_failed_title">Trasferimento non riuscito: %1$s</string>
     <string name="transfer_stage_technical_details">Dettagli tecnici</string>
     <string name="transfer_stage_dismiss">Ignora</string>

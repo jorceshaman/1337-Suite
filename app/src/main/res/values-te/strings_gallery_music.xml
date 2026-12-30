@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">క్రాప్ చేసిన ఇమేజ్‌ని సేవ్ చేస్తోంది…</string>
     <string name="crop_replace_confirm_title">అసలు ఇమేజ్‌ను భర్తీ చేయాలా?</string>
     <string name="crop_replace_confirm_body">క్రాప్ చేసిన మరియు రొటేట్ చేసిన ఇమేజ్‌తో %1$s ని ఓవర్‌రైట్ చేయాలా?</string>
+    <string name="crop_apply_dialog_title">క్రాప్‌ను వర్తింపజేయి</string>
+    <string name="crop_apply_dialog_body">%1$sని అదే ఫోల్డర్‌లో క్రాప్ చేసిన కాపీగా సేవ్ చేయాలా లేదా అసలు ఫైల్‌ను భర్తీ చేయాలా?</string>
+    <string name="studio_staging_remote_progress">రిమోట్ స్టోరేజ్ నుండి డౌన్‌లోడ్ అవుతోంది… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">రిమోట్ స్టోరేజ్ నుండి డౌన్‌లోడ్ అవుతోంది… (%1$s)</string>
+    <string name="studio_export_destination_label">సేవ్ గమ్యస్థానం</string>
+    <string name="studio_export_dest_default">డిఫాల్ట్ ఎగుమతుల ఫోల్డర్</string>
+    <string name="studio_export_dest_remote_source">మూల రిమోట్ ఫోల్డర్ (%1$s)</string>
+    <string name="studio_remote_saved_back">రిమోట్ ఫోల్డర్‌లో సేవ్ చేయబడింది: %1$s</string>
+    <string name="studio_remote_upload_failed">స్థానికంగా ఎగుమతి చేయబడింది, కానీ రిమోట్ ఫోల్డర్‌కు అప్‌లోడ్ చేయడంలో విఫలమైంది: %1$s</string>
 </resources>

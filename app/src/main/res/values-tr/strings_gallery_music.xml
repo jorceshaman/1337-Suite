@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Kırpılmış görüntü kaydediliyor…</string>
     <string name="crop_replace_confirm_title">Orijinal görüntü değiştirilsin mi?</string>
     <string name="crop_replace_confirm_body">%1$s, kırpılmış ve döndürülmüş görüntüyle değiştirilsin mi?</string>
+    <string name="crop_apply_dialog_title">Kırpmayı Uygula</string>
+    <string name="crop_apply_dialog_body">%1$s\'i kırpılmış bir kopya olarak aynı klasöre mi kaydedelim yoksa orijinal dosyanın üzerine mi yazalım?</string>
+    <string name="studio_staging_remote_progress">Uzak depolamadan indiriliyor… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Uzak depolamadan indiriliyor… (%1$s)</string>
+    <string name="studio_export_destination_label">Kayıt hedefi</string>
+    <string name="studio_export_dest_default">Varsayılan Dışa Aktarma klasörü</string>
+    <string name="studio_export_dest_remote_source">Kaynak uzak klasör (%1$s)</string>
+    <string name="studio_remote_saved_back">Uzak klasöre kaydedildi: %1$s</string>
+    <string name="studio_remote_upload_failed">Yerel olarak dışa aktarıldı, ancak uzak klasöre yüklenemedi: %1$s</string>
 </resources>

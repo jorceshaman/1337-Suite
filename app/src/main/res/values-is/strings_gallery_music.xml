@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Vistar skorna mynd…</string>
     <string name="crop_replace_confirm_title">Skipta út upprunalegu myndinni?</string>
     <string name="crop_replace_confirm_body">Skrifa yfir %1$s með skornu og snúnu myndinni?</string>
+    <string name="crop_apply_dialog_title">Virkja skerðingu</string>
+    <string name="crop_apply_dialog_body">Vista %1$s sem skorið afrit í sömu möppu eða skipta út upprunalegu skránni?</string>
+    <string name="studio_staging_remote_progress">Sæki af fjartengdri geymslu… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Sæki af fjartengdri geymslu… (%1$s)</string>
+    <string name="studio_export_destination_label">Vistunarstaður</string>
+    <string name="studio_export_dest_default">Sjálfgefin útflutningsmappa</string>
+    <string name="studio_export_dest_remote_source">Fjartengd upprunamappa (%1$s)</string>
+    <string name="studio_remote_saved_back">Vistað í fjartengda möppu: %1$s</string>
+    <string name="studio_remote_upload_failed">Útflutt staðbundið, en tókst ekki að hlaða upp í fjartengda möppu: %1$s</string>
 </resources>

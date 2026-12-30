@@ -6,6 +6,7 @@ import com.hierynomus.msfscc.FileAttributes
 import com.hierynomus.msfscc.fileinformation.FileAllInformation
 import com.hierynomus.msfscc.fileinformation.FileBasicInformation
 import com.hierynomus.msfscc.fileinformation.FileIdBothDirectoryInformation
+import com.hierynomus.msfscc.fileinformation.FileStandardInformation
 import com.hierynomus.mssmb2.SMB2CreateDisposition
 import com.hierynomus.mssmb2.SMB2CreateOptions
 import com.hierynomus.mssmb2.SMB2ShareAccess
@@ -76,6 +77,9 @@ internal class SmbjDiskShareRenameAdapter(
             override fun rename(newShareRelativeBackslashPath: String, replaceIfExists: Boolean) {
                 entry.rename(newShareRelativeBackslashPath, replaceIfExists)
             }
+            override fun queryOpenFileSizeOrZero(): Long = runCatching {
+                entry.getFileInformation(FileStandardInformation::class.java).endOfFile.coerceAtLeast(0L)
+            }.getOrDefault(0L)
             override fun close() { entry.close() }
         }
     }

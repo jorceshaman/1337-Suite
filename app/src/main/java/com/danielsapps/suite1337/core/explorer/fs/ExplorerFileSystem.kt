@@ -60,6 +60,38 @@ class ExplorerScanProgressThrottler(
 }
 
 /**
+ * File, folder, and logical byte telemetry returned by server-side or same-volume
+ * `moveOnServerWithStats` / `copyOnServerWithStats` operations.
+ */
+data class ServerTransferStats(
+    val supported: Boolean,
+    val filesProcessed: Int = 0,
+    val foldersProcessed: Int = 0,
+    val logicalBytesProcessed: Long = 0L,
+    val countTruncatedByBudget: Boolean = false
+) {
+    val hasWork: Boolean get() = filesProcessed > 0 || foldersProcessed > 0
+
+    companion object {
+        val UNSUPPORTED = ServerTransferStats(supported = false)
+    }
+}
+
+data class ServerTransferResult(
+    val node: ExplorerNode?,
+    val stats: ServerTransferStats
+) {
+    val supported: Boolean get() = stats.supported && node != null
+
+    companion object {
+        val UNSUPPORTED = ServerTransferResult(null, ServerTransferStats.UNSUPPORTED)
+    }
+}
+
+typealias ServerTransferProgressCallback =
+    (filesDone: Int, foldersDone: Int, bytesDone: Long, currentItemName: String) -> Unit
+
+/**
  * Suspending, stream-safe filesystem abstraction implemented uniformly across local storage,
  * Storage Access Framework (`DocumentFile`) trees, and future Explorer providers.
  */
@@ -165,6 +197,107 @@ interface ExplorerFileSystem {
         overwrite: Boolean = false,
         onProgress: (bytesCopied: Long, totalBytes: Long) -> Unit = { _, _ -> }
     ): ExplorerNode? = null
+
+    /**
+     * Telemetry-rich server-side move fast-path returning exact/bounded file, folder, and logical
+     * byte counts without forcing recursive directory listings when [sourceIsDirectory] is true.
+     */
+    suspend fun moveOnServerWithStats(
+        sourceFs: ExplorerFileSystem,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String? = null,
+        overwrite: Boolean = false,
+        sourceIsDirectory: Boolean? = null,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: ServerTransferProgressCallback? = null
+    ): ServerTransferResult {
+        val preSize = if (sourceIsDirectory != true && sourceSizeBytesHint <= 0L) {
+            runCatching { sourceFs.stat(sourcePath)?.sizeBytes ?: 0L }.getOrDefault(0L)
+        } else {
+            0L
+        }
+        val node = moveOnServerWithHint(
+            sourceFs = sourceFs,
+            sourcePath = sourcePath,
+            targetParentPath = targetParentPath,
+            targetName = targetName,
+            overwrite = overwrite,
+            sourceIsDirectory = sourceIsDirectory
+        ) ?: return ServerTransferResult.UNSUPPORTED
+        return if (node.isDirectory) {
+            val bytes = maxOf(node.sizeBytes, sourceSizeBytesHint).coerceAtLeast(0L)
+            onProgress?.invoke(0, 1, bytes, node.name)
+            ServerTransferResult(
+                node = node,
+                stats = ServerTransferStats(
+                    supported = true,
+                    filesProcessed = 0,
+                    foldersProcessed = 1,
+                    logicalBytesProcessed = bytes
+                )
+            )
+        } else {
+            val bytes = maxOf(node.sizeBytes, sourceSizeBytesHint, preSize).coerceAtLeast(0L)
+            onProgress?.invoke(1, 0, bytes, node.name)
+            ServerTransferResult(
+                node = node,
+                stats = ServerTransferStats(
+                    supported = true,
+                    filesProcessed = 1,
+                    foldersProcessed = 0,
+                    logicalBytesProcessed = bytes
+                )
+            )
+        }
+    }
+
+    /**
+     * Telemetry-rich server-side copy fast-path returning file, folder, and logical byte counts.
+     */
+    suspend fun copyOnServerWithStats(
+        sourceFs: ExplorerFileSystem,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String? = null,
+        overwrite: Boolean = false,
+        sourceIsDirectory: Boolean? = null,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: ServerTransferProgressCallback? = null
+    ): ServerTransferResult {
+        val preSize = if (sourceIsDirectory != true && sourceSizeBytesHint <= 0L) {
+            runCatching { sourceFs.stat(sourcePath)?.sizeBytes ?: 0L }.getOrDefault(0L)
+        } else {
+            0L
+        }
+        var lastCopied = 0L
+        val node = copyOnServer(
+            sourceFs = sourceFs,
+            sourcePath = sourcePath,
+            targetParentPath = targetParentPath,
+            targetName = targetName,
+            overwrite = overwrite
+        ) { copied, _ ->
+            if (copied > lastCopied) lastCopied = copied
+            onProgress?.invoke(
+                if (sourceIsDirectory == true) 0 else 1,
+                if (sourceIsDirectory == true) 1 else 0,
+                lastCopied,
+                targetName ?: sourcePath.substringAfterLast('/')
+            )
+        } ?: return ServerTransferResult.UNSUPPORTED
+        val bytes = maxOf(lastCopied, node.sizeBytes, sourceSizeBytesHint, preSize).coerceAtLeast(0L)
+        val isDir = node.isDirectory
+        return ServerTransferResult(
+            node = node,
+            stats = ServerTransferStats(
+                supported = true,
+                filesProcessed = if (isDir) 0 else 1,
+                foldersProcessed = if (isDir) 1 else 0,
+                logicalBytesProcessed = bytes
+            )
+        )
+    }
 
     /**
      * Moves [path] to the server-side trash folder (`.1337trash/${epochMs}_${name}`) in one

@@ -2952,6 +2952,77 @@
         <item quantity="many">Cóipeáladh %1$d mhír</item>
         <item quantity="other">Cóipeáladh %1$d mír</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Comhad amháin %1$s aistrithe (%2$s)</item>
+        <item quantity="two">%1$s comhad aistrithe (%2$s)</item>
+        <item quantity="few">%1$s comhad aistrithe (%2$s)</item>
+        <item quantity="many">%1$s comhad aistrithe (%2$s)</item>
+        <item quantity="other">%1$s comhad aistrithe (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Comhad amháin %1$s cóipeáilte (%2$s)</item>
+        <item quantity="two">%1$s comhad cóipeáilte (%2$s)</item>
+        <item quantity="few">%1$s comhad cóipeáilte (%2$s)</item>
+        <item quantity="many">%1$s comhad cóipeáilte (%2$s)</item>
+        <item quantity="other">%1$s comhad cóipeáilte (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Comhad amháin %1$s aistrithe</item>
+        <item quantity="two">%1$s comhad aistrithe</item>
+        <item quantity="few">%1$s comhad aistrithe</item>
+        <item quantity="many">%1$s comhad aistrithe</item>
+        <item quantity="other">%1$s comhad aistrithe</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Comhad amháin %1$s cóipeáilte</item>
+        <item quantity="two">%1$s comhad cóipeáilte</item>
+        <item quantity="few">%1$s comhad cóipeáilte</item>
+        <item quantity="many">%1$s comhad cóipeáilte</item>
+        <item quantity="other">%1$s comhad cóipeáilte</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Bogadh an fillteán %1$d (%2$s+ comhad • %3$s)</item>
+        <item quantity="two">%1$d fhilleán aistrithe (%2$s+ comhad • %3$s)</item>
+        <item quantity="few">%1$d fhilleán aistrithe (%2$s+ comhad • %3$s)</item>
+        <item quantity="many">%1$d fillteán aistrithe (%2$s+ comhad • %3$s)</item>
+        <item quantity="other">%1$d fillteán aistrithe (%2$s+ comhad • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Cóipeáladh an fillteán %1$d (%2$s+ comhad • %3$s)</item>
+        <item quantity="two">%1$d fhilleán cóipeáilte (%2$s+ comhad • %3$s)</item>
+        <item quantity="few">%1$d fhilleán cóipeáilte (%2$s+ comhad • %3$s)</item>
+        <item quantity="many">%1$d fillteán cóipeáilte (%2$s+ comhad • %3$s)</item>
+        <item quantity="other">%1$d fillteán cóipeáilte (%2$s+ comhad • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Bogadh an fillteán %1$d (%2$s+ comhad)</item>
+        <item quantity="two">%1$d fhilleán aistrithe (%2$s+ comhad)</item>
+        <item quantity="few">%1$d fhilleán aistrithe (%2$s+ comhad)</item>
+        <item quantity="many">%1$d fillteán aistrithe (%2$s+ comhad)</item>
+        <item quantity="other">%1$d fillteán aistrithe (%2$s+ comhad)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Cóipeáladh an fillteán %1$d (%2$s+ comhad)</item>
+        <item quantity="two">%1$d fhilleán cóipeáilte (%2$s+ comhad)</item>
+        <item quantity="few">%1$d fhilleán cóipeáilte (%2$s+ comhad)</item>
+        <item quantity="many">%1$d fillteán cóipeáilte (%2$s+ comhad)</item>
+        <item quantity="other">%1$d fillteán cóipeáilte (%2$s+ comhad)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Bogadh an fillteán %1$d ar an bhfreastalaí</item>
+        <item quantity="two">%1$d fhilleán aistrithe ar an bhfreastalaí</item>
+        <item quantity="few">%1$d fhilleán aistrithe ar an bhfreastalaí</item>
+        <item quantity="many">%1$d fillteán aistrithe ar an bhfreastalaí</item>
+        <item quantity="other">%1$d fillteán aistrithe ar an bhfreastalaí</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Cóipeáladh an fillteán %1$d ar an bhfreastalaí</item>
+        <item quantity="two">%1$d fhilleán cóipeáilte ar an bhfreastalaí</item>
+        <item quantity="few">%1$d fhilleán cóipeáilte ar an bhfreastalaí</item>
+        <item quantity="many">%1$d fillteán cóipeáilte ar an bhfreastalaí</item>
+        <item quantity="other">%1$d fillteán cóipeáilte ar an bhfreastalaí</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Críochnaithe ar an bhfreastalaí</string>
     <string name="transfer_stage_failed_title">Teip ar an aistriú: %1$s</string>
     <string name="transfer_stage_technical_details">Sonraí teicniúla</string>
     <string name="transfer_stage_dismiss">Dífhostaigh</string>

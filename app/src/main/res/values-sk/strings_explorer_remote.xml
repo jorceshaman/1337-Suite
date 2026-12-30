@@ -2877,6 +2877,67 @@
         <item quantity="many">Skopírovaných %1$d položiek</item>
         <item quantity="other">Skopírovaných %1$d položiek</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Presunutý %1$s súbor (%2$s)</item>
+        <item quantity="few">Presunutých %1$s súborov (%2$s)</item>
+        <item quantity="many">Presunutých %1$s súborov (%2$s)</item>
+        <item quantity="other">Presunutých %1$s súborov (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Skopírovaný %1$s súbor (%2$s)</item>
+        <item quantity="few">Skopírovaných %1$s súborov (%2$s)</item>
+        <item quantity="many">Skopírovaných %1$s súborov (%2$s)</item>
+        <item quantity="other">Skopírovaných %1$s súborov (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Presunutý %1$s súbor</item>
+        <item quantity="few">Presunutých %1$s súborov</item>
+        <item quantity="many">Presunutých %1$s súborov</item>
+        <item quantity="other">Presunutých %1$s súborov</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Skopírovaný %1$s súbor</item>
+        <item quantity="few">Skopírovaných %1$s súborov</item>
+        <item quantity="many">Skopírovaných %1$s súborov</item>
+        <item quantity="other">Skopírovaných %1$s súborov</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Presunutý %1$d priečinok (%2$s+ súborov • %3$s)</item>
+        <item quantity="few">Presunuté %1$d priečinky (%2$s+ súborov • %3$s)</item>
+        <item quantity="many">Presunutých %1$d priečinkov (%2$s+ súborov • %3$s)</item>
+        <item quantity="other">Presunutých %1$d priečinkov (%2$s+ súborov • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Skopírovaný %1$d priečinok (%2$s+ súborov • %3$s)</item>
+        <item quantity="few">Skopírované %1$d priečinky (%2$s+ súborov • %3$s)</item>
+        <item quantity="many">Skopírovaných %1$d priečinkov (%2$s+ súborov • %3$s)</item>
+        <item quantity="other">Skopírovaných %1$d priečinkov (%2$s+ súborov • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Presunutý %1$d priečinok (%2$s+ súborov)</item>
+        <item quantity="few">Presunuté %1$d priečinky (%2$s+ súborov)</item>
+        <item quantity="many">Presunutých %1$d priečinkov (%2$s+ súborov)</item>
+        <item quantity="other">Presunutých %1$d priečinkov (%2$s+ súborov)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Skopírovaný %1$d priečinok (%2$s+ súborov)</item>
+        <item quantity="few">Skopírované %1$d priečinky (%2$s+ súborov)</item>
+        <item quantity="many">Skopírovaných %1$d priečinkov (%2$s+ súborov)</item>
+        <item quantity="other">Skopírovaných %1$d priečinkov (%2$s+ súborov)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Presunutý %1$d priečinok na serveri</item>
+        <item quantity="few">Presunuté %1$d priečinky na serveri</item>
+        <item quantity="many">Presunutých %1$d priečinkov na serveri</item>
+        <item quantity="other">Presunutých %1$d priečinkov na serveri</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Skopírovaný %1$d priečinok na serveri</item>
+        <item quantity="few">Skopírované %1$d priečinky na serveri</item>
+        <item quantity="many">Skopírovaných %1$d priečinkov na serveri</item>
+        <item quantity="other">Skopírovaných %1$d priečinkov na serveri</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Dokončené na serveri</string>
     <string name="transfer_stage_failed_title">Prenos zlyhal: %1$s</string>
     <string name="transfer_stage_technical_details">Technické podrobnosti</string>
     <string name="transfer_stage_dismiss">Zrušiť</string>

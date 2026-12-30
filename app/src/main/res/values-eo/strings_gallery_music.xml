@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Konservas kroppitan bildon…</string>
     <string name="crop_replace_confirm_title">Anstataŭigi originalan bildon?</string>
     <string name="crop_replace_confirm_body">Ĉu anstataŭigi %1$s per la kroppita kaj rotaciita bildo?</string>
+    <string name="crop_apply_dialog_title">Apliki akran</string>
+    <string name="crop_apply_dialog_body">Ĉu konservi %1$s kiel akran kopion en la sama dosierujo aŭ anstataŭigi la originalan dosieron?</string>
+    <string name="studio_staging_remote_progress">Elŝutante el fora stokejo… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Elŝutante el fora stokejo… (%1$s)</string>
+    <string name="studio_export_destination_label">Konservcela dosierujo</string>
+    <string name="studio_export_dest_default">Defaŭlta dosierujo por eksportaĵoj</string>
+    <string name="studio_export_dest_remote_source">Fonta fora dosierujo (%1$s)</string>
+    <string name="studio_remote_saved_back">Konservita al fora dosierujo: %1$s</string>
+    <string name="studio_remote_upload_failed">Eksportita loke, sed fiaskis la alŝuto al fora dosierujo: %1$s</string>
 </resources>

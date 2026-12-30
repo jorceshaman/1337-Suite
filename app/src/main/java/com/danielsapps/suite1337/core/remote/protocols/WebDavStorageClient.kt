@@ -284,37 +284,81 @@ class WebDavStorageClient(
     override suspend fun moveOnServer(
         sourceClient: RemoteProtocolStorageClient, sourcePath: String, targetParentPath: String,
         targetName: String?, overwrite: Boolean
-    ): ExplorerNode? = davServerMoveOrCopy(sourceClient, sourcePath, targetParentPath, targetName, overwrite, false)
+    ): ExplorerNode? = davServerMoveOrCopyWithStats(sourceClient, sourcePath, targetParentPath, targetName, overwrite, false, null, 0L, null).node
+
+    override suspend fun moveOnServerWithStats(
+        sourceClient: RemoteProtocolStorageClient, sourcePath: String, targetParentPath: String,
+        targetName: String?, overwrite: Boolean, sourceIsDirectory: Boolean?, sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult =
+        davServerMoveOrCopyWithStats(sourceClient, sourcePath, targetParentPath, targetName, overwrite, false, sourceIsDirectory, sourceSizeBytesHint, onProgress)
 
     override suspend fun copyOnServer(
         sourceClient: RemoteProtocolStorageClient, sourcePath: String, targetParentPath: String,
         targetName: String?, overwrite: Boolean, onProgress: (bytesCopied: Long, totalBytes: Long) -> Unit
-    ): ExplorerNode? = davServerMoveOrCopy(sourceClient, sourcePath, targetParentPath, targetName, overwrite, true)
+    ): ExplorerNode? = davServerMoveOrCopyWithStats(
+        sourceClient, sourcePath, targetParentPath, targetName, overwrite, true, null, 0L
+    ) { _, _, bytes, _ -> onProgress(bytes, 0L) }.node
 
-    private suspend fun davServerMoveOrCopy(
+    override suspend fun copyOnServerWithStats(
         sourceClient: RemoteProtocolStorageClient, sourcePath: String, targetParentPath: String,
-        targetName: String?, overwrite: Boolean, isCopy: Boolean
-    ): ExplorerNode? = withDavEndpoint { resolved, spec ->
-        if (sourceClient.mountId != mountId) return@withDavEndpoint null
+        targetName: String?, overwrite: Boolean, sourceIsDirectory: Boolean?, sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult =
+        davServerMoveOrCopyWithStats(sourceClient, sourcePath, targetParentPath, targetName, overwrite, true, sourceIsDirectory, sourceSizeBytesHint, onProgress)
+
+    private suspend fun davServerMoveOrCopyWithStats(
+        sourceClient: RemoteProtocolStorageClient, sourcePath: String, targetParentPath: String,
+        targetName: String?, overwrite: Boolean, isCopy: Boolean,
+        sourceIsDirectory: Boolean?, sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult = withDavEndpoint { resolved, spec ->
+        val unsupported = com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+        if (sourceClient.mountId != mountId) return@withDavEndpoint unsupported
         val normSrc = ExplorerPathUtils.normalizePath(sourcePath)
         val normDstParent = ExplorerPathUtils.normalizePath(targetParentPath)
         val cleanName = ExplorerPathUtils.validateSingleName(
-            targetName ?: normSrc.substringAfterLast('/').ifBlank { return@withDavEndpoint null }
+            targetName ?: normSrc.substringAfterLast('/').ifBlank { return@withDavEndpoint unsupported }
         )
         val dstVirtual = ExplorerPathUtils.joinPath(normDstParent, cleanName)
-        if (!isCopy && normSrc == dstVirtual) return@withDavEndpoint stat(dstVirtual)
+        if (!isCopy && normSrc == dstVirtual) {
+            val node = stat(dstVirtual) ?: return@withDavEndpoint unsupported
+            val bytes = if (node.isDirectory) 0L else maxOf(node.sizeBytes, sourceSizeBytesHint)
+            return@withDavEndpoint com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult(
+                node, com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, if (node.isDirectory) 0 else 1, if (node.isDirectory) 1 else 0, bytes)
+            )
+        }
         if (ExplorerPathUtils.isSameOrDescendantPath(normSrc, dstVirtual)) {
             throw IOException("Cannot ${if (isCopy) "copy" else "move"} a folder into itself or a subfolder.")
         }
         val srcNode = runCatching { stat(normSrc) }.getOrNull()
-        val srcIsDir = srcNode?.isDirectory == true
+        val srcIsDir = srcNode?.isDirectory ?: (sourceIsDirectory == true)
+        val clockMs = { System.nanoTime() / 1_000_000L }
+        val deadlineMs = clockMs() + 400L
+        suspend fun walkDavBounded(root: String): Triple<Int, Long, Boolean> {
+            var fc = 0; var bc = 0L; var trunc = false
+            val q = ArrayDeque<String>().apply { addLast(root) }
+            while (q.isNotEmpty()) {
+                if (clockMs() >= deadlineMs) { trunc = true; break }
+                val d = q.removeLast()
+                val kids = runCatching { listDirectory(d, includeHidden = true) }.getOrNull() ?: run { trunc = true; break }
+                var seen = 0
+                for (k in kids) {
+                    if (k.isDirectory) q.addLast(k.path) else { fc++; bc += k.sizeBytes.coerceAtLeast(0L) }
+                    if ((++seen and 63) == 0 && clockMs() >= deadlineMs) { trunc = true; break }
+                }
+                if (trunc) break
+            }
+            return Triple(fc, bc, trunc)
+        }
         if (!isCopy && overwrite && srcIsDir) {
             val dstNode = runCatching { stat(dstVirtual) }.getOrNull()
             if (dstNode?.isDirectory == true) {
-                mergeMoveDirectoryWebDav(resolved, spec, normSrc, dstVirtual)
-                return@withDavEndpoint RemoteEndpointHelper.toExplorerNode(
+                val stats = mergeMoveDirectoryWebDav(resolved, spec, normSrc, dstVirtual, deadlineMs, clockMs, onProgress)
+                val node = RemoteEndpointHelper.toExplorerNode(
                     mountId, scheme, providerType, dstVirtual, cleanName, true, 0L, System.currentTimeMillis()
                 )
+                return@withDavEndpoint com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult(node, stats)
             }
         }
         ensureRemoteParentDirs(spec, dstVirtual, false, resolved.config, resolved.isLocalTier)
@@ -329,25 +373,39 @@ class WebDavStorageClient(
         executeHttp(method, srcUrl, headers, null, resolved.config, resolved.isLocalTier).use { resp ->
             when {
                 resp.statusCode in 200..299 -> Unit
-                resp.statusCode == 405 || resp.statusCode == 501 -> return@withDavEndpoint null
+                resp.statusCode == 405 || resp.statusCode == 501 -> return@withDavEndpoint unsupported
                 else -> throw DavHttpStatusException(resp.statusCode, "WebDAV $method failed (${resp.statusCode})")
             }
         }
-        RemoteEndpointHelper.toExplorerNode(
+        val stats = if (srcIsDir) {
+            val (fc, bc, trunc) = walkDavBounded(dstVirtual)
+            onProgress?.invoke(fc, 1, bc, cleanName)
+            com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, fc, 1, bc, trunc)
+        } else {
+            val bytes = maxOf(srcNode?.sizeBytes ?: 0L, sourceSizeBytesHint)
+            onProgress?.invoke(1, 0, bytes, cleanName)
+            com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, 1, 0, bytes)
+        }
+        val node = RemoteEndpointHelper.toExplorerNode(
             mountId, scheme, providerType, dstVirtual, cleanName, srcIsDir,
-            if (srcIsDir) 0L else (srcNode?.sizeBytes ?: 0L), System.currentTimeMillis()
+            if (srcIsDir) 0L else stats.logicalBytesProcessed, System.currentTimeMillis()
         )
+        com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult(node, stats)
     }
 
     private suspend fun mergeMoveDirectoryWebDav(
         resolved: ResolvedRemoteEndpoint,
         spec: WebDavEndpointSpec,
         srcRootVirtual: String,
-        dstRootVirtual: String
-    ) {
+        dstRootVirtual: String,
+        deadlineMs: Long,
+        clockMs: () -> Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats {
         data class Frame(val srcDir: String, val dstDir: String, val cleanup: Boolean)
         val stack = ArrayDeque<Frame>()
         stack.addLast(Frame(srcRootVirtual, dstRootVirtual, cleanup = false))
+        var filesDone = 0; var bytesDone = 0L; var trunc = false; var lastEmitMs = clockMs()
         while (stack.isNotEmpty()) {
             val frame = stack.removeLast()
             if (frame.cleanup) {
@@ -369,48 +427,39 @@ class WebDavStorageClient(
                 if (child.isDirectory) {
                     when {
                         existingDst == null -> {
-                            executeHttp(
-                                "MOVE",
-                                buildTargetUrl(spec, cSrc, true),
-                                mapOf("Destination" to buildTargetUrl(spec, cDst, true), "Overwrite" to "F"),
-                                null, resolved.config, resolved.isLocalTier
-                            ).use { resp ->
-                                if (resp.statusCode !in 200..299) {
-                                    throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
-                                }
+                            executeHttp("MOVE", buildTargetUrl(spec, cSrc, true), mapOf("Destination" to buildTargetUrl(spec, cDst, true), "Overwrite" to "F"), null, resolved.config, resolved.isLocalTier).use { resp ->
+                                if (resp.statusCode !in 200..299) throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
                             }
+                            if (!trunc && clockMs() < deadlineMs) {
+                                val q = ArrayDeque<String>().apply { addLast(cDst) }
+                                while (q.isNotEmpty()) {
+                                    if (clockMs() >= deadlineMs) { trunc = true; break }
+                                    val kids = runCatching { listDirectory(q.removeLast(), includeHidden = true) }.getOrNull() ?: run { trunc = true; break }
+                                    for (k in kids) if (k.isDirectory) q.addLast(k.path) else { filesDone++; bytesDone += k.sizeBytes.coerceAtLeast(0L) }
+                                }
+                            } else trunc = true
                         }
                         existingDst.isDirectory -> stack.addLast(Frame(cSrc, cDst, cleanup = false))
                         else -> {
-                            executeHttp(
-                                "MOVE",
-                                buildTargetUrl(spec, cSrc, true),
-                                mapOf("Destination" to buildTargetUrl(spec, cDst, false), "Overwrite" to "T"),
-                                null, resolved.config, resolved.isLocalTier
-                            ).use { resp ->
-                                if (resp.statusCode !in 200..299) {
-                                    throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
-                                }
+                            executeHttp("MOVE", buildTargetUrl(spec, cSrc, true), mapOf("Destination" to buildTargetUrl(spec, cDst, false), "Overwrite" to "T"), null, resolved.config, resolved.isLocalTier).use { resp ->
+                                if (resp.statusCode !in 200..299) throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
                             }
                         }
                     }
                 } else {
-                    if (existingDst?.isDirectory == true) {
-                        throw IOException("Cannot overwrite WebDAV folder with file: ${child.name}")
+                    if (existingDst?.isDirectory == true) throw IOException("Cannot overwrite WebDAV folder with file: ${child.name}")
+                    executeHttp("MOVE", buildTargetUrl(spec, cSrc, false), mapOf("Destination" to buildTargetUrl(spec, cDst, false), "Overwrite" to "T"), null, resolved.config, resolved.isLocalTier).use { resp ->
+                        if (resp.statusCode !in 200..299) throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
                     }
-                    executeHttp(
-                        "MOVE",
-                        buildTargetUrl(spec, cSrc, false),
-                        mapOf("Destination" to buildTargetUrl(spec, cDst, false), "Overwrite" to "T"),
-                        null, resolved.config, resolved.isLocalTier
-                    ).use { resp ->
-                        if (resp.statusCode !in 200..299) {
-                            throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
-                        }
+                    filesDone++; bytesDone += child.sizeBytes.coerceAtLeast(0L)
+                    if (onProgress != null && clockMs() - lastEmitMs >= 300L) {
+                        lastEmitMs = clockMs(); onProgress(filesDone, 1, bytesDone, child.name)
                     }
                 }
             }
         }
+        onProgress?.invoke(filesDone, 1, bytesDone, dstRootVirtual.substringAfterLast('/'))
+        return com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, filesDone, 1, bytesDone, trunc)
     }
 
     override suspend fun delete(virtualPath: String, recursive: Boolean): Boolean =

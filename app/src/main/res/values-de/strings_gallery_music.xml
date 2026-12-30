@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Zugeschnittenes Bild wird gespeichert…</string>
     <string name="crop_replace_confirm_title">Originalbild ersetzen?</string>
     <string name="crop_replace_confirm_body">%1$s mit dem zugeschnittenen und gedrehten Bild überschreiben?</string>
+    <string name="crop_apply_dialog_title">Zuschneiden anwenden</string>
+    <string name="crop_apply_dialog_body">%1$s als zugeschnittene Kopie im selben Ordner speichern oder das Original ersetzen?</string>
+    <string name="studio_staging_remote_progress">Wird von Remotespeicher heruntergeladen… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Wird von Remotespeicher heruntergeladen… (%1$s)</string>
+    <string name="studio_export_destination_label">Ziel speichern</string>
+    <string name="studio_export_dest_default">Standard-Exportordner</string>
+    <string name="studio_export_dest_remote_source">Remote-Quellordner (%1$s)</string>
+    <string name="studio_remote_saved_back">In Remote-Ordner gespeichert: %1$s</string>
+    <string name="studio_remote_upload_failed">Lokal exportiert, aber Hochladen in Remote-Ordner fehlgeschlagen: %1$s</string>
 </resources>

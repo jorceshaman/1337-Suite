@@ -2727,6 +2727,47 @@
         <item quantity="one">U kopjua %1$d artikull</item>
         <item quantity="other">U kopjuan %1$d artikuj</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">U zhvendos %1$s skedar (%2$s)</item>
+        <item quantity="other">U zhvendosën %1$s skedarë (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">U kopjua %1$s skedar (%2$s)</item>
+        <item quantity="other">U kopjuan %1$s skedarë (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">U zhvendos %1$s skedar</item>
+        <item quantity="other">U zhvendosën %1$s skedarë</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">U kopjua %1$s skedar</item>
+        <item quantity="other">U kopjuan %1$s skedarë</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">U zhvendos %1$d dosje (%2$s+ skedarë • %3$s)</item>
+        <item quantity="other">U zhvendosën %1$d dosje (%2$s+ skedarë • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">U kopjua %1$d dosje (%2$s+ skedarë • %3$s)</item>
+        <item quantity="other">U kopjuan %1$d dosje (%2$s+ skedarë • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">U zhvendos %1$d dosje (%2$s+ skedarë)</item>
+        <item quantity="other">U zhvendosën %1$d dosje (%2$s+ skedarë)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">U kopjua %1$d dosje (%2$s+ skedarë)</item>
+        <item quantity="other">U kopjuan %1$d dosje (%2$s+ skedarë)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">U zhvendos %1$d dosje në server</item>
+        <item quantity="other">U zhvendosën %1$d dosje në server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">U kopjua %1$d dosje në server</item>
+        <item quantity="other">U kopjuan %1$d dosje në server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Përfundoi në server</string>
     <string name="transfer_stage_failed_title">Transferimi dështoi: %1$s</string>
     <string name="transfer_stage_technical_details">Detajet teknike</string>
     <string name="transfer_stage_dismiss">Hiq</string>

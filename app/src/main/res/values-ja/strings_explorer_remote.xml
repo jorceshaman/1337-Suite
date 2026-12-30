@@ -2652,6 +2652,37 @@
     <plurals name="transfer_stage_completed_copied">
         <item quantity="other">%1$d個のアイテムをコピーしました</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="other">%1$s 個のファイルを移動しました (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="other">%1$s 個のファイルをコピーしました (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="other">%1$s 個のファイルを移動しました</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="other">%1$s 個のファイルをコピーしました</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="other">%1$d 個のフォルダーを移動しました (%2$s+ 個のファイル • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="other">%1$d 個のフォルダーをコピーしました (%2$s+ 個のファイル • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="other">%1$d 個のフォルダーを移動しました (%2$s+ 個のファイル)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="other">%1$d 個のフォルダーをコピーしました (%2$s+ 個のファイル)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="other">サーバー上の %1$d 個のフォルダーを移動しました</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="other">サーバー上の %1$d 個のフォルダーをコピーしました</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">サーバー上で完了しました</string>
     <string name="transfer_stage_failed_title">転送失敗: %1$s</string>
     <string name="transfer_stage_technical_details">技術的な詳細</string>
     <string name="transfer_stage_dismiss">閉じる</string>

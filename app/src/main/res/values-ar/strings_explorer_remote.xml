@@ -3027,6 +3027,87 @@
         <item quantity="many">منقول %1$d مادة</item>
         <item quantity="other">منقول %1$d مادة</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="zero">تم نقل %1$s ملفات (%2$s)</item>
+        <item quantity="one">تم نقل %1$s ملف (%2$s)</item>
+        <item quantity="two">تم نقل %1$s ملفات (%2$s)</item>
+        <item quantity="few">تم نقل %1$s ملفات (%2$s)</item>
+        <item quantity="many">تم نقل %1$s ملفات (%2$s)</item>
+        <item quantity="other">تم نقل %1$s ملفات (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="zero">تم نسخ %1$s ملفات (%2$s)</item>
+        <item quantity="one">تم نسخ %1$s ملف (%2$s)</item>
+        <item quantity="two">تم نسخ %1$s ملفات (%2$s)</item>
+        <item quantity="few">تم نسخ %1$s ملفات (%2$s)</item>
+        <item quantity="many">تم نسخ %1$s ملفات (%2$s)</item>
+        <item quantity="other">تم نسخ %1$s ملفات (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="zero">تم نقل %1$s ملفات</item>
+        <item quantity="one">تم نقل %1$s ملف</item>
+        <item quantity="two">تم نقل %1$s ملفات</item>
+        <item quantity="few">تم نقل %1$s ملفات</item>
+        <item quantity="many">تم نقل %1$s ملفات</item>
+        <item quantity="other">تم نقل %1$s ملفات</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="zero">تم نسخ %1$s ملفات</item>
+        <item quantity="one">تم نسخ %1$s ملف</item>
+        <item quantity="two">تم نسخ %1$s ملفات</item>
+        <item quantity="few">تم نسخ %1$s ملفات</item>
+        <item quantity="many">تم نسخ %1$s ملفات</item>
+        <item quantity="other">تم نسخ %1$s ملفات</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="zero">تم نقل %1$d مجلدات (%2$s+ ملفات • %3$s)</item>
+        <item quantity="one">تم نقل %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+        <item quantity="two">تم نقل %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+        <item quantity="few">تم نقل %1$d مجلدات (%2$s+ ملفات • %3$s)</item>
+        <item quantity="many">تم نقل %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+        <item quantity="other">تم نقل %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="zero">تم نسخ %1$d مجلدات (%2$s+ ملفات • %3$s)</item>
+        <item quantity="one">تم نسخ %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+        <item quantity="two">تم نسخ %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+        <item quantity="few">تم نسخ %1$d مجلدات (%2$s+ ملفات • %3$s)</item>
+        <item quantity="many">تم نسخ %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+        <item quantity="other">تم نسخ %1$d مجلد (%2$s+ ملفات • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="zero">تم نقل %1$d مجلدات (%2$s+ ملفات)</item>
+        <item quantity="one">تم نقل %1$d مجلد (%2$s+ ملفات)</item>
+        <item quantity="two">تم نقل %1$d مجلد (%2$s+ ملفات)</item>
+        <item quantity="few">تم نقل %1$d مجلدات (%2$s+ ملفات)</item>
+        <item quantity="many">تم نقل %1$d مجلد (%2$s+ ملفات)</item>
+        <item quantity="other">تم نقل %1$d مجلد (%2$s+ ملفات)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="zero">تم نسخ %1$d مجلدات (%2$s+ ملفات)</item>
+        <item quantity="one">تم نسخ %1$d مجلد (%2$s+ ملفات)</item>
+        <item quantity="two">تم نسخ %1$d مجلد (%2$s+ ملفات)</item>
+        <item quantity="few">تم نسخ %1$d مجلدات (%2$s+ ملفات)</item>
+        <item quantity="many">تم نسخ %1$d مجلد (%2$s+ ملفات)</item>
+        <item quantity="other">تم نسخ %1$d مجلد (%2$s+ ملفات)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="zero">تم نقل %1$d مجلدات على الخادم</item>
+        <item quantity="one">تم نقل %1$d مجلد على الخادم</item>
+        <item quantity="two">تم نقل %1$d مجلد على الخادم</item>
+        <item quantity="few">تم نقل %1$d مجلدات على الخادم</item>
+        <item quantity="many">تم نقل %1$d مجلد على الخادم</item>
+        <item quantity="other">تم نقل %1$d مجلد على الخادم</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="zero">تم نسخ %1$d مجلدات على الخادم</item>
+        <item quantity="one">تم نسخ %1$d مجلد على الخادم</item>
+        <item quantity="two">تم نسخ %1$d مجلد على الخادم</item>
+        <item quantity="few">تم نسخ %1$d مجلدات على الخادم</item>
+        <item quantity="many">تم نسخ %1$d مجلد على الخادم</item>
+        <item quantity="other">تم نسخ %1$d مجلد على الخادم</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">اكتملت العملية على الخادم</string>
     <string name="transfer_stage_failed_title">فشل النقل: %1$s</string>
     <string name="transfer_stage_technical_details">التفاصيل التقنية</string>
     <string name="transfer_stage_dismiss">استبعاد</string>

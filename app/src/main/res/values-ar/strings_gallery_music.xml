@@ -2415,4 +2415,13 @@
     <string name="crop_saving_progress">جاري حفظ الصورة المقصوصة...</string>
     <string name="crop_replace_confirm_title">هل تريد استبدال الصورة الأصلية؟</string>
     <string name="crop_replace_confirm_body">هل تريد استبدال %1$s بالصورة المقصوصة والمدورة؟</string>
+    <string name="crop_apply_dialog_title">تطبيق الاقتصاص</string>
+    <string name="crop_apply_dialog_body">حفظ %1$s كنسخة مقصوصة في نفس المجلد أم استبدال الملف الأصلي؟</string>
+    <string name="studio_staging_remote_progress">جاري التنزيل من التخزين السحابي… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">جاري التنزيل من التخزين السحابي… (%1$s)</string>
+    <string name="studio_export_destination_label">وجهة الحفظ</string>
+    <string name="studio_export_dest_default">مجلد التصدير الافتراضي</string>
+    <string name="studio_export_dest_remote_source">المجلد السحابي المصدر (%1$s)</string>
+    <string name="studio_remote_saved_back">تم الحفظ في المجلد السحابي: %1$s</string>
+    <string name="studio_remote_upload_failed">تم التصدير محلياً، ولكن فشل الرفع إلى المجلد السحابي: %1$s</string>
 </resources>

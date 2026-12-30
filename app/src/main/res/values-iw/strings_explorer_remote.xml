@@ -2802,6 +2802,57 @@
         <item quantity="two">%1$d פריטים הועתקו</item>
         <item quantity="other">%1$d פריטים הועתקו</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">הועבר קובץ %1$s (%2$s)</item>
+        <item quantity="two">הועברו %1$s קבצים (%2$s)</item>
+        <item quantity="other">הועברו %1$s קבצים (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">הועתק קובץ %1$s (%2$s)</item>
+        <item quantity="two">הועתקו %1$s קבצים (%2$s)</item>
+        <item quantity="other">הועתקו %1$s קבצים (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">הועבר קובץ %1$s</item>
+        <item quantity="two">הועברו %1$s קבצים</item>
+        <item quantity="other">הועברו %1$s קבצים</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">הועתק קובץ %1$s</item>
+        <item quantity="two">הועתקו %1$s קבצים</item>
+        <item quantity="other">הועתקו %1$s קבצים</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">התיקייה %1$d הועברה (%2$s+ קבצים • %3$s)</item>
+        <item quantity="two">הועברו %1$d תיקיות (%2$s+ קבצים • %3$s)</item>
+        <item quantity="other">הועברו %1$d תיקיות (%2$s+ קבצים • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">התיקייה %1$d הועתקה (%2$s+ קבצים • %3$s)</item>
+        <item quantity="two">הועתקו %1$d תיקיות (%2$s+ קבצים • %3$s)</item>
+        <item quantity="other">הועתקו %1$d תיקיות (%2$s+ קבצים • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">התיקייה %1$d הועברה (%2$s+ קבצים)</item>
+        <item quantity="two">הועברו %1$d תיקיות (%2$s+ קבצים)</item>
+        <item quantity="other">הועברו %1$d תיקיות (%2$s+ קבצים)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">הועתקה תיקיית %1$d (%2$s+ קבצים)</item>
+        <item quantity="two">הועתקו %1$d תיקיות (%2$s+ קבצים)</item>
+        <item quantity="other">הועתקו %1$d תיקיות (%2$s+ קבצים)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">התיקייה %1$d הועברה בשרת</item>
+        <item quantity="two">%1$d תיקיות הועברו בשרת</item>
+        <item quantity="other">%1$d תיקיות הועברו בשרת</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">התיקייה %1$d הועתקה בשרת</item>
+        <item quantity="two">%1$d תיקיות הועתקו בשרת</item>
+        <item quantity="other">%1$d תיקיות הועתקו בשרת</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">הושלם בשרת</string>
     <string name="transfer_stage_failed_title">ההעברה נכשלה: %1$s</string>
     <string name="transfer_stage_technical_details">פרטים טכניים</string>
     <string name="transfer_stage_dismiss">סגור</string>

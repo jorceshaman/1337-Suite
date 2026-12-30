@@ -131,6 +131,54 @@ class SmbExplorerFileSystem(
         )
     }
 
+    override suspend fun moveOnServerWithStats(
+        sourceFs: ExplorerFileSystem,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean?,
+        sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult = withContext(Dispatchers.IO) {
+        val srcSmb = sourceFs as? SmbExplorerFileSystem
+            ?: return@withContext com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+        client.moveOnServerWithStats(
+            sourceClient = srcSmb.client,
+            sourcePath = sourcePath,
+            targetParentPath = targetParentPath,
+            targetName = targetName,
+            overwrite = overwrite,
+            sourceIsDirectory = sourceIsDirectory,
+            sourceSizeBytesHint = sourceSizeBytesHint,
+            onProgress = onProgress
+        )
+    }
+
+    override suspend fun copyOnServerWithStats(
+        sourceFs: ExplorerFileSystem,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean?,
+        sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult = withContext(Dispatchers.IO) {
+        val srcSmb = sourceFs as? SmbExplorerFileSystem
+            ?: return@withContext com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+        client.copyOnServerWithStats(
+            sourceClient = srcSmb.client,
+            sourcePath = sourcePath,
+            targetParentPath = targetParentPath,
+            targetName = targetName,
+            overwrite = overwrite,
+            unlinkSourceAfterVerify = false,
+            sourceSizeBytesHint = sourceSizeBytesHint,
+            onProgress = onProgress
+        )
+    }
+
     override suspend fun moveToServerTrash(path: String, epochMs: Long): ExplorerNode? =
         withContext(Dispatchers.IO) { client.moveToServerTrash(path, epochMs) }
 

@@ -2253,4 +2253,13 @@
     <string name="crop_saving_progress">Zapisywanie przyciętego obrazu…</string>
     <string name="crop_replace_confirm_title">Zastąpić oryginalny obraz?</string>
     <string name="crop_replace_confirm_body">Zastąpić %1$s przyciętym i obróconym obrazem?</string>
+    <string name="crop_apply_dialog_title">Zastosuj kadrowanie</string>
+    <string name="crop_apply_dialog_body">Zapisać %1$s jako wykadrowaną kopię w tym samym folderze, czy zastąpić oryginalny plik?</string>
+    <string name="studio_staging_remote_progress">Pobieranie z pamięci zdalnej… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Pobieranie z pamięci zdalnej… (%1$s)</string>
+    <string name="studio_export_destination_label">Miejsce docelowe zapisu</string>
+    <string name="studio_export_dest_default">Domyślny folder eksportu</string>
+    <string name="studio_export_dest_remote_source">Zdalny folder źródłowy (%1$s)</string>
+    <string name="studio_remote_saved_back">Zapisano w folderze zdalnym: %1$s</string>
+    <string name="studio_remote_upload_failed">Wyeksportowano lokalnie, ale nie udało się przesłać do folderu zdalnego: %1$s</string>
 </resources>

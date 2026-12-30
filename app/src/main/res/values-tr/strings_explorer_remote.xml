@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d öğe kopyalandı</item>
         <item quantity="other">%1$d öğe kopyalandı</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s dosya taşındı (%2$s)</item>
+        <item quantity="other">%1$s dosya taşındı (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s dosya kopyalandı (%2$s)</item>
+        <item quantity="other">%1$s dosya kopyalandı (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s dosya taşındı</item>
+        <item quantity="other">%1$s dosya taşındı</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s dosya kopyalandı</item>
+        <item quantity="other">%1$s dosya kopyalandı</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d klasör taşındı (%2$s+ dosya • %3$s)</item>
+        <item quantity="other">%1$d klasör taşındı (%2$s+ dosya • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d klasör kopyalandı (%2$s+ dosya • %3$s)</item>
+        <item quantity="other">%1$d klasör kopyalandı (%2$s+ dosya • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d klasör taşındı (%2$s+ dosya)</item>
+        <item quantity="other">%1$d klasör taşındı (%2$s+ dosya)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d klasör kopyalandı (%2$s+ dosya)</item>
+        <item quantity="other">%1$d klasör kopyalandı (%2$s+ dosya)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">%1$d klasör sunucuda taşındı</item>
+        <item quantity="other">%1$d klasör sunucuda taşındı</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">%1$d klasör sunucuda kopyalandı</item>
+        <item quantity="other">%1$d klasör sunucuda kopyalandı</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Sunucuda tamamlandı</string>
     <string name="transfer_stage_failed_title">Aktarım başarısız: %1$s</string>
     <string name="transfer_stage_technical_details">Teknik detaylar</string>
     <string name="transfer_stage_dismiss">Kapat</string>

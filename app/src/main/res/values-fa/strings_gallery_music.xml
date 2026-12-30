@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">در حال ذخیره تصویر برش‌خورده…</string>
     <string name="crop_replace_confirm_title">نسخه اصلی تصویر جایگزین شود؟</string>
     <string name="crop_replace_confirm_body">بازنویسی %1$s با تصویر برش‌خورده و چرخانده شده؟</string>
+    <string name="crop_apply_dialog_title">اعمال برش</string>
+    <string name="crop_apply_dialog_body">آیا %1$s به عنوان یک کپی برش‌خورده در همان پوشه ذخیره شود یا فایل اصلی جایگزین شود؟</string>
+    <string name="studio_staging_remote_progress">در حال بارگیری از حافظه راه دور... %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">در حال بارگیری از حافظه راه دور... (%1$s)</string>
+    <string name="studio_export_destination_label">مقصد ذخیره‌سازی</string>
+    <string name="studio_export_dest_default">پوشه خروجی پیش‌فرض</string>
+    <string name="studio_export_dest_remote_source">پوشه راه دور منبع (%1$s)</string>
+    <string name="studio_remote_saved_back">در پوشه راه دور ذخیره شد: %1$s</string>
+    <string name="studio_remote_upload_failed">به صورت محلی صادر شد، اما بارگذاری در پوشه راه دور ناموفق بود: %1$s</string>
 </resources>

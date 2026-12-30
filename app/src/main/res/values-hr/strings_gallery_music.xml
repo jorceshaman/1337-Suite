@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">Spremanje obrezane slike…</string>
     <string name="crop_replace_confirm_title">Zamijeniti izvornu sliku?</string>
     <string name="crop_replace_confirm_body">Prepisati %1$s obrezanom i rotiranom slikom?</string>
+    <string name="crop_apply_dialog_title">Primijeni izrezivanje</string>
+    <string name="crop_apply_dialog_body">Spremiti %1$s kao izrezanu kopiju u istu mapu ili zamijeniti izvornu datoteku?</string>
+    <string name="studio_staging_remote_progress">Preuzimanje s udaljene pohrane... %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Preuzimanje s udaljene pohrane... (%1$s)</string>
+    <string name="studio_export_destination_label">Odredište spremanja</string>
+    <string name="studio_export_dest_default">Zadana mapa za izvoz</string>
+    <string name="studio_export_dest_remote_source">Izvorna udaljena mapa (%1$s)</string>
+    <string name="studio_remote_saved_back">Spremljeno u udaljenu mapu: %1$s</string>
+    <string name="studio_remote_upload_failed">Lokalno izvezeno, ali prijenos u udaljenu mapu nije uspio: %1$s</string>
 </resources>

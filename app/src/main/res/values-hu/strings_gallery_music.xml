@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Körbevágott kép mentése…</string>
     <string name="crop_replace_confirm_title">Lecseréli az eredeti képet?</string>
     <string name="crop_replace_confirm_body">Felülírja a(z) %1$s fájlt a körbevágott és elforgatott képpel?</string>
+    <string name="crop_apply_dialog_title">Vágás alkalmazása</string>
+    <string name="crop_apply_dialog_body">Mentse %1$s-t vágott másolatként ugyanabba a mappába, vagy cserélje le az eredeti fájlt?</string>
+    <string name="studio_staging_remote_progress">Letöltés távoli tárhelyről… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Letöltés távoli tárhelyről… (%1$s)</string>
+    <string name="studio_export_destination_label">Mentési cél</string>
+    <string name="studio_export_dest_default">Alapértelmezett Exportálások mappa</string>
+    <string name="studio_export_dest_remote_source">Forrás távoli mappa (%1$s)</string>
+    <string name="studio_remote_saved_back">Mentve a távoli mappába: %1$s</string>
+    <string name="studio_remote_upload_failed">Helyileg exportálva, de a távoli mappába való feltöltés sikertelen: %1$s</string>
 </resources>

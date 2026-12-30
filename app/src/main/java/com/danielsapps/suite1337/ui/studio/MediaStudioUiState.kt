@@ -29,6 +29,7 @@ import com.danielsapps.suite1337.core.media.VideoCodecOption
 import com.danielsapps.suite1337.core.media.WatermarkPosition
 import com.danielsapps.suite1337.core.player.AudioLevelingMode
 import com.danielsapps.suite1337.core.player.VoiceFocusMode
+import com.danielsapps.suite1337.core.studio.RemoteStudioOrigin
 import com.danielsapps.suite1337.core.studio.color.LutEntryInfo
 import com.danielsapps.suite1337.core.ui.UiText
 import com.danielsapps.suite1337.ui.gallery.viewer.QuickPhotoCropState
@@ -207,7 +208,15 @@ data class MediaStudioUiState(
     val availableLuts: List<LutEntryInfo> = emptyList(),
     val lutSwatches: Map<String, Bitmap> = emptyMap(),
     val showHistogram: Boolean = false,
-    val showClippingZebra: Boolean = false
+    val showClippingZebra: Boolean = false,
+
+    // Remote URI staging (`smb://`, `sftp://`, `webdav://`, `cloud://`) -> `cacheDir/incoming_share/`
+    val isStagingRemoteSource: Boolean = false,
+    val remoteStageProgressPercent: Int = 0,
+    val remoteStageBytesCopied: Long = 0L,
+    val remoteStageTotalBytes: Long = 0L,
+    val remoteOrigin: RemoteStudioOrigin? = null,
+    val saveExportToRemoteSourceFolder: Boolean = false
 ) {
     val capabilities: StudioCapabilities
         get() = StudioCapabilities.from(

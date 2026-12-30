@@ -2727,6 +2727,47 @@
         <item quantity="one">Kopye %1$d atik</item>
         <item quantity="other">Kopye %1$d atik</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Deplase %1$s fichye (%2$s)</item>
+        <item quantity="other">Deplase %1$s fichye (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Kopye %1$s fichye (%2$s)</item>
+        <item quantity="other">Kopye %1$s fichye (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Deplase %1$s fichye</item>
+        <item quantity="other">Deplase %1$s fichye</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Kopye %1$s fichye</item>
+        <item quantity="other">Kopye %1$s fichye</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Deplase %1$d katab (%2$s+ fichye • %3$s)</item>
+        <item quantity="other">Deplase %1$d katab (%2$s+ fichye • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Kopye %1$d katab (%2$s+ fichye • %3$s)</item>
+        <item quantity="other">Kopye %1$d katab (%2$s+ fichye • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Deplase %1$d katab (%2$s+ fichye)</item>
+        <item quantity="other">Deplase %1$d katab (%2$s+ fichye)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Kopye %1$d katab (%2$s+ fichye)</item>
+        <item quantity="other">Kopye %1$d katab (%2$s+ fichye)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Deplase %1$d katab sou sèvè a</item>
+        <item quantity="other">Deplase %1$d katab sou sèvè a</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Kopye %1$d katab sou sèvè a</item>
+        <item quantity="other">Kopye %1$d katab sou sèvè a</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Konplete sou sèvè a</string>
     <string name="transfer_stage_failed_title">Transfè a echwe: %1$s</string>
     <string name="transfer_stage_technical_details">Detay teknik</string>
     <string name="transfer_stage_dismiss">Rejte</string>

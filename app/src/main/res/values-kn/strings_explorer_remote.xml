@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d ಐಟಂ ನಕಲಿಸಲಾಗಿದೆ</item>
         <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s ಫೈಲ್ ಅನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ (%2$s)</item>
+        <item quantity="other">%1$s ಫೈಲ್‌ಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s ಫೈಲ್ ಅನ್ನು ನಕಲಿಸಲಾಗಿದೆ (%2$s)</item>
+        <item quantity="other">%1$s ಫೈಲ್‌ಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s ಫೈಲ್ ಅನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$s ಫೈಲ್‌ಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s ಫೈಲ್ ಅನ್ನು ನಕಲಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$s ಫೈಲ್‌ಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d ಫೋಲ್ಡರ್ ಅನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು • %3$s)</item>
+        <item quantity="other">%1$d ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d ಫೋಲ್ಡರ್ ಅನ್ನು ನಕಲಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು • %3$s)</item>
+        <item quantity="other">%1$d ಫೋಲ್ಡರ್‌ಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d ಫೋಲ್ಡರ್ ಅನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು)</item>
+        <item quantity="other">%1$d ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d ಫೋಲ್ಡರ್ ಅನ್ನು ನಕಲಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು)</item>
+        <item quantity="other">%1$d ಫೋಲ್ಡರ್‌ಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ (%2$s+ ಫೈಲ್‌ಗಳು)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">ಸರ್ವರ್‌ನಲ್ಲಿ %1$d ಫೋಲ್ಡರ್ ಅನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">ಸರ್ವರ್‌ನಲ್ಲಿ %1$d ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">ಸರ್ವರ್‌ನಲ್ಲಿ %1$d ಫೋಲ್ಡರ್ ಅನ್ನು ನಕಲಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">ಸರ್ವರ್‌ನಲ್ಲಿ %1$d ಫೋಲ್ಡರ್‌ಗಳನ್ನು ನಕಲಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">ಸರ್ವರ್‌ನಲ್ಲಿ ಪೂರ್ಣಗೊಂಡಿದೆ</string>
     <string name="transfer_stage_failed_title">ವರ್ಗಾವಣೆ ವಿಫಲವಾಗಿದೆ: %1$s</string>
     <string name="transfer_stage_technical_details">ತಾಂತ್ರಿಕ ವಿವರಗಳು</string>
     <string name="transfer_stage_dismiss">ವಜಾಗೊಳಿಸಿ</string>

@@ -78,6 +78,8 @@ fun MediaStudioScreen(
     onOpenMultiClipMerger: (() -> Unit)? = null,
     onAutoGenerateSubtitles: ((Uri, String) -> Unit)? = null,
     onOpenStemsDialogueRemix: ((Uri) -> Unit)? = null,
+    mountRegistry: com.danielsapps.suite1337.core.explorer.fs.MountRegistry? = null,
+    remoteStorageCoordinator: com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator? = null,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -318,6 +320,7 @@ fun MediaStudioScreen(
             onQueueSlideshow = viewModel::queueSlideshowJob,
             onExportPrimary = viewModel::exportPrimaryNow,
             onQueuePrimary = viewModel::queuePrimaryJob,
+            onSelectSaveToRemoteFolder = viewModel::setSaveExportToRemoteSourceFolder,
             onOpenExport = { uri ->
                 runCatching {
                     val intent = Intent(Intent.ACTION_VIEW).apply {
@@ -346,6 +349,8 @@ fun MediaStudioScreen(
                 item = null,
                 previewUri = state.inputUri,
                 displayName = state.displayName,
+                mountRegistry = mountRegistry,
+                remoteStorageCoordinator = remoteStorageCoordinator,
                 initialState = state.photoCropState,
                 onDismiss = { showPhotoCropOverlay = false },
                 onApplyToStudio = { updatedCrop ->

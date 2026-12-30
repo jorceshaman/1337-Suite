@@ -3009,6 +3009,47 @@
         <item quantity="one">Copied %1$d item</item>
         <item quantity="other">Copied %1$d items</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Moved %1$s file (%2$s)</item>
+        <item quantity="other">Moved %1$s files (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Copied %1$s file (%2$s)</item>
+        <item quantity="other">Copied %1$s files (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Moved %1$s file</item>
+        <item quantity="other">Moved %1$s files</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Copied %1$s file</item>
+        <item quantity="other">Copied %1$s files</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Moved %1$d folder (%2$s+ files • %3$s)</item>
+        <item quantity="other">Moved %1$d folders (%2$s+ files • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Copied %1$d folder (%2$s+ files • %3$s)</item>
+        <item quantity="other">Copied %1$d folders (%2$s+ files • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Moved %1$d folder (%2$s+ files)</item>
+        <item quantity="other">Moved %1$d folders (%2$s+ files)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Copied %1$d folder (%2$s+ files)</item>
+        <item quantity="other">Copied %1$d folders (%2$s+ files)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Moved %1$d folder on server</item>
+        <item quantity="other">Moved %1$d folders on server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Copied %1$d folder on server</item>
+        <item quantity="other">Copied %1$d folders on server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Completed on server</string>
     <string name="transfer_stage_failed_title">Transfer failed: %1$s</string>
     <string name="transfer_stage_technical_details">Technical details</string>
     <string name="transfer_stage_dismiss">Dismiss</string>

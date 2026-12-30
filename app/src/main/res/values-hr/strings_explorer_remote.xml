@@ -2802,6 +2802,57 @@
         <item quantity="few">Kopirane %1$d stavke</item>
         <item quantity="other">Kopirano %1$d stavki</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Premještena %1$s datoteka (%2$s)</item>
+        <item quantity="few">Premješteno %1$s datoteka (%2$s)</item>
+        <item quantity="other">Premješteno %1$s datoteka (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Kopirana %1$s datoteka (%2$s)</item>
+        <item quantity="few">Kopirano %1$s datoteka (%2$s)</item>
+        <item quantity="other">Kopirano %1$s datoteka (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Premještena %1$s datoteka</item>
+        <item quantity="few">Premješteno %1$s datoteka</item>
+        <item quantity="other">Premješteno %1$s datoteka</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Kopirana %1$s datoteka</item>
+        <item quantity="few">Kopirano %1$s datoteka</item>
+        <item quantity="other">Kopirano %1$s datoteka</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Premještena %1$d mapa (%2$s+ datoteka • %3$s)</item>
+        <item quantity="few">Premještene %1$d mape (%2$s+ datoteka • %3$s)</item>
+        <item quantity="other">Premješteno %1$d mapa (%2$s+ datoteka • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Kopirana %1$d mapa (%2$s+ datoteka • %3$s)</item>
+        <item quantity="few">Kopirane %1$d mape (%2$s+ datoteka • %3$s)</item>
+        <item quantity="other">Kopirano %1$d mapa (%2$s+ datoteka • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Premještena %1$d mapa (%2$s+ datoteka)</item>
+        <item quantity="few">Premještene %1$d mape (%2$s+ datoteka)</item>
+        <item quantity="other">Premješteno %1$d mapa (%2$s+ datoteka)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Kopirana %1$d mapa (%2$s+ datoteka)</item>
+        <item quantity="few">Kopirane %1$d mape (%2$s+ datoteka)</item>
+        <item quantity="other">Kopirano %1$d mapa (%2$s+ datoteka)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Premještena %1$d mapa na poslužitelju</item>
+        <item quantity="few">Premještene %1$d mape na poslužitelju</item>
+        <item quantity="other">Premješteno %1$d mapa na poslužitelju</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Kopirana %1$d mapa na poslužitelju</item>
+        <item quantity="few">Kopirane %1$d mape na poslužitelju</item>
+        <item quantity="other">Kopirano %1$d mapa na poslužitelju</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Dovršeno na poslužitelju</string>
     <string name="transfer_stage_failed_title">Prijenos nije uspio: %1$s</string>
     <string name="transfer_stage_technical_details">Tehnički detalji</string>
     <string name="transfer_stage_dismiss">Odbaci</string>

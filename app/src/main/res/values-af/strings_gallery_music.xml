@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Stoor besnyde beeld…</string>
     <string name="crop_replace_confirm_title">Vervang oorspronklike beeld?</string>
     <string name="crop_replace_confirm_body">Oorskryf %1$s met die besnyde en gedraaide beeld?</string>
+    <string name="crop_apply_dialog_title">Pas sny toe</string>
+    <string name="crop_apply_dialog_body">Stoor %1$s as \'n gesnyde kopie in dieselfde vouer of vervang die oorspronklike lêer?</string>
+    <string name="studio_staging_remote_progress">Besig om af te laai vanaf afgeleë berging… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Besig om af te laai vanaf afgeleë berging… (%1$s)</string>
+    <string name="studio_export_destination_label">Stoorbestemming</string>
+    <string name="studio_export_dest_default">Verstek Uitvoer-vouer</string>
+    <string name="studio_export_dest_remote_source">Bron-afgeleë vouer (%1$s)</string>
+    <string name="studio_remote_saved_back">Gestoor na afgeleë vouer: %1$s</string>
+    <string name="studio_remote_upload_failed">Plaaslik uitgevoer, maar kon nie na afgeleë vouer oplaai nie: %1$s</string>
 </resources>

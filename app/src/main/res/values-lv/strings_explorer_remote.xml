@@ -2802,6 +2802,57 @@
         <item quantity="one">Kopēts %1$d vienums</item>
         <item quantity="other">Kopēti %1$d vienumi</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="zero">Pārvietoti %1$s faili (%2$s)</item>
+        <item quantity="one">Pārvietots %1$s fails (%2$s)</item>
+        <item quantity="other">Pārvietoti %1$s faili (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="zero">Kopēti %1$s faili (%2$s)</item>
+        <item quantity="one">Kopēts %1$s fails (%2$s)</item>
+        <item quantity="other">Kopēti %1$s faili (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="zero">Pārvietoti %1$s faili</item>
+        <item quantity="one">Pārvietots %1$s fails</item>
+        <item quantity="other">Pārvietoti %1$s faili</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="zero">Kopēti %1$s faili</item>
+        <item quantity="one">Kopēts %1$s fails</item>
+        <item quantity="other">Kopēti %1$s faili</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="zero">Pārvietotas %1$d mapes (%2$s+ faili • %3$s)</item>
+        <item quantity="one">Pārvietota %1$d mape (%2$s+ faili • %3$s)</item>
+        <item quantity="other">Pārvietotas %1$d mapes (%2$s+ faili • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="zero">Kopētas %1$d mapes (%2$s+ faili • %3$s)</item>
+        <item quantity="one">Kopēta %1$d mape (%2$s+ faili • %3$s)</item>
+        <item quantity="other">Kopētas %1$d mapes (%2$s+ faili • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="zero">Pārvietotas %1$d mapes (%2$s+ faili)</item>
+        <item quantity="one">Pārvietota %1$d mape (%2$s+ faili)</item>
+        <item quantity="other">Pārvietotas %1$d mapes (%2$s+ faili)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="zero">Kopētas %1$d mapes (%2$s+ faili)</item>
+        <item quantity="one">Kopēta %1$d mape (%2$s+ faili)</item>
+        <item quantity="other">Kopētas %1$d mapes (%2$s+ faili)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="zero">Pārvietotas %1$d mapes serverī</item>
+        <item quantity="one">Pārvietota %1$d mape serverī</item>
+        <item quantity="other">Pārvietotas %1$d mapes serverī</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="zero">Kopētas %1$d mapes serverī</item>
+        <item quantity="one">Kopēta %1$d mape serverī</item>
+        <item quantity="other">Kopētas %1$d mapes serverī</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Pabeigts serverī</string>
     <string name="transfer_stage_failed_title">Pārsūtīšana neizdevās: %1$s</string>
     <string name="transfer_stage_technical_details">Tehniskā informācija</string>
     <string name="transfer_stage_dismiss">Noraidīt</string>

@@ -2253,4 +2253,13 @@
     <string name="crop_saving_progress">Сохранение обрезанного изображения…</string>
     <string name="crop_replace_confirm_title">Заменить исходное изображение?</string>
     <string name="crop_replace_confirm_body">Перезаписать %1$s обрезанным и повёрнутым изображением?</string>
+    <string name="crop_apply_dialog_title">Применить обрезку</string>
+    <string name="crop_apply_dialog_body">Сохранить %1$s как обрезанную копию в той же папке или заменить исходный файл?</string>
+    <string name="studio_staging_remote_progress">Загрузка из удаленного хранилища… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Загрузка из удаленного хранилища… (%1$s)</string>
+    <string name="studio_export_destination_label">Место сохранения</string>
+    <string name="studio_export_dest_default">Папка экспорта по умолчанию</string>
+    <string name="studio_export_dest_remote_source">Исходная удаленная папка (%1$s)</string>
+    <string name="studio_remote_saved_back">Сохранено в удаленную папку: %1$s</string>
+    <string name="studio_remote_upload_failed">Экспортировано локально, но не удалось загрузить в удаленную папку: %1$s</string>
 </resources>

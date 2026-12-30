@@ -489,7 +489,16 @@ class TransferProgressNotificationController(
         )
     }
 
-    fun completeSession(sessionId: String, finalBytes: Long, succeededCount: Int, postSummary: Boolean = true) {
+    fun completeSession(
+        sessionId: String,
+        finalBytes: Long,
+        succeededCount: Int,
+        postSummary: Boolean = true,
+        filesProcessed: Int = succeededCount,
+        foldersProcessed: Int = 0,
+        countTruncatedByBudget: Boolean = false,
+        summaryBodyOverride: String? = null
+    ) {
         val canonical = resolveCanonicalId(sessionId)
         val session = sessions[canonical] ?: return
         if (!session.closed.compareAndSet(false, true)) return
@@ -513,8 +522,10 @@ class TransferProgressNotificationController(
             TransferOperationKind.UPLOAD -> ctx?.getString(R.string.xfer_notif_done_upload_title) ?: "Upload complete"
             TransferOperationKind.DOWNLOAD -> ctx?.getString(R.string.xfer_notif_done_download_title) ?: "Download complete"
         }
-        val sizeText = ServiceQuotaMonitor.formatBytes(finalBytes.coerceAtLeast(0L))
-        val body = ctx?.getString(R.string.xfer_notif_done_summary, succeededCount, sizeText) ?: "$succeededCount item(s) • $sizeText"
+        val body = summaryBodyOverride?.takeIf { it.isNotBlank() }
+            ?: com.danielsapps.suite1337.core.explorer.ExplorerTransferStageFormatter.formatNotificationDoneBody(
+                ctx, session.tracker.kind, succeededCount, finalBytes, filesProcessed, foldersProcessed, countTruncatedByBudget
+            )
         handleSessionFinishedNotification(
             session = session,
             postSummary = postSummary && !session.workManagerForegroundOwned.get(),

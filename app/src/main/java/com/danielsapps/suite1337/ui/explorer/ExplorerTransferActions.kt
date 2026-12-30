@@ -155,9 +155,13 @@ internal class ExplorerTransferActions(
                     summary.wasCancelled ->
                         UiText.StringResource(R.string.explorer_vm_tx_cancelled)
                     summary.failedMessages.isEmpty() -> {
-                        val base = UiText.PluralResource(
-                            if (summary.isMove) R.plurals.explorer_vm_tx_moved_count else R.plurals.explorer_vm_tx_copied_count,
-                            summary.succeededCount
+                        val base = com.danielsapps.suite1337.core.explorer.ExplorerTransferStageFormatter.formatCompletionUiText(
+                            isMove = summary.isMove,
+                            filesProcessed = summary.filesProcessed,
+                            foldersProcessed = summary.foldersProcessed,
+                            logicalBytesProcessed = summary.logicalBytesProcessed,
+                            countTruncatedByBudget = summary.countTruncatedByBudget,
+                            fallbackItemCount = summary.succeededCount
                         )
                         if (summary.skippedCount > 0) {
                             UiText.StringResource(R.string.explorer_vm_tx_with_skipped, base, summary.skippedCount)
@@ -166,9 +170,13 @@ internal class ExplorerTransferActions(
                         }
                     }
                     else -> {
-                        val base = UiText.PluralResource(
-                            if (summary.isMove) R.plurals.explorer_vm_tx_moved_count else R.plurals.explorer_vm_tx_copied_count,
-                            summary.succeededCount
+                        val base = com.danielsapps.suite1337.core.explorer.ExplorerTransferStageFormatter.formatCompletionUiText(
+                            isMove = summary.isMove,
+                            filesProcessed = summary.filesProcessed,
+                            foldersProcessed = summary.foldersProcessed,
+                            logicalBytesProcessed = summary.logicalBytesProcessed,
+                            countTruncatedByBudget = summary.countTruncatedByBudget,
+                            fallbackItemCount = summary.succeededCount
                         )
                         UiText.StringResource(R.string.explorer_vm_tx_with_failed, base, summary.failedMessages.size)
                     }

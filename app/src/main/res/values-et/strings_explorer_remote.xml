@@ -2727,6 +2727,47 @@
         <item quantity="one">Kopeeriti %1$d üksus</item>
         <item quantity="other">Kopeeriti %1$d üksust</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Teisaldati %1$s fail (%2$s)</item>
+        <item quantity="other">Teisaldati %1$s faili (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Kopeeriti %1$s fail (%2$s)</item>
+        <item quantity="other">Kopeeriti %1$s faili (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Teisaldati %1$s fail</item>
+        <item quantity="other">Teisaldati %1$s faili</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Kopeeriti %1$s fail</item>
+        <item quantity="other">Kopeeriti %1$s faili</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Teisaldati %1$d kaust (%2$s+ faili • %3$s)</item>
+        <item quantity="other">Teisaldati %1$d kausta (%2$s+ faili • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Kopeeriti %1$d kaust (%2$s+ faili • %3$s)</item>
+        <item quantity="other">Kopeeriti %1$d kausta (%2$s+ faili • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Teisaldati %1$d kaust (%2$s+ faili)</item>
+        <item quantity="other">Teisaldati %1$d kausta (%2$s+ faili)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Kopeeriti %1$d kaust (%2$s+ faili)</item>
+        <item quantity="other">Kopeeriti %1$d kausta (%2$s+ faili)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Teisaldati %1$d kaust serveris</item>
+        <item quantity="other">Teisaldati %1$d kausta serveris</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Kopeeriti %1$d kaust serveris</item>
+        <item quantity="other">Kopeeriti %1$d kausta serveris</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Lõpetatud serveris</string>
     <string name="transfer_stage_failed_title">Edastamine ebaõnnestus: %1$s</string>
     <string name="transfer_stage_technical_details">Tehnilised üksikasjad</string>
     <string name="transfer_stage_dismiss">Loobu</string>

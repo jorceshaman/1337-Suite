@@ -105,10 +105,18 @@ data class UnifiedTransferItem(
     val stageDetailText: String = ""
 ) {
     val progressFraction: Float
-        get() = if (totalBytes <= 0L) 0f else (confirmedBytes.toDouble() / totalBytes.toDouble()).toFloat().coerceIn(0f, 1f)
+        get() = when {
+            totalBytes > 0L -> (confirmedBytes.toDouble() / totalBytes.toDouble()).toFloat().coerceIn(0f, 1f)
+            state == ResumableTransferState.COMPLETED -> 1f
+            else -> 0f
+        }
 
     val progressPercentTenths: Double
-        get() = if (totalBytes <= 0L) 0.0 else ((confirmedBytes.toDouble() * 100.0) / totalBytes.toDouble()).coerceIn(0.0, 100.0)
+        get() = when {
+            totalBytes > 0L -> ((confirmedBytes.toDouble() * 100.0) / totalBytes.toDouble()).coerceIn(0.0, 100.0)
+            state == ResumableTransferState.COMPLETED -> 100.0
+            else -> 0.0
+        }
 
     val mechanismBadgeText: String
         get() = if (protocolLabel.isNotBlank()) "${mechanism.label} • $protocolLabel" else mechanism.label

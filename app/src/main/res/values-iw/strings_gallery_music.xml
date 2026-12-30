@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">שומר תמונה חתוכה…</string>
     <string name="crop_replace_confirm_title">להחליף את התמונה המקורית?</string>
     <string name="crop_replace_confirm_body">האם לדרוס את %1$s בתמונה החתוכה והמסובבת?</string>
+    <string name="crop_apply_dialog_title">החל חיתוך</string>
+    <string name="crop_apply_dialog_body">האם לשמור את %1$s כעותק חתוך באותה תיקייה או להחליף את הקובץ המקורי?</string>
+    <string name="studio_staging_remote_progress">מוריד מאחסון מרוחק… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">מוריד מאחסון מרוחק… (%1$s)</string>
+    <string name="studio_export_destination_label">יעד השמירה</string>
+    <string name="studio_export_dest_default">תיקיית ייצוא ברירת מחדל</string>
+    <string name="studio_export_dest_remote_source">תיקיית מקור מרוחקת (%1$s)</string>
+    <string name="studio_remote_saved_back">נשמר בתיקייה מרוחקת: %1$s</string>
+    <string name="studio_remote_upload_failed">יוצא מקומית, אך העלאה לתיקייה המרוחקת נכשלה: %1$s</string>
 </resources>

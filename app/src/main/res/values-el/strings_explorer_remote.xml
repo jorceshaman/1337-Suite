@@ -2727,6 +2727,47 @@
         <item quantity="one">Αντιγράφηκε %1$d αντικείμενο</item>
         <item quantity="other">Αντιγράφηκαν %1$d αντικείμενα</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Μετακινήθηκε %1$s αρχείο (%2$s)</item>
+        <item quantity="other">Μετακινήθηκαν %1$s αρχεία (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Αντιγράφηκε %1$s αρχείο (%2$s)</item>
+        <item quantity="other">Αντιγράφηκαν %1$s αρχεία (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Μετακινήθηκε %1$s αρχείο</item>
+        <item quantity="other">Μετακινήθηκαν %1$s αρχεία</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Αντιγράφηκε %1$s αρχείο</item>
+        <item quantity="other">Αντιγράφηκαν %1$s αρχεία</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Μετακινήθηκε %1$d φάκελος (%2$s+ αρχεία • %3$s)</item>
+        <item quantity="other">Μετακινήθηκαν %1$d φάκελοι (%2$s+ αρχεία • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Αντιγράφηκε %1$d φάκελος (%2$s+ αρχεία • %3$s)</item>
+        <item quantity="other">Αντιγράφηκαν %1$d φάκελοι (%2$s+ αρχεία • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Μετακινήθηκε %1$d φάκελος (%2$s+ αρχεία)</item>
+        <item quantity="other">Μετακινήθηκαν %1$d φάκελοι (%2$s+ αρχεία)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Αντιγράφηκε %1$d φάκελος (%2$s+ αρχεία)</item>
+        <item quantity="other">Αντιγράφηκαν %1$d φάκελοι (%2$s+ αρχεία)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Μετακινήθηκε %1$d φάκελος στον διακομιστή</item>
+        <item quantity="other">Μετακινήθηκαν %1$d φάκελοι στον διακομιστή</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Αντιγράφηκε %1$d φάκελος στον διακομιστή</item>
+        <item quantity="other">Αντιγράφηκαν %1$d φάκελοι στον διακομιστή</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Ολοκληρώθηκε στον διακομιστή</string>
     <string name="transfer_stage_failed_title">Η μεταφορά απέτυχε: %1$s</string>
     <string name="transfer_stage_technical_details">Τεχνικές λεπτομέρειες</string>
     <string name="transfer_stage_dismiss">Απόρριψη</string>

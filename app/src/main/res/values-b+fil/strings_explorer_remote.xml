@@ -2727,6 +2727,47 @@
         <item quantity="one">Kinopya ang %1$d item</item>
         <item quantity="other">Kinopya ang %1$d item</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Inilipat ang %1$s file (%2$s)</item>
+        <item quantity="other">Inilipat ang %1$s mga file (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Kinopya ang %1$s file (%2$s)</item>
+        <item quantity="other">Kinopya ang %1$s mga file (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Inilipat ang %1$s file</item>
+        <item quantity="other">Inilipat ang %1$s mga file</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Kinopya ang %1$s file</item>
+        <item quantity="other">Kinopya ang %1$s mga file</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Inilipat ang %1$d folder (%2$s+ file • %3$s)</item>
+        <item quantity="other">Inilipat ang %1$d folder (%2$s+ file • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Kinopya ang %1$d folder (%2$s+ file • %3$s)</item>
+        <item quantity="other">Kinopya ang %1$d folder (%2$s+ file • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Inilipat ang %1$d folder (%2$s+ file)</item>
+        <item quantity="other">Inilipat ang %1$d folder (%2$s+ file)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Kinopya ang %1$d folder (%2$s+ file)</item>
+        <item quantity="other">Kinopya ang %1$d folder (%2$s+ file)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Inilipat ang %1$d folder sa server</item>
+        <item quantity="other">Inilipat ang %1$d folder sa server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Kinopya ang %1$d folder sa server</item>
+        <item quantity="other">Kinopya ang %1$d folder sa server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Nakumpleto sa server</string>
     <string name="transfer_stage_failed_title">Nabigo ang paglipat: %1$s</string>
     <string name="transfer_stage_technical_details">Mga teknikal na detalye</string>
     <string name="transfer_stage_dismiss">I-dismiss</string>

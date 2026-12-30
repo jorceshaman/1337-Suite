@@ -358,13 +358,26 @@ class FileTransferManager internal constructor(
                         }
                     }
                     if (destination is TransferDestination.ExplorerMountDirectory) {
-                        val serverMoved = writers.tryServerSideTransfer(item, destination.mountId, destination.remotePath, move = true)
-                        if (serverMoved != null) {
+                        val serverMovedPair = writers.tryServerSideTransfer(item, destination.mountId, destination.remotePath, move = true)
+                        if (serverMovedPair != null) {
+                            val (serverMoved, serverStats) = serverMovedPair
                             uriMigrationCoordinatorProvider?.invoke()?.migrateMovedMediaUri(item.uri.toString(), serverMoved.toString())
                             onEvictStaleUri?.invoke(item.uri, null)
-                            if (item.sizeBytes > 0L) itemBytes[idx] = item.sizeBytes
+                            val movedBytes = maxOf(item.sizeBytes, serverStats.logicalBytesProcessed).coerceAtLeast(0L)
+                            if (movedBytes > 0L) itemBytes[idx] = movedBytes
                             copiedPairs.add(item to serverMoved)
-                            completedCount.incrementAndGet()
+                            val done = completedCount.incrementAndGet()
+                            val sum = itemBytes.values.sum()
+                            val effTotal = maxOf(totalBatchBytes, sum)
+                            ledgerRow?.let { unifiedTransferRegistry?.updateLiveProgress(it.transferId, sum, effTotal, state = ResumableTransferState.ACTIVE) }
+                            if (onProgressBytes != null) {
+                                onProgressBytes(sum, effTotal, item.displayName)
+                            } else if (ownsNotification || !parentNotificationSessionId.isNullOrBlank()) {
+                                notificationController?.updateProgress(
+                                    effectiveSessionId, sum, effTotal, item.displayName,
+                                    done.coerceAtMost(items.size), items.size, isFileBoundary = true
+                                )
+                            }
                             return@runAdaptiveBatch
                         }
                     }

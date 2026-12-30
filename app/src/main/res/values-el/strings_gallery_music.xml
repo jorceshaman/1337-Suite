@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Αποθήκευση περικομμένης εικόνας…</string>
     <string name="crop_replace_confirm_title">Αντικατάσταση πρωτότυπης εικόνας;</string>
     <string name="crop_replace_confirm_body">Αντικατάσταση του %1$s με την περικομμένη και περιστραμμένη εικόνα;</string>
+    <string name="crop_apply_dialog_title">Εφαρμογή περικοπής</string>
+    <string name="crop_apply_dialog_body">Αποθήκευση του %1$s ως περικομμένο αντίγραφο στον ίδιο φάκελο ή αντικατάσταση του αρχικού αρχείου;</string>
+    <string name="studio_staging_remote_progress">Λήψη από απομακρυσμένο χώρο αποθήκευσης… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Λήψη από απομακρυσμένο χώρο αποθήκευσης… (%1$s)</string>
+    <string name="studio_export_destination_label">Προορισμός αποθήκευσης</string>
+    <string name="studio_export_dest_default">Προεπιλεγμένος φάκελος εξαγωγών</string>
+    <string name="studio_export_dest_remote_source">Απομακρυσμένος φάκελος προέλευσης (%1$s)</string>
+    <string name="studio_remote_saved_back">Αποθηκεύτηκε στον απομακρυσμένο φάκελο: %1$s</string>
+    <string name="studio_remote_upload_failed">Εξήχθη τοπικά, αλλά απέτυχε η μεταφόρτωση στον απομακρυσμένο φάκελο: %1$s</string>
 </resources>

@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">Salvataggio immagine ritagliata…</string>
     <string name="crop_replace_confirm_title">Sostituire l\'immagine originale?</string>
     <string name="crop_replace_confirm_body">Sovrascrivere %1$s con l\'immagine ritagliata e ruotata?</string>
+    <string name="crop_apply_dialog_title">Applica ritaglio</string>
+    <string name="crop_apply_dialog_body">Salvare %1$s come copia ritagliata nella stessa cartella o sostituire il file originale?</string>
+    <string name="studio_staging_remote_progress">Download dall\'archiviazione remota in corso… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Download dall\'archiviazione remota in corso… (%1$s)</string>
+    <string name="studio_export_destination_label">Destinazione di salvataggio</string>
+    <string name="studio_export_dest_default">Cartella Esportazioni predefinita</string>
+    <string name="studio_export_dest_remote_source">Cartella remota di origine (%1$s)</string>
+    <string name="studio_remote_saved_back">Salvato nella cartella remota: %1$s</string>
+    <string name="studio_remote_upload_failed">Esportato localmente, ma caricamento nella cartella remota fallito: %1$s</string>
 </resources>

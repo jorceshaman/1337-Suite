@@ -2520,6 +2520,126 @@
       "sha256": "a2d8959a9e14cd3cab457e965ab39f8ab013e2ce3181935648ffc6bdeea04862",
       "type": "plurals"
     },
+    "plurals:transfer_done_copied_files_only": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_copied_files_only",
+      "name": "transfer_done_copied_files_only",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Copied %1$s file",
+        "other": "Copied %1$s files"
+      },
+      "sha256": "b861fbe4db05168d65f31b40301d67b7234629d5856b8c71bfa5ddad9c63fbc9",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_copied_files_with_size": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_copied_files_with_size",
+      "name": "transfer_done_copied_files_with_size",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Copied %1$s file (%2$s)",
+        "other": "Copied %1$s files (%2$s)"
+      },
+      "sha256": "503b905eaf617157f640b1c4aa3d48dc8a3e784fc562fb34932313b2a00e475b",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_copied_folders_partial_no_size": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_copied_folders_partial_no_size",
+      "name": "transfer_done_copied_folders_partial_no_size",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Copied %1$d folder (%2$s+ files)",
+        "other": "Copied %1$d folders (%2$s+ files)"
+      },
+      "sha256": "a9b6d04716aa64a1aa0045cf801815a83fa7ade32dcee3ab421dc4b8f63b55b1",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_copied_folders_partial_with_size": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_copied_folders_partial_with_size",
+      "name": "transfer_done_copied_folders_partial_with_size",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Copied %1$d folder (%2$s+ files • %3$s)",
+        "other": "Copied %1$d folders (%2$s+ files • %3$s)"
+      },
+      "sha256": "b821840d074060cc1cd7b5ee36bf970321657c3c7da49c74e72c2bc9e4397cc8",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_copied_folders_server": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_copied_folders_server",
+      "name": "transfer_done_copied_folders_server",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Copied %1$d folder on server",
+        "other": "Copied %1$d folders on server"
+      },
+      "sha256": "8f813feb99ab0618ebcb618fc62236c8e813ed3bf1925a510f53a7b5cd46e9b7",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_moved_files_only": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_moved_files_only",
+      "name": "transfer_done_moved_files_only",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Moved %1$s file",
+        "other": "Moved %1$s files"
+      },
+      "sha256": "9b378c9d05ee03957f21b93642a3dd87f3c4a31650a879af1589f88458f744fd",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_moved_files_with_size": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_moved_files_with_size",
+      "name": "transfer_done_moved_files_with_size",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Moved %1$s file (%2$s)",
+        "other": "Moved %1$s files (%2$s)"
+      },
+      "sha256": "334c0b031c8abd7e80aacd80f27c26dfd057ca0181b8c229bdab43fb43084d07",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_moved_folders_partial_no_size": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_moved_folders_partial_no_size",
+      "name": "transfer_done_moved_folders_partial_no_size",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Moved %1$d folder (%2$s+ files)",
+        "other": "Moved %1$d folders (%2$s+ files)"
+      },
+      "sha256": "9bfd734a594e837775f6aaa9cfb0c3e85ac97dd8d4fd1b09d88cf8a3812ec953",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_moved_folders_partial_with_size": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_moved_folders_partial_with_size",
+      "name": "transfer_done_moved_folders_partial_with_size",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Moved %1$d folder (%2$s+ files • %3$s)",
+        "other": "Moved %1$d folders (%2$s+ files • %3$s)"
+      },
+      "sha256": "370cf15329becd0516c4a6c0152d2ba828bdff6c7e2d03b79b4270418b2ede54",
+      "type": "plurals"
+    },
+    "plurals:transfer_done_moved_folders_server": {
+      "file": "strings_explorer_remote.xml",
+      "id": "plurals:transfer_done_moved_folders_server",
+      "name": "transfer_done_moved_folders_server",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "Moved %1$d folder on server",
+        "other": "Moved %1$d folders on server"
+      },
+      "sha256": "3dc5ab1e411b245c92e8860bd982f31d42d01a866d08d8742e74f67bff028996",
+      "type": "plurals"
+    },
     "plurals:transfer_stage_completed_copied": {
       "file": "strings_explorer_remote.xml",
       "id": "plurals:transfer_stage_completed_copied",
@@ -16013,6 +16133,24 @@
       "sha256": "ec3a0f6aea890b5a833b4ad1a2a5ea2a56ba5a4d5c601dab1999c11f19f3ea19",
       "type": "string",
       "value": "Offline Kokoro/Piper TTS to chaptered .m4b with cover & optional .srt/.smil"
+    },
+    "string:crop_apply_dialog_body": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_apply_dialog_body",
+      "name": "crop_apply_dialog_body",
+      "preserve_quotes": false,
+      "sha256": "7aa2806a7c3abd67b7a2948634b71d362227b020cea014317f6d1cffcff30040",
+      "type": "string",
+      "value": "Save %1$s as a cropped copy in the same folder or replace the original file?"
+    },
+    "string:crop_apply_dialog_title": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_apply_dialog_title",
+      "name": "crop_apply_dialog_title",
+      "preserve_quotes": false,
+      "sha256": "8b18e2c4f5e792031925365e31bdc33c7c3161d10cc7b045ef8ce90f81ebe6b7",
+      "type": "string",
+      "value": "Apply Crop"
     },
     "string:crop_apply_to_studio_btn": {
       "file": "strings_gallery_music.xml",
@@ -71409,6 +71547,33 @@
       "type": "string",
       "value": "Custom Video Bitrate in Mbps (optional)"
     },
+    "string:studio_export_dest_default": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:studio_export_dest_default",
+      "name": "studio_export_dest_default",
+      "preserve_quotes": false,
+      "sha256": "c5b82c966876b96013068ba5559260f6d1de8e032759aca670b4fab09e83a162",
+      "type": "string",
+      "value": "Default Exports folder"
+    },
+    "string:studio_export_dest_remote_source": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:studio_export_dest_remote_source",
+      "name": "studio_export_dest_remote_source",
+      "preserve_quotes": false,
+      "sha256": "7e90f4812d74827417bf6fa47315321ae88eae695ba0e13b467ff50e7797b53a",
+      "type": "string",
+      "value": "Source remote folder (%1$s)"
+    },
+    "string:studio_export_destination_label": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:studio_export_destination_label",
+      "name": "studio_export_destination_label",
+      "preserve_quotes": false,
+      "sha256": "48f14953238fe38bbbc1b674559673bc103acf74959ce0de2d97b3ce3ce15ffe",
+      "type": "string",
+      "value": "Save destination"
+    },
     "string:studio_fade_05s": {
       "file": "strings_studio_docs.xml",
       "id": "string:studio_fade_05s",
@@ -72777,6 +72942,24 @@
       "type": "string",
       "value": "Recent Media"
     },
+    "string:studio_remote_saved_back": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:studio_remote_saved_back",
+      "name": "studio_remote_saved_back",
+      "preserve_quotes": false,
+      "sha256": "a8cc42077b4b8c595ba33fee97386dd1c74d6d329f80787023df0978b8d81dc6",
+      "type": "string",
+      "value": "Saved to remote folder: %1$s"
+    },
+    "string:studio_remote_upload_failed": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:studio_remote_upload_failed",
+      "name": "studio_remote_upload_failed",
+      "preserve_quotes": false,
+      "sha256": "b5edad7af75d328a6464be4b44118b28ec66c6b02bf7c26179a9ebff9a384436",
+      "type": "string",
+      "value": "Exported locally, but failed to upload to remote folder: %1$s"
+    },
     "string:studio_res_4k": {
       "file": "strings_studio_docs.xml",
       "id": "string:studio_res_4k",
@@ -73199,6 +73382,24 @@
       "sha256": "cf420b8b585d7b44635db0778933d7114c62507e3cd325562d6c63d5caab8893",
       "type": "string",
       "value": "Motion Smoothing Strength: %1$d"
+    },
+    "string:studio_staging_remote_indeterminate": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:studio_staging_remote_indeterminate",
+      "name": "studio_staging_remote_indeterminate",
+      "preserve_quotes": false,
+      "sha256": "f62b6fd5af97e58143a253f8f9e1a5ea57e4a469a68103a86e76f253aeba6616",
+      "type": "string",
+      "value": "Downloading from remote storage… (%1$s)"
+    },
+    "string:studio_staging_remote_progress": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:studio_staging_remote_progress",
+      "name": "studio_staging_remote_progress",
+      "preserve_quotes": false,
+      "sha256": "32ce05cacd0c176249bdbd53760b3695e929d78a6c406961bbe16c333d68f1de",
+      "type": "string",
+      "value": "Downloading from remote storage… %1$d%% (%2$s / %3$s)"
     },
     "string:studio_stitch_horizontal": {
       "file": "strings_studio_docs.xml",
@@ -78771,6 +78972,15 @@
       "type": "string",
       "value": "Upload"
     },
+    "string:transfers_queue_completed_on_server": {
+      "file": "strings_explorer_remote.xml",
+      "id": "string:transfers_queue_completed_on_server",
+      "name": "transfers_queue_completed_on_server",
+      "preserve_quotes": false,
+      "sha256": "e0b8e5d481befbaf102dab47ba7d0de08e1fc38552690ab9f25447c9a83cd249",
+      "type": "string",
+      "value": "Completed on server"
+    },
     "string:transfers_queue_delay_auth": {
       "file": "strings_explorer_remote.xml",
       "id": "string:transfers_queue_delay_auth",
@@ -83881,8 +84091,8 @@
     "strings_ai.xml": "d65e604b877c4eb5af5267fa6e366e4c07212e235de58fd1303edda9c4d6703e",
     "strings_common.xml": "1a9a97cec4ab38892e67a775ca26963b1d085fc4677401075de3b1fda3c4d0b8",
     "strings_conversion.xml": "54c7842a989ec8dfde4cf5cd421790163156143ba1fd263f33fff8476bb68ff9",
-    "strings_explorer_remote.xml": "e48cc45373395890327896d32425070b1d4661688167f794c8efbe8bfaf9fb42",
-    "strings_gallery_music.xml": "343dd085bfecc425c15a41f96771030528e2342e80dd31cfee42a820045934e5",
+    "strings_explorer_remote.xml": "b2a7039dc05dd2402e5469ddf288d25bbcf641682d2db9c36fe345136dd1fce7",
+    "strings_gallery_music.xml": "4938cf68f56b3158b98fbad9752a0db5e0dbec55012d65b3e9bd0f9fcc11a214",
     "strings_nav_settings.xml": "830d2b2b7b21609c0f87430a94c769efd06ea5bb80b61050a9b8c8c92a8d132f",
     "strings_studio_docs.xml": "c7b853cad45a25abdcf65f2035ee8098d0afeab19834ecc7d1a894e3f3f3ea1d"
   }

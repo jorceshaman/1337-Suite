@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Bijgesneden afbeelding opslaan…</string>
     <string name="crop_replace_confirm_title">Originele afbeelding vervangen?</string>
     <string name="crop_replace_confirm_body">%1$s overschrijven met de bijgesneden en geroteerde afbeelding?</string>
+    <string name="crop_apply_dialog_title">Bijsnijden toepassen</string>
+    <string name="crop_apply_dialog_body">%1$s opslaan als bijgesneden kopie in dezelfde map of het originele bestand vervangen?</string>
+    <string name="studio_staging_remote_progress">Downloaden van externe opslag… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Downloaden van externe opslag… (%1$s)</string>
+    <string name="studio_export_destination_label">Opslagbestemming</string>
+    <string name="studio_export_dest_default">Standaard map voor exports</string>
+    <string name="studio_export_dest_remote_source">Bronmap op server (%1$s)</string>
+    <string name="studio_remote_saved_back">Opgeslagen in externe map: %1$s</string>
+    <string name="studio_remote_upload_failed">Lokaal geëxporteerd, maar uploaden naar externe map mislukt: %1$s</string>
 </resources>

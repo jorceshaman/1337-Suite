@@ -2727,6 +2727,47 @@
         <item quantity="one">Kopiis %1$d eron</item>
         <item quantity="other">Kopiis %1$d erojn</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Movita %1$s dosiero (%2$s)</item>
+        <item quantity="other">Movitaj %1$s dosieroj (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Kopiita %1$s dosiero (%2$s)</item>
+        <item quantity="other">Kopiitaj %1$s dosieroj (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Movita %1$s dosiero</item>
+        <item quantity="other">Movitaj %1$s dosieroj</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Kopiita %1$s dosiero</item>
+        <item quantity="other">Kopiitaj %1$s dosieroj</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Movita %1$d dosierujo (%2$s+ dosieroj • %3$s)</item>
+        <item quantity="other">Movitaj %1$d dosierujoj (%2$s+ dosieroj • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Kopiita %1$d dosierujo (%2$s+ dosieroj • %3$s)</item>
+        <item quantity="other">Kopiitaj %1$d dosierujoj (%2$s+ dosieroj • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Movita %1$d dosierujo (%2$s+ dosieroj)</item>
+        <item quantity="other">Movitaj %1$d dosierujoj (%2$s+ dosieroj)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Kopiita %1$d dosierujo (%2$s+ dosieroj)</item>
+        <item quantity="other">Kopiitaj %1$d dosierujoj (%2$s+ dosieroj)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Movita %1$d dosierujo sur servilo</item>
+        <item quantity="other">Movitaj %1$d dosierujoj sur servilo</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Kopiita %1$d dosierujo sur servilo</item>
+        <item quantity="other">Kopiitaj %1$d dosierujoj sur servilo</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Kompletigita sur servilo</string>
     <string name="transfer_stage_failed_title">Transigo malsukcesis: %1$s</string>
     <string name="transfer_stage_technical_details">Teknikaj detaloj</string>
     <string name="transfer_stage_dismiss">Malakcepti</string>

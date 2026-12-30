@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Inahifadhi picha iliyopunguzwa…</string>
     <string name="crop_replace_confirm_title">Kubadilisha picha asili?</string>
     <string name="crop_replace_confirm_body">Kuandika juu ya %1$s na picha iliyopunguzwa na kuzungushwa?</string>
+    <string name="crop_apply_dialog_title">Tekeleza upunguzaji</string>
+    <string name="crop_apply_dialog_body">Hifadhi %1$s kama nakala iliyopunguzwa kwenye folda ileile au badilisha faili asili?</string>
+    <string name="studio_staging_remote_progress">Inapakua kutoka hifadhi ya mbali… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Inapakua kutoka hifadhi ya mbali… (%1$s)</string>
+    <string name="studio_export_destination_label">Mahali pa kuhifadhi</string>
+    <string name="studio_export_dest_default">Folda ya kawaida ya mauzo ya nje</string>
+    <string name="studio_export_dest_remote_source">Folda ya mbali ya chanzo (%1$s)</string>
+    <string name="studio_remote_saved_back">Imehifadhiwa kwenye folda ya mbali: %1$s</string>
+    <string name="studio_remote_upload_failed">Imesafirishwa ndani, lakini imeshindwa kupakia kwenye folda ya mbali: %1$s</string>
 </resources>

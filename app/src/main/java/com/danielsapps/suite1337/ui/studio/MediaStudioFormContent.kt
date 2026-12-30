@@ -255,6 +255,7 @@ internal fun MediaStudioScreenContent(
     onQueueSlideshow: () -> Unit = {},
     onExportPrimary: () -> Unit = {},
     onQueuePrimary: () -> Unit = {},
+    onSelectSaveToRemoteFolder: (Boolean) -> Unit = {},
     onOpenExport: (Uri) -> Unit = {},
     onShareExport: (Uri) -> Unit = {},
     onInspectExport: ((Uri) -> Unit)? = null,
@@ -373,7 +374,34 @@ internal fun MediaStudioScreenContent(
                 }
                 else -> {
                     SourceHeaderCard(state, onPickFile, onClearInput, onPickCoverImageToVideo, onClearCoverImageToVideo, onPickExternalSubtitle, onAutoGenerateSubtitles)
-                    if (state.isInspecting || state.metadata == null) {
+                    if (state.isStagingRemoteSource) {
+                        if (state.remoteStageTotalBytes > 0L) {
+                            LinearProgressIndicator(
+                                progress = { (state.remoteStageProgressPercent / 100f).coerceIn(0f, 1f) },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            Text(
+                                text = stringResource(
+                                    R.string.studio_staging_remote_progress,
+                                    state.remoteStageProgressPercent,
+                                    com.danielsapps.suite1337.core.remote.policy.ServiceQuotaMonitor.formatBytes(state.remoteStageBytesCopied),
+                                    com.danielsapps.suite1337.core.remote.policy.ServiceQuotaMonitor.formatBytes(state.remoteStageTotalBytes)
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        } else {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                            Text(
+                                text = stringResource(
+                                    R.string.studio_staging_remote_indeterminate,
+                                    com.danielsapps.suite1337.core.remote.policy.ServiceQuotaMonitor.formatBytes(state.remoteStageBytesCopied)
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    } else if (state.isInspecting || state.metadata == null) {
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         Text(stringResource(R.string.studio_probing_streams), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     } else {
@@ -616,6 +644,17 @@ internal fun MediaStudioScreenContent(
             }
 
             if (fileLoaded && !isSlideshow && !isMergePanel && formReady) {
+                state.remoteOrigin?.let { origin ->
+                    StudioDropdown(
+                        label = stringResource(R.string.studio_export_destination_label),
+                        options = listOf(
+                            StudioOption(false, stringResource(R.string.studio_export_dest_default)),
+                            StudioOption(true, stringResource(R.string.studio_export_dest_remote_source, origin.serverLabel))
+                        ),
+                        selected = state.saveExportToRemoteSourceFolder,
+                        onSelect = onSelectSaveToRemoteFolder
+                    )
+                }
                 val blocked = !caps.isImage && state.compatibilityReport.isExportBlocked
                 val nothingToDo = caps.isImage && !state.imageHasChanges
                 val count = if (state.isBatch) state.batchUris.size else 1

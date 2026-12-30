@@ -656,16 +656,26 @@ internal object ExplorerWorkspaceTabHelper {
         if (outcome == null && !scrollMemory.hasPendingViewerReturn(tab.tabId, folderKey)) return null
         var survivingEntries = displayedEntries
         var deletedFormerIndex: Int? = null
-        if (outcome != null && outcome.removedEntryNames.isNotEmpty()) {
-            deletedFormerIndex = outcome.lastViewedEntryName?.let { n -> displayedEntries.indexOfFirst { it.name == n }.takeIf { it >= 0 } }
-                ?: displayedEntries.indexOfFirst { it.name in outcome.removedEntryNames }.takeIf { it >= 0 }
+        if (outcome != null && (outcome.removedEntryNames.isNotEmpty() || outcome.folderMutated || outcome.mutatedEntries.isNotEmpty())) {
             val removed = outcome.removedEntryNames
-            survivingEntries = displayedEntries.filterNot { it.name in removed }
+            val mutated = outcome.mutatedEntries
+            if (removed.isNotEmpty()) {
+                deletedFormerIndex = outcome.lastViewedEntryName?.let { n -> displayedEntries.indexOfFirst { it.name == n }.takeIf { it >= 0 } }
+                    ?: displayedEntries.indexOfFirst { it.name in removed }.takeIf { it >= 0 }
+                survivingEntries = displayedEntries.filterNot { it.name in removed }
+            }
             updateTabContent(tab.tabId) { cur ->
-                val fn = cur.nodes.filterNot { it.name in removed }
-                val fr = cur.rawNodes.filterNot { it.name in removed }
-                if (fn.size == cur.nodes.size && fr.size == cur.rawNodes.size) cur
-                else cur.copy(nodes = fn, rawNodes = fr, viewportLookup = com.danielsapps.suite1337.core.remote.smb.PrecomputedViewportLookup(fn))
+                val applyMutations: (List<ExplorerNode>) -> List<ExplorerNode> = { list ->
+                    val filtered = if (removed.isEmpty()) list.toMutableList() else list.filterNot { it.name in removed }.toMutableList()
+                    for ((name, updated) in mutated) {
+                        val idx = filtered.indexOfFirst { it.name == name }
+                        if (idx >= 0) filtered[idx] = updated else filtered.add(updated)
+                    }
+                    filtered
+                }
+                val fn = applyMutations(cur.nodes)
+                val fr = applyMutations(cur.rawNodes)
+                cur.copy(nodes = fn, rawNodes = fr, viewportLookup = com.danielsapps.suite1337.core.remote.smb.PrecomputedViewportLookup(fn))
             }
             directoryLruCache.invalidate(tab.mountId, tab.currentPath)
         }

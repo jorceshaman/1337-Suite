@@ -224,10 +224,15 @@ internal fun TransferQueueItemCard(
     modifier: Modifier = Modifier
 ) {
     val pctStr = String.format(Locale.US, "%.1f%%", item.progressPercentTenths)
-    val bytesPair = if (item.totalBytes > 0L) {
-        "${ServiceQuotaMonitor.formatBytes(item.confirmedBytes)} / ${ServiceQuotaMonitor.formatBytes(item.totalBytes)}"
-    } else {
-        ServiceQuotaMonitor.formatBytes(item.confirmedBytes)
+    val bytesPair = when {
+        item.state == ResumableTransferState.COMPLETED && !item.slotPoolLabel.isNullOrBlank() ->
+            item.slotPoolLabel
+        item.totalBytes > 0L ->
+            "${ServiceQuotaMonitor.formatBytes(item.confirmedBytes)} / ${ServiceQuotaMonitor.formatBytes(item.totalBytes)}"
+        item.state == ResumableTransferState.COMPLETED ->
+            stringResource(R.string.transfers_queue_completed_on_server)
+        else ->
+            ServiceQuotaMonitor.formatBytes(item.confirmedBytes)
     }
 
     Card(

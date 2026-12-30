@@ -2271,4 +2271,13 @@
     <string name="crop_saving_progress">Saving cropped image…</string>
     <string name="crop_replace_confirm_title">Replace original image?</string>
     <string name="crop_replace_confirm_body">Overwrite %1$s with the cropped and rotated image?</string>
+    <string name="crop_apply_dialog_title">Apply Crop</string>
+    <string name="crop_apply_dialog_body">Save %1$s as a cropped copy in the same folder or replace the original file?</string>
+    <string name="studio_staging_remote_progress">Downloading from remote storage… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Downloading from remote storage… (%1$s)</string>
+    <string name="studio_export_destination_label">Save destination</string>
+    <string name="studio_export_dest_default">Default Exports folder</string>
+    <string name="studio_export_dest_remote_source">Source remote folder (%1$s)</string>
+    <string name="studio_remote_saved_back">Saved to remote folder: %1$s</string>
+    <string name="studio_remote_upload_failed">Exported locally, but failed to upload to remote folder: %1$s</string>
 </resources>

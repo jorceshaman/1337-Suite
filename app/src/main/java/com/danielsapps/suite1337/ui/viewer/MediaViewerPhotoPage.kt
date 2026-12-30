@@ -115,6 +115,7 @@ internal fun ViewerPhotoPage(
     pageIndex: Int = 0,
     ephemeralPhotoLoader: com.danielsapps.suite1337.core.explorer.viewer.EphemeralViewerPhotoLoader? = null,
     mountRegistry: com.danielsapps.suite1337.core.explorer.fs.MountRegistry? = null,
+    onActivePhotoBitmapReady: ((bitmap: android.graphics.Bitmap?, sourceWidth: Int, sourceHeight: Int) -> Unit)? = null,
     onZoomChanged: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -185,6 +186,9 @@ internal fun ViewerPhotoPage(
         onDispose { ephemeralPayload = null }
     }
 
+    var coilBitmap by remember(item.uri, item.dateModifiedSec, cropRefreshEpoch) {
+        mutableStateOf<android.graphics.Bitmap?>(null)
+    }
     val request = remember(item.uri, item.dateModifiedSec, useRamRandomAccess, cropRefreshEpoch) {
         if (useRamRandomAccess) null else {
             ImageRequest.Builder(context)
@@ -193,8 +197,30 @@ internal fun ViewerPhotoPage(
                     if (isExplorerSession || cropRefreshEpoch > 0) diskCachePolicy(coil3.request.CachePolicy.DISABLED)
                     if (cropRefreshEpoch > 0) memoryCacheKey("${item.uri}#crop$cropRefreshEpoch")
                 }
-                .listener(onSuccess = { _, result -> if (isExplorerSession) result.memoryCacheKey?.let(onTrackMemoryKey) })
+                .listener(onSuccess = { _, result ->
+                    if (isExplorerSession) result.memoryCacheKey?.let(onTrackMemoryKey)
+                    coilBitmap = (result.image as? coil3.BitmapImage)?.bitmap
+                })
                 .build()
+        }
+    }
+    val isActivePage = onActivePhotoBitmapReady != null
+    LaunchedEffect(isActivePage, tiffState?.decodedBitmap, ephemeralPayload, coilBitmap, item.id) {
+        if (!isActivePage) return@LaunchedEffect
+        val multi = tiffState?.decodedBitmap
+        val ephem = ephemeralPayload?.bitmap
+        when {
+            multi != null -> onActivePhotoBitmapReady?.invoke(multi, multi.width, multi.height)
+            ephem != null -> onActivePhotoBitmapReady?.invoke(
+                ephem,
+                ephemeralPayload?.originalUprightWidth?.takeIf { it > 0 } ?: ephem.width,
+                ephemeralPayload?.originalUprightHeight?.takeIf { it > 0 } ?: ephem.height
+            )
+            coilBitmap != null -> onActivePhotoBitmapReady?.invoke(
+                coilBitmap,
+                item.width.takeIf { it > 0 } ?: coilBitmap!!.width,
+                item.height.takeIf { it > 0 } ?: coilBitmap!!.height
+            )
         }
     }
 
@@ -360,7 +386,10 @@ internal fun ViewerPhotoPage(
                     .data(ramBytes)
                     .diskCachePolicy(coil3.request.CachePolicy.DISABLED)
                     .memoryCachePolicy(coil3.request.CachePolicy.ENABLED)
-                    .listener(onSuccess = { _, result -> result.memoryCacheKey?.let(onTrackMemoryKey) })
+                    .listener(onSuccess = { _, result ->
+                        result.memoryCacheKey?.let(onTrackMemoryKey)
+                        coilBitmap = (result.image as? coil3.BitmapImage)?.bitmap
+                    })
                     .build()
             }
             AsyncImage(

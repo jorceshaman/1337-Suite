@@ -3027,6 +3027,87 @@
         <item quantity="many">Copïwyd %1$d eitem</item>
         <item quantity="other">Copïwyd %1$d eitem</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="zero">Wedi symud %1$s ffeil (%2$s)</item>
+        <item quantity="one">Wedi symud %1$s ffeil (%2$s)</item>
+        <item quantity="two">Wedi symud %1$s ffeil (%2$s)</item>
+        <item quantity="few">Wedi symud %1$s ffeil (%2$s)</item>
+        <item quantity="many">Wedi symud %1$s ffeil (%2$s)</item>
+        <item quantity="other">Wedi symud %1$s ffeil (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="zero">Wedi copïo %1$s ffeil (%2$s)</item>
+        <item quantity="one">Wedi copïo %1$s ffeil (%2$s)</item>
+        <item quantity="two">Wedi copïo %1$s ffeil (%2$s)</item>
+        <item quantity="few">Wedi copïo %1$s ffeil (%2$s)</item>
+        <item quantity="many">Wedi copïo %1$s ffeil (%2$s)</item>
+        <item quantity="other">Wedi copïo %1$s ffeil (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="zero">Wedi symud %1$s ffeil</item>
+        <item quantity="one">Wedi symud %1$s ffeil</item>
+        <item quantity="two">Wedi symud %1$s ffeil</item>
+        <item quantity="few">Wedi symud %1$s ffeil</item>
+        <item quantity="many">Wedi symud %1$s ffeil</item>
+        <item quantity="other">Wedi symud %1$s ffeil</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="zero">Wedi copïo %1$s ffeil</item>
+        <item quantity="one">Wedi copïo %1$s ffeil</item>
+        <item quantity="two">Wedi copïo %1$s ffeil</item>
+        <item quantity="few">Wedi copïo %1$s ffeil</item>
+        <item quantity="many">Wedi copïo %1$s ffeil</item>
+        <item quantity="other">Wedi copïo %1$s ffeil</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="zero">Wedi symud %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="one">Wedi symud %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="two">Wedi symud %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="few">Wedi symud %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="many">Wedi symud %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="other">Wedi symud %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="zero">Wedi copïo %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="one">Wedi copïo %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="two">Wedi copïo %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="few">Wedi copïo %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="many">Wedi copïo %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+        <item quantity="other">Wedi copïo %1$d ffolder (%2$s+ ffeil • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="zero">Wedi symud %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="one">Wedi symud %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="two">Wedi symud %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="few">Wedi symud %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="many">Wedi symud %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="other">Wedi symud %1$d ffolder (%2$s+ ffeil)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="zero">Wedi copïo %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="one">Wedi copïo %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="two">Wedi copïo %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="few">Wedi copïo %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="many">Wedi copïo %1$d ffolder (%2$s+ ffeil)</item>
+        <item quantity="other">Wedi copïo %1$d ffolder (%2$s+ ffeil)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="zero">Wedi symud %1$d ffolder ar y gweinydd</item>
+        <item quantity="one">Wedi symud %1$d ffolder ar y gweinydd</item>
+        <item quantity="two">Wedi symud %1$d ffolder ar y gweinydd</item>
+        <item quantity="few">Wedi symud %1$d ffolder ar y gweinydd</item>
+        <item quantity="many">Wedi symud %1$d ffolder ar y gweinydd</item>
+        <item quantity="other">Wedi symud %1$d ffolder ar y gweinydd</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="zero">Wedi copïo %1$d ffolder ar y gweinydd</item>
+        <item quantity="one">Wedi copïo %1$d ffolder ar y gweinydd</item>
+        <item quantity="two">Wedi copïo %1$d ffolder ar y gweinydd</item>
+        <item quantity="few">Wedi copïo %1$d ffolder ar y gweinydd</item>
+        <item quantity="many">Wedi copïo %1$d ffolder ar y gweinydd</item>
+        <item quantity="other">Wedi copïo %1$d ffolder ar y gweinydd</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Wedi gorffen ar y gweinydd</string>
     <string name="transfer_stage_failed_title">Methodd y trosglwyddiad: %1$s</string>
     <string name="transfer_stage_technical_details">Manylion technegol</string>
     <string name="transfer_stage_dismiss">Diystyru</string>

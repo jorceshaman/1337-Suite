@@ -2253,4 +2253,13 @@
     <string name="crop_saving_progress">Išsaugomas apkirptas vaizdas…</string>
     <string name="crop_replace_confirm_title">Pakeisti originalų vaizdą?</string>
     <string name="crop_replace_confirm_body">Perrašyti %1$s apkirptu ir pasuktu vaizdu?</string>
+    <string name="crop_apply_dialog_title">Taikyti apkarpymą</string>
+    <string name="crop_apply_dialog_body">Įrašyti %1$s kaip apkarpytą kopiją tame pačiame aplanke ar pakeisti originalų failą?</string>
+    <string name="studio_staging_remote_progress">Atsisiunčiama iš nuotolinės saugyklos… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Atsisiunčiama iš nuotolinės saugyklos… (%1$s)</string>
+    <string name="studio_export_destination_label">Įrašymo vieta</string>
+    <string name="studio_export_dest_default">Numatytasis eksportavimo aplankas</string>
+    <string name="studio_export_dest_remote_source">Nuotolinis šaltinio aplankas (%1$s)</string>
+    <string name="studio_remote_saved_back">Įrašyta į nuotolinį aplanką: %1$s</string>
+    <string name="studio_remote_upload_failed">Eksportuota vietoje, bet nepavyko įkelti į nuotolinį aplanką: %1$s</string>
 </resources>

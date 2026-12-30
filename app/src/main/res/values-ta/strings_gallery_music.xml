@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">செதுக்கப்பட்ட படத்தை சேமிக்கிறது…</string>
     <string name="crop_replace_confirm_title">அசல் படத்தை மாற்ற வேண்டுமா?</string>
     <string name="crop_replace_confirm_body">செதுக்கப்பட்ட மற்றும் சுழற்றப்பட்ட படத்தைக் கொண்டு %1$s-ஐ மேலெழுத வேண்டுமா?</string>
+    <string name="crop_apply_dialog_title">செதுக்குதலைப் பயன்படுத்து</string>
+    <string name="crop_apply_dialog_body">%1$s-ஐ செதுக்கப்பட்ட நகலாக அதே கோப்புறையில் சேமிக்கவா அல்லது அசல் கோப்பிற்குப் பதிலாக மாற்றவா?</string>
+    <string name="studio_staging_remote_progress">ரிமோட் சேமிப்பகத்திலிருந்து பதிவிறக்கம் செய்யப்படுகிறது… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">ரிமோட் சேமிப்பகத்திலிருந்து பதிவிறக்கம் செய்யப்படுகிறது… (%1$s)</string>
+    <string name="studio_export_destination_label">சேமிக்கும் இடம்</string>
+    <string name="studio_export_dest_default">இயல்புநிலை ஏற்றுமதி கோப்புறை</string>
+    <string name="studio_export_dest_remote_source">மூல ரிமோட் கோப்புறை (%1$s)</string>
+    <string name="studio_remote_saved_back">ரிமோட் கோப்புறையில் சேமிக்கப்பட்டது: %1$s</string>
+    <string name="studio_remote_upload_failed">உள்ளூரில் ஏற்றுமதி செய்யப்பட்டது, ஆனால் ரிமோட் கோப்புறையில் பதிவேற்றத் தவறியது: %1$s</string>
 </resources>

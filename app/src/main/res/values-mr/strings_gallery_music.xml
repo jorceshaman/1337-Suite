@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">क्रॉप केलेली प्रतिमा जतन करत आहे…</string>
     <string name="crop_replace_confirm_title">मूळ प्रतिमा रिप्लेस करायची?</string>
     <string name="crop_replace_confirm_body">क्रॉप केलेल्या आणि फिरवलेल्या प्रतिमेसह %1$s ओव्हरराईट करायचे?</string>
+    <string name="crop_apply_dialog_title">क्रॉप लागू करा</string>
+    <string name="crop_apply_dialog_body">%1$s ला क्रॉप केलेली प्रत म्हणून त्याच फोल्डरमध्ये सेव्ह करायचे किंवा मूळ फाइल बदलायची?</string>
+    <string name="studio_staging_remote_progress">रिमोट स्टोरेजवरून डाउनलोड होत आहे… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">रिमोट स्टोरेजवरून डाउनलोड होत आहे… (%1$s)</string>
+    <string name="studio_export_destination_label">सेव्ह करण्याचे ठिकाण</string>
+    <string name="studio_export_dest_default">डीफॉल्ट एक्सपोर्ट्स फोल्डर</string>
+    <string name="studio_export_dest_remote_source">स्त्रोत रिमोट फोल्डर (%1$s)</string>
+    <string name="studio_remote_saved_back">रिमोट फोल्डरमध्ये सेव्ह केले: %1$s</string>
+    <string name="studio_remote_upload_failed">स्थानिक पातळीवर एक्सपोर्ट केले, परंतु रिमोट फोल्डरमध्ये अपलोड करण्यात अयशस्वी: %1$s</string>
 </resources>

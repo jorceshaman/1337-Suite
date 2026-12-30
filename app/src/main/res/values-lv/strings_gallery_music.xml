@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">Notiek apgrieztā attēla saglabāšana…</string>
     <string name="crop_replace_confirm_title">Aizstāt oriģinālo attēlu?</string>
     <string name="crop_replace_confirm_body">Vai pārrakstīt %1$s ar apgriezto un pagriezto attēlu?</string>
+    <string name="crop_apply_dialog_title">Lietot apgriešanu</string>
+    <string name="crop_apply_dialog_body">Vai saglabāt %1$s kā apgrieztu kopiju tajā pašā mapē vai aizstāt oriģinālo failu?</string>
+    <string name="studio_staging_remote_progress">Lejupielādē no attālās krātuves… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Lejupielādē no attālās krātuves… (%1$s)</string>
+    <string name="studio_export_destination_label">Saglabāšanas mērķvieta</string>
+    <string name="studio_export_dest_default">Noklusējuma eksportēšanas mape</string>
+    <string name="studio_export_dest_remote_source">Avota attālā mape (%1$s)</string>
+    <string name="studio_remote_saved_back">Saglabāts attālajā mapē: %1$s</string>
+    <string name="studio_remote_upload_failed">Eksportēts lokāli, bet neizdevās augšupielādēt attālajā mapē: %1$s</string>
 </resources>

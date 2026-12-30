@@ -47,6 +47,8 @@ class ScopedMediaStorage(
     val incomingShareCacheDir: File
         get() = File(context.cacheDir, "incoming_share").apply { mkdirs() }
 
+    internal fun appContextForExport(): Context = context
+
     fun createScratchFile(prefix: String = "job", extension: String): File {
         val cleanExt = extension.trimStart('.').ifBlank { "mp4" }
         return File(scratchDir, "${prefix}_${UUID.randomUUID()}.$cleanExt")

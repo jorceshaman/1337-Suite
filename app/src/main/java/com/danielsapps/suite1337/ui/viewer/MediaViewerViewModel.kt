@@ -197,8 +197,8 @@ class MediaViewerViewModel(
         }
         // Explorer sessions (local, smb://, sftp://, .nomedia folders) read siblings exclusively from the
         // in-memory bridge; MediaStore bucket queries return 0 rows for these ids ("No items in this folder").
-        isExplorerSession -> kotlinx.coroutines.flow.flow {
-            emit(ExplorerMediaGalleryBridge.getSession(bucketId)?.lazyMediaItems.orEmpty())
+        isExplorerSession -> ExplorerMediaGalleryBridge.sessionRevisions.map {
+            ExplorerMediaGalleryBridge.getSession(bucketId)?.lazyMediaItems.orEmpty()
         }
         bucketId == ALL_MEDIA_SCOPE -> repository.observeAllMedia()
         else -> repository.observeMediaInFolder(bucketId = bucketId)

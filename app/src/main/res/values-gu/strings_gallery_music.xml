@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">ક્રોપ કરેલી ઇમેજ સેવ થઈ રહી છે…</string>
     <string name="crop_replace_confirm_title">શું મૂળ ઇમેજ બદલવી છે?</string>
     <string name="crop_replace_confirm_body">શું %1$s ને ક્રોપ કરેલી અને રોટેટ કરેલી ઇમેજ વડે ઓવરરાઈટ કરવી છે?</string>
+    <string name="crop_apply_dialog_title">ક્રોપ લાગુ કરો</string>
+    <string name="crop_apply_dialog_body">%1$s ને ક્રોપ કરેલી નકલ તરીકે સમાન ફોલ્ડરમાં સાચવો અથવા મૂળ ફાઇલને બદલો?</string>
+    <string name="studio_staging_remote_progress">રિમોટ સ્ટોરેજ પરથી ડાઉનલોડ થઈ રહ્યું છે… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">રિમોટ સ્ટોરેજ પરથી ડાઉનલોડ થઈ રહ્યું છે… (%1$s)</string>
+    <string name="studio_export_destination_label">સેવ ડેસ્ટિનેશન</string>
+    <string name="studio_export_dest_default">ડિફોલ્ટ એક્સપોર્ટ્સ ફોલ્ડર</string>
+    <string name="studio_export_dest_remote_source">સોર્સ રિમોટ ફોલ્ડર (%1$s)</string>
+    <string name="studio_remote_saved_back">રિમોટ ફોલ્ડરમાં સેવ થયું: %1$s</string>
+    <string name="studio_remote_upload_failed">સ્થાનિક રીતે નિકાસ (Export) કરવામાં આવી છે, પરંતુ રિમોટ ફોલ્ડર: %1$s માં અપલોડ કરવામાં નિષ્ફળ.</string>
 </resources>

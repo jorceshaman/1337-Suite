@@ -2253,4 +2253,13 @@
     <string name="crop_saving_progress">Shranjevanje obrezane slike…</string>
     <string name="crop_replace_confirm_title">Želite zamenjati izvirno sliko?</string>
     <string name="crop_replace_confirm_body">Želite prepisati %1$s z obrezano in zavrteno sliko?</string>
+    <string name="crop_apply_dialog_title">Uporabi obrezovanje</string>
+    <string name="crop_apply_dialog_body">Shranite %1$s kot obrezano kopijo v isto mapo ali zamenjajte izvirno datoteko?</string>
+    <string name="studio_staging_remote_progress">Prenašanje iz oddaljenega pomnilnika... %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Prenašanje iz oddaljenega pomnilnika... (%1$s)</string>
+    <string name="studio_export_destination_label">Cilj shranjevanja</string>
+    <string name="studio_export_dest_default">Privzeta mapa za izvoz</string>
+    <string name="studio_export_dest_remote_source">Izvorna oddaljena mapa (%1$s)</string>
+    <string name="studio_remote_saved_back">Shranjeno v oddaljeno mapo: %1$s</string>
+    <string name="studio_remote_upload_failed">Lokalno izvoženo, vendar prenos v oddaljeno mapo ni uspel: %1$s</string>
 </resources>

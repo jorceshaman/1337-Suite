@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">ამოჭრილი სურათის შენახვა...</string>
     <string name="crop_replace_confirm_title">ორიგინალი სურათის ჩანაცვლება?</string>
     <string name="crop_replace_confirm_body">გსურთ %1$s-ის გადაწერა ამოჭრილი და მობრუნებული სურათით?</string>
+    <string name="crop_apply_dialog_title">დაჭრის გამოყენება</string>
+    <string name="crop_apply_dialog_body">შეინახეთ %1$s როგორც დაჭრილი ასლი იმავე საქაღალდეში, თუ შეცვალეთ ორიგინალი ფაილი?</string>
+    <string name="studio_staging_remote_progress">ჩამოიტვირთება დისტანციური საცავიდან… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">ჩამოიტვირთება დისტანციური საცავიდან… (%1$s)</string>
+    <string name="studio_export_destination_label">შენახვის ადგილი</string>
+    <string name="studio_export_dest_default">ნაგულისხმევი ექსპორტის საქაღალდე</string>
+    <string name="studio_export_dest_remote_source">წყაროს დისტანციური საქაღალდე (%1$s)</string>
+    <string name="studio_remote_saved_back">შენახულია დისტანციურ საქაღალდეში: %1$s</string>
+    <string name="studio_remote_upload_failed">ლოკალურად ექსპორტირებულია, მაგრამ ვერ აიტვირთა დისტანციურ საქაღალდეში: %1$s</string>
 </resources>

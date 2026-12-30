@@ -2727,6 +2727,47 @@
         <item quantity="one">Copiado %1$d elemento</item>
         <item quantity="other">Copiados %1$d elementos</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Movido %1$s ficheiro (%2$s)</item>
+        <item quantity="other">Movidos %1$s ficheiros (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Copiado %1$s ficheiro (%2$s)</item>
+        <item quantity="other">Copiados %1$s ficheiros (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Movido %1$s ficheiro</item>
+        <item quantity="other">Movidos %1$s ficheiros</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Copiado %1$s ficheiro</item>
+        <item quantity="other">Copiados %1$s ficheiros</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Movido %1$d cartafol (%2$s+ ficheiros • %3$s)</item>
+        <item quantity="other">Movidos %1$d cartafoles (%2$s+ ficheiros • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Copiado %1$d cartafol (%2$s+ ficheiros • %3$s)</item>
+        <item quantity="other">Copiados %1$d cartafoles (%2$s+ ficheiros • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Movido %1$d cartafol (%2$s+ ficheiros)</item>
+        <item quantity="other">Movidos %1$d cartafoles (%2$s+ ficheiros)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Copiado %1$d cartafol (%2$s+ ficheiros)</item>
+        <item quantity="other">Copiados %1$d cartafoles (%2$s+ ficheiros)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Movido %1$d cartafol no servidor</item>
+        <item quantity="other">Movidos %1$d cartafoles no servidor</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Copiado %1$d cartafol no servidor</item>
+        <item quantity="other">Copiados %1$d cartafoles no servidor</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Completado no servidor</string>
     <string name="transfer_stage_failed_title">Fallou a transferencia: %1$s</string>
     <string name="transfer_stage_technical_details">Detalles técnicos</string>
     <string name="transfer_stage_dismiss">Descartar</string>

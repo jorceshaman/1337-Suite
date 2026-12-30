@@ -2010,4 +2010,13 @@
     <string name="crop_saving_progress">Đang lưu hình ảnh đã cắt…</string>
     <string name="crop_replace_confirm_title">Thay thế hình ảnh gốc?</string>
     <string name="crop_replace_confirm_body">Ghi đè %1$s bằng hình ảnh đã cắt và xoay?</string>
+    <string name="crop_apply_dialog_title">Áp dụng cắt xén</string>
+    <string name="crop_apply_dialog_body">Lưu %1$s dưới dạng bản sao đã cắt trong cùng thư mục hay thay thế tệp gốc?</string>
+    <string name="studio_staging_remote_progress">Đang tải xuống từ bộ nhớ từ xa… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Đang tải xuống từ bộ nhớ từ xa… (%1$s)</string>
+    <string name="studio_export_destination_label">Đích lưu</string>
+    <string name="studio_export_dest_default">Thư mục Xuất mặc định</string>
+    <string name="studio_export_dest_remote_source">Thư mục từ xa nguồn (%1$s)</string>
+    <string name="studio_remote_saved_back">Đã lưu vào thư mục từ xa: %1$s</string>
+    <string name="studio_remote_upload_failed">Đã xuất cục bộ, nhưng không tải lên được thư mục từ xa: %1$s</string>
 </resources>

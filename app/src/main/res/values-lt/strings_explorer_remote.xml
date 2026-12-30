@@ -2877,6 +2877,67 @@
         <item quantity="many">Nukopijuota %1$d elementų</item>
         <item quantity="other">Nukopijuota %1$d elementų</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Perkeltas %1$s failas (%2$s)</item>
+        <item quantity="few">Perkelti %1$s failai (%2$s)</item>
+        <item quantity="many">Perkelti %1$s failai (%2$s)</item>
+        <item quantity="other">Perkelti %1$s failai (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Nukopijuotas %1$s failas (%2$s)</item>
+        <item quantity="few">Nukopijuoti %1$s failai (%2$s)</item>
+        <item quantity="many">Nukopijuoti %1$s failai (%2$s)</item>
+        <item quantity="other">Nukopijuoti %1$s failai (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Perkeltas %1$s failas</item>
+        <item quantity="few">Perkelti %1$s failai</item>
+        <item quantity="many">Perkelti %1$s failai</item>
+        <item quantity="other">Perkelti %1$s failai</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Nukopijuotas %1$s failas</item>
+        <item quantity="few">Nukopijuoti %1$s failai</item>
+        <item quantity="many">Nukopijuoti %1$s failai</item>
+        <item quantity="other">Nukopijuoti %1$s failai</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Perkeltas %1$d aplankas (%2$s+ failai • %3$s)</item>
+        <item quantity="few">Perkelti %1$d aplankai (%2$s+ failai • %3$s)</item>
+        <item quantity="many">Perkelti %1$d aplankų (%2$s+ failai • %3$s)</item>
+        <item quantity="other">Perkelti %1$d aplankų (%2$s+ failai • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Nukopijuotas %1$d aplankas (%2$s+ failai • %3$s)</item>
+        <item quantity="few">Nukopijuoti %1$d aplankai (%2$s+ failai • %3$s)</item>
+        <item quantity="many">Nukopijuota %1$d aplankų (%2$s+ failai • %3$s)</item>
+        <item quantity="other">Nukopijuota %1$d aplankų (%2$s+ failai • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Perkeltas %1$d aplankas (%2$s+ failai)</item>
+        <item quantity="few">Perkelti %1$d aplankai (%2$s+ failai)</item>
+        <item quantity="many">Perkelti %1$d aplankų (%2$s+ failai)</item>
+        <item quantity="other">Perkelti %1$d aplankų (%2$s+ failai)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Nukopijuotas %1$d aplankas (%2$s+ failai)</item>
+        <item quantity="few">Nukopijuoti %1$d aplankai (%2$s+ failai)</item>
+        <item quantity="many">Nukopijuota %1$d aplankų (%2$s+ failai)</item>
+        <item quantity="other">Nukopijuota %1$d aplankų (%2$s+ failai)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Perkeltas %1$d aplankas serveryje</item>
+        <item quantity="few">Perkelti %1$d aplankai serveryje</item>
+        <item quantity="many">Perkelti %1$d aplankų serveryje</item>
+        <item quantity="other">Perkelti %1$d aplankų serveryje</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Nukopijuotas %1$d aplankas serveryje</item>
+        <item quantity="few">Nukopijuoti %1$d aplankai serveryje</item>
+        <item quantity="many">Nukopijuota %1$d aplankų serveryje</item>
+        <item quantity="other">Nukopijuota %1$d aplankų serveryje</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Baigta serveryje</string>
     <string name="transfer_stage_failed_title">Perkėlimas nepavyko: %1$s</string>
     <string name="transfer_stage_technical_details">Techninės detalės</string>
     <string name="transfer_stage_dismiss">Atmesti</string>

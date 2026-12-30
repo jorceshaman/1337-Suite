@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d آئٹم کاپی کیا گیا</item>
         <item quantity="other">%1$d آئٹمز کاپی کیے گئے</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s فائل منتقل کی گئی (%2$s)</item>
+        <item quantity="other">%1$s فائلیں منتقل کی گئیں (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s فائل کاپی کی گئی (%2$s)</item>
+        <item quantity="other">%1$s فائلیں کاپی کی گئیں (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s فائل منتقل کی گئی</item>
+        <item quantity="other">%1$s فائلیں منتقل کی گئیں</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s فائل کاپی کی گئی</item>
+        <item quantity="other">%1$s فائلیں کاپی کی گئیں</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d فولڈر منتقل کیا گیا (%2$s+ فائلیں • %3$s)</item>
+        <item quantity="other">%1$d فولڈرز منتقل کیے گئے (%2$s+ فائلیں • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d فولڈر کاپی کیا گیا (%2$s+ فائلیں • %3$s)</item>
+        <item quantity="other">%1$d فولڈرز کاپی کیے گئے (%2$s+ فائلیں • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d فولڈر منتقل کیا گیا (%2$s+ فائلیں)</item>
+        <item quantity="other">%1$d فولڈرز منتقل کیے گئے (%2$s+ فائلیں)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d فولڈر کاپی کیا گیا (%2$s+ فائلیں)</item>
+        <item quantity="other">%1$d فولڈرز کاپی کیے گئے (%2$s+ فائلیں)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">سرور پر %1$d فولڈر منتقل کیا گیا</item>
+        <item quantity="other">سرور پر %1$d فولڈرز منتقل کیے گئے</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">سرور پر %1$d فولڈر کاپی کیا گیا</item>
+        <item quantity="other">سرور پر %1$d فولڈرز کاپی کیے گئے</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">سرور پر مکمل ہو گیا</string>
     <string name="transfer_stage_failed_title">ٹرانسفر ناکام: %1$s</string>
     <string name="transfer_stage_technical_details">تکنیکی تفصیلات</string>
     <string name="transfer_stage_dismiss">مسترد کریں</string>

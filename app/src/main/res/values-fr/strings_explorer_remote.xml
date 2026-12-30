@@ -2802,6 +2802,57 @@
         <item quantity="many">%1$d éléments copiés</item>
         <item quantity="other">%1$d éléments copiés</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s fichier déplacé (%2$s)</item>
+        <item quantity="many">%1$s fichiers déplacés (%2$s)</item>
+        <item quantity="other">%1$s fichiers déplacés (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s fichier copié (%2$s)</item>
+        <item quantity="many">%1$s fichiers copiés (%2$s)</item>
+        <item quantity="other">%1$s fichiers copiés (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s fichier déplacé</item>
+        <item quantity="many">%1$s fichiers déplacés</item>
+        <item quantity="other">%1$s fichiers déplacés</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s fichier copié</item>
+        <item quantity="many">%1$s fichiers copiés</item>
+        <item quantity="other">%1$s fichiers copiés</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d dossier déplacé (%2$s+ fichiers • %3$s)</item>
+        <item quantity="many">%1$d dossiers déplacés (%2$s+ fichiers • %3$s)</item>
+        <item quantity="other">%1$d dossiers déplacés (%2$s+ fichiers • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d dossier copié (%2$s+ fichiers • %3$s)</item>
+        <item quantity="many">%1$d dossiers copiés (%2$s+ fichiers • %3$s)</item>
+        <item quantity="other">%1$d dossiers copiés (%2$s+ fichiers • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d dossier déplacé (%2$s+ fichiers)</item>
+        <item quantity="many">%1$d dossiers déplacés (%2$s+ fichiers)</item>
+        <item quantity="other">%1$d dossiers déplacés (%2$s+ fichiers)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d dossier copié (%2$s+ fichiers)</item>
+        <item quantity="many">%1$d dossiers copiés (%2$s+ fichiers)</item>
+        <item quantity="other">%1$d dossiers copiés (%2$s+ fichiers)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">%1$d dossier déplacé sur le serveur</item>
+        <item quantity="many">%1$d dossiers déplacés sur le serveur</item>
+        <item quantity="other">%1$d dossiers déplacés sur le serveur</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">%1$d dossier copié sur le serveur</item>
+        <item quantity="many">%1$d dossiers copiés sur le serveur</item>
+        <item quantity="other">%1$d dossiers copiés sur le serveur</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Terminé sur le serveur</string>
     <string name="transfer_stage_failed_title">Échec du transfert : %1$s</string>
     <string name="transfer_stage_technical_details">Détails techniques</string>
     <string name="transfer_stage_dismiss">Ignorer</string>

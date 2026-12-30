@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Salvestab kärbitud pilti…</string>
     <string name="crop_replace_confirm_title">Kas asendada originaalpilt?</string>
     <string name="crop_replace_confirm_body">Kas kirjutada %1$s üle kärbitud ja pööratud pildiga?</string>
+    <string name="crop_apply_dialog_title">Rakenda kärpimine</string>
+    <string name="crop_apply_dialog_body">Salvesta %1$s kärbitud koopiana samasse kausta või asenda originaalfail?</string>
+    <string name="studio_staging_remote_progress">Laaditakse alla kaugmälust… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Laaditakse alla kaugmälust… (%1$s)</string>
+    <string name="studio_export_destination_label">Salvestuskoht</string>
+    <string name="studio_export_dest_default">Vaikimisi ekspordikaust</string>
+    <string name="studio_export_dest_remote_source">Kaugkaust (%1$s)</string>
+    <string name="studio_remote_saved_back">Salvestatud kaugkausta: %1$s</string>
+    <string name="studio_remote_upload_failed">Eksporditud lokaalselt, kuid kaugkausta üleslaadimine ebaõnnestus: %1$s</string>
 </resources>

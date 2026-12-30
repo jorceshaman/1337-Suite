@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">Desant la imatge retallada…</string>
     <string name="crop_replace_confirm_title">Voleu substituir la imatge original?</string>
     <string name="crop_replace_confirm_body">Voleu sobreescriure %1$s amb la imatge retallada i girada?</string>
+    <string name="crop_apply_dialog_title">Aplica retallada</string>
+    <string name="crop_apply_dialog_body">Vols desar %1$s com una còpia retallada a la mateixa carpeta o substituir el fitxer original?</string>
+    <string name="studio_staging_remote_progress">S\'està baixant de l\'emmagatzematge remot… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">S\'està baixant de l\'emmagatzematge remot… (%1$s)</string>
+    <string name="studio_export_destination_label">Destinació de desament</string>
+    <string name="studio_export_dest_default">Carpeta d\'exportacions per defecte</string>
+    <string name="studio_export_dest_remote_source">Carpeta remota d\'origen (%1$s)</string>
+    <string name="studio_remote_saved_back">Desat a la carpeta remota: %1$s</string>
+    <string name="studio_remote_upload_failed">S\'ha exportat localment, però no s\'ha pogut pujar a la carpeta remota: %1$s</string>
 </resources>

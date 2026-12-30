@@ -2010,4 +2010,13 @@
     <string name="crop_saving_progress">切り抜いた画像を保存中…</string>
     <string name="crop_replace_confirm_title">元の画像を置換しますか？</string>
     <string name="crop_replace_confirm_body">%1$s を切り抜いて回転させた画像で上書きしますか？</string>
+    <string name="crop_apply_dialog_title">トリミングを適用</string>
+    <string name="crop_apply_dialog_body">%1$s をトリミングしたコピーとして同じフォルダーに保存しますか？それとも元のファイルを置き換えますか？</string>
+    <string name="studio_staging_remote_progress">リモートストレージからダウンロード中… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">リモートストレージからダウンロード中… (%1$s)</string>
+    <string name="studio_export_destination_label">保存先</string>
+    <string name="studio_export_dest_default">デフォルトの書き出しフォルダー</string>
+    <string name="studio_export_dest_remote_source">ソースのリモートフォルダー (%1$s)</string>
+    <string name="studio_remote_saved_back">リモートフォルダーに保存しました: %1$s</string>
+    <string name="studio_remote_upload_failed">ローカルには書き出されましたが、リモートフォルダーへのアップロードに失敗しました: %1$s</string>
 </resources>

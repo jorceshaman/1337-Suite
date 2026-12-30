@@ -4,30 +4,28 @@ import android.app.RecoverableSecurityException
 import android.content.Context
 import android.content.IntentSender
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
-import androidx.exifinterface.media.ExifInterface
 import com.danielsapps.suite1337.core.ai.enhancer.EnhancerOutputFormat
 import com.danielsapps.suite1337.core.ai.enhancer.ExtendedExifMetadataCodec
-import com.danielsapps.suite1337.core.explorer.fs.ExplorerFileSystem
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerNode
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerNodeKind
+import com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerProviderType
 import com.danielsapps.suite1337.core.explorer.fs.MountRegistry
 import com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore
-import com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbFolderSpec
-import com.danielsapps.suite1337.core.explorer.viewer.ExplorerMediaGalleryBridge
-import com.danielsapps.suite1337.core.explorer.viewer.ExplorerSeekableMediaDataSource
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
 import com.danielsapps.suite1337.core.media.ImageFormatTranscoder
 import com.danielsapps.suite1337.core.media.ImageOutputFormat
+import com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator
 import com.danielsapps.suite1337.core.storage.ExportDestinationManager
 import com.danielsapps.suite1337.core.storage.ExportFilenameContext
 import com.danielsapps.suite1337.core.storage.ScopedMediaStorage
-import java.io.ByteArrayInputStream
+import com.danielsapps.suite1337.core.studio.photo.UniversalPhotoStreamResolver
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileInputStream
@@ -36,6 +34,7 @@ import java.util.Locale
 import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -46,7 +45,12 @@ sealed interface QuickCropSaveResult {
         val fellBackToExportCopy: Boolean = false,
         val newUri: Uri? = null,
         val outputWidth: Int,
-        val outputHeight: Int
+        val outputHeight: Int,
+        val savedNode: ExplorerNode? = null,
+        val savedParentPath: String? = null,
+        val savedMountId: String? = null,
+        val savedSizeBytes: Long = 0L,
+        val savedModifiedMs: Long = 0L
     ) : QuickCropSaveResult
 
     data class NeedsWritePermission(val intentSender: IntentSender) : QuickCropSaveResult
@@ -55,7 +59,8 @@ sealed interface QuickCropSaveResult {
 
 /**
  * Full-resolution crop/straighten/rotate/flip saver supporting Local `MediaStore`, `.nomedia`
- * `file://`, and remote `smb://`/`sftp://`/`webdav://` shares via atomic `.1337part` writes.
+ * `file://` (including `%20`-encoded paths), and remote `smb://`/`sftp://`/`webdav://`/`cloud://`
+ * shares via [UniversalPhotoStreamResolver] atomic `.1337part` writes + thumb/hash store updates.
  */
 object QuickPhotoCropSaver {
 
@@ -63,70 +68,28 @@ object QuickPhotoCropSaver {
         context: Context,
         item: GalleryMediaItem,
         mountRegistry: MountRegistry?,
+        remoteStorageCoordinator: RemoteStorageCoordinator? = null,
+        transcoder: ImageFormatTranscoder? = null,
         maxSidePx: Int = 2048
-    ): Bitmap? = withContext(Dispatchers.IO) {
-        val uriStr = item.uri.toString()
-        val isCustomRemote = ExplorerMediaGalleryBridge.isExplorerCustomStreamUri(uriStr)
-        val rawBytes: ByteArray? = if (isCustomRemote && mountRegistry != null) {
-            runCatching {
-                ExplorerSeekableMediaDataSource.openFromMountRegistry(mountRegistry, uriStr).use { ra ->
-                    val len = ra.length
-                    if (len <= 0L || len > 80L * 1024L * 1024L) return@use null
-                    ra.seek(0L)
-                    val out = ByteArrayOutputStream(len.toInt().coerceAtMost(4 * 1024 * 1024))
-                    val buf = ByteArray(64 * 1024)
-                    while (true) {
-                        val n = ra.read(buf, 0, buf.size)
-                        if (n <= 0) break
-                        out.write(buf, 0, n)
-                    }
-                    out.toByteArray()
-                }
-            }.getOrNull()
-        } else {
-            runCatching {
-                if (item.uri.scheme == "file" && !item.uri.path.isNullOrBlank()) {
-                    FileInputStream(File(item.uri.path!!)).use { it.readBytes() }
-                } else {
-                    context.contentResolver.openInputStream(item.uri)?.use { it.readBytes() }
-                }
-            }.getOrNull()
-        }
-        val bytes = rawBytes ?: return@withContext null
-        decodeSampledWithExif(bytes, maxSidePx)
-    }
-
-    private fun decodeSampledWithExif(bytes: ByteArray, maxSidePx: Int): Bitmap? {
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-        var sample = 1
-        while (max(bounds.outWidth / sample, bounds.outHeight / sample) > maxSidePx) sample *= 2
-        val raw = BitmapFactory.decodeByteArray(
-            bytes, 0, bytes.size,
-            BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 }
-        ) ?: return null
-        val orientation = runCatching {
-            ExifInterface(ByteArrayInputStream(bytes))
-                .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
-        }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
-        val matrix = exifOrientationMatrix(orientation) ?: return raw
-        return Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, matrix, true).also {
-            if (it !== raw) raw.recycle()
-        }
-    }
-
-    private fun exifOrientationMatrix(orientation: Int): Matrix? = Matrix().apply {
-        when (orientation) {
-            ExifInterface.ORIENTATION_ROTATE_90 -> postRotate(90f)
-            ExifInterface.ORIENTATION_ROTATE_180 -> postRotate(180f)
-            ExifInterface.ORIENTATION_ROTATE_270 -> postRotate(270f)
-            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> postScale(-1f, 1f)
-            ExifInterface.ORIENTATION_FLIP_VERTICAL -> postScale(1f, -1f)
-            ExifInterface.ORIENTATION_TRANSPOSE -> { postRotate(90f); postScale(-1f, 1f) }
-            ExifInterface.ORIENTATION_TRANSVERSE -> { postRotate(270f); postScale(-1f, 1f) }
-            else -> return null
-        }
+    ): Bitmap? {
+        val source = UniversalPhotoStreamResolver.resolveSource(
+            uriString = item.uri.toString(),
+            displayNameHint = item.displayName,
+            extensionHint = item.extension,
+            mimeTypeHint = item.mimeType,
+            sizeBytesHint = item.sizeBytes,
+            contentUri = item.uri,
+            mountRegistry = mountRegistry,
+            remoteStorageCoordinator = remoteStorageCoordinator
+        )
+        return UniversalPhotoStreamResolver.decodePhoto(
+            context = context,
+            source = source,
+            maxSidePx = maxSidePx,
+            fullRes = false,
+            mountRegistry = mountRegistry,
+            transcoder = transcoder
+        )?.bitmap
     }
 
     suspend fun executeSave(
@@ -138,14 +101,25 @@ object QuickPhotoCropSaver {
         scopedStorage: ScopedMediaStorage?,
         exportDestinationManager: ExportDestinationManager?,
         mountRegistry: MountRegistry?,
+        remoteStorageCoordinator: RemoteStorageCoordinator? = null,
         mirroredThumbDbStore: MirroredThumbDbStore? = null,
         serverLabelProvider: ((String) -> String)? = null
     ): QuickCropSaveResult = withContext(Dispatchers.IO) {
         val storage = scopedStorage ?: ScopedMediaStorage(context)
         val uriStr = item.uri.toString()
-        val isRemoteExplorer = ExplorerMediaGalleryBridge.isExplorerCustomStreamUri(uriStr)
-        val localFile = if (item.uri.scheme == "file" && !item.uri.path.isNullOrBlank()) File(item.uri.path!!) else null
-        val extLower = item.extension.ifBlank { item.displayName.substringAfterLast('.', "jpg") }.lowercase(Locale.US)
+        val resolvedSource = UniversalPhotoStreamResolver.resolveSource(
+            uriString = uriStr,
+            displayNameHint = item.displayName,
+            extensionHint = item.extension,
+            mimeTypeHint = item.mimeType,
+            sizeBytesHint = item.sizeBytes,
+            contentUri = item.uri,
+            mountRegistry = mountRegistry,
+            remoteStorageCoordinator = remoteStorageCoordinator
+        )
+        val remoteLoc = resolvedSource.remoteLocation
+        val localFile = resolvedSource.localFile
+        val extLower = resolvedSource.extension.ifBlank { "jpg" }.lowercase(Locale.US)
         val outFormat = when (extLower) {
             "png" -> ImageOutputFormat.PNG
             "webp" -> ImageOutputFormat.WEBP
@@ -157,7 +131,7 @@ object QuickPhotoCropSaver {
             else -> EnhancerOutputFormat.JPEG
         }
         val baseNameNoExt = item.displayName.substringBeforeLast('.', item.displayName)
-        val copyName = "${baseNameNoExt}_crop.${outFormat.extension}"
+        val copyName = "${baseNameNoExt}_cropped.${outFormat.extension}"
 
         val sourceFileTemp = File.createTempFile("quick_crop_src_", ".$extLower", context.cacheDir)
         val outputFileTemp = File.createTempFile("quick_crop_out_", ".${outFormat.extension}", context.cacheDir)
@@ -166,32 +140,34 @@ object QuickPhotoCropSaver {
         var cropped: Bitmap? = null
 
         try {
-            val copiedSourceOk = if (isRemoteExplorer && mountRegistry != null) {
-                runCatching {
-                    ExplorerSeekableMediaDataSource.openFromMountRegistry(mountRegistry, uriStr).use { ra ->
-                        ra.seek(0L)
-                        FileOutputStream(sourceFileTemp).use { out ->
-                            val buf = ByteArray(64 * 1024)
-                            while (true) {
-                                val n = ra.read(buf, 0, buf.size)
-                                if (n <= 0) break
-                                out.write(buf, 0, n)
-                            }
-                        }
-                    }
-                }.isSuccess
-            } else if (localFile != null && localFile.isFile) {
-                runCatching { localFile.inputStream().use { inp -> FileOutputStream(sourceFileTemp).use { inp.copyTo(it) } } }.isSuccess
-            } else {
-                runCatching { context.contentResolver.openInputStream(item.uri)?.use { inp -> FileOutputStream(sourceFileTemp).use { inp.copyTo(it) } } != null }.getOrDefault(false)
-            }
+            val sourceStream = UniversalPhotoStreamResolver.openInputStream(resolvedSource, context, mountRegistry)
+            val copiedSourceOk = sourceStream?.use { inp ->
+                FileOutputStream(sourceFileTemp).use { inp.copyTo(it, 64 * 1024) }
+                true
+            } ?: false
             if (!copiedSourceOk || !sourceFileTemp.isFile || sourceFileTemp.length() <= 0L) {
                 return@withContext QuickCropSaveResult.Failure("Unable to read source image.")
             }
 
-            decoded = if (transcoder != null) runCatching { transcoder.decodeBitmap(Uri.fromFile(sourceFileTemp)) }.getOrNull() else null
-            if (decoded == null) decoded = decodeSampledWithExif(sourceFileTemp.readBytes(), 8192)
-            val srcBmp = decoded ?: return@withContext QuickCropSaveResult.Failure("Unable to decode image.")
+            val localTempSource = UniversalPhotoStreamResolver.resolveSource(
+                uriString = Uri.fromFile(sourceFileTemp).toString(),
+                displayNameHint = item.displayName,
+                extensionHint = extLower,
+                mimeTypeHint = resolvedSource.mimeType,
+                sizeBytesHint = sourceFileTemp.length(),
+                contentUri = Uri.fromFile(sourceFileTemp)
+            )
+            decoded = UniversalPhotoStreamResolver.decodePhoto(
+                context = context,
+                source = localTempSource,
+                maxSidePx = 8192,
+                fullRes = true,
+                transcoder = transcoder
+            )?.bitmap ?: run {
+                transcoder?.let { runCatching { it.decodeBitmap(Uri.fromFile(sourceFileTemp)) }.getOrNull() }
+            }
+            val rawBmp = decoded ?: return@withContext QuickCropSaveResult.Failure("Unable to decode image.")
+            val srcBmp = UniversalPhotoStreamResolver.ensureSoftwareArgb8888(rawBmp)
 
             transformed = applyRotationFlipStraighten(srcBmp, cropState)
             val bounds = QuickPhotoCropMath.computeTargetPixelBounds(cropState, srcBmp.width, srcBmp.height)
@@ -226,23 +202,40 @@ object QuickPhotoCropSaver {
                 )
             }
 
-            if (isRemoteExplorer && mountRegistry != null) {
-                val remoteResult = commitToRemoteMount(
-                    mountRegistry = mountRegistry,
-                    uriStr = uriStr,
-                    targetFileName = if (saveMode == QuickCropSaveMode.REPLACE_ORIGINAL) item.displayName else copyName,
-                    overwrite = saveMode == QuickCropSaveMode.REPLACE_ORIGINAL,
-                    mimeType = outFormat.mimeType,
-                    outputFile = outputFileTemp,
-                    mirroredThumbDbStore = mirroredThumbDbStore,
-                    serverLabelProvider = serverLabelProvider
-                )
+            val thumbPair = encodePreviewWebp256(outBmp)
+            val outBytesSize = outputFileTemp.length().coerceAtLeast(0L)
+            val nowMs = System.currentTimeMillis()
+
+            if (remoteLoc != null) {
+                val desiredName = if (saveMode == QuickCropSaveMode.REPLACE_ORIGINAL) item.displayName else copyName
+                val remoteResult = runCatching {
+                    val label = serverLabelProvider?.invoke(remoteLoc.mountId)?.takeIf { it.isNotBlank() }
+                        ?: remoteLoc.serverLabel
+                    UniversalPhotoStreamResolver.saveCroppedBytesToExplorerFs(
+                        fs = remoteLoc.fileSystem,
+                        parentPath = remoteLoc.parentPath,
+                        targetFileName = desiredName,
+                        mimeType = outFormat.mimeType,
+                        overwrite = saveMode == QuickCropSaveMode.REPLACE_ORIGINAL,
+                        outputFile = outputFileTemp,
+                        mirroredThumbDbStore = mirroredThumbDbStore,
+                        serverLabel = label,
+                        encodedThumbWebp = thumbPair?.first,
+                        thumbWidth = thumbPair?.second?.first ?: 0,
+                        thumbHeight = thumbPair?.second?.second ?: 0
+                    )
+                }.getOrNull()
                 if (remoteResult != null) {
                     return@withContext QuickCropSaveResult.Success(
-                        savedName = remoteResult,
+                        savedName = remoteResult.savedName,
                         replacedOriginal = saveMode == QuickCropSaveMode.REPLACE_ORIGINAL,
                         outputWidth = outBmp.width,
-                        outputHeight = outBmp.height
+                        outputHeight = outBmp.height,
+                        savedNode = remoteResult.savedNode,
+                        savedParentPath = remoteResult.parentPath,
+                        savedMountId = remoteResult.mountId,
+                        savedSizeBytes = remoteResult.savedNode.sizeBytes.takeIf { it > 0L } ?: outBytesSize,
+                        savedModifiedMs = remoteResult.savedNode.lastModifiedMs.takeIf { it > 0L } ?: nowMs
                     )
                 }
                 val fallback = exportCopyViaManager(storage, exportDestinationManager, outputFileTemp, baseNameNoExt, outFormat, outBmp.width, outBmp.height)
@@ -251,9 +244,10 @@ object QuickPhotoCropSaver {
             }
 
             if (localFile != null && localFile.isFile) {
+                val parentDirFile = localFile.parentFile ?: context.cacheDir
                 val targetFile = if (saveMode == QuickCropSaveMode.REPLACE_ORIGINAL) localFile
-                else uniqueSiblingFile(localFile.parentFile ?: context.cacheDir, copyName)
-                val partFile = File(targetFile.parentFile, ".${targetFile.name}.1337part_${UUID.randomUUID().toString().take(8)}")
+                else uniqueSiblingFile(parentDirFile, copyName)
+                val partFile = File(parentDirFile, ".${targetFile.name}.1337part_${UUID.randomUUID().toString().take(8)}")
                 val writeOk = runCatching {
                     FileInputStream(outputFileTemp).use { inp -> FileOutputStream(partFile).use { inp.copyTo(it) } }
                     if (!partFile.renameTo(targetFile)) {
@@ -264,18 +258,45 @@ object QuickPhotoCropSaver {
                 }.getOrDefault(false)
                 if (partFile.exists()) partFile.delete()
                 if (writeOk) {
-                    if (saveMode == QuickCropSaveMode.REPLACE_ORIGINAL) {
-                        val parentDir = targetFile.parentFile?.absolutePath
-                        if (parentDir != null && mirroredThumbDbStore != null) {
-                            runCatching {
-                                val spec = MirroredThumbFolderSpec("local_primary", ExplorerProviderType.LOCAL_DIRECT, parentDir)
-                                mirroredThumbDbStore.pruneDeletedEntries(spec, listOf(targetFile.name))
-                                mirroredThumbDbStore.hashListStore.invalidateDeletedLocalPath(targetFile.absolutePath)
-                            }
-                        }
-                    }
+                    val mtime = targetFile.lastModified().takeIf { it > 0L } ?: nowMs
+                    val finalLen = targetFile.length().coerceAtLeast(outBytesSize)
+                    UniversalPhotoStreamResolver.updateMirroredStoresAfterCrop(
+                        mirroredThumbDbStore = mirroredThumbDbStore,
+                        mountId = MountRegistry.PRIMARY_LOCAL_MOUNT_ID,
+                        providerType = ExplorerProviderType.LOCAL_DIRECT,
+                        parentPath = parentDirFile.absolutePath,
+                        serverLabel = MountRegistry.PRIMARY_LOCAL_MOUNT_ID,
+                        fileName = targetFile.name,
+                        outputFile = targetFile,
+                        modifiedMs = mtime,
+                        encodedThumbWebp = thumbPair?.first,
+                        thumbWidth = thumbPair?.second?.first ?: 0,
+                        thumbHeight = thumbPair?.second?.second ?: 0
+                    )
+                    val node = ExplorerNode(
+                        mountId = MountRegistry.PRIMARY_LOCAL_MOUNT_ID,
+                        providerType = ExplorerProviderType.LOCAL_DIRECT,
+                        path = targetFile.absolutePath,
+                        name = targetFile.name,
+                        kind = ExplorerNodeKind.FILE,
+                        sizeBytes = finalLen,
+                        lastModifiedMs = mtime,
+                        mimeType = outFormat.mimeType,
+                        extension = outFormat.extension,
+                        uriString = Uri.fromFile(targetFile).toString(),
+                        isHidden = targetFile.name.startsWith(".")
+                    )
                     return@withContext QuickCropSaveResult.Success(
-                        targetFile.name, saveMode == QuickCropSaveMode.REPLACE_ORIGINAL, false, Uri.fromFile(targetFile), outBmp.width, outBmp.height
+                        savedName = targetFile.name,
+                        replacedOriginal = saveMode == QuickCropSaveMode.REPLACE_ORIGINAL,
+                        newUri = Uri.fromFile(targetFile),
+                        outputWidth = outBmp.width,
+                        outputHeight = outBmp.height,
+                        savedNode = node,
+                        savedParentPath = parentDirFile.absolutePath,
+                        savedMountId = MountRegistry.PRIMARY_LOCAL_MOUNT_ID,
+                        savedSizeBytes = finalLen,
+                        savedModifiedMs = mtime
                     )
                 }
                 val fallback = exportCopyViaManager(storage, exportDestinationManager, outputFileTemp, baseNameNoExt, outFormat, outBmp.width, outBmp.height)
@@ -288,7 +309,10 @@ object QuickPhotoCropSaver {
                     val os = context.contentResolver.openOutputStream(item.uri, "wt")
                         ?: error("Cannot open output stream for original item.")
                     os.use { out -> FileInputStream(outputFileTemp).use { it.copyTo(out) } }
-                    return@withContext QuickCropSaveResult.Success(item.displayName, true, false, item.uri, bounds.outputWidth, bounds.outputHeight)
+                    return@withContext QuickCropSaveResult.Success(
+                        item.displayName, true, false, item.uri, bounds.outputWidth, bounds.outputHeight,
+                        savedSizeBytes = outBytesSize, savedModifiedMs = nowMs
+                    )
                 } catch (sec: SecurityException) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && (sec is RecoverableSecurityException || item.uri.authority == MediaStore.AUTHORITY)) {
                         return@withContext QuickCropSaveResult.NeedsWritePermission(
@@ -315,6 +339,23 @@ object QuickPhotoCropSaver {
         }
     }
 
+    private fun encodePreviewWebp256(src: Bitmap): Pair<ByteArray, Pair<Int, Int>>? = runCatching {
+        val maxDim = max(src.width, src.height).coerceAtLeast(1)
+        val scale = (256f / maxDim.toFloat()).coerceAtMost(1f)
+        val tw = (src.width * scale).roundToInt().coerceAtLeast(1)
+        val th = (src.height * scale).roundToInt().coerceAtLeast(1)
+        val scaled = if (tw == src.width && th == src.height) src else Bitmap.createScaledBitmap(src, tw, th, true)
+        try {
+            val out = ByteArrayOutputStream()
+            val fmt = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) Bitmap.CompressFormat.WEBP_LOSSY
+            else @Suppress("DEPRECATION") Bitmap.CompressFormat.WEBP
+            if (!scaled.compress(fmt, 82, out)) return@runCatching null
+            out.toByteArray() to (tw to th)
+        } finally {
+            if (scaled !== src && !scaled.isRecycled) scaled.recycle()
+        }
+    }.getOrNull()
+
     private fun applyRotationFlipStraighten(src: Bitmap, state: QuickPhotoCropState): Bitmap {
         val rot = if (state.rotationDegrees != 0) ImageFormatTranscoder.rotateBitmapPreservingGainmap(src, state.rotationDegrees) else src
         val flipped = if (state.flipHorizontal || state.flipVertical) {
@@ -324,7 +365,7 @@ object QuickPhotoCropSaver {
         } else rot
         if (abs(state.straightenDegrees) < 0.05f) return flipped
         val scale = QuickPhotoCropMath.straightenSafeScale(flipped.width.toFloat(), flipped.height.toFloat(), state.straightenDegrees)
-        val out = Bitmap.createBitmap(flipped.width, flipped.height, flipped.config ?: Bitmap.Config.ARGB_8888)
+        val out = Bitmap.createBitmap(flipped.width, flipped.height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
         val matrix = Matrix().apply {
             postTranslate(-flipped.width * 0.5f, -flipped.height * 0.5f)
@@ -336,54 +377,6 @@ object QuickPhotoCropSaver {
         ImageFormatTranscoder.copyGainmapIfPresent(flipped, out)
         if (flipped !== src && flipped !== out) flipped.recycle()
         return out
-    }
-
-    private suspend fun commitToRemoteMount(
-        mountRegistry: MountRegistry,
-        uriStr: String,
-        targetFileName: String,
-        overwrite: Boolean,
-        mimeType: String,
-        outputFile: File,
-        mirroredThumbDbStore: MirroredThumbDbStore?,
-        serverLabelProvider: ((String) -> String)?
-    ): String? = runCatching {
-        val (mountId, parsedPath) = ExplorerMediaGalleryBridge.parseCustomStreamUri(uriStr) ?: return@runCatching null
-        val fs: ExplorerFileSystem = mountRegistry.getFileSystem(mountId) ?: return@runCatching null
-        val parentPath = parsedPath.substringBeforeLast('/', "/")
-        val finalName = if (overwrite) targetFileName else uniqueRemoteName(fs, parentPath, targetFileName)
-        val tempName = ".${finalName}.1337part_${UUID.randomUUID().toString().take(8)}"
-        val tempPath = if (parentPath.endsWith('/')) "$parentPath$tempName" else "$parentPath/$tempName"
-        try {
-            fs.openOutputStream(tempPath, mimeType, append = false).use { out ->
-                FileInputStream(outputFile).use { it.copyTo(out, 64 * 1024) }
-            }
-            fs.moveOnServer(fs, tempPath, parentPath, finalName, overwrite = overwrite)
-            if (mirroredThumbDbStore != null) {
-                runCatching {
-                    val label = serverLabelProvider?.invoke(mountId) ?: mountId
-                    val spec = MirroredThumbFolderSpec(mountId, fs.providerType, parentPath, label)
-                    mirroredThumbDbStore.pruneDeletedEntries(spec, listOf(finalName))
-                    mirroredThumbDbStore.hashListStore.invalidateDeletedLocalPath("$parentPath/$finalName")
-                }
-            }
-            finalName
-        } catch (t: Throwable) {
-            runCatching { fs.delete(tempPath, recursive = false) }
-            throw t
-        }
-    }.getOrNull()
-
-    private suspend fun uniqueRemoteName(fs: ExplorerFileSystem, parentPath: String, desired: String): String {
-        val stem = desired.substringBeforeLast('.', desired)
-        val ext = desired.substringAfterLast('.', "")
-        val suffix = if (ext.isNotEmpty()) ".$ext" else ""
-        for (i in 0..99) {
-            val candidate = if (i == 0) desired else "${stem}_$i$suffix"
-            val p = if (parentPath.endsWith('/')) "$parentPath$candidate" else "$parentPath/$candidate"
-            if (runCatching { fs.stat(p) }.getOrNull() == null) return candidate
-        }
-        return "${stem}_${UUID.randomUUID().toString().take(6)}$suffix"
     }
 
     private fun uniqueSiblingFile(parentDir: File, desired: String): File {
@@ -408,7 +401,7 @@ object QuickPhotoCropSaver {
         outW: Int,
         outH: Int
     ): Pair<Uri, String>? = runCatching {
-        val suggested = "${baseNameNoExt}_crop"
+        val suggested = "${baseNameNoExt}_cropped"
         if (exportDestinationManager != null) {
             val uri = exportDestinationManager.exportFile(
                 sourceFile = outputFile,

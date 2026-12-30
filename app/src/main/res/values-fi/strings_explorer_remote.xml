@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d kohde kopioitu</item>
         <item quantity="other">%1$d kohdetta kopioitu</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Siirretty %1$s tiedosto (%2$s)</item>
+        <item quantity="other">Siirretty %1$s tiedostoa (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Kopioitu %1$s tiedosto (%2$s)</item>
+        <item quantity="other">Kopioitu %1$s tiedostoa (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Siirretty %1$s tiedosto</item>
+        <item quantity="other">Siirretty %1$s tiedostoa</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Kopioitu %1$s tiedosto</item>
+        <item quantity="other">Kopioitu %1$s tiedostoa</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Siirretty %1$d kansio (%2$s+ tiedostoa • %3$s)</item>
+        <item quantity="other">Siirretty %1$d kansiota (%2$s+ tiedostoa • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Kopioitu %1$d kansio (%2$s+ tiedostoa • %3$s)</item>
+        <item quantity="other">Kopioitu %1$d kansiota (%2$s+ tiedostoa • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Siirretty %1$d kansio (%2$s+ tiedostoa)</item>
+        <item quantity="other">Siirretty %1$d kansiota (%2$s+ tiedostoa)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Kopioitu %1$d kansio (%2$s+ tiedostoa)</item>
+        <item quantity="other">Kopioitu %1$d kansiota (%2$s+ tiedostoa)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Siirretty %1$d kansio palvelimella</item>
+        <item quantity="other">Siirretty %1$d kansiota palvelimella</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Kopioitu %1$d kansio palvelimella</item>
+        <item quantity="other">Kopioitu %1$d kansiota palvelimella</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Valmis palvelimella</string>
     <string name="transfer_stage_failed_title">Siirto epäonnistui: %1$s</string>
     <string name="transfer_stage_technical_details">Tekniset tiedot</string>
     <string name="transfer_stage_dismiss">Hylkää</string>

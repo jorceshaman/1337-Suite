@@ -2334,4 +2334,13 @@
     <string name="crop_saving_progress">Qed tiġi salvata l-immaġni maqtugħa…</string>
     <string name="crop_replace_confirm_title">Tissostitwixxi l-immaġni oriġinali?</string>
     <string name="crop_replace_confirm_body">Tissostitwixxi %1$s bl-immaġni maqtugħa u mdawwra?</string>
+    <string name="crop_apply_dialog_title">Applika Crop</string>
+    <string name="crop_apply_dialog_body">Issejvja %1$s bħala kopja maqtugħa fl-istess folder jew ibdel il-fajl oriġinali?</string>
+    <string name="studio_staging_remote_progress">Qed tniżżel mill-ħażna remota… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Qed tniżżel mill-ħażna remota… (%1$s)</string>
+    <string name="studio_export_destination_label">Destinazzjoni tas-sejv</string>
+    <string name="studio_export_dest_default">Folder tal-Esportazzjonijiet awtomatiku</string>
+    <string name="studio_export_dest_remote_source">Folder remot tas-sors (%1$s)</string>
+    <string name="studio_remote_saved_back">Issejvjat fil-folder remot: %1$s</string>
+    <string name="studio_remote_upload_failed">Esportat lokalment, iżda l-upload lejn il-folder remot falla: %1$s</string>
 </resources>

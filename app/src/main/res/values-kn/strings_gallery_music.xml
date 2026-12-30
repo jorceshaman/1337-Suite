@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">ಕ್ರಾಪ್ ಮಾಡಿದ ಚಿತ್ರವನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ…</string>
     <string name="crop_replace_confirm_title">ಮೂಲ ಚಿತ್ರವನ್ನು ಬದಲಾಯಿಸಬೇಕೆ?</string>
     <string name="crop_replace_confirm_body">ಕ್ರಾಪ್ ಮಾಡಿದ ಮತ್ತು ತಿರುಗಿಸಿದ ಚಿತ್ರದೊಂದಿಗೆ %1$s ಅನ್ನು ಅತಿಕ್ರಮಿಸಬೇಕೆ?</string>
+    <string name="crop_apply_dialog_title">ಕ್ರಾಪ್ ಅನ್ವಯಿಸಿ</string>
+    <string name="crop_apply_dialog_body">%1$s ಅನ್ನು ಕ್ರಾಪ್ ಮಾಡಿದ ಪ್ರತಿಯಾಗಿ ಅದೇ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಬೇಕೆ ಅಥವಾ ಮೂಲ ಫೈಲ್ ಅನ್ನು ಬದಲಾಯಿಸಬೇಕೆ?</string>
+    <string name="studio_staging_remote_progress">ರಿಮೋಟ್ ಸ್ಟೋರೇಜ್‌ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">ರಿಮೋಟ್ ಸ್ಟೋರೇಜ್‌ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ… (%1$s)</string>
+    <string name="studio_export_destination_label">ಉಳಿಸುವ ಸ್ಥಳ</string>
+    <string name="studio_export_dest_default">ಡೀಫಾಲ್ಟ್ ರಫ್ತು (Exports) ಫೋಲ್ಡರ್</string>
+    <string name="studio_export_dest_remote_source">ಮೂಲ ರಿಮೋಟ್ ಫೋಲ್ಡರ್ (%1$s)</string>
+    <string name="studio_remote_saved_back">ರಿಮೋಟ್ ಫೋಲ್ಡರ್‌ಗೆ ಉಳಿಸಲಾಗಿದೆ: %1$s</string>
+    <string name="studio_remote_upload_failed">ಸ್ಥಳೀಯವಾಗಿ ರಫ್ತು ಮಾಡಲಾಗಿದೆ, ಆದರೆ ರಿಮೋಟ್ ಫೋಲ್ಡರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ: %1$s</string>
 </resources>

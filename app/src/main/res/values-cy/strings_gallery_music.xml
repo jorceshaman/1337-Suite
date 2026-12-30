@@ -2415,4 +2415,13 @@
     <string name="crop_saving_progress">Yn cadw delwedd wedi\'i chnydio…</string>
     <string name="crop_replace_confirm_title">Disodli\'r ddelwedd wreiddiol?</string>
     <string name="crop_replace_confirm_body">Trosysgrifo %1$s gyda\'r ddelwedd wedi\'i chnydio a\'i chylchdroi?</string>
+    <string name="crop_apply_dialog_title">Cymhwyso\'r Cnwd</string>
+    <string name="crop_apply_dialog_body">Cadw %1$s fel copi wedi\'i docio yn yr un ffolder neu amnewid y ffeil wreiddiol?</string>
+    <string name="studio_staging_remote_progress">Yn lawrlwytho o storfa bell… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Yn lawrlwytho o storfa bell… (%1$s)</string>
+    <string name="studio_export_destination_label">Cyrchfan cadw</string>
+    <string name="studio_export_dest_default">Ffolder allforio diofyn</string>
+    <string name="studio_export_dest_remote_source">Ffolder bell ffynhonnell (%1$s)</string>
+    <string name="studio_remote_saved_back">Wedi cadw i ffolder bell: %1$s</string>
+    <string name="studio_remote_upload_failed">Wedi allforio\'n lleol, ond methu uwchlwytho i\'r ffolder bell: %1$s</string>
 </resources>

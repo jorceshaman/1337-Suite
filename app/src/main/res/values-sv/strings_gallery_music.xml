@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Sparar beskuren bild…</string>
     <string name="crop_replace_confirm_title">Ersätt originalbilden?</string>
     <string name="crop_replace_confirm_body">Skriva över %1$s med den beskurna och roterade bilden?</string>
+    <string name="crop_apply_dialog_title">Beskär</string>
+    <string name="crop_apply_dialog_body">Spara %1$s som en beskuren kopia i samma mapp eller ersätt originalfilen?</string>
+    <string name="studio_staging_remote_progress">Hämtar från fjärrlagring… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Hämtar från fjärrlagring… (%1$s)</string>
+    <string name="studio_export_destination_label">Sparadestination</string>
+    <string name="studio_export_dest_default">Standardmapp för exporter</string>
+    <string name="studio_export_dest_remote_source">Källmapp på fjärrserver (%1$s)</string>
+    <string name="studio_remote_saved_back">Sparad till fjärrmapp: %1$s</string>
+    <string name="studio_remote_upload_failed">Exporterad lokalt, men misslyckades med att ladda upp till fjärrmapp: %1$s</string>
 </resources>

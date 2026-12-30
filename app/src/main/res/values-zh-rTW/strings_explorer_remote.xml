@@ -2652,6 +2652,37 @@
     <plurals name="transfer_stage_completed_copied">
         <item quantity="other">已複製 %1$d 個項目</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="other">已移動 %1$s 個檔案 (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="other">已複製 %1$s 個檔案 (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="other">已移動 %1$s 個檔案</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="other">已複製 %1$s 個檔案</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="other">已移動 %1$d 個資料夾 (%2$s+ 個檔案 • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="other">已複製 %1$d 個資料夾 (%2$s+ 個檔案 • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="other">已移動 %1$d 個資料夾 (%2$s+ 個檔案)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="other">已複製 %1$d 個資料夾 (%2$s+ 個檔案)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="other">已在伺服器上移動 %1$d 個資料夾</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="other">已在伺服器上複製 %1$d 個資料夾</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">已在伺服器上完成</string>
     <string name="transfer_stage_failed_title">傳輸失敗: %1$s</string>
     <string name="transfer_stage_technical_details">技術詳細資訊</string>
     <string name="transfer_stage_dismiss">關閉</string>

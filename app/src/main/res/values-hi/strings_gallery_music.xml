@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">क्रॉप की गई इमेज सहेजी जा रही है…</string>
     <string name="crop_replace_confirm_title">क्या मूल इमेज को बदलना चाहते हैं?</string>
     <string name="crop_replace_confirm_body">क्या %1$s को क्रॉप और रोटेट की गई इमेज से ओवरराइट करें?</string>
+    <string name="crop_apply_dialog_title">क्रॉप लागू करें</string>
+    <string name="crop_apply_dialog_body">%1$s को उसी फ़ोल्डर में क्रॉप की गई कॉपी के रूप में सहेजें या मूल फ़ाइल को बदलें?</string>
+    <string name="studio_staging_remote_progress">रिमोट स्टोरेज से डाउनलोड हो रहा है… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">रिमोट स्टोरेज से डाउनलोड हो रहा है… (%1$s)</string>
+    <string name="studio_export_destination_label">सहेजने का स्थान</string>
+    <string name="studio_export_dest_default">डिफ़ॉल्ट एक्सपोर्ट फ़ोल्डर</string>
+    <string name="studio_export_dest_remote_source">स्रोत रिमोट फ़ोल्डर (%1$s)</string>
+    <string name="studio_remote_saved_back">रिमोट फ़ोल्डर में सहेजा गया: %1$s</string>
+    <string name="studio_remote_upload_failed">स्थानीय रूप से एक्सपोर्ट किया गया, लेकिन रिमोट फ़ोल्डर में अपलोड करने में विफल: %1$s</string>
 </resources>

@@ -2802,6 +2802,57 @@
         <item quantity="many">%1$d elementos copiados</item>
         <item quantity="other">%1$d elementos copiados</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Movido %1$s archivo (%2$s)</item>
+        <item quantity="many">Movidos %1$s archivos (%2$s)</item>
+        <item quantity="other">Movidos %1$s archivos (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Copiado %1$s archivo (%2$s)</item>
+        <item quantity="many">Copiados %1$s archivos (%2$s)</item>
+        <item quantity="other">Copiados %1$s archivos (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Movido %1$s archivo</item>
+        <item quantity="many">Movidos %1$s archivos</item>
+        <item quantity="other">Movidos %1$s archivos</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Copiado %1$s archivo</item>
+        <item quantity="many">Copiados %1$s archivos</item>
+        <item quantity="other">Copiados %1$s archivos</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Movida %1$d carpeta (%2$s+ archivos • %3$s)</item>
+        <item quantity="many">Movidas %1$d carpetas (%2$s+ archivos • %3$s)</item>
+        <item quantity="other">Movidas %1$d carpetas (%2$s+ archivos • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Copiada %1$d carpeta (%2$s+ archivos • %3$s)</item>
+        <item quantity="many">Copiadas %1$d carpetas (%2$s+ archivos • %3$s)</item>
+        <item quantity="other">Copiadas %1$d carpetas (%2$s+ archivos • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Movida %1$d carpeta (%2$s+ archivos)</item>
+        <item quantity="many">Movidas %1$d carpetas (%2$s+ archivos)</item>
+        <item quantity="other">Movidas %1$d carpetas (%2$s+ archivos)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Copiada %1$d carpeta (%2$s+ archivos)</item>
+        <item quantity="many">Copiadas %1$d carpetas (%2$s+ archivos)</item>
+        <item quantity="other">Copiadas %1$d carpetas (%2$s+ archivos)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Movida %1$d carpeta en el servidor</item>
+        <item quantity="many">Movidas %1$d carpetas en el servidor</item>
+        <item quantity="other">Movidas %1$d carpetas en el servidor</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Copiada %1$d carpeta en el servidor</item>
+        <item quantity="many">Copiadas %1$d carpetas en el servidor</item>
+        <item quantity="other">Copiadas %1$d carpetas en el servidor</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Completado en el servidor</string>
     <string name="transfer_stage_failed_title">Error en la transferencia: %1$s</string>
     <string name="transfer_stage_technical_details">Detalles técnicos</string>
     <string name="transfer_stage_dismiss">Descartar</string>

@@ -31,7 +31,9 @@ class EphemeralViewerPhotoLoader(
 ) {
     data class EphemeralPhotoPayload(
         val bitmap: Bitmap?,
-        val animatedOrRawBytes: ByteArray?
+        val animatedOrRawBytes: ByteArray?,
+        val originalUprightWidth: Int = 0,
+        val originalUprightHeight: Int = 0
     )
 
     private val trackedCoilKeysByPage = ConcurrentHashMap<Int, MutableSet<MemoryCache.Key>>()
@@ -108,16 +110,26 @@ class EphemeralViewerPhotoLoader(
         }
         val directDecoded = decodeSubsampledBitmapWithExif(rawBytes)
         if (directDecoded != null) {
-            trackBitmapLease(pageIndex, directDecoded)
-            return@withContext EphemeralPhotoPayload(bitmap = directDecoded, animatedOrRawBytes = null)
+            trackBitmapLease(pageIndex, directDecoded.first)
+            return@withContext EphemeralPhotoPayload(
+                bitmap = directDecoded.first,
+                animatedOrRawBytes = null,
+                originalUprightWidth = directDecoded.second,
+                originalUprightHeight = directDecoded.third
+            )
         }
         val embeddedJpeg = runCatching {
             com.danielsapps.suite1337.core.remote.smb.SmbThumbnailExtractors.extractEmbeddedJpegPreview(rawBytes)
         }.getOrNull()
         val previewDecoded = embeddedJpeg?.let(::decodeSubsampledBitmapWithExif)
         if (previewDecoded != null) {
-            trackBitmapLease(pageIndex, previewDecoded)
-            return@withContext EphemeralPhotoPayload(bitmap = previewDecoded, animatedOrRawBytes = null)
+            trackBitmapLease(pageIndex, previewDecoded.first)
+            return@withContext EphemeralPhotoPayload(
+                bitmap = previewDecoded.first,
+                animatedOrRawBytes = null,
+                originalUprightWidth = previewDecoded.second,
+                originalUprightHeight = previewDecoded.third
+            )
         }
         trackByteBufferLease(pageIndex, rawBytes)
         EphemeralPhotoPayload(bitmap = null, animatedOrRawBytes = rawBytes)
@@ -133,12 +145,23 @@ class EphemeralViewerPhotoLoader(
         openRandomAccess: () -> ExplorerRandomAccess
     ): Bitmap? = loadFromRandomAccessRamOnly(pageIndex = pageIndex, openRandomAccess = openRandomAccess)?.bitmap
 
-    private fun decodeSubsampledBitmapWithExif(rawBytes: ByteArray): Bitmap? {
+    private fun decodeSubsampledBitmapWithExif(rawBytes: ByteArray): Triple<Bitmap, Int, Int>? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size, bounds)
         val srcW = bounds.outWidth
         val srcH = bounds.outHeight
         if (srcW <= 0 || srcH <= 0) return null
+        val exifOrientation = runCatching {
+            ExifInterface(ByteArrayInputStream(rawBytes)).getAttributeInt(
+                ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL
+            )
+        }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
+        val swaps = exifOrientation == ExifInterface.ORIENTATION_ROTATE_90 ||
+            exifOrientation == ExifInterface.ORIENTATION_ROTATE_270 ||
+            exifOrientation == ExifInterface.ORIENTATION_TRANSPOSE ||
+            exifOrientation == ExifInterface.ORIENTATION_TRANSVERSE
+        val origUprightW = if (swaps) srcH else srcW
+        val origUprightH = if (swaps) srcW else srcH
         var sample = 1
         while (max(srcW / sample, srcH / sample) > maxEdgePx) {
             sample *= 2
@@ -148,12 +171,8 @@ class EphemeralViewerPhotoLoader(
             inPreferredConfig = Bitmap.Config.ARGB_8888
         }
         val decoded = BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size, opts) ?: return null
-        val exifOrientation = runCatching {
-            ExifInterface(ByteArrayInputStream(rawBytes)).getAttributeInt(
-                ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL
-            )
-        }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)
-        return applyExifOrientationPreservingGainmap(decoded, exifOrientation)
+        val oriented = applyExifOrientationPreservingGainmap(decoded, exifOrientation)
+        return Triple(oriented, origUprightW, origUprightH)
     }
 
     private fun applyExifOrientationPreservingGainmap(src: Bitmap, orientation: Int): Bitmap {

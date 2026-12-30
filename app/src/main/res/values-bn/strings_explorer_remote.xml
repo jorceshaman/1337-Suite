@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$dটি আইটেম কপি করা হয়েছে৷</item>
         <item quantity="other">%1$dটি আইটেম কপি করা হয়েছে</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$sটি ফাইল সরানো হয়েছে (%2$s)</item>
+        <item quantity="other">%1$sটি ফাইল সরানো হয়েছে (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$sটি ফাইল কপি করা হয়েছে (%2$s)</item>
+        <item quantity="other">%1$sটি ফাইল কপি করা হয়েছে (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$sটি ফাইল সরানো হয়েছে</item>
+        <item quantity="other">%1$sটি ফাইল সরানো হয়েছে</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$sটি ফাইল কপি করা হয়েছে</item>
+        <item quantity="other">%1$sটি ফাইল কপি করা হয়েছে</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$dটি ফোল্ডার সরানো হয়েছে (%2$s+ ফাইল • %3$s)</item>
+        <item quantity="other">%1$dটি ফোল্ডার সরানো হয়েছে (%2$s+ ফাইল • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$dটি ফোল্ডার কপি করা হয়েছে (%2$s+ ফাইল • %3$s)</item>
+        <item quantity="other">%1$dটি ফোল্ডার কপি করা হয়েছে (%2$s+ ফাইল • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$dটি ফোল্ডার সরানো হয়েছে (%2$s+ ফাইল)</item>
+        <item quantity="other">%1$dটি ফোল্ডার সরানো হয়েছে (%2$s+ ফাইল)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$dটি ফোল্ডার কপি করা হয়েছে (%2$s+ ফাইল)</item>
+        <item quantity="other">%1$dটি ফোল্ডার কপি করা হয়েছে (%2$s+ ফাইল)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">সার্ভারে %1$dটি ফোল্ডার সরানো হয়েছে</item>
+        <item quantity="other">সার্ভারে %1$dটি ফোল্ডার সরানো হয়েছে</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">সার্ভারে %1$dটি ফোল্ডার কপি করা হয়েছে</item>
+        <item quantity="other">সার্ভারে %1$dটি ফোল্ডার কপি করা হয়েছে</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">সার্ভারে সম্পন্ন হয়েছে</string>
     <string name="transfer_stage_failed_title">স্থানান্তর ব্যর্থ হয়েছে: %1$s</string>
     <string name="transfer_stage_technical_details">কারিগরি বিবরণ</string>
     <string name="transfer_stage_dismiss">খারিজ</string>

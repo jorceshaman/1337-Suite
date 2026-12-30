@@ -2877,6 +2877,67 @@
         <item quantity="many">Skopiowano %1$d elementów</item>
         <item quantity="other">Skopiowano %1$d elementów</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Przeniesiono %1$s plik (%2$s)</item>
+        <item quantity="few">Przeniesiono %1$s pliki (%2$s)</item>
+        <item quantity="many">Przeniesiono %1$s pliki (%2$s)</item>
+        <item quantity="other">Przeniesiono %1$s pliki (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Skopiowano %1$s plik (%2$s)</item>
+        <item quantity="few">Skopiowano %1$s pliki (%2$s)</item>
+        <item quantity="many">Skopiowano %1$s pliki (%2$s)</item>
+        <item quantity="other">Skopiowano %1$s pliki (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Przeniesiono %1$s plik</item>
+        <item quantity="few">Przeniesiono %1$s pliki</item>
+        <item quantity="many">Przeniesiono %1$s pliki</item>
+        <item quantity="other">Przeniesiono %1$s pliki</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Skopiowano %1$s plik</item>
+        <item quantity="few">Skopiowano %1$s pliki</item>
+        <item quantity="many">Skopiowano %1$s pliki</item>
+        <item quantity="other">Skopiowano %1$s pliki</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Przeniesiono %1$d folder (%2$s+ plików • %3$s)</item>
+        <item quantity="few">Przeniesiono %1$d foldery (%2$s+ plików • %3$s)</item>
+        <item quantity="many">Przeniesiono %1$d folderów (%2$s+ plików • %3$s)</item>
+        <item quantity="other">Przeniesiono %1$d folderów (%2$s+ plików • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Skopiowano %1$d folder (%2$s+ plików • %3$s)</item>
+        <item quantity="few">Skopiowano %1$d foldery (%2$s+ plików • %3$s)</item>
+        <item quantity="many">Skopiowano %1$d folderów (%2$s+ plików • %3$s)</item>
+        <item quantity="other">Skopiowano %1$d folderów (%2$s+ plików • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Przeniesiono %1$d folder (%2$s+ plików)</item>
+        <item quantity="few">Przeniesiono %1$d foldery (%2$s+ plików)</item>
+        <item quantity="many">Przeniesiono %1$d folderów (%2$s+ plików)</item>
+        <item quantity="other">Przeniesiono %1$d folderów (%2$s+ plików)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Skopiowano %1$d folder (%2$s+ plików)</item>
+        <item quantity="few">Skopiowano %1$d foldery (%2$s+ plików)</item>
+        <item quantity="many">Skopiowano %1$d folderów (%2$s+ plików)</item>
+        <item quantity="other">Skopiowano %1$d folderów (%2$s+ plików)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Przeniesiono %1$d folder na serwerze</item>
+        <item quantity="few">Przeniesiono %1$d foldery na serwerze</item>
+        <item quantity="many">Przeniesiono %1$d folderów na serwerze</item>
+        <item quantity="other">Przeniesiono %1$d folderów na serwerze</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Skopiowano %1$d folder na serwerze</item>
+        <item quantity="few">Skopiowano %1$d foldery na serwerze</item>
+        <item quantity="many">Skopiowano %1$d folderów na serwerze</item>
+        <item quantity="other">Skopiowano %1$d folderów na serwerze</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Ukończono na serwerze</string>
     <string name="transfer_stage_failed_title">Transfer nie powiódł się: %1$s</string>
     <string name="transfer_stage_technical_details">Szczegóły techniczne</string>
     <string name="transfer_stage_dismiss">Odrzuć</string>

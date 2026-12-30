@@ -4,6 +4,9 @@ import com.danielsapps.suite1337.core.explorer.fs.ExplorerNode
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerNodeKind
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerProviderType
+import com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback
+import com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult
+import com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats
 import com.danielsapps.suite1337.core.remote.streaming.RemoteStreamUri
 import com.hierynomus.msdtyp.AccessMask
 import com.hierynomus.mserref.NtStatus
@@ -91,6 +94,7 @@ internal object SmbServerCopyMoveOps {
 
     internal interface SmbRenameHandle : Closeable {
         fun rename(newShareRelativeBackslashPath: String, replaceIfExists: Boolean)
+        fun queryOpenFileSizeOrZero(): Long = 0L
     }
 
     internal interface SmbDiskShareRenameAdapter {
@@ -148,17 +152,39 @@ internal object SmbServerCopyMoveOps {
         overwrite: Boolean,
         sourceIsDirectory: Boolean? = null,
         targetUriIsFullCandidate: Boolean = false
-    ): ExplorerNode? = withContext(Dispatchers.IO) {
+    ): ExplorerNode? = moveOnServerWithStats(
+        targetClient = targetClient,
+        sourceClient = sourceClient,
+        sourcePath = sourcePath,
+        targetParentPath = targetParentPath,
+        targetName = targetName,
+        overwrite = overwrite,
+        sourceIsDirectory = sourceIsDirectory,
+        targetUriIsFullCandidate = targetUriIsFullCandidate
+    ).node
+
+    suspend fun moveOnServerWithStats(
+        targetClient: SmbStorageClient,
+        sourceClient: SmbStorageClient,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean? = null,
+        targetUriIsFullCandidate: Boolean = false,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: ServerTransferProgressCallback? = null
+    ): ServerTransferResult = withContext(Dispatchers.IO) {
         val normSrc = sourceClient.canonicalVirtualPathInternal(sourcePath)
         val normDstParent = targetClient.canonicalVirtualPathInternal(targetParentPath)
         val (srcRootSpec, _, srcCfg) = sourceClient.resolveSpecAndTier()
         val (dstRootSpec, _, dstCfg) = targetClient.resolveSpecAndTier()
         val (srcSpec, _) = sourceClient.resolveTargetSpecAndPathInternal(srcRootSpec, normSrc)
         val (dstParentSpec, _) = targetClient.resolveTargetSpecAndPathInternal(dstRootSpec, normDstParent)
-        if (srcSpec.isWholeServerRoot || dstParentSpec.isWholeServerRoot) return@withContext null
-        if (!targetClient.isSameSmbServerInternal(srcSpec, srcCfg, dstParentSpec, dstCfg)) return@withContext null
+        if (srcSpec.isWholeServerRoot || dstParentSpec.isWholeServerRoot) return@withContext ServerTransferResult.UNSUPPORTED
+        if (!targetClient.isSameSmbServerInternal(srcSpec, srcCfg, dstParentSpec, dstCfg)) return@withContext ServerTransferResult.UNSUPPORTED
 
-        val sourceEntryName = normSrc.substringAfterLast('/').ifBlank { return@withContext null }
+        val sourceEntryName = normSrc.substringAfterLast('/').ifBlank { return@withContext ServerTransferResult.UNSUPPORTED }
         val (dstVirtualPath, cleanName) = if (targetUriIsFullCandidate && targetName == null) {
             normDstParent to (normDstParent.substringAfterLast('/').ifBlank { sourceEntryName })
         } else {
@@ -183,8 +209,17 @@ internal object SmbServerCopyMoveOps {
                 dstBackslashPath = dstRelPre
             )
         ) {
-            return@withContext targetClient.stat(dstVirtualPath)
-                ?: buildNodeFallback(targetClient.mountId, dstVirtualPath, cleanName, sourceIsDirectory == true, 0L)
+            val node = targetClient.stat(dstVirtualPath)
+                ?: buildNodeFallback(targetClient.mountId, dstVirtualPath, cleanName, sourceIsDirectory == true, sourceSizeBytesHint)
+            return@withContext ServerTransferResult(
+                node = node,
+                stats = ServerTransferStats(
+                    supported = true,
+                    filesProcessed = if (node.isDirectory) 0 else 1,
+                    foldersProcessed = if (node.isDirectory) 1 else 0,
+                    logicalBytesProcessed = if (node.isDirectory) 0L else maxOf(node.sizeBytes, sourceSizeBytesHint)
+                )
+            )
         }
         // Only block strict descendants; allow case-only renames (img.jpg -> IMG.jpg, clips -> CLIPS)
         if (sameShare && SmbServerMergeAndOverwriteOps.isStrictDescendantBackslashPath(srcRelPre, dstRelPre)) {
@@ -207,7 +242,9 @@ internal object SmbServerCopyMoveOps {
                         share = lease.share,
                         writeChunkSizeBytes = lease.clampedWriteBufferSize()
                     )
-                    val sizeHint = if (sourceIsDirectory == true) 0L else adapter.queryFileSizeOrZero(srcRelPre)
+                    val sizeHint = if (sourceIsDirectory == true) 0L else {
+                        if (sourceSizeBytesHint > 0L) sourceSizeBytesHint else adapter.queryFileSizeOrZero(srcRelPre)
+                    }
                     targetClient.serverMoveCallCount.incrementAndGet()
                     targetClient.testEventListener?.invoke("moveOnServer.rename", "$normSrc->$dstVirtualPath")
                     val outcome = SmbServerMergeAndOverwriteOps.executeMoveOrMerge(
@@ -218,12 +255,23 @@ internal object SmbServerCopyMoveOps {
                         knownIsDirectory = sourceIsDirectory,
                         targetUriIsFullCandidate = targetUriIsFullCandidate && targetName == null,
                         srcVirtualPath = normSrc,
-                        dstVirtualPath = dstVirtualPath
+                        dstVirtualPath = dstVirtualPath,
+                        sourceSizeBytesHint = sizeHint,
+                        onProgress = onProgress
                     )
+                    val effectiveFileSize = if (outcome.movedIsDirectory) 0L else maxOf(sizeHint, outcome.logicalBytesProcessed)
                     if (outcome.exactSelfNoOp) {
-                        return@withShareLease buildNodeFallback(
-                            targetClient.mountId, dstVirtualPath, cleanName, outcome.movedIsDirectory,
-                            if (outcome.movedIsDirectory) 0L else sizeHint
+                        val node = buildNodeFallback(
+                            targetClient.mountId, dstVirtualPath, cleanName, outcome.movedIsDirectory, effectiveFileSize
+                        )
+                        return@withShareLease ServerTransferResult(
+                            node = node,
+                            stats = ServerTransferStats(
+                                supported = true,
+                                filesProcessed = if (outcome.movedIsDirectory) 0 else 1,
+                                foldersProcessed = if (outcome.movedIsDirectory) 1 else 0,
+                                logicalBytesProcessed = effectiveFileSize
+                            )
                         )
                     }
                     val effectiveDstVirtual = if (targetUriIsFullCandidate && targetName == null &&
@@ -245,15 +293,25 @@ internal object SmbServerCopyMoveOps {
                         srcVirtual = normSrc,
                         dstVirtual = effectiveDstVirtual,
                         movedIsDir = outcome.movedIsDirectory,
-                        sizeHint = sizeHint,
+                        sizeHint = effectiveFileSize,
                         migrations = outcome.thumbMigrations
                     )
-                    buildNodeFallback(
+                    val node = buildNodeFallback(
                         targetClient.mountId,
                         effectiveDstVirtual,
                         effectiveDstName,
                         outcome.movedIsDirectory,
-                        if (outcome.movedIsDirectory) 0L else sizeHint
+                        effectiveFileSize
+                    )
+                    ServerTransferResult(
+                        node = node,
+                        stats = ServerTransferStats(
+                            supported = true,
+                            filesProcessed = outcome.filesProcessed,
+                            foldersProcessed = outcome.foldersProcessed,
+                            logicalBytesProcessed = outcome.logicalBytesProcessed.coerceAtLeast(effectiveFileSize),
+                            countTruncatedByBudget = outcome.countTruncatedByBudget
+                        )
                     )
                 }
             } catch (e: SMBApiException) {
@@ -267,7 +325,7 @@ internal object SmbServerCopyMoveOps {
             if (renameResult != null) return@withContext renameResult
         }
 
-        copyOnServer(
+        copyOnServerWithStats(
             targetClient = targetClient,
             sourceClient = sourceClient,
             sourcePath = normSrc,
@@ -275,7 +333,8 @@ internal object SmbServerCopyMoveOps {
             targetName = cleanName,
             overwrite = overwrite,
             unlinkSourceAfterVerify = true,
-            onProgress = { _, _ -> }
+            sourceSizeBytesHint = sourceSizeBytesHint,
+            onProgress = onProgress
         )
     }
 
@@ -355,18 +414,39 @@ internal object SmbServerCopyMoveOps {
         overwrite: Boolean,
         unlinkSourceAfterVerify: Boolean,
         onProgress: (bytesCopied: Long, totalBytes: Long) -> Unit
-    ): ExplorerNode? = withContext(Dispatchers.IO) {
+    ): ExplorerNode? = copyOnServerWithStats(
+        targetClient = targetClient,
+        sourceClient = sourceClient,
+        sourcePath = sourcePath,
+        targetParentPath = targetParentPath,
+        targetName = targetName,
+        overwrite = overwrite,
+        unlinkSourceAfterVerify = unlinkSourceAfterVerify,
+        onProgress = { _, _, bytes, _ -> onProgress(bytes, 0L) }
+    ).node
+
+    suspend fun copyOnServerWithStats(
+        targetClient: SmbStorageClient,
+        sourceClient: SmbStorageClient,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        unlinkSourceAfterVerify: Boolean,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: ServerTransferProgressCallback? = null
+    ): ServerTransferResult = withContext(Dispatchers.IO) {
         val normSrc = sourceClient.canonicalVirtualPathInternal(sourcePath)
         val normDstParent = targetClient.canonicalVirtualPathInternal(targetParentPath)
         val (srcRootSpec, srcLocal, srcCfg) = sourceClient.resolveSpecAndTier()
         val (dstRootSpec, dstLocal, dstCfg) = targetClient.resolveSpecAndTier()
         val (srcSpec, _) = sourceClient.resolveTargetSpecAndPathInternal(srcRootSpec, normSrc)
         val (dstParentSpec, _) = targetClient.resolveTargetSpecAndPathInternal(dstRootSpec, normDstParent)
-        if (srcSpec.isWholeServerRoot || dstParentSpec.isWholeServerRoot) return@withContext null
-        if (!targetClient.isSameSmbServerInternal(srcSpec, srcCfg, dstParentSpec, dstCfg)) return@withContext null
+        if (srcSpec.isWholeServerRoot || dstParentSpec.isWholeServerRoot) return@withContext ServerTransferResult.UNSUPPORTED
+        if (!targetClient.isSameSmbServerInternal(srcSpec, srcCfg, dstParentSpec, dstCfg)) return@withContext ServerTransferResult.UNSUPPORTED
 
         val cleanName = ExplorerPathUtils.validateSingleName(
-            targetName ?: normSrc.substringAfterLast('/').ifBlank { return@withContext null }
+            targetName ?: normSrc.substringAfterLast('/').ifBlank { return@withContext ServerTransferResult.UNSUPPORTED }
         )
         val dstVirtualPath = ExplorerPathUtils.joinPath(normDstParent, cleanName)
         if (sourceClient.mountId == targetClient.mountId && ExplorerPathUtils.isSameOrDescendantPath(normSrc, dstVirtualPath)) {
@@ -401,7 +481,7 @@ internal object SmbServerCopyMoveOps {
             try {
                 val srcRel = sourceClient.resolveShareRelativePathInternal(srcRootSpec, normSrc)
                 val dstRel = targetClient.resolveShareRelativePathInternal(dstRootSpec, dstVirtualPath)
-                if (srcRel.isEmpty() || dstRel.isEmpty()) return@withSmbTransferSlot null
+                if (srcRel.isEmpty() || dstRel.isEmpty()) return@withSmbTransferSlot ServerTransferResult.UNSUPPORTED
                 ensureParentDirectoriesExist(dstLease.share, dstRel)
 
                 val srcInfo = srcLease.share.getFileInformation(srcRel)
@@ -410,18 +490,22 @@ internal object SmbServerCopyMoveOps {
 
                 targetClient.serverCopyCallCount.incrementAndGet()
                 targetClient.testEventListener?.invoke("copyOnServer.copyChunk", "$normSrc->$dstVirtualPath")
-                val copiedBytes = try {
+                val copyStats = try {
                     if (isDir) {
-                        copyDirectoryRemoteChunk(srcLease.share, srcRel, dstLease.share, dstRel, overwrite, onProgress)
+                        val acc = DirCopyAccumulator()
+                        copyDirectoryRemoteChunk(srcLease.share, srcRel, dstLease.share, dstRel, overwrite, acc, onProgress)
+                        onProgress?.invoke(acc.filesCopied, 1, acc.bytesCopied, cleanName)
+                        ServerTransferStats(true, acc.filesCopied, 1, acc.bytesCopied)
                     } else {
-                        copyFileRemoteChunk(srcLease.share, srcRel, dstLease.share, dstRel, overwrite).also { sz ->
-                            onProgress(sz, sz)
-                        }
+                        val sz = copyFileRemoteChunk(srcLease.share, srcRel, dstLease.share, dstRel, overwrite)
+                        val eff = maxOf(sz, sourceSizeBytesHint)
+                        onProgress?.invoke(1, 0, eff, cleanName)
+                        ServerTransferStats(true, 1, 0, eff)
                     }
                 } catch (t: Throwable) {
                     if (isCopyChunkUnsupportedError(t) || SmbPipelinedTransferIo.isStepDownError(t)) {
                         runCatching { if (!isDir && dstLease.share.fileExists(dstRel)) dstLease.share.rm(dstRel) }
-                        return@withSmbTransferSlot null
+                        return@withSmbTransferSlot ServerTransferResult.UNSUPPORTED
                     }
                     throw t
                 }
@@ -438,7 +522,11 @@ internal object SmbServerCopyMoveOps {
                     )
                 }
                 targetClient.thumbPackCache.invalidateFolder(targetClient.mountId, normDstParent)
-                buildNodeFallback(targetClient.mountId, dstVirtualPath, cleanName, isDir, if (isDir) 0L else copiedBytes)
+                val node = buildNodeFallback(
+                    targetClient.mountId, dstVirtualPath, cleanName, isDir,
+                    if (isDir) 0L else copyStats.logicalBytesProcessed
+                )
+                ServerTransferResult(node = node, stats = copyStats)
             } finally {
                 if (dstLease !== srcLease) {
                     runCatching { dstLease.close() }
@@ -596,16 +684,22 @@ internal object SmbServerCopyMoveOps {
         }
     }
 
+    private class DirCopyAccumulator(
+        var filesCopied: Int = 0,
+        var bytesCopied: Long = 0L,
+        var lastEmitMs: Long = SmbServerMergeAndOverwriteOps.defaultElapsedMs()
+    )
+
     private fun copyDirectoryRemoteChunk(
         srcShare: DiskShare,
         srcRel: String,
         dstShare: DiskShare,
         dstRel: String,
         overwrite: Boolean,
-        onProgress: (Long, Long) -> Unit
-    ): Long {
+        acc: DirCopyAccumulator,
+        onProgress: ServerTransferProgressCallback?
+    ) {
         if (!dstShare.folderExists(dstRel)) dstShare.mkdir(dstRel)
-        var totalCopied = 0L
         srcShare.openDirectory(
             srcRel,
             EnumSet.of(AccessMask.FILE_LIST_DIRECTORY, AccessMask.FILE_READ_ATTRIBUTES),
@@ -622,16 +716,20 @@ internal object SmbServerCopyMoveOps {
                 val isDir = (child.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value) != 0L
                 val childSrc = if (srcRel.isEmpty()) childName else "$srcRel\\$childName"
                 val childDst = if (dstRel.isEmpty()) childName else "$dstRel\\$childName"
-                totalCopied += if (isDir) {
-                    copyDirectoryRemoteChunk(srcShare, childSrc, dstShare, childDst, overwrite, onProgress)
+                if (isDir) {
+                    copyDirectoryRemoteChunk(srcShare, childSrc, dstShare, childDst, overwrite, acc, onProgress)
                 } else {
-                    copyFileRemoteChunk(srcShare, childSrc, dstShare, childDst, overwrite).also { copied ->
-                        onProgress(totalCopied + copied, 0L)
+                    val copied = copyFileRemoteChunk(srcShare, childSrc, dstShare, childDst, overwrite)
+                    acc.filesCopied++
+                    acc.bytesCopied += copied
+                    val now = SmbServerMergeAndOverwriteOps.defaultElapsedMs()
+                    if (onProgress != null && now - acc.lastEmitMs >= SmbServerMergeAndOverwriteOps.PROGRESS_THROTTLE_MS) {
+                        acc.lastEmitMs = now
+                        onProgress(acc.filesCopied, 1, acc.bytesCopied, childName)
                     }
                 }
             }
         }
-        return totalCopied
     }
 
     private fun isCopyChunkUnsupportedError(throwable: Throwable): Boolean {

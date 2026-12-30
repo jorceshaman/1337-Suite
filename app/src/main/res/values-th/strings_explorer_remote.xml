@@ -2652,6 +2652,37 @@
     <plurals name="transfer_stage_completed_copied">
         <item quantity="other">คัดลอกรายการ %1$d รายการแล้ว</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="other">ย้ายไฟล์ %1$s รายการ (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="other">คัดลอกไฟล์ %1$s รายการ (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="other">ย้ายไฟล์ %1$s รายการ</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="other">คัดลอกไฟล์ %1$s รายการ</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="other">ย้ายโฟลเดอร์ %1$d รายการ (ไฟล์ %2$s+ • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="other">คัดลอกโฟลเดอร์ %1$d รายการ (ไฟล์ %2$s+ • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="other">ย้ายโฟลเดอร์ %1$d รายการ (ไฟล์ %2$s+)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="other">คัดลอกโฟลเดอร์ %1$d รายการ (ไฟล์ %2$s+)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="other">ย้ายโฟลเดอร์ %1$d รายการบนเซิร์ฟเวอร์</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="other">คัดลอกโฟลเดอร์ %1$d รายการบนเซิร์ฟเวอร์</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">เสร็จสมบูรณ์บนเซิร์ฟเวอร์</string>
     <string name="transfer_stage_failed_title">การถ่ายโอนล้มเหลว: %1$s</string>
     <string name="transfer_stage_technical_details">รายละเอียดทางเทคนิค</string>
     <string name="transfer_stage_dismiss">ปิด</string>

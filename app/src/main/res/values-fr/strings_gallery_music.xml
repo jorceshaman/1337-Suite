@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">Enregistrement de l\'image rognée…</string>
     <string name="crop_replace_confirm_title">Remplacer l\'image originale ?</string>
     <string name="crop_replace_confirm_body">Écraser %1$s par l\'image rognée et pivotée ?</string>
+    <string name="crop_apply_dialog_title">Appliquer le recadrage</string>
+    <string name="crop_apply_dialog_body">Enregistrer %1$s en tant que copie recadrée dans le même dossier ou remplacer le fichier d\'origine ?</string>
+    <string name="studio_staging_remote_progress">Téléchargement depuis le stockage distant… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Téléchargement depuis le stockage distant… (%1$s)</string>
+    <string name="studio_export_destination_label">Dossier de destination</string>
+    <string name="studio_export_dest_default">Dossier d\'exportation par défaut</string>
+    <string name="studio_export_dest_remote_source">Dossier distant source (%1$s)</string>
+    <string name="studio_remote_saved_back">Enregistré dans le dossier distant : %1$s</string>
+    <string name="studio_remote_upload_failed">Exporté localement, mais échec du chargement vers le dossier distant : %1$s</string>
 </resources>

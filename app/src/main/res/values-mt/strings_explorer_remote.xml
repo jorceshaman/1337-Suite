@@ -2952,6 +2952,77 @@
         <item quantity="many">%1$d-il oġġett kkuppjati</item>
         <item quantity="other">%1$d oġġett kkuppjati</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Ġie mċaqlaq %1$s fajl (%2$s)</item>
+        <item quantity="two">Ġew mċaqalqa %1$s fajls (%2$s)</item>
+        <item quantity="few">Ġew mċaqalqa %1$s fajls (%2$s)</item>
+        <item quantity="many">Ġew mċaqalqa %1$s fajls (%2$s)</item>
+        <item quantity="other">Ġew mċaqalqa %1$s fajls (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Ġie kkupjat %1$s fajl (%2$s)</item>
+        <item quantity="two">Ġew ikkupjati %1$s fajls (%2$s)</item>
+        <item quantity="few">Ġew ikkupjati %1$s fajls (%2$s)</item>
+        <item quantity="many">Ġew ikkupjati %1$s fajls (%2$s)</item>
+        <item quantity="other">Ġew ikkupjati %1$s fajls (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Ġie mċaqlaq %1$s fajl</item>
+        <item quantity="two">Ġew mċaqalqa %1$s fajls</item>
+        <item quantity="few">Ġew mċaqalqa %1$s fajls</item>
+        <item quantity="many">Ġew mċaqalqa %1$s fajls</item>
+        <item quantity="other">Ġew mċaqalqa %1$s fajls</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Ġie kkupjat %1$s fajl</item>
+        <item quantity="two">Ġew ikkupjati %1$s fajls</item>
+        <item quantity="few">Ġew ikkupjati %1$s fajls</item>
+        <item quantity="many">Ġew ikkupjati %1$s fajls</item>
+        <item quantity="other">Ġew ikkupjati %1$s fajls</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Ġie mċaqlaq folder %1$d (%2$s+ fajls • %3$s)</item>
+        <item quantity="two">Ġew mċaqalqa %1$d folders (%2$s+ fajls • %3$s)</item>
+        <item quantity="few">Ġew mċaqalqa %1$d folders (%2$s+ fajls • %3$s)</item>
+        <item quantity="many">Ġew mċaqalqa %1$d-il folder (%2$s+ fajls • %3$s)</item>
+        <item quantity="other">Ġew mċaqalqa %1$d folder (%2$s+ fajls • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Ġie kkupjat folder %1$d (%2$s+ fajls • %3$s)</item>
+        <item quantity="two">Ġew ikkupjati %1$d folders (%2$s+ fajls • %3$s)</item>
+        <item quantity="few">Ġew ikkupjati %1$d folders (%2$s+ fajls • %3$s)</item>
+        <item quantity="many">Ġew ikkupjati %1$d-il folder (%2$s+ fajls • %3$s)</item>
+        <item quantity="other">Ġew ikkupjati %1$d folder (%2$s+ fajls • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Ġie mċaqlaq folder %1$d (%2$s+ fajls)</item>
+        <item quantity="two">Ġew mċaqalqa %1$d folders (%2$s+ fajls)</item>
+        <item quantity="few">Ġew mċaqalqa %1$d folders (%2$s+ fajls)</item>
+        <item quantity="many">Ġew mċaqalqa %1$d-il folder (%2$s+ fajls)</item>
+        <item quantity="other">Ġew mċaqalqa %1$d folder (%2$s+ fajls)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Ġie kkupjat folder %1$d (%2$s+ fajls)</item>
+        <item quantity="two">Ġew ikkupjati %1$d folders (%2$s+ fajls)</item>
+        <item quantity="few">Ġew ikkupjati %1$d folders (%2$s+ fajls)</item>
+        <item quantity="many">Ġew ikkupjati %1$d-il folder (%2$s+ fajls)</item>
+        <item quantity="other">Ġew ikkupjati %1$d folder (%2$s+ fajls)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Ġie mċaqlaq folder %1$d fuq is-server</item>
+        <item quantity="two">Ġew mċaqalqa %1$d folders fuq is-server</item>
+        <item quantity="few">Ġew mċaqalqa %1$d folders fuq is-server</item>
+        <item quantity="many">Ġew mċaqalqa %1$d-il folder fuq is-server</item>
+        <item quantity="other">Ġew mċaqalqa %1$d folder fuq is-server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Ġie kkupjat folder %1$d fuq is-server</item>
+        <item quantity="two">Ġew ikkupjati %1$d folders fuq is-server</item>
+        <item quantity="few">Ġew ikkupjati %1$d folders fuq is-server</item>
+        <item quantity="many">Ġew ikkupjati %1$d-il folder fuq is-server</item>
+        <item quantity="other">Ġew ikkupjati %1$d folder fuq is-server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Tlesta fuq is-server</string>
     <string name="transfer_stage_failed_title">It-trasferiment falla: %1$s</string>
     <string name="transfer_stage_technical_details">Dettalji tekniċi</string>
     <string name="transfer_stage_dismiss">Warrab</string>

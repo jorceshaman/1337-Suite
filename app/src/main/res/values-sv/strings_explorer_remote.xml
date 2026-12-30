@@ -2727,6 +2727,47 @@
         <item quantity="one">Kopierade %1$d objekt</item>
         <item quantity="other">Kopierade %1$d objekt</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Flyttade %1$s fil (%2$s)</item>
+        <item quantity="other">Flyttade %1$s filer (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Kopierade %1$s fil (%2$s)</item>
+        <item quantity="other">Kopierade %1$s filer (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Flyttade %1$s fil</item>
+        <item quantity="other">Flyttade %1$s filer</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Kopierade %1$s fil</item>
+        <item quantity="other">Kopierade %1$s filer</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Flyttade %1$d mapp (%2$s+ filer • %3$s)</item>
+        <item quantity="other">Flyttade %1$d mappar (%2$s+ filer • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Kopierade %1$d mapp (%2$s+ filer • %3$s)</item>
+        <item quantity="other">Kopierade %1$d mappar (%2$s+ filer • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Flyttade %1$d mapp (%2$s+ filer)</item>
+        <item quantity="other">Flyttade %1$d mappar (%2$s+ filer)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Kopierade %1$d mapp (%2$s+ filer)</item>
+        <item quantity="other">Kopierade %1$d mappar (%2$s+ filer)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Flyttade %1$d mapp på server</item>
+        <item quantity="other">Flyttade %1$d mappar på server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Kopierade %1$d mapp på server</item>
+        <item quantity="other">Kopierade %1$d mappar på server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Slutfört på server</string>
     <string name="transfer_stage_failed_title">Överföring misslyckades: %1$s</string>
     <string name="transfer_stage_technical_details">Tekniska detaljer</string>
     <string name="transfer_stage_dismiss">Avvisa</string>

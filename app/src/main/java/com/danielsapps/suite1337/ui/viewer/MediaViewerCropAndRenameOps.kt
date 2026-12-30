@@ -40,6 +40,7 @@ internal fun MediaViewerViewModel.saveQuickCroppedPhotoExt(
             scopedStorage = scopedStorage,
             exportDestinationManager = exportDestinationManager,
             mountRegistry = mountRegistryProvider?.invoke(),
+            remoteStorageCoordinator = remoteCoordinator,
             mirroredThumbDbStore = remoteCoordinator?.mirroredThumbDbStore,
             serverLabelProvider = { mountId -> remoteCoordinator?.serverLabelForMountId(mountId) ?: mountId }
         )
@@ -49,6 +50,13 @@ internal fun MediaViewerViewModel.saveQuickCroppedPhotoExt(
                 if (result.replacedOriginal) {
                     ephemeralPhotoLoader.purgeAll()
                     cropRefreshEpochFlow.value = cropRefreshEpochFlow.value + 1
+                }
+                if (isExplorerSession && result.savedNode != null) {
+                    ExplorerMediaGalleryBridge.recordEntryMutated(
+                        sessionId = bucketId,
+                        replacedName = if (result.replacedOriginal) item.displayName else null,
+                        updatedNode = result.savedNode
+                    )
                 }
                 repository.refresh()
                 statusMessageFlow.value = when {

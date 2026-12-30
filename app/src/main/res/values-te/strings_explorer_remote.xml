@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d ఐటెమ్ కాపీ చేయబడింది</item>
         <item quantity="other">%1$d ఐటెమ్‌లు కాపీ చేయబడ్డాయి</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s ఫైల్ తరలించబడింది (%2$s)</item>
+        <item quantity="other">%1$s ఫైళ్లు తరలించబడ్డాయి (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s ఫైల్ కాపీ చేయబడింది (%2$s)</item>
+        <item quantity="other">%1$s ఫైళ్లు కాపీ చేయబడ్డాయి (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s ఫైల్ తరలించబడింది</item>
+        <item quantity="other">%1$s ఫైళ్లు తరలించబడ్డాయి</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s ఫైల్ కాపీ చేయబడింది</item>
+        <item quantity="other">%1$s ఫైళ్లు కాపీ చేయబడ్డాయి</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d ఫోల్డర్ తరలించబడింది (%2$s+ ఫైళ్లు • %3$s)</item>
+        <item quantity="other">%1$d ఫోల్డర్లు తరలించబడ్డాయి (%2$s+ ఫైళ్లు • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d ఫోల్డర్ కాపీ చేయబడింది (%2$s+ ఫైళ్లు • %3$s)</item>
+        <item quantity="other">%1$d ఫోల్డర్లు కాపీ చేయబడ్డాయి (%2$s+ ఫైళ్లు • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d ఫోల్డర్ తరలించబడింది (%2$s+ ఫైళ్లు)</item>
+        <item quantity="other">%1$d ఫోల్డర్లు తరలించబడ్డాయి (%2$s+ ఫైళ్లు)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d ఫోల్డర్ కాపీ చేయబడింది (%2$s+ ఫైళ్లు)</item>
+        <item quantity="other">%1$d ఫోల్డర్లు కాపీ చేయబడ్డాయి (%2$s+ ఫైళ్లు)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">సర్వర్‌లో %1$d ఫోల్డర్ తరలించబడింది</item>
+        <item quantity="other">సర్వర్‌లో %1$d ఫోల్డర్లు తరలించబడ్డాయి</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">సర్వర్‌లో %1$d ఫోల్డర్ కాపీ చేయబడింది</item>
+        <item quantity="other">సర్వర్‌లో %1$d ఫోల్డర్లు కాపీ చేయబడ్డాయి</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">సర్వర్‌లో పూర్తయింది</string>
     <string name="transfer_stage_failed_title">బదిలీ విఫలమైంది: %1$s</string>
     <string name="transfer_stage_technical_details">సాంకేతిక వివరాలు</string>
     <string name="transfer_stage_dismiss">తీసివేయి</string>

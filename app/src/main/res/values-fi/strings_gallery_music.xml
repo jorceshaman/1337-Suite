@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Tallennetaan rajattua kuvaa…</string>
     <string name="crop_replace_confirm_title">Korvataanko alkuperäinen kuva?</string>
     <string name="crop_replace_confirm_body">Korvataanko %1$s rajatulla ja käännetyllä kuvalla?</string>
+    <string name="crop_apply_dialog_title">Käytä rajausta</string>
+    <string name="crop_apply_dialog_body">Tallenna %1$s rajattuna kopiona samaan kansioon vai korvaa alkuperäinen tiedosto?</string>
+    <string name="studio_staging_remote_progress">Ladataan etävarastosta… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Ladataan etävarastosta… (%1$s)</string>
+    <string name="studio_export_destination_label">Tallennuskohde</string>
+    <string name="studio_export_dest_default">Oletusvienti-kansio</string>
+    <string name="studio_export_dest_remote_source">Lähde-etäkansio (%1$s)</string>
+    <string name="studio_remote_saved_back">Tallennettu etäkansioon: %1$s</string>
+    <string name="studio_remote_upload_failed">Viety paikallisesti, mutta lähetys etäkansioon epäonnistui: %1$s</string>
 </resources>

@@ -114,6 +114,180 @@ internal object ExplorerTransferStageFormatter {
         }
         return sourceFs.mountId == targetFs.mountId
     }
+
+    fun formatApproximateBytes(bytes: Long): String {
+        val raw = ServiceQuotaMonitor.formatBytes(bytes.coerceAtLeast(0L))
+        val space = raw.indexOf(' ')
+        return if (space > 0) raw.substring(0, space) + "+" + raw.substring(space) else "$raw+"
+    }
+
+    private fun formatCount(count: Int): String =
+        java.text.NumberFormat.getIntegerInstance(java.util.Locale.getDefault()).format(count.coerceAtLeast(0))
+
+    /**
+     * Formats a non-zero completion summary across banners, snackbars, notifications, and queue
+     * cards. Never emits `"0 B"` or `"0 files moved"` when any file, folder, or item succeeded.
+     */
+    fun formatCompletionSummary(
+        context: Context?,
+        isMove: Boolean,
+        filesProcessed: Int,
+        foldersProcessed: Int,
+        logicalBytesProcessed: Long,
+        countTruncatedByBudget: Boolean,
+        fallbackItemCount: Int = 0
+    ): String = formatCompletionUiText(
+        isMove = isMove,
+        filesProcessed = filesProcessed,
+        foldersProcessed = foldersProcessed,
+        logicalBytesProcessed = logicalBytesProcessed,
+        countTruncatedByBudget = countTruncatedByBudget,
+        fallbackItemCount = fallbackItemCount
+    ).let { ui ->
+        if (context != null) ui.asString(context) else formatCompletionFallbackPlain(
+            isMove, filesProcessed, foldersProcessed, logicalBytesProcessed, countTruncatedByBudget, fallbackItemCount
+        )
+    }
+
+    fun formatCompletionUiText(
+        isMove: Boolean,
+        filesProcessed: Int,
+        foldersProcessed: Int,
+        logicalBytesProcessed: Long,
+        countTruncatedByBudget: Boolean,
+        fallbackItemCount: Int = 0
+    ): UiText {
+        val files = filesProcessed.coerceAtLeast(0)
+        val folders = foldersProcessed.coerceAtLeast(0)
+        val bytes = logicalBytesProcessed.coerceAtLeast(0L)
+        return when {
+            countTruncatedByBudget && folders > 0 -> {
+                val filesText = formatCount(files)
+                if (bytes > 0L) {
+                    UiText.PluralResource(
+                        if (isMove) R.plurals.transfer_done_moved_folders_partial_with_size
+                        else R.plurals.transfer_done_copied_folders_partial_with_size,
+                        folders,
+                        folders,
+                        filesText,
+                        formatApproximateBytes(bytes)
+                    )
+                } else {
+                    UiText.PluralResource(
+                        if (isMove) R.plurals.transfer_done_moved_folders_partial_no_size
+                        else R.plurals.transfer_done_copied_folders_partial_no_size,
+                        folders,
+                        folders,
+                        filesText
+                    )
+                }
+            }
+            files > 0 && bytes > 0L -> UiText.PluralResource(
+                if (isMove) R.plurals.transfer_done_moved_files_with_size
+                else R.plurals.transfer_done_copied_files_with_size,
+                files,
+                formatCount(files),
+                ServiceQuotaMonitor.formatBytes(bytes)
+            )
+            files > 0 -> UiText.PluralResource(
+                if (isMove) R.plurals.transfer_done_moved_files_only
+                else R.plurals.transfer_done_copied_files_only,
+                files,
+                formatCount(files)
+            )
+            folders > 0 -> UiText.PluralResource(
+                if (isMove) R.plurals.transfer_done_moved_folders_server
+                else R.plurals.transfer_done_copied_folders_server,
+                folders,
+                folders
+            )
+            else -> {
+                val items = fallbackItemCount.coerceAtLeast(0)
+                if (bytes > 0L && items > 0) {
+                    UiText.PluralResource(
+                        if (isMove) R.plurals.transfer_done_moved_files_with_size
+                        else R.plurals.transfer_done_copied_files_with_size,
+                        items,
+                        formatCount(items),
+                        ServiceQuotaMonitor.formatBytes(bytes)
+                    )
+                } else {
+                    UiText.PluralResource(
+                        if (isMove) R.plurals.transfer_stage_completed_moved
+                        else R.plurals.transfer_stage_completed_copied,
+                        items,
+                        items
+                    )
+                }
+            }
+        }
+    }
+
+    fun formatNotificationDoneBody(
+        context: Context?,
+        kind: com.danielsapps.suite1337.core.remote.transfer.TransferOperationKind,
+        succeededCount: Int,
+        finalBytes: Long,
+        filesProcessed: Int,
+        foldersProcessed: Int,
+        countTruncatedByBudget: Boolean
+    ): String {
+        val isMove = kind == com.danielsapps.suite1337.core.remote.transfer.TransferOperationKind.MOVE
+        val isCopy = kind == com.danielsapps.suite1337.core.remote.transfer.TransferOperationKind.COPY
+        if ((isMove || isCopy) && (foldersProcessed > 0 || countTruncatedByBudget || (filesProcessed > 0 && finalBytes <= 0L))) {
+            return formatCompletionSummary(
+                context = context,
+                isMove = isMove,
+                filesProcessed = filesProcessed,
+                foldersProcessed = foldersProcessed,
+                logicalBytesProcessed = finalBytes,
+                countTruncatedByBudget = countTruncatedByBudget,
+                fallbackItemCount = succeededCount
+            )
+        }
+        val sizeText = ServiceQuotaMonitor.formatBytes(finalBytes.coerceAtLeast(0L))
+        return context?.getString(R.string.xfer_notif_done_summary, maxOf(succeededCount, filesProcessed), sizeText)
+            ?: "${maxOf(succeededCount, filesProcessed)} item(s) • $sizeText"
+    }
+
+    private fun formatCompletionFallbackPlain(
+        isMove: Boolean,
+        filesProcessed: Int,
+        foldersProcessed: Int,
+        logicalBytesProcessed: Long,
+        countTruncatedByBudget: Boolean,
+        fallbackItemCount: Int
+    ): String {
+        val verb = if (isMove) "Moved" else "Copied"
+        val files = filesProcessed.coerceAtLeast(0)
+        val folders = foldersProcessed.coerceAtLeast(0)
+        val bytes = logicalBytesProcessed.coerceAtLeast(0L)
+        return when {
+            countTruncatedByBudget && folders > 0 -> {
+                val fWord = if (folders == 1) "folder" else "folders"
+                val sizePart = if (bytes > 0L) " • ${formatApproximateBytes(bytes)}" else ""
+                "$verb $folders $fWord (${formatCount(files)}+ files$sizePart)"
+            }
+            files > 0 && bytes > 0L -> {
+                val fWord = if (files == 1) "file" else "files"
+                "$verb ${formatCount(files)} $fWord (${ServiceQuotaMonitor.formatBytes(bytes)})"
+            }
+            files > 0 -> {
+                val fWord = if (files == 1) "file" else "files"
+                "$verb ${formatCount(files)} $fWord"
+            }
+            folders > 0 -> {
+                val fWord = if (folders == 1) "folder" else "folders"
+                "$verb $folders $fWord on server"
+            }
+            else -> {
+                val items = fallbackItemCount.coerceAtLeast(0)
+                val iWord = if (items == 1) "item" else "items"
+                if (bytes > 0L && items > 0) "$verb ${formatCount(items)} $iWord (${ServiceQuotaMonitor.formatBytes(bytes)})"
+                else "$verb $items $iWord"
+            }
+        }
+    }
 }
 
 /**

@@ -343,7 +343,9 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
                         maxDimensionPx = maxDim
                     )
                 },
-                lutRepository = container.lutRepository
+                lutRepository = container.lutRepository,
+                mountRegistry = container.mountRegistry,
+                remoteStorageCoordinator = container.remoteStorageCoordinator
             )
         )
         val mergeVm: MergeViewModel = viewModel(
@@ -412,6 +414,8 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
                     navController.navigate(AppRoutes.aiSubtitlesStemsRoute(uri = videoUri, tab = "STEMS"))
                 }
             } else null,
+            mountRegistry = container.mountRegistry,
+            remoteStorageCoordinator = container.remoteStorageCoordinator,
             onBack = { navController.popBackStack() }
         )
     }

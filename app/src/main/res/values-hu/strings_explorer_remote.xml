@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d elem másolva</item>
         <item quantity="other">%1$d elem másolva</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s fájl áthelyezve (%2$s)</item>
+        <item quantity="other">%1$s fájl áthelyezve (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s fájl másolva (%2$s)</item>
+        <item quantity="other">%1$s fájl másolva (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s fájl áthelyezve</item>
+        <item quantity="other">%1$s fájl áthelyezve</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s fájl másolva</item>
+        <item quantity="other">%1$s fájl másolva</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d mappa áthelyezve (%2$s+ fájl • %3$s)</item>
+        <item quantity="other">%1$d mappa áthelyezve (%2$s+ fájl • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d mappa másolva (%2$s+ fájl • %3$s)</item>
+        <item quantity="other">%1$d mappa másolva (%2$s+ fájl • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d mappa áthelyezve (%2$s+ fájl)</item>
+        <item quantity="other">%1$d mappa áthelyezve (%2$s+ fájl)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d mappa másolva (%2$s+ fájl)</item>
+        <item quantity="other">%1$d mappa másolva (%2$s+ fájl)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">%1$d mappa áthelyezve a szerveren</item>
+        <item quantity="other">%1$d mappa áthelyezve a szerveren</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">%1$d mappa másolva a szerveren</item>
+        <item quantity="other">%1$d mappa másolva a szerveren</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Kész a szerveren</string>
     <string name="transfer_stage_failed_title">Átvitel sikertelen: %1$s</string>
     <string name="transfer_stage_technical_details">Technikai részletek</string>
     <string name="transfer_stage_dismiss">Elvetés</string>

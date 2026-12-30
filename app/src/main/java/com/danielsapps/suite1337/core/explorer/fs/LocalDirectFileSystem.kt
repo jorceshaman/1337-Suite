@@ -265,6 +265,46 @@ class LocalDirectFileSystem(
         if (moved) toNode(dstFile) else null
     }
 
+    override suspend fun moveOnServerWithStats(
+        sourceFs: ExplorerFileSystem,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean?,
+        sourceSizeBytesHint: Long,
+        onProgress: ServerTransferProgressCallback?
+    ): ServerTransferResult = withContext(Dispatchers.IO) {
+        val srcLocal = sourceFs as? LocalDirectFileSystem ?: return@withContext ServerTransferResult.UNSUPPORTED
+        val srcFile = srcLocal.resolveCheckedFile(sourcePath)
+        if (!srcFile.exists()) return@withContext ServerTransferResult.UNSUPPORTED
+        val preIsDir = sourceIsDirectory ?: srcFile.isDirectory
+        val preSize = if (preIsDir) 0L else maxOf(srcFile.length().coerceAtLeast(0L), sourceSizeBytesHint)
+        val node = moveOnServer(sourceFs, sourcePath, targetParentPath, targetName, overwrite)
+            ?: return@withContext ServerTransferResult.UNSUPPORTED
+        if (!node.isDirectory) {
+            onProgress?.invoke(1, 0, preSize, node.name)
+            return@withContext ServerTransferResult(node, ServerTransferStats(true, 1, 0, preSize))
+        }
+        val dstDir = resolveCheckedFile(node.path)
+        val deadlineMs = (System.nanoTime() / 1_000_000L) + 400L
+        var filesCount = 0; var bytesCount = 0L; var truncated = false
+        val stack = ArrayDeque<File>().apply { addLast(dstDir) }
+        while (stack.isNotEmpty()) {
+            if ((System.nanoTime() / 1_000_000L) >= deadlineMs) { truncated = true; break }
+            val dir = stack.removeLast()
+            val children = dir.listFiles() ?: continue
+            var seen = 0
+            for (ch in children) {
+                if (ch.isDirectory) stack.addLast(ch) else { filesCount++; bytesCount += ch.length().coerceAtLeast(0L) }
+                if ((++seen and 63) == 0 && (System.nanoTime() / 1_000_000L) >= deadlineMs) { truncated = true; break }
+            }
+            if (truncated) break
+        }
+        onProgress?.invoke(filesCount, 1, bytesCount, node.name)
+        ServerTransferResult(node, ServerTransferStats(true, filesCount, 1, bytesCount, truncated))
+    }
+
     override suspend fun copyMoveStream(
         sourceFs: ExplorerFileSystem,
         sourcePath: String,

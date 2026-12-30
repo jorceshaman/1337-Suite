@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Sine-save ang na-crop na larawan…</string>
     <string name="crop_replace_confirm_title">Palitan ang orihinal na larawan?</string>
     <string name="crop_replace_confirm_body">I-overwrite ang %1$s gamit ang na-crop at na-rotate na larawan?</string>
+    <string name="crop_apply_dialog_title">I-apply ang Crop</string>
+    <string name="crop_apply_dialog_body">I-save ang %1$s bilang isang naka-crop na kopya sa parehong folder o palitan ang orihinal na file?</string>
+    <string name="studio_staging_remote_progress">Nagda-download mula sa remote storage… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Nagda-download mula sa remote storage… (%1$s)</string>
+    <string name="studio_export_destination_label">Pag-save ng destinasyon</string>
+    <string name="studio_export_dest_default">Default na folder ng Mga Export</string>
+    <string name="studio_export_dest_remote_source">Source remote folder (%1$s)</string>
+    <string name="studio_remote_saved_back">Na-save sa remote folder: %1$s</string>
+    <string name="studio_remote_upload_failed">Na-export nang lokal, ngunit nabigong mag-upload sa remote folder: %1$s</string>
 </resources>

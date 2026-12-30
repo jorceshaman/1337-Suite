@@ -2652,6 +2652,37 @@
     <plurals name="transfer_stage_completed_copied">
         <item quantity="other">%1$d개 항목 복사됨</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="other">%1$s개의 파일 이동됨 (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="other">%1$s개의 파일 복사됨 (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="other">%1$s개의 파일 이동됨</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="other">%1$s개의 파일 복사됨</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="other">%1$d개의 폴더 이동됨 (%2$s+개의 파일 • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="other">%1$d개의 폴더 복사됨 (%2$s+개의 파일 • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="other">%1$d개의 폴더 이동됨 (%2$s+개의 파일)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="other">%1$d개의 폴더 복사됨 (%2$s+개의 파일)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="other">서버에서 %1$d개의 폴더 이동됨</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="other">서버에서 %1$d개의 폴더 복사됨</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">서버에서 완료됨</string>
     <string name="transfer_stage_failed_title">전송 실패: %1$s</string>
     <string name="transfer_stage_technical_details">기술적 세부 정보</string>
     <string name="transfer_stage_dismiss">닫기</string>

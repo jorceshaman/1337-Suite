@@ -549,7 +549,12 @@ class ResumableTransferLedger(
         dao.upsert(existing.copy(allowMeteredOverride = allow, updatedAtMs = clockMs()))
     }
 
-    suspend fun markCompleted(transferId: String, finalBytes: Long, destToken: String? = null) {
+    suspend fun markCompleted(
+        transferId: String,
+        finalBytes: Long,
+        destToken: String? = null,
+        completionSummaryLabel: String? = null
+    ) {
         val existing = dao.getById(transferId) ?: return
         val resolvedBytes = maxOf(finalBytes, existing.totalBytes, existing.confirmedBytes)
         dao.upsert(
@@ -557,6 +562,7 @@ class ResumableTransferLedger(
                 confirmedBytes = resolvedBytes,
                 totalBytes = resolvedBytes,
                 partUriOrToken = destToken,
+                slotPoolLabel = completionSummaryLabel ?: existing.slotPoolLabel,
                 state = ResumableTransferState.COMPLETED.name,
                 delayReason = null,
                 queuePosition = 0,

@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d आइटम कॉपी किया गया</item>
         <item quantity="other">%1$d आइटम कॉपी किए गए</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s फ़ाइल ले जाई गई (%2$s)</item>
+        <item quantity="other">%1$s फ़ाइलें ले जाई गईं (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s फ़ाइल कॉपी की गई (%2$s)</item>
+        <item quantity="other">%1$s फ़ाइलें कॉपी की गईं (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s फ़ाइल ले जाई गई</item>
+        <item quantity="other">%1$s फ़ाइलें ले जाई गईं</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s फ़ाइल कॉपी की गई</item>
+        <item quantity="other">%1$s फ़ाइलें कॉपी की गईं</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d फ़ोल्डर ले जाया गया (%2$s+ फ़ाइलें • %3$s)</item>
+        <item quantity="other">%1$d फ़ोल्डर ले जाए गए (%2$s+ फ़ाइलें • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d फ़ोल्डर कॉपी किया गया (%2$s+ फ़ाइलें • %3$s)</item>
+        <item quantity="other">%1$d फ़ोल्डर कॉपी किए गए (%2$s+ फ़ाइलें • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d फ़ोल्डर ले जाया गया (%2$s+ फ़ाइलें)</item>
+        <item quantity="other">%1$d फ़ोल्डर ले जाए गए (%2$s+ फ़ाइलें)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d फ़ोल्डर कॉपी किया गया (%2$s+ फ़ाइलें)</item>
+        <item quantity="other">%1$d फ़ोल्डर कॉपी किए गए (%2$s+ फ़ाइलें)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">सर्वर पर %1$d फ़ोल्डर ले जाया गया</item>
+        <item quantity="other">सर्वर पर %1$d फ़ोल्डर ले जाए गए</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">सर्वर पर %1$d फ़ोल्डर कॉपी किया गया</item>
+        <item quantity="other">सर्वर पर %1$d फ़ोल्डर कॉपी किए गए</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">सर्वर पर पूरा हुआ</string>
     <string name="transfer_stage_failed_title">ट्रांसफर विफल: %1$s</string>
     <string name="transfer_stage_technical_details">तकनीकी विवरण</string>
     <string name="transfer_stage_dismiss">खारिज करें</string>

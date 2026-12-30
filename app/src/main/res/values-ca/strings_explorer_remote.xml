@@ -2802,6 +2802,57 @@
         <item quantity="many">S\'han copiat %1$d elements</item>
         <item quantity="other">S\'han copiat %1$d elements</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">S\'ha mogut %1$s fitxer (%2$s)</item>
+        <item quantity="many">S\'han mogut %1$s fitxers (%2$s)</item>
+        <item quantity="other">S\'han mogut %1$s fitxers (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">S\'ha copiat %1$s fitxer (%2$s)</item>
+        <item quantity="many">S\'han copiat %1$s fitxers (%2$s)</item>
+        <item quantity="other">S\'han copiat %1$s fitxers (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">S\'ha mogut %1$s fitxer</item>
+        <item quantity="many">S\'han mogut %1$s fitxers</item>
+        <item quantity="other">S\'han mogut %1$s fitxers</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">S\'ha copiat %1$s fitxer</item>
+        <item quantity="many">S\'han copiat %1$s fitxers</item>
+        <item quantity="other">S\'han copiat %1$s fitxers</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">S\'ha mogut %1$d carpeta (%2$s+ fitxers • %3$s)</item>
+        <item quantity="many">S\'han mogut %1$d carpetes (%2$s+ fitxers • %3$s)</item>
+        <item quantity="other">S\'han mogut %1$d carpetes (%2$s+ fitxers • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">S\'ha copiat %1$d carpeta (%2$s+ fitxers • %3$s)</item>
+        <item quantity="many">S\'han copiat %1$d carpetes (%2$s+ fitxers • %3$s)</item>
+        <item quantity="other">S\'han copiat %1$d carpetes (%2$s+ fitxers • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">S\'ha mogut %1$d carpeta (%2$s+ fitxers)</item>
+        <item quantity="many">S\'han mogut %1$d carpetes (%2$s+ fitxers)</item>
+        <item quantity="other">S\'han mogut %1$d carpetes (%2$s+ fitxers)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">S\'ha copiat %1$d carpeta (%2$s+ fitxers)</item>
+        <item quantity="many">S\'han copiat %1$d carpetes (%2$s+ fitxers)</item>
+        <item quantity="other">S\'han copiat %1$d carpetes (%2$s+ fitxers)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">S\'ha mogut %1$d carpeta al servidor</item>
+        <item quantity="many">S\'han mogut %1$d carpetes al servidor</item>
+        <item quantity="other">S\'han mogut %1$d carpetes al servidor</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">S\'ha copiat %1$d carpeta al servidor</item>
+        <item quantity="many">S\'han copiat %1$d carpetes al servidor</item>
+        <item quantity="other">S\'han copiat %1$d carpetes al servidor</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Completat al servidor</string>
     <string name="transfer_stage_failed_title">La transferència ha fallat: %1$s</string>
     <string name="transfer_stage_technical_details">Detalls tècnics</string>
     <string name="transfer_stage_dismiss">Descarta</string>

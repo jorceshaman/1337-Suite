@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">کراپ شدہ امیج محفوظ کی جا رہی ہے…</string>
     <string name="crop_replace_confirm_title">کیا اصل امیج کو تبدیل کرنا ہے؟</string>
     <string name="crop_replace_confirm_body">کیا %1$s کو کراپ اور گھمائی گئی امیج کے ساتھ اوور رائٹ کرنا ہے؟</string>
+    <string name="crop_apply_dialog_title">کراپ کا اطلاق کریں</string>
+    <string name="crop_apply_dialog_body">کیا %1$s کو اسی فولڈر میں کراپ شدہ کاپی کے طور پر محفوظ کرنا ہے یا اصل فائل کو تبدیل کرنا ہے؟</string>
+    <string name="studio_staging_remote_progress">ریموٹ اسٹوریج سے ڈاؤن لوڈ ہو رہا ہے… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">ریموٹ اسٹوریج سے ڈاؤن لوڈ ہو رہا ہے… (%1$s)</string>
+    <string name="studio_export_destination_label">محفوظ کرنے کی منزل</string>
+    <string name="studio_export_dest_default">پہلے سے طے شدہ برآمدات کا فولڈر</string>
+    <string name="studio_export_dest_remote_source">سورس ریموٹ فولڈر (%1$s)</string>
+    <string name="studio_remote_saved_back">ریموٹ فولڈر میں محفوظ کیا گیا: %1$s</string>
+    <string name="studio_remote_upload_failed">مقامی طور پر برآمد کیا گیا، لیکن ریموٹ فولڈر میں اپ لوڈ کرنے میں ناکام: %1$s</string>
 </resources>

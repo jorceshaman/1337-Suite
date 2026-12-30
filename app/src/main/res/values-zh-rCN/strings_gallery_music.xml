@@ -2010,4 +2010,13 @@
     <string name="crop_saving_progress">正在保存已裁剪图像…</string>
     <string name="crop_replace_confirm_title">替换原始图像？</string>
     <string name="crop_replace_confirm_body">是否用裁剪并旋转后的图像覆盖 %1$s？</string>
+    <string name="crop_apply_dialog_title">应用裁剪</string>
+    <string name="crop_apply_dialog_body">将 %1$s 保存为裁剪副本到同一文件夹，还是替换原始文件？</string>
+    <string name="studio_staging_remote_progress">正在从远程存储下载… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">正在从远程存储下载… (%1$s)</string>
+    <string name="studio_export_destination_label">保存目标</string>
+    <string name="studio_export_dest_default">默认导出文件夹</string>
+    <string name="studio_export_dest_remote_source">源远程文件夹 (%1$s)</string>
+    <string name="studio_remote_saved_back">已保存到远程文件夹：%1$s</string>
+    <string name="studio_remote_upload_failed">已本地导出，但未能上传到远程文件夹：%1$s</string>
 </resources>

@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d item gekopieer</item>
         <item quantity="other">%1$d items gekopieer</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s-lêer geskuif (%2$s)</item>
+        <item quantity="other">%1$s-lêers geskuif (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s-lêer gekopieer (%2$s)</item>
+        <item quantity="other">%1$s-lêers gekopieer (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s-lêer geskuif</item>
+        <item quantity="other">%1$s-lêers geskuif</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s-lêer gekopieer</item>
+        <item quantity="other">%1$s-lêers gekopieer</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d vouer geskuif (%2$s+ lêers • %3$s)</item>
+        <item quantity="other">%1$d vouers geskuif (%2$s+ lêers • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d vouer gekopieer (%2$s+ lêers • %3$s)</item>
+        <item quantity="other">%1$d vouers gekopieer (%2$s+ lêers • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d vouer geskuif (%2$s+ lêers)</item>
+        <item quantity="other">%1$d vouers geskuif (%2$s+ lêers)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d vouer gekopieer (%2$s+ lêers)</item>
+        <item quantity="other">%1$d vouers gekopieer (%2$s+ lêers)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">%1$d vouer geskuif op bediener</item>
+        <item quantity="other">%1$d vouers geskuif op bediener</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">%1$d vouer gekopieer op bediener</item>
+        <item quantity="other">%1$d vouers gekopieer op bediener</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Voltooi op bediener</string>
     <string name="transfer_stage_failed_title">Oordrag misluk: %1$s</string>
     <string name="transfer_stage_technical_details">Tegniese besonderhede</string>
     <string name="transfer_stage_dismiss">Verwerp</string>

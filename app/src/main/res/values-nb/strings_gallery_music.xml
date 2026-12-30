@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Lagrer beskåret bilde…</string>
     <string name="crop_replace_confirm_title">Erstatt originalbilde?</string>
     <string name="crop_replace_confirm_body">Overskriv %1$s med det beskårede og roterte bildet?</string>
+    <string name="crop_apply_dialog_title">Bruk beskjæring</string>
+    <string name="crop_apply_dialog_body">Lagre %1$s som en beskåret kopi i samme mappe eller erstatte den originale filen?</string>
+    <string name="studio_staging_remote_progress">Laster ned fra ekstern lagring… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Laster ned fra ekstern lagring… (%1$s)</string>
+    <string name="studio_export_destination_label">Lagringsdestinasjon</string>
+    <string name="studio_export_dest_default">Standard eksportmappe</string>
+    <string name="studio_export_dest_remote_source">Kilde-ekstern mappe (%1$s)</string>
+    <string name="studio_remote_saved_back">Lagret i ekstern mappe: %1$s</string>
+    <string name="studio_remote_upload_failed">Eksportert lokalt, men kunne ikke laste opp til ekstern mappe: %1$s</string>
 </resources>

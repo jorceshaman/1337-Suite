@@ -2802,6 +2802,57 @@
         <item quantity="few">%1$d elemente copiate</item>
         <item quantity="other">%1$d elemente copiate</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">A fost mutat %1$s fișier (%2$s)</item>
+        <item quantity="few">Au fost mutate %1$s fișiere (%2$s)</item>
+        <item quantity="other">Au fost mutate %1$s fișiere (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">A fost copiat %1$s fișier (%2$s)</item>
+        <item quantity="few">Au fost copiate %1$s fișiere (%2$s)</item>
+        <item quantity="other">Au fost copiate %1$s fișiere (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">A fost mutat %1$s fișier</item>
+        <item quantity="few">Au fost mutate %1$s fișiere</item>
+        <item quantity="other">Au fost mutate %1$s fișiere</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">A fost copiat %1$s fișier</item>
+        <item quantity="few">Au fost copiate %1$s fișiere</item>
+        <item quantity="other">Au fost copiate %1$s fișiere</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">A fost mutat %1$d dosar (%2$s+ fișiere • %3$s)</item>
+        <item quantity="few">Au fost mutate %1$d dosare (%2$s+ fișiere • %3$s)</item>
+        <item quantity="other">Au fost mutate %1$d dosare (%2$s+ fișiere • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">A fost copiat %1$d dosar (%2$s+ fișiere • %3$s)</item>
+        <item quantity="few">Au fost copiate %1$d dosare (%2$s+ fișiere • %3$s)</item>
+        <item quantity="other">Au fost copiate %1$d dosare (%2$s+ fișiere • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">A fost mutat %1$d dosar (%2$s+ fișiere)</item>
+        <item quantity="few">Au fost mutate %1$d dosare (%2$s+ fișiere)</item>
+        <item quantity="other">Au fost mutate %1$d dosare (%2$s+ fișiere)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">A fost copiat %1$d dosar (%2$s+ fișiere)</item>
+        <item quantity="few">Au fost copiate %1$d dosare (%2$s+ fișiere)</item>
+        <item quantity="other">Au fost copiate %1$d dosare (%2$s+ fișiere)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">A fost mutat %1$d dosar pe server</item>
+        <item quantity="few">Au fost mutate %1$d dosare pe server</item>
+        <item quantity="other">Au fost mutate %1$d dosare pe server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">A fost copiat %1$d dosar pe server</item>
+        <item quantity="few">Au fost copiate %1$d dosare pe server</item>
+        <item quantity="other">Au fost copiate %1$d dosare pe server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Finalizat pe server</string>
     <string name="transfer_stage_failed_title">Transfer eșuat: %1$s</string>
     <string name="transfer_stage_technical_details">Detalii tehnice</string>
     <string name="transfer_stage_dismiss">Închide</string>

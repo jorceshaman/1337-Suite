@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d item gekopieerd</item>
         <item quantity="other">%1$d items gekopieerd</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s bestand verplaatst (%2$s)</item>
+        <item quantity="other">%1$s bestanden verplaatst (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s bestand gekopieerd (%2$s)</item>
+        <item quantity="other">%1$s bestanden gekopieerd (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s bestand verplaatst</item>
+        <item quantity="other">%1$s bestanden verplaatst</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s bestand gekopieerd</item>
+        <item quantity="other">%1$s bestanden gekopieerd</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d map verplaatst (%2$s+ bestanden • %3$s)</item>
+        <item quantity="other">%1$d mappen verplaatst (%2$s+ bestanden • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d map gekopieerd (%2$s+ bestanden • %3$s)</item>
+        <item quantity="other">%1$d mappen gekopieerd (%2$s+ bestanden • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d map verplaatst (%2$s+ bestanden)</item>
+        <item quantity="other">%1$d mappen verplaatst (%2$s+ bestanden)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d map gekopieerd (%2$s+ bestanden)</item>
+        <item quantity="other">%1$d mappen gekopieerd (%2$s+ bestanden)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">%1$d map verplaatst op server</item>
+        <item quantity="other">%1$d mappen verplaatst op server</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">%1$d map gekopieerd op server</item>
+        <item quantity="other">%1$d mappen gekopieerd op server</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Voltooid op server</string>
     <string name="transfer_stage_failed_title">Overdracht mislukt: %1$s</string>
     <string name="transfer_stage_technical_details">Technische details</string>
     <string name="transfer_stage_dismiss">Sluiten</string>

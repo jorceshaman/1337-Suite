@@ -20,8 +20,8 @@ import org.junit.Test
 class MediaStudioBasicAdvancedStateTest {
 
     @Test
-    fun `versionName is bumped to 1_0_1`() {
-        assertEquals("1.0.1", BuildConfig.VERSION_NAME)
+    fun `versionName is bumped to 1_0_2`() {
+        assertEquals("1.0.2", BuildConfig.VERSION_NAME)
     }
 
     @Test

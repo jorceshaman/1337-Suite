@@ -637,12 +637,32 @@ class SmbStorageClient(
         targetUriIsFullCandidate = true
     )
 
+    suspend fun moveOnServerWithStats(
+        sourceClient: SmbStorageClient, sourcePath: String, targetParentPath: String,
+        targetName: String? = null, overwrite: Boolean = false, sourceIsDirectory: Boolean? = null,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback? = null
+    ) = SmbServerCopyMoveOps.moveOnServerWithStats(
+        this, sourceClient, sourcePath, targetParentPath, targetName, overwrite,
+        sourceIsDirectory, targetUriIsFullCandidate = false, sourceSizeBytesHint = sourceSizeBytesHint, onProgress = onProgress
+    )
+
     suspend fun copyOnServer(
         sourceClient: SmbStorageClient, sourcePath: String, targetParentPath: String,
         targetName: String? = null, overwrite: Boolean = false, unlinkSourceAfterVerify: Boolean = false,
         onProgress: (bytesCopied: Long, totalBytes: Long) -> Unit = { _, _ -> }
     ): ExplorerNode? = SmbServerCopyMoveOps.copyOnServer(
         this, sourceClient, sourcePath, targetParentPath, targetName, overwrite, unlinkSourceAfterVerify, onProgress
+    )
+
+    suspend fun copyOnServerWithStats(
+        sourceClient: SmbStorageClient, sourcePath: String, targetParentPath: String,
+        targetName: String? = null, overwrite: Boolean = false, unlinkSourceAfterVerify: Boolean = false,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback? = null
+    ) = SmbServerCopyMoveOps.copyOnServerWithStats(
+        this, sourceClient, sourcePath, targetParentPath, targetName, overwrite,
+        unlinkSourceAfterVerify, sourceSizeBytesHint = sourceSizeBytesHint, onProgress = onProgress
     )
 
     suspend fun downloadPipelinedToStream(

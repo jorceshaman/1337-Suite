@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d உருப்படி நகலெடுக்கப்பட்டது</item>
         <item quantity="other">%1$d உருப்படிகள் நகலெடுக்கப்பட்டன</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s கோப்பு நகர்த்தப்பட்டது (%2$s)</item>
+        <item quantity="other">%1$s கோப்புகள் நகர்த்தப்பட்டன (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s கோப்பு நகலெடுக்கப்பட்டது (%2$s)</item>
+        <item quantity="other">%1$s கோப்புகள் நகலெடுக்கப்பட்டன (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s கோப்பு நகர்த்தப்பட்டது</item>
+        <item quantity="other">%1$s கோப்புகள் நகர்த்தப்பட்டன</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s கோப்பு நகலெடுக்கப்பட்டது</item>
+        <item quantity="other">%1$s கோப்புகள் நகலெடுக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d கோப்புறை நகர்த்தப்பட்டது (%2$s+ கோப்புகள் • %3$s)</item>
+        <item quantity="other">%1$d கோப்புறைகள் நகர்த்தப்பட்டன (%2$s+ கோப்புகள் • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d கோப்புறை நகலெடுக்கப்பட்டது (%2$s+ கோப்புகள் • %3$s)</item>
+        <item quantity="other">%1$d கோப்புறைகள் நகலெடுக்கப்பட்டன (%2$s+ கோப்புகள் • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d கோப்புறை நகர்த்தப்பட்டது (%2$s+ கோப்புகள்)</item>
+        <item quantity="other">%1$d கோப்புறைகள் நகர்த்தப்பட்டன (%2$s+ கோப்புகள்)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d கோப்புறை நகலெடுக்கப்பட்டது (%2$s+ கோப்புகள்)</item>
+        <item quantity="other">%1$d கோப்புறைகள் நகலெடுக்கப்பட்டன (%2$s+ கோப்புகள்)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">சர்வரில் %1$d கோப்புறை நகர்த்தப்பட்டது</item>
+        <item quantity="other">சர்வரில் %1$d கோப்புறைகள் நகர்த்தப்பட்டன</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">சர்வரில் %1$d கோப்புறை நகலெடுக்கப்பட்டது</item>
+        <item quantity="other">சர்வரில் %1$d கோப்புறைகள் நகலெடுக்கப்பட்டன</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">சர்வரில் முடிந்தது</string>
     <string name="transfer_stage_failed_title">பரிமாற்றம் தோல்வியடைந்தது: %1$s</string>
     <string name="transfer_stage_technical_details">தொழில்நுட்ப விவரங்கள்</string>
     <string name="transfer_stage_dismiss">நீக்கு</string>

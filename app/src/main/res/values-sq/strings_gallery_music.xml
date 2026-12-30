@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Po ruhet imazhi i prerë…</string>
     <string name="crop_replace_confirm_title">Të zëvendësohet imazhi origjinal?</string>
     <string name="crop_replace_confirm_body">Të mbishkruhet %1$s me imazhin e prerë dhe të rrotulluar?</string>
+    <string name="crop_apply_dialog_title">Zbato prerjen</string>
+    <string name="crop_apply_dialog_body">Ta ruash %1$s si një kopje të prerë në të njëjtën dosje apo të zëvendësosh skedarin origjinal?</string>
+    <string name="studio_staging_remote_progress">Po shkarkohet nga ruajtja në distancë… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Po shkarkohet nga ruajtja në distancë… (%1$s)</string>
+    <string name="studio_export_destination_label">Destinacioni i ruajtjes</string>
+    <string name="studio_export_dest_default">Dosja e parazgjedhur e eksporteve</string>
+    <string name="studio_export_dest_remote_source">Dosja burim në distancë (%1$s)</string>
+    <string name="studio_remote_saved_back">U ruajt në dosjen në distancë: %1$s</string>
+    <string name="studio_remote_upload_failed">U eksportua lokalisht, por dështoi ngarkimi në dosjen në distancë: %1$s</string>
 </resources>

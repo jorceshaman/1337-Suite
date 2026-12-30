@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d ელემენტი დაკოპირებულია</item>
         <item quantity="other">%1$d ელემენტი დაკოპირებულია</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">გადატანილია %1$s ფაილი (%2$s)</item>
+        <item quantity="other">გადატანილია %1$s ფაილი (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">კოპირებულია %1$s ფაილი (%2$s)</item>
+        <item quantity="other">კოპირებულია %1$s ფაილი (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">გადატანილია %1$s ფაილი</item>
+        <item quantity="other">გადატანილია %1$s ფაილი</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">კოპირებულია %1$s ფაილი</item>
+        <item quantity="other">კოპირებულია %1$s ფაილი</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">გადატანილია %1$d საქაღალდე (%2$s+ ფაილი • %3$s)</item>
+        <item quantity="other">გადატანილია %1$d საქაღალდე (%2$s+ ფაილი • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">კოპირებულია %1$d საქაღალდე (%2$s+ ფაილი • %3$s)</item>
+        <item quantity="other">კოპირებულია %1$d საქაღალდე (%2$s+ ფაილი • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">გადატანილია %1$d საქაღალდე (%2$s+ ფაილი)</item>
+        <item quantity="other">გადატანილია %1$d საქაღალდე (%2$s+ ფაილი)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">კოპირებულია %1$d საქაღალდე (%2$s+ ფაილი)</item>
+        <item quantity="other">კოპირებულია %1$d საქაღალდე (%2$s+ ფაილი)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">გადატანილია %1$d საქაღალდე სერვერზე</item>
+        <item quantity="other">გადატანილია %1$d საქაღალდე სერვერზე</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">კოპირებულია %1$d საქაღალდე სერვერზე</item>
+        <item quantity="other">კოპირებულია %1$d საქაღალდე სერვერზე</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">დასრულებულია სერვერზე</string>
     <string name="transfer_stage_failed_title">ტრანსფერი ვერ განხორციელდა: %1$s</string>
     <string name="transfer_stage_technical_details">ტექნიკური დეტალები</string>
     <string name="transfer_stage_dismiss">დახურვა</string>

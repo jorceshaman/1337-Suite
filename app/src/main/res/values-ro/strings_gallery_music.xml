@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">Se salvează imaginea decupată…</string>
     <string name="crop_replace_confirm_title">Înlocuiți imaginea originală?</string>
     <string name="crop_replace_confirm_body">Suprascrieți %1$s cu imaginea decupată și rotită?</string>
+    <string name="crop_apply_dialog_title">Aplică decupare</string>
+    <string name="crop_apply_dialog_body">Salvezi %1$s ca o copie decupată în același dosar sau înlocuiești fișierul original?</string>
+    <string name="studio_staging_remote_progress">Se descarcă de pe stocarea la distanță… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Se descarcă de pe stocarea la distanță… (%1$s)</string>
+    <string name="studio_export_destination_label">Destinație salvare</string>
+    <string name="studio_export_dest_default">Dosar exporturi implicit</string>
+    <string name="studio_export_dest_remote_source">Dosar la distanță sursă (%1$s)</string>
+    <string name="studio_remote_saved_back">Salvat în dosarul la distanță: %1$s</string>
+    <string name="studio_remote_upload_failed">Exportat local, dar a eșuat încărcarea în dosarul la distanță: %1$s</string>
 </resources>

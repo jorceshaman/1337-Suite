@@ -252,43 +252,73 @@ internal object SftpAuthAndHostKeySupport {
     /**
      * Iterative server-side SFTP directory merge-move when overwriting an existing destination directory.
      */
-    fun moveSftpWithDirectoryMerge(sftp: SFTPClient, srcRemote: String, dstRemote: String, overwrite: Boolean) {
-        if (srcRemote == dstRemote) return
+    fun moveSftpWithDirectoryMerge(
+        sftp: SFTPClient,
+        srcRemote: String,
+        dstRemote: String,
+        overwrite: Boolean,
+        sourceSizeBytesHint: Long = 0L,
+        countBudgetMs: Long = 400L,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback? = null
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats {
+        val clockMs = { System.nanoTime() / 1_000_000L }
         val srcAttrs = sftp.lstat(srcRemote)
+        if (srcRemote == dstRemote) {
+            val isDir = srcAttrs.type == FileMode.Type.DIRECTORY
+            val bytes = if (isDir) 0L else maxOf(srcAttrs.size.coerceAtLeast(0L), sourceSizeBytesHint)
+            return com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, if (isDir) 0 else 1, if (isDir) 1 else 0, bytes)
+        }
         if (srcAttrs.type != FileMode.Type.DIRECTORY) {
+            val fileBytes = maxOf(srcAttrs.size.coerceAtLeast(0L), sourceSizeBytesHint)
             renameSftpWithOverwrite(sftp, srcRemote, dstRemote, overwrite)
-            return
+            onProgress?.invoke(1, 0, fileBytes, dstRemote.substringAfterLast('/'))
+            return com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, 1, 0, fileBytes)
+        }
+        fun walkSftpBounded(root: String, deadlineMs: Long): Triple<Int, Long, Boolean> {
+            var fc = 0; var bc = 0L; var trunc = false
+            val q = ArrayDeque<String>().apply { addLast(root) }
+            while (q.isNotEmpty()) {
+                if (clockMs() >= deadlineMs) { trunc = true; break }
+                val d = q.removeLast()
+                val kids = runCatching { sftp.ls(d) }.getOrNull() ?: run { trunc = true; break }
+                var seen = 0
+                for (k in kids) {
+                    if (k.name == "." || k.name == "..") continue
+                    val p = if (d == "/") "/${k.name}" else "$d/${k.name}"
+                    if (k.attributes.type == FileMode.Type.DIRECTORY) q.addLast(p)
+                    else { fc++; bc += k.attributes.size.coerceAtLeast(0L) }
+                    if ((++seen and 63) == 0 && clockMs() >= deadlineMs) { trunc = true; break }
+                }
+                if (trunc) break
+            }
+            return Triple(fc, bc, trunc)
         }
         val dstAttrs = runCatching { sftp.lstat(dstRemote) }.getOrNull()
+        val deadlineMs = clockMs() + countBudgetMs
         if (dstAttrs == null) {
             sftp.rename(srcRemote, dstRemote)
-            return
+            val (fc, bc, trunc) = walkSftpBounded(dstRemote, deadlineMs)
+            onProgress?.invoke(fc, 1, bc, dstRemote.substringAfterLast('/'))
+            return com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, fc, 1, bc, trunc)
         }
         if (!overwrite) throw IOException("Remote SFTP folder already exists: $dstRemote")
         if (dstAttrs.type != FileMode.Type.DIRECTORY) {
             val backupRemote = "$dstRemote.1337ovw_${java.util.UUID.randomUUID().toString().replace("-", "").take(8)}"
             sftp.rename(dstRemote, backupRemote)
-            try {
-                sftp.rename(srcRemote, dstRemote)
-            } catch (t: Throwable) {
-                runCatching { sftp.rename(backupRemote, dstRemote) }
-                throw t
-            }
+            try { sftp.rename(srcRemote, dstRemote) } catch (t: Throwable) { runCatching { sftp.rename(backupRemote, dstRemote) }; throw t }
             runCatching { sftp.rm(backupRemote) }
-            return
+            val (fc, bc, trunc) = walkSftpBounded(dstRemote, deadlineMs)
+            onProgress?.invoke(fc, 1, bc, dstRemote.substringAfterLast('/'))
+            return com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, fc, 1, bc, trunc)
         }
         data class Frame(val srcDir: String, val dstDir: String, val cleanup: Boolean)
         val stack = ArrayDeque<Frame>()
         stack.addLast(Frame(srcRemote, dstRemote, cleanup = false))
+        var filesDone = 0; var bytesDone = 0L; var trunc = false; var lastEmitMs = clockMs()
         while (stack.isNotEmpty()) {
             val frame = stack.removeLast()
-            if (frame.cleanup) {
-                sftp.rmdir(frame.srcDir)
-                continue
-            }
-            if (runCatching { sftp.stat(frame.dstDir) }.isFailure) {
-                sftp.mkdir(frame.dstDir)
-            }
+            if (frame.cleanup) { sftp.rmdir(frame.srcDir); continue }
+            if (runCatching { sftp.stat(frame.dstDir) }.isFailure) sftp.mkdir(frame.dstDir)
             val children = sftp.ls(frame.srcDir).filter { it.name != "." && it.name != ".." }
             stack.addLast(Frame(frame.srcDir, frame.dstDir, cleanup = true))
             for (child in children) {
@@ -298,6 +328,9 @@ internal object SftpAuthAndHostKeySupport {
                 if (child.attributes.type == FileMode.Type.DIRECTORY) {
                     if (cDstAttrs == null) {
                         sftp.rename(cSrc, cDst)
+                        if (!trunc && clockMs() < deadlineMs) {
+                            val (fc, bc, t) = walkSftpBounded(cDst, deadlineMs); filesDone += fc; bytesDone += bc; if (t) trunc = true
+                        } else trunc = true
                     } else if (cDstAttrs.type == FileMode.Type.DIRECTORY) {
                         stack.addLast(Frame(cSrc, cDst, cleanup = false))
                     } else {
@@ -305,15 +338,22 @@ internal object SftpAuthAndHostKeySupport {
                         sftp.rename(cDst, backup)
                         try { sftp.rename(cSrc, cDst) } catch (t: Throwable) { runCatching { sftp.rename(backup, cDst) }; throw t }
                         runCatching { sftp.rm(backup) }
+                        if (!trunc && clockMs() < deadlineMs) {
+                            val (fc, bc, t) = walkSftpBounded(cDst, deadlineMs); filesDone += fc; bytesDone += bc; if (t) trunc = true
+                        } else trunc = true
                     }
                 } else {
-                    if (cDstAttrs?.type == FileMode.Type.DIRECTORY) {
-                        throw IOException("Cannot overwrite SFTP folder with file: $cDst")
-                    }
+                    if (cDstAttrs?.type == FileMode.Type.DIRECTORY) throw IOException("Cannot overwrite SFTP folder with file: $cDst")
                     renameSftpWithOverwrite(sftp, cSrc, cDst, overwrite = true)
+                    filesDone++; bytesDone += child.attributes.size.coerceAtLeast(0L)
+                    if (onProgress != null && clockMs() - lastEmitMs >= 300L) {
+                        lastEmitMs = clockMs(); onProgress(filesDone, 1, bytesDone, child.name)
+                    }
                 }
             }
         }
+        onProgress?.invoke(filesDone, 1, bytesDone, dstRemote.substringAfterLast('/'))
+        return com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, filesDone, 1, bytesDone, trunc)
     }
 
     fun ensureRemoteParentDirs(sftp: SFTPClient, remoteFilePath: String) {

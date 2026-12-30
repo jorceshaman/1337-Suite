@@ -2877,6 +2877,67 @@
         <item quantity="many">Скапіраваны %1$d элементаў</item>
         <item quantity="other">Скапіравана %1$d элементаў</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Перамешчаны %1$s файл (%2$s)</item>
+        <item quantity="few">Перамешчана %1$s файлаў (%2$s)</item>
+        <item quantity="many">Перамешчана %1$s файлаў (%2$s)</item>
+        <item quantity="other">Перамешчана %1$s файлаў (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Скапіраваны %1$s файл (%2$s)</item>
+        <item quantity="few">Скапіравана %1$s файлаў (%2$s)</item>
+        <item quantity="many">Скапіравана %1$s файлаў (%2$s)</item>
+        <item quantity="other">Скапіравана %1$s файлаў (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Перамешчаны %1$s файл</item>
+        <item quantity="few">Перамешчана %1$s файлаў</item>
+        <item quantity="many">Перамешчана %1$s файлаў</item>
+        <item quantity="other">Перамешчана %1$s файлаў</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Скапіраваны %1$s файл</item>
+        <item quantity="few">Скапіравана %1$s файлаў</item>
+        <item quantity="many">Скапіравана %1$s файлаў</item>
+        <item quantity="other">Скапіравана %1$s файлаў</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Перамешчана %1$d папка (%2$s+ файлаў • %3$s)</item>
+        <item quantity="few">Перамешчана %1$d папкі (%2$s+ файлаў • %3$s)</item>
+        <item quantity="many">Перамешчана %1$d папак (%2$s+ файлаў • %3$s)</item>
+        <item quantity="other">Перамешчана %1$d папак (%2$s+ файлаў • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Скапіравана %1$d папка (%2$s+ файлаў • %3$s)</item>
+        <item quantity="few">Скапіравана %1$d папкі (%2$s+ файлаў • %3$s)</item>
+        <item quantity="many">Скапіравана %1$d папак (%2$s+ файлаў • %3$s)</item>
+        <item quantity="other">Скапіравана %1$d папак (%2$s+ файлаў • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Перамешчана %1$d папка (%2$s+ файлаў)</item>
+        <item quantity="few">Перамешчана %1$d папкі (%2$s+ файлаў)</item>
+        <item quantity="many">Перамешчана %1$d папак (%2$s+ файлаў)</item>
+        <item quantity="other">Перамешчана %1$d папак (%2$s+ файлаў)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Скапіравана %1$d папка (%2$s+ файлаў)</item>
+        <item quantity="few">Скапіравана %1$d папкі (%2$s+ файлаў)</item>
+        <item quantity="many">Скапіравана %1$d папак (%2$s+ файлаў)</item>
+        <item quantity="other">Скапіравана %1$d папак (%2$s+ файлаў)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Перамешчана %1$d папка на серверы</item>
+        <item quantity="few">Перамешчана %1$d папкі на серверы</item>
+        <item quantity="many">Перамешчана %1$d папак на серверы</item>
+        <item quantity="other">Перамешчана %1$d папак на серверы</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Скапіравана %1$d папка на серверы</item>
+        <item quantity="few">Скапіравана %1$d папкі на серверы</item>
+        <item quantity="many">Скапіравана %1$d папак на серверы</item>
+        <item quantity="other">Скапіравана %1$d папак на серверы</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Выканана на серверы</string>
     <string name="transfer_stage_failed_title">Памылка перадачы: %1$s</string>
     <string name="transfer_stage_technical_details">Тэхнічныя дэталі</string>
     <string name="transfer_stage_dismiss">Адхіліць</string>

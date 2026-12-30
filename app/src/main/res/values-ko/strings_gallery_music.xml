@@ -2010,4 +2010,13 @@
     <string name="crop_saving_progress">자른 이미지 저장 중…</string>
     <string name="crop_replace_confirm_title">원본 이미지를 대체하시겠습니까?</string>
     <string name="crop_replace_confirm_body">%1$s을(를) 자르고 회전한 이미지로 덮어쓰시겠습니까?</string>
+    <string name="crop_apply_dialog_title">자르기 적용</string>
+    <string name="crop_apply_dialog_body">%1$s을(를) 같은 폴더에 잘린 사본으로 저장하시겠습니까, 아니면 원본 파일을 대체하시겠습니까?</string>
+    <string name="studio_staging_remote_progress">원격 저장소에서 다운로드 중… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">원격 저장소에서 다운로드 중… (%1$s)</string>
+    <string name="studio_export_destination_label">저장 위치</string>
+    <string name="studio_export_dest_default">기본 내보내기 폴더</string>
+    <string name="studio_export_dest_remote_source">원본 원격 폴더 (%1$s)</string>
+    <string name="studio_remote_saved_back">원격 폴더에 저장됨: %1$s</string>
+    <string name="studio_remote_upload_failed">로컬에 내보냈으나 원격 폴더로 업로드하지 못했습니다: %1$s</string>
 </resources>

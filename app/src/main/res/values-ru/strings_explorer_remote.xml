@@ -2877,6 +2877,67 @@
         <item quantity="many">Скопировано %1$d элементов</item>
         <item quantity="other">Скопировано %1$d элементов</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Перемещен %1$s файл (%2$s)</item>
+        <item quantity="few">Перемещено %1$s файлов (%2$s)</item>
+        <item quantity="many">Перемещено %1$s файлов (%2$s)</item>
+        <item quantity="other">Перемещено %1$s файлов (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Скопирован %1$s файл (%2$s)</item>
+        <item quantity="few">Скопировано %1$s файлов (%2$s)</item>
+        <item quantity="many">Скопировано %1$s файлов (%2$s)</item>
+        <item quantity="other">Скопировано %1$s файлов (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Перемещен %1$s файл</item>
+        <item quantity="few">Перемещено %1$s файлов</item>
+        <item quantity="many">Перемещено %1$s файлов</item>
+        <item quantity="other">Перемещено %1$s файлов</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Скопирован %1$s файл</item>
+        <item quantity="few">Скопировано %1$s файлов</item>
+        <item quantity="many">Скопировано %1$s файлов</item>
+        <item quantity="other">Скопировано %1$s файлов</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Перемещена %1$d папка (%2$s+ файлов • %3$s)</item>
+        <item quantity="few">Перемещены %1$d папки (%2$s+ файлов • %3$s)</item>
+        <item quantity="many">Перемещено %1$d папок (%2$s+ файлов • %3$s)</item>
+        <item quantity="other">Перемещено %1$d папок (%2$s+ файлов • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Скопирована %1$d папка (%2$s+ файлов • %3$s)</item>
+        <item quantity="few">Скопированы %1$d папки (%2$s+ файлов • %3$s)</item>
+        <item quantity="many">Скопировано %1$d папок (%2$s+ файлов • %3$s)</item>
+        <item quantity="other">Скопировано %1$d папок (%2$s+ файлов • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Перемещена %1$d папка (%2$s+ файлов)</item>
+        <item quantity="few">Перемещены %1$d папки (%2$s+ файлов)</item>
+        <item quantity="many">Перемещено %1$d папок (%2$s+ файлов)</item>
+        <item quantity="other">Перемещено %1$d папок (%2$s+ файлов)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Скопирована %1$d папка (%2$s+ файлов)</item>
+        <item quantity="few">Скопированы %1$d папки (%2$s+ файлов)</item>
+        <item quantity="many">Скопировано %1$d папок (%2$s+ файлов)</item>
+        <item quantity="other">Скопировано %1$d папок (%2$s+ файлов)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Перемещена %1$d папка на сервере</item>
+        <item quantity="few">Перемещены %1$d папки на сервере</item>
+        <item quantity="many">Перемещено %1$d папок на сервере</item>
+        <item quantity="other">Перемещено %1$d папок на сервере</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Скопирована %1$d папка на сервере</item>
+        <item quantity="few">Скопированы %1$d папки на сервере</item>
+        <item quantity="many">Скопировано %1$d папок на сервере</item>
+        <item quantity="other">Скопировано %1$d папок на сервере</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Выполнено на сервере</string>
     <string name="transfer_stage_failed_title">Ошибка передачи: %1$s</string>
     <string name="transfer_stage_technical_details">Технические детали</string>
     <string name="transfer_stage_dismiss">Отклонить</string>

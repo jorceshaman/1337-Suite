@@ -1,17 +1,18 @@
 package com.danielsapps.suite1337.ui.gallery.viewer
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -75,14 +76,13 @@ import androidx.compose.ui.unit.dp
 import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.explorer.fs.MountRegistry
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.media.ImageFormatTranscoder
+import com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator
+import com.danielsapps.suite1337.core.studio.photo.UniversalPhotoStreamResolver
 import com.danielsapps.suite1337.ui.components.SuiteSlider
-import java.io.File
 import java.util.Locale
 import kotlin.math.abs
-import kotlin.math.max
 import kotlin.math.min
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 /**
  * Interactive drag-handle Crop, Straighten, Rotate & Flip overlay used in two modes:
@@ -90,12 +90,18 @@ import kotlinx.coroutines.withContext
  * 2. **Studio Sync Mode** (`onApplyToStudio != null`): returns the updated [QuickPhotoCropState]
  *    directly to `MediaStudioScreen`.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun QuickPhotoCropOverlay(
     item: GalleryMediaItem?,
     previewUri: Uri? = item?.uri,
     displayName: String = item?.displayName.orEmpty(),
     mountRegistry: MountRegistry? = null,
+    remoteStorageCoordinator: RemoteStorageCoordinator? = null,
+    transcoder: ImageFormatTranscoder? = null,
+    initialBitmap: Bitmap? = null,
+    initialSourceWidth: Int = 0,
+    initialSourceHeight: Int = 0,
     initialState: QuickPhotoCropState = QuickPhotoCropState(),
     isSaving: Boolean = false,
     onDismiss: () -> Unit,
@@ -106,44 +112,80 @@ fun QuickPhotoCropOverlay(
     val density = LocalDensity.current
     val handleHitRadiusPx = with(density) { 28.dp.toPx() } // >= 56dp effective touch box per handle
 
+    val ownedInitialBitmap = remember(previewUri, initialBitmap) {
+        initialBitmap?.takeIf { !it.isRecycled }?.let { bmp ->
+            runCatching { UniversalPhotoStreamResolver.copyToSoftwareArgb8888(bmp) }.getOrNull()
+        }
+    }
+
     var cropState by remember(previewUri) { mutableStateOf(initialState) }
-    var previewBitmap by remember(previewUri) { mutableStateOf<Bitmap?>(null) }
-    var loadingPreview by remember(previewUri) { mutableStateOf(true) }
-    var loadFailed by remember(previewUri) { mutableStateOf(false) }
+    var previewBitmap by remember(previewUri, ownedInitialBitmap) { mutableStateOf(ownedInitialBitmap) }
+    var decodedSourceDims by remember(previewUri, ownedInitialBitmap) {
+        val w = initialSourceWidth.takeIf { it > 0 } ?: item?.width?.takeIf { it > 0 } ?: ownedInitialBitmap?.width ?: 0
+        val h = initialSourceHeight.takeIf { it > 0 } ?: item?.height?.takeIf { it > 0 } ?: ownedInitialBitmap?.height ?: 0
+        mutableStateOf(w to h)
+    }
+    var loadingPreview by remember(previewUri, ownedInitialBitmap) { mutableStateOf(ownedInitialBitmap == null) }
+    var loadFailed by remember(previewUri, ownedInitialBitmap) { mutableStateOf(false) }
+    var showApplyChoiceDialog by remember { mutableStateOf(false) }
     var showReplaceConfirm by remember { mutableStateOf(false) }
     var canvasBoxSize by remember { mutableStateOf(IntSize.Zero) }
     var activeHandle by remember { mutableStateOf(CropDragHandle.NONE) }
 
     BackHandler(enabled = !isSaving) { onDismiss() }
 
-    LaunchedEffect(previewUri, item?.uri) {
+    LaunchedEffect(previewUri, item?.uri, ownedInitialBitmap) {
+        if (ownedInitialBitmap != null) {
+            previewBitmap = ownedInitialBitmap
+            loadingPreview = false
+            loadFailed = false
+            return@LaunchedEffect
+        }
         loadingPreview = true
         loadFailed = false
-        val decoded = if (item != null) {
-            QuickPhotoCropSaver.decodePreviewBitmap(context, item, mountRegistry, maxSidePx = 2048)
-        } else if (previewUri != null) {
-            withContext(Dispatchers.IO) { decodeLocalPreviewUri(context, previewUri, maxSidePx = 2048) }
-        } else {
-            null
-        }
-        if (decoded == null) {
+        val uriStr = (previewUri ?: item?.uri)?.toString()
+        val decodedInfo = if (!uriStr.isNullOrBlank()) {
+            val resolved = UniversalPhotoStreamResolver.resolveSource(
+                uriString = uriStr,
+                displayNameHint = displayName.ifBlank { item?.displayName.orEmpty() },
+                extensionHint = item?.extension.orEmpty(),
+                mimeTypeHint = item?.mimeType.orEmpty(),
+                sizeBytesHint = item?.sizeBytes ?: 0L,
+                contentUri = previewUri ?: item?.uri,
+                mountRegistry = mountRegistry,
+                remoteStorageCoordinator = remoteStorageCoordinator
+            )
+            UniversalPhotoStreamResolver.decodePhoto(
+                context = context,
+                source = resolved,
+                maxSidePx = 2048,
+                fullRes = false,
+                mountRegistry = mountRegistry,
+                transcoder = transcoder
+            )
+        } else null
+        val bmpDecoded = decodedInfo?.bitmap
+        if (bmpDecoded == null) {
             loadFailed = true
         } else {
-            previewBitmap = decoded
+            previewBitmap = bmpDecoded
+            val srcW = decodedInfo.originalUprightWidth.takeIf { it > 0 } ?: bmpDecoded.width
+            val srcH = decodedInfo.originalUprightHeight.takeIf { it > 0 } ?: bmpDecoded.height
+            decodedSourceDims = srcW to srcH
         }
         loadingPreview = false
     }
 
-    DisposableEffect(Unit) {
+    DisposableEffect(previewBitmap) {
+        val captured = previewBitmap
         onDispose {
-            previewBitmap?.let { bmp -> if (!bmp.isRecycled) bmp.recycle() }
-            previewBitmap = null
+            if (captured != null && !captured.isRecycled) captured.recycle()
         }
     }
 
     val bmp = previewBitmap
-    val rawW = item?.width?.takeIf { it > 0 }
-    val rawH = item?.height?.takeIf { it > 0 }
+    val rawW = decodedSourceDims.first.takeIf { it > 0 } ?: item?.width?.takeIf { it > 0 }
+    val rawH = decodedSourceDims.second.takeIf { it > 0 } ?: item?.height?.takeIf { it > 0 }
     val (srcW, srcH) = when {
         rawW != null && rawH != null && bmp != null && ((rawW > rawH) != (bmp.width > bmp.height)) -> rawH to rawW
         rawW != null && rawH != null -> rawW to rawH
@@ -451,15 +493,17 @@ fun QuickPhotoCropOverlay(
                         }
                     }
 
-                    // Rotate 90°, Flip H, Flip V
-                    Row(
+                    // Rotate 90°, Flip H, Flip V (FlowRow prevents "Rot..." clipping at 360dp / 200% font scale)
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         OutlinedButton(
                             onClick = { cropState = QuickPhotoCropMath.rotateClockwise90(cropState) },
                             enabled = !isSaving,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.heightIn(min = 48.dp)
                         ) {
                             Icon(Icons.AutoMirrored.Filled.RotateRight, null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.size(4.dp))
@@ -468,7 +512,8 @@ fun QuickPhotoCropOverlay(
                         OutlinedButton(
                             onClick = { cropState = QuickPhotoCropMath.toggleFlipHorizontal(cropState) },
                             enabled = !isSaving,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.heightIn(min = 48.dp)
                         ) {
                             Icon(Icons.Default.Flip, null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.size(4.dp))
@@ -477,7 +522,8 @@ fun QuickPhotoCropOverlay(
                         OutlinedButton(
                             onClick = { cropState = QuickPhotoCropMath.toggleFlipVertical(cropState) },
                             enabled = !isSaving,
-                            modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                            modifier = Modifier.heightIn(min = 48.dp)
                         ) {
                             Icon(Icons.Default.Flip, null, modifier = Modifier.size(18.dp).graphicsLayer { rotationZ = 90f })
                             Spacer(Modifier.size(4.dp))
@@ -508,7 +554,7 @@ fun QuickPhotoCropOverlay(
                         }
                     }
 
-                    // Action Buttons (Direct Save vs Studio Apply)
+                    // Action Button (Direct Viewer: Apply -> Save Copy / Replace Original; Studio: Apply directly)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -522,25 +568,59 @@ fun QuickPhotoCropOverlay(
                                 Text(stringResource(R.string.crop_apply_to_studio_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         } else if (onSave != null) {
-                            OutlinedButton(
-                                onClick = { showReplaceConfirm = true },
-                                enabled = !isSaving && previewBitmap != null,
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
-                            ) {
-                                Text(stringResource(R.string.crop_replace_original_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
                             Button(
-                                onClick = { onSave(cropState, QuickCropSaveMode.SAVE_COPY) },
+                                onClick = { showApplyChoiceDialog = true },
                                 enabled = !isSaving && previewBitmap != null,
-                                modifier = Modifier.weight(1f).heightIn(min = 48.dp)
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                             ) {
-                                Text(stringResource(R.string.crop_save_copy_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.crop_apply_to_studio_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
                 }
             }
         }
+    }
+
+    if (showApplyChoiceDialog && onSave != null) {
+        AlertDialog(
+            onDismissRequest = { showApplyChoiceDialog = false },
+            title = { Text(stringResource(R.string.crop_apply_dialog_title)) },
+            text = { Text(stringResource(R.string.crop_apply_dialog_body, displayName)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showApplyChoiceDialog = false
+                        onSave(cropState, QuickCropSaveMode.SAVE_COPY)
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
+                    Text(stringResource(R.string.crop_save_copy_btn))
+                }
+            },
+            dismissButton = {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    TextButton(
+                        onClick = { showApplyChoiceDialog = false },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.common_cancel))
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            showApplyChoiceDialog = false
+                            showReplaceConfirm = true
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.crop_replace_original_btn), color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            }
+        )
     }
 
     if (showReplaceConfirm && onSave != null) {
@@ -603,23 +683,4 @@ private fun hitTestCropHandle(
     if (point.x in cl..cr && abs(point.y - cb) <= hitRadiusPx * 0.8f) return CropDragHandle.BOTTOM
     if (point.x in cl..cr && point.y in ct..cb) return CropDragHandle.MOVE
     return CropDragHandle.NONE
-}
-
-private fun decodeLocalPreviewUri(context: android.content.Context, uri: Uri, maxSidePx: Int): Bitmap? {
-    val bytes = runCatching {
-        if (uri.scheme == "file" && !uri.path.isNullOrBlank()) {
-            File(uri.path!!).readBytes()
-        } else {
-            context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-        }
-    }.getOrNull() ?: return null
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-    var sample = 1
-    while (max(bounds.outWidth / sample, bounds.outHeight / sample) > maxSidePx) sample *= 2
-    return BitmapFactory.decodeByteArray(
-        bytes, 0, bytes.size,
-        BitmapFactory.Options().apply { inSampleSize = sample; inPreferredConfig = Bitmap.Config.ARGB_8888 }
-    )
 }

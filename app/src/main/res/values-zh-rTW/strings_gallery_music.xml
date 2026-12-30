@@ -2010,4 +2010,13 @@
     <string name="crop_saving_progress">正在儲存裁切後的影像…</string>
     <string name="crop_replace_confirm_title">是否取代原始影像？</string>
     <string name="crop_replace_confirm_body">是否以裁切並旋轉後的影像覆寫 %1$s？</string>
+    <string name="crop_apply_dialog_title">套用裁切</string>
+    <string name="crop_apply_dialog_body">要將 %1$s 儲存為裁切副本到相同資料夾，還是要取代原始檔案？</string>
+    <string name="studio_staging_remote_progress">正在從遠端儲存空間下載… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">正在從遠端儲存空間下載… (%1$s)</string>
+    <string name="studio_export_destination_label">儲存目的地</string>
+    <string name="studio_export_dest_default">預設匯出資料夾</string>
+    <string name="studio_export_dest_remote_source">來源遠端資料夾 (%1$s)</string>
+    <string name="studio_remote_saved_back">已儲存至遠端資料夾：%1$s</string>
+    <string name="studio_remote_upload_failed">已在本機匯出，但無法上傳至遠端資料夾：%1$s</string>
 </resources>

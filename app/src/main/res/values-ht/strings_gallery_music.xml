@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Anrejistre imaj koupe a…</string>
     <string name="crop_replace_confirm_title">Ranplase imaj orijinal la?</string>
     <string name="crop_replace_confirm_body">Ranplase %1$s ak imaj ki koupe epi vire a?</string>
+    <string name="crop_apply_dialog_title">Aplike Rekòt</string>
+    <string name="crop_apply_dialog_body">Sove %1$s kòm yon kopi rekòlte nan menm katab la oswa ranplase fichye orijinal la?</string>
+    <string name="studio_staging_remote_progress">Telechaje soti nan depo aleka… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Telechaje soti nan depo aleka… (%1$s)</string>
+    <string name="studio_export_destination_label">Destinasyon sovgad</string>
+    <string name="studio_export_dest_default">Katab Ekspòtasyon default</string>
+    <string name="studio_export_dest_remote_source">Katab aleka sous (%1$s)</string>
+    <string name="studio_remote_saved_back">Sove nan katab aleka: %1$s</string>
+    <string name="studio_remote_upload_failed">Ekspòte lokalman, men li echwe pou telechaje nan katab aleka: %1$s</string>
 </resources>

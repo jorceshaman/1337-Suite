@@ -57,7 +57,7 @@ internal class FileTransferDestinationWriters(
         targetMountId: String,
         targetParentPath: String,
         move: Boolean
-    ): Uri? {
+    ): Pair<Uri, com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats>? {
         if (!isRemoteSchemeUri(item.uri)) return null
         val (srcMountId, srcPath) = parseRemoteMountAndPath(item.uri) ?: return null
         val registry = mountRegistryProvider?.invoke() ?: return null
@@ -70,12 +70,21 @@ internal class FileTransferDestinationWriters(
             targetName = FileTransferManager.appendDuplicateSuffix(cleanName, attempt)
             attempt++
         }
-        val resultNode = if (move) {
-            dstFs.moveOnServer(srcFs, srcPath, targetParentPath, targetName, overwrite = false)
+        val result = if (move) {
+            dstFs.moveOnServerWithStats(
+                srcFs, srcPath, targetParentPath, targetName, overwrite = false,
+                sourceIsDirectory = false, sourceSizeBytesHint = item.sizeBytes.coerceAtLeast(0L)
+            )
         } else {
-            dstFs.copyOnServer(srcFs, srcPath, targetParentPath, targetName, overwrite = false)
-        } ?: return null
-        return Uri.Builder().scheme("suite-mount").authority(targetMountId).path(resultNode.path).build()
+            dstFs.copyOnServerWithStats(
+                srcFs, srcPath, targetParentPath, targetName, overwrite = false,
+                sourceIsDirectory = false, sourceSizeBytesHint = item.sizeBytes.coerceAtLeast(0L)
+            )
+        }
+        val resultNode = if (result.supported) result.node else null
+        resultNode ?: return null
+        val destUri = Uri.Builder().scheme("suite-mount").authority(targetMountId).path(resultNode.path).build()
+        return destUri to result.stats
     }
 
     fun isRemoteSchemeUri(uri: Uri): Boolean {
@@ -248,7 +257,11 @@ internal class FileTransferDestinationWriters(
         targetFileNameOverride: String?,
         onBytes: (Long) -> Unit
     ): Uri {
-        tryServerSideTransfer(item, mountId, remotePath, move = false)?.let { return it }
+        tryServerSideTransfer(item, mountId, remotePath, move = false)?.let { (uri, stats) ->
+            val bytes = maxOf(item.sizeBytes, stats.logicalBytesProcessed).coerceAtLeast(0L)
+            if (bytes > 0L) onBytes(bytes)
+            return uri
+        }
         val registry = mountRegistryProvider?.invoke() ?: throw IOException("Storage mount registry unavailable.")
         val fs = registry.getFileSystem(mountId) ?: throw IOException("Destination storage mount is not active.")
         val cleanName = ExplorerPathUtils.validateSingleName(targetFileNameOverride?.takeIf { it.isNotBlank() } ?: item.displayName)

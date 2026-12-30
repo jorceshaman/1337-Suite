@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Запазване на изрязаното изображение…</string>
     <string name="crop_replace_confirm_title">Замяна на оригиналното изображение?</string>
     <string name="crop_replace_confirm_body">Презаписване на %1$s с изрязаното и завъртяно изображение?</string>
+    <string name="crop_apply_dialog_title">Прилагане на изрязване</string>
+    <string name="crop_apply_dialog_body">Запазване на %1$s като изрязано копие в същата папка или замяна на оригиналния файл?</string>
+    <string name="studio_staging_remote_progress">Изтегляне от отдалечено хранилище… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Изтегляне от отдалечено хранилище… (%1$s)</string>
+    <string name="studio_export_destination_label">Дестинация за запазване</string>
+    <string name="studio_export_dest_default">Папка за експортиране по подразбиране</string>
+    <string name="studio_export_dest_remote_source">Изходна отдалечена папка (%1$s)</string>
+    <string name="studio_remote_saved_back">Запазено в отдалечена папка: %1$s</string>
+    <string name="studio_remote_upload_failed">Експортирано локално, но качването в отдалечената папка не бе успешно: %1$s</string>
 </resources>

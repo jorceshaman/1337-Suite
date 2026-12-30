@@ -2010,4 +2010,13 @@
     <string name="crop_saving_progress">กำลังบันทึกรูปภาพที่ครอบตัด…</string>
     <string name="crop_replace_confirm_title">แทนที่รูปภาพต้นฉบับหรือไม่</string>
     <string name="crop_replace_confirm_body">เขียนทับ %1$s ด้วยรูปภาพที่ครอบตัดและหมุนแล้วใช่หรือไม่</string>
+    <string name="crop_apply_dialog_title">ใช้การครอบตัด</string>
+    <string name="crop_apply_dialog_body">บันทึก %1$s เป็นสำเนาที่ครอบตัดในโฟลเดอร์เดียวกัน หรือแทนที่ไฟล์ต้นฉบับ?</string>
+    <string name="studio_staging_remote_progress">กำลังดาวน์โหลดจากที่เก็บข้อมูลระยะไกล… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">กำลังดาวน์โหลดจากที่เก็บข้อมูลระยะไกล… (%1$s)</string>
+    <string name="studio_export_destination_label">ปลายทางการบันทึก</string>
+    <string name="studio_export_dest_default">โฟลเดอร์ส่งออกเริ่มต้น</string>
+    <string name="studio_export_dest_remote_source">โฟลเดอร์ระยะไกลต้นทาง (%1$s)</string>
+    <string name="studio_remote_saved_back">บันทึกไปยังโฟลเดอร์ระยะไกลแล้ว: %1$s</string>
+    <string name="studio_remote_upload_failed">ส่งออกในเครื่องแล้ว แต่ไม่สามารถอัปโหลดไปยังโฟลเดอร์ระยะไกลได้: %1$s</string>
 </resources>

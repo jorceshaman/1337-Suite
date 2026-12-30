@@ -103,7 +103,11 @@ data class ExplorerTransferSummary(
     val skippedCount: Int,
     val failedMessages: List<String>,
     val isMove: Boolean,
-    val wasCancelled: Boolean = false
+    val wasCancelled: Boolean = false,
+    val filesProcessed: Int = succeededCount,
+    val foldersProcessed: Int = 0,
+    val logicalBytesProcessed: Long = 0L,
+    val countTruncatedByBudget: Boolean = false
 )
 
 data class ExplorerTransferCompletionEvent(
@@ -392,6 +396,9 @@ class ExplorerTransferQueueManager(
         val totalBatchBytesAtomic = AtomicLong(0L)
         val completedItemsAtomic = AtomicInteger(0)
         val itemBytesMap = ConcurrentHashMap<Int, Long>()
+        val planFilesMap = ConcurrentHashMap<Int, Int>()
+        val planFoldersMap = ConcurrentHashMap<Int, Int>()
+        val anyTruncatedByBudget = java.util.concurrent.atomic.AtomicBoolean(false)
 
         val coord = remoteStorageCoordinatorProvider?.invoke()
         val smbPauseCloseable = if (isMove && coord != null) {
@@ -669,7 +676,7 @@ class ExplorerTransferQueueManager(
                 val reg = unifiedTransferRegistry
                 trackedEntity?.let { reg?.ledger?.markActive(it.transferId) }
                 runCatching {
-                    val serverFastPath = if (isMove) {
+                    val serverResult = if (isMove) {
                         val stageForPlan = if (plan.canAttemptSameShareFastMove) TransferStage.MOVING_ON_SERVER else TransferStage.SERVER_SIDE_COPYING
                         currentPlanStageRef.set(stageForPlan)
                         currentPlanFallbackStreamingRef.set(false)
@@ -682,22 +689,45 @@ class ExplorerTransferQueueManager(
                         trackedEntity?.let { e ->
                             reg?.updateLiveProgress(e.transferId, 0L, plan.estimatedBytes, state = ResumableTransferState.ACTIVE, stage = stageForPlan, stageDetailText = fastDetail)
                         }
-                        targetFs.moveOnServerWithHint(
+                        targetFs.moveOnServerWithStats(
                             plan.sourceFs, src.path, targetDirPath, plan.targetName, plan.overwrite,
-                            sourceIsDirectory = src.isDirectory
-                        )
+                            sourceIsDirectory = src.isDirectory,
+                            sourceSizeBytesHint = plan.estimatedBytes
+                        ) { filesDone, foldersDone, bytesDone, currentName ->
+                            if (filesDone > 0) planFilesMap[planIndex] = filesDone
+                            if (foldersDone > 0) planFoldersMap[planIndex] = foldersDone
+                            if (bytesDone > 0L) itemBytesMap[planIndex] = bytesDone
+                            val itemTotal = maxOf(plan.estimatedBytes, bytesDone)
+                            val detail = if (plan.canAttemptSameShareFastMove) {
+                                formatStageMovingOnServerText((planIndex + 1).coerceAtMost(plans.size), plans.size, currentName.ifBlank { src.name })
+                            } else {
+                                formatStageServerCopyText(true, (planIndex + 1).coerceAtMost(plans.size), plans.size, currentName.ifBlank { src.name })
+                            }
+                            trackedEntity?.let { e ->
+                                reg?.updateLiveProgress(e.transferId, bytesDone, itemTotal, state = ResumableTransferState.ACTIVE, stage = stageForPlan, stageDetailText = detail)
+                            }
+                            emitProgress(currentName.ifBlank { src.name }, bytesDone, itemTotal, isFileBoundary = false, stageOverride = stageForPlan, detailOverride = detail)
+                        }
                     } else {
                         currentPlanStageRef.set(TransferStage.SERVER_SIDE_COPYING)
                         currentPlanFallbackStreamingRef.set(false)
-                        targetFs.copyOnServer(plan.sourceFs, src.path, targetDirPath, plan.targetName, plan.overwrite) { copied, total ->
-                            itemBytesMap[planIndex] = copied.coerceAtLeast(0L)
-                            val detail = formatStageServerCopyText(false, (planIndex + 1).coerceAtMost(plans.size), plans.size, src.name)
+                        targetFs.copyOnServerWithStats(
+                            plan.sourceFs, src.path, targetDirPath, plan.targetName, plan.overwrite,
+                            sourceIsDirectory = src.isDirectory,
+                            sourceSizeBytesHint = plan.estimatedBytes
+                        ) { filesDone, foldersDone, bytesDone, currentName ->
+                            if (filesDone > 0) planFilesMap[planIndex] = filesDone
+                            if (foldersDone > 0) planFoldersMap[planIndex] = foldersDone
+                            itemBytesMap[planIndex] = bytesDone.coerceAtLeast(0L)
+                            val itemTotal = maxOf(plan.estimatedBytes, bytesDone)
+                            val detail = formatStageServerCopyText(false, (planIndex + 1).coerceAtMost(plans.size), plans.size, currentName.ifBlank { src.name })
                             trackedEntity?.let { e ->
-                                reg?.updateLiveProgress(e.transferId, copied, total, state = ResumableTransferState.ACTIVE, stage = TransferStage.SERVER_SIDE_COPYING, stageDetailText = detail)
+                                reg?.updateLiveProgress(e.transferId, bytesDone, itemTotal, state = ResumableTransferState.ACTIVE, stage = TransferStage.SERVER_SIDE_COPYING, stageDetailText = detail)
                             }
-                            emitProgress(src.name, copied, total, isFileBoundary = false, stageOverride = TransferStage.SERVER_SIDE_COPYING, detailOverride = detail)
+                            emitProgress(currentName.ifBlank { src.name }, bytesDone, itemTotal, isFileBoundary = false, stageOverride = TransferStage.SERVER_SIDE_COPYING, detailOverride = detail)
                         }
                     }
+                    val serverFastPath = if (serverResult.supported) serverResult.node else null
                     if (serverFastPath == null) {
                         currentPlanStageRef.set(TransferStage.TRANSFERRING_BYTES)
                         currentPlanFallbackStreamingRef.set(isMove)
@@ -793,10 +823,47 @@ class ExplorerTransferQueueManager(
                             emitProgress(src.name, copied, total, isFileBoundary = false)
                         }
                     )
-                    if (plan.estimatedBytes > 0L) itemBytesMap[planIndex] = maxOf(itemBytesMap[planIndex] ?: 0L, plan.estimatedBytes)
+                    val effectiveItemBytes: Long
+                    val itemCompletionLabel: String?
+                    if (serverFastPath != null) {
+                        val st = serverResult.stats
+                        val effFiles = if (st.hasWork) st.filesProcessed else if (created.isDirectory) 0 else 1
+                        val effFolders = if (st.hasWork) st.foldersProcessed else if (created.isDirectory) 1 else 0
+                        effectiveItemBytes = maxOf(
+                            st.logicalBytesProcessed,
+                            plan.estimatedBytes,
+                            if (!created.isDirectory) created.sizeBytes else 0L
+                        ).coerceAtLeast(0L)
+                        if (effectiveItemBytes > plan.estimatedBytes) {
+                            totalBatchBytesAtomic.addAndGet(effectiveItemBytes - plan.estimatedBytes)
+                        }
+                        planFilesMap[planIndex] = effFiles
+                        planFoldersMap[planIndex] = effFolders
+                        itemBytesMap[planIndex] = effectiveItemBytes
+                        if (st.countTruncatedByBudget) anyTruncatedByBudget.set(true)
+                        itemCompletionLabel = if (effFolders > 0 || st.countTruncatedByBudget || effectiveItemBytes == 0L) {
+                            ExplorerTransferStageFormatter.formatCompletionSummary(
+                                context = context, isMove = isMove,
+                                filesProcessed = effFiles, foldersProcessed = effFolders,
+                                logicalBytesProcessed = effectiveItemBytes,
+                                countTruncatedByBudget = st.countTruncatedByBudget,
+                                fallbackItemCount = 1
+                            )
+                        } else null
+                    } else {
+                        val effFiles = if (src.isDirectory) maxOf(planFilesMap[planIndex] ?: 0, 0) else 1
+                        val effFolders = if (src.isDirectory) 1 else 0
+                        effectiveItemBytes = maxOf(itemBytesMap[planIndex] ?: 0L, plan.estimatedBytes, created.sizeBytes).coerceAtLeast(0L)
+                        planFilesMap[planIndex] = effFiles
+                        planFoldersMap[planIndex] = effFolders
+                        itemBytesMap[planIndex] = effectiveItemBytes
+                        itemCompletionLabel = if (src.isDirectory && effectiveItemBytes == 0L) {
+                            ExplorerTransferStageFormatter.formatCompletionSummary(context, isMove, effFiles, effFolders, 0L, false, 1)
+                        } else null
+                    }
                     trackedEntity?.let { e ->
                         reg?.clearLiveProgress(e.transferId)
-                        reg?.ledger?.markCompleted(e.transferId, maxOf(plan.estimatedBytes, itemBytesMap[planIndex] ?: 0L), created.uriString)
+                        reg?.ledger?.markCompleted(e.transferId, effectiveItemBytes, created.uriString, completionSummaryLabel = itemCompletionLabel)
                     }
                     succeededCount.incrementAndGet()
                     completedItemsAtomic.incrementAndGet()
@@ -890,6 +957,9 @@ class ExplorerTransferQueueManager(
             val skipped = skippedCount.get()
             val failureList = failures.toList()
             val totalDoneBytes = itemBytesMap.values.sum()
+            val totalFilesProcessed = planFilesMap.values.sum()
+            val totalFoldersProcessed = planFoldersMap.values.sum()
+            val truncatedByBudget = anyTruncatedByBudget.get()
 
             val finalizingText = context?.getString(R.string.transfer_stage_finalizing_refresh) ?: "Updating folder view…"
             if (!cancelled && (succeeded > 0 || failureList.isNotEmpty())) {
@@ -904,7 +974,17 @@ class ExplorerTransferQueueManager(
             }
             if (mutatedLocalPaths.isNotEmpty()) runCatching { onLocalPathsMutated(mutatedLocalPaths.toList()) }
             runCatching { mountRegistry.refreshQuotas() }
-            val summary = ExplorerTransferSummary(succeeded, skipped, failureList, isMove, cancelled)
+            val summary = ExplorerTransferSummary(
+                succeededCount = succeeded,
+                skippedCount = skipped,
+                failedMessages = failureList,
+                isMove = isMove,
+                wasCancelled = cancelled,
+                filesProcessed = totalFilesProcessed,
+                foldersProcessed = totalFoldersProcessed,
+                logicalBytesProcessed = totalDoneBytes,
+                countTruncatedByBudget = truncatedByBudget
+            )
             _transferEvents.tryEmit(ExplorerTransferCompletionEvent(affectedDirs.toSet(), summary))
             onTransferCompleted(affectedDirs.toSet(), summary)
 
@@ -922,16 +1002,24 @@ class ExplorerTransferQueueManager(
                 )
                 notificationController?.failSession(notifSessionId, fallbackMessage = firstErr)
             } else {
-                val completedText = context?.resources?.getQuantityString(
-                    if (isMove) R.plurals.transfer_stage_completed_moved else R.plurals.transfer_stage_completed_copied,
-                    succeeded,
-                    succeeded
-                ) ?: if (isMove) "Moved $succeeded items" else "Copied $succeeded items"
+                val completedText = ExplorerTransferStageFormatter.formatCompletionSummary(
+                    context = context,
+                    isMove = isMove,
+                    filesProcessed = totalFilesProcessed,
+                    foldersProcessed = totalFoldersProcessed,
+                    logicalBytesProcessed = totalDoneBytes,
+                    countTruncatedByBudget = truncatedByBudget,
+                    fallbackItemCount = succeeded
+                )
                 _stageEvents.tryEmit(ExplorerTransferStageEvent(transferId, TransferStage.COMPLETED, completedText))
                 notificationController?.completeSession(
                     sessionId = notifSessionId,
                     finalBytes = totalDoneBytes,
-                    succeededCount = succeeded
+                    succeededCount = succeeded,
+                    filesProcessed = totalFilesProcessed,
+                    foldersProcessed = totalFoldersProcessed,
+                    countTruncatedByBudget = truncatedByBudget,
+                    summaryBodyOverride = completedText
                 )
             }
             _activeTransfer.value = null

@@ -2652,6 +2652,37 @@
     <plurals name="transfer_stage_completed_copied">
         <item quantity="other">%1$d item telah disalin</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="other">Memindahkan %1$s fail (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="other">Menyalin %1$s fail (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="other">Memindahkan %1$s fail</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="other">Menyalin %1$s fail</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="other">Memindahkan %1$d folder (%2$s+ fail • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="other">Menyalin %1$d folder (%2$s+ fail • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="other">Memindahkan %1$d folder (%2$s+ fail)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="other">Menyalin %1$d folder (%2$s+ fail)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="other">Memindahkan %1$d folder pada pelayan</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="other">Menyalin %1$d folder pada pelayan</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Selesai pada pelayan</string>
     <string name="transfer_stage_failed_title">Pemindahan gagal: %1$s</string>
     <string name="transfer_stage_technical_details">Butiran teknikal</string>
     <string name="transfer_stage_dismiss">Tolak</string>

@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Gardando imaxe recortada…</string>
     <string name="crop_replace_confirm_title">Substituír a imaxe orixinal?</string>
     <string name="crop_replace_confirm_body">Sobrescribir %1$s coa imaxe recortada e xirada?</string>
+    <string name="crop_apply_dialog_title">Aplicar recorte</string>
+    <string name="crop_apply_dialog_body">Gardar %1$s como unha copia recortada no mesmo cartafol ou substituír o ficheiro orixinal?</string>
+    <string name="studio_staging_remote_progress">Descargando desde o almacenamento remoto… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Descargando desde o almacenamento remoto… (%1$s)</string>
+    <string name="studio_export_destination_label">Destino de gardado</string>
+    <string name="studio_export_dest_default">Cartafol de exportacións predeterminado</string>
+    <string name="studio_export_dest_remote_source">Cartafol remoto de orixe (%1$s)</string>
+    <string name="studio_remote_saved_back">Gardado no cartafol remoto: %1$s</string>
+    <string name="studio_remote_upload_failed">Exportado localmente, mais fallou a subida ao cartafol remoto: %1$s</string>
 </resources>

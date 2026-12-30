@@ -2010,4 +2010,13 @@
     <string name="crop_saving_progress">Menyimpan imej terpangkas…</string>
     <string name="crop_replace_confirm_title">Ganti imej asal?</string>
     <string name="crop_replace_confirm_body">Tulis ganti %1$s dengan imej yang telah dipangkas dan diputar?</string>
+    <string name="crop_apply_dialog_title">Gunakan Pangkas</string>
+    <string name="crop_apply_dialog_body">Simpan %1$s sebagai salinan yang dipangkas dalam folder yang sama atau ganti fail asal?</string>
+    <string name="studio_staging_remote_progress">Memuat turun daripada storan jauh… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Memuat turun daripada storan jauh… (%1$s)</string>
+    <string name="studio_export_destination_label">Destinasi simpan</string>
+    <string name="studio_export_dest_default">Folder Eksport lalai</string>
+    <string name="studio_export_dest_remote_source">Folder jauh sumber (%1$s)</string>
+    <string name="studio_remote_saved_back">Disimpan ke folder jauh: %1$s</string>
+    <string name="studio_remote_upload_failed">Dieksport secara setempat, tetapi gagal memuat naik ke folder jauh: %1$s</string>
 </resources>

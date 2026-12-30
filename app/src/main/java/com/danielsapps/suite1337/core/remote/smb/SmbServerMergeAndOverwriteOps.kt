@@ -1,6 +1,7 @@
 package com.danielsapps.suite1337.core.remote.smb
 
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils
+import com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback
 import com.hierynomus.mserref.NtStatus
 import com.hierynomus.mssmb2.SMBApiException
 import java.io.IOException
@@ -13,6 +14,17 @@ import java.util.UUID
  * Extracted from [SmbServerCopyMoveOps] to keep every SMB source file well under 800 lines.
  */
 internal object SmbServerMergeAndOverwriteOps {
+
+    const val WHOLE_DIR_COUNT_BUDGET_MS = 400L
+    const val PROGRESS_THROTTLE_MS = 300L
+
+    internal fun defaultElapsedMs(): Long = System.nanoTime() / 1_000_000L
+
+    data class BoundedDirWalkStats(
+        val filesCount: Int,
+        val logicalBytes: Long,
+        val truncated: Boolean
+    )
 
     enum class MergeConflictPolicy {
         OVERWRITE,
@@ -43,7 +55,19 @@ internal object SmbServerMergeAndOverwriteOps {
         val skippedEntriesCount: Int = 0,
         val mergedDirectory: Boolean = false,
         val finalDstBackslashPath: String,
-        val thumbMigrations: List<ThumbMigrationRecord> = emptyList()
+        val thumbMigrations: List<ThumbMigrationRecord> = emptyList(),
+        val filesProcessed: Int = 0,
+        val foldersProcessed: Int = 0,
+        val logicalBytesProcessed: Long = 0L,
+        val countTruncatedByBudget: Boolean = false
+    )
+
+    private data class MergeOutcomeStats(
+        val skippedCount: Int,
+        val migrations: List<ThumbMigrationRecord>,
+        val filesProcessed: Int,
+        val logicalBytesProcessed: Long,
+        val countTruncatedByBudget: Boolean
     )
 
     private data class MergeFrame(
@@ -117,6 +141,48 @@ internal object SmbServerMergeAndOverwriteOps {
         e.status == NtStatus.STATUS_OBJECT_NAME_COLLISION ||
             e.statusCode == 0xC0000035L
 
+    internal fun countDirectoryTreeWithinBudget(
+        adapter: SmbServerCopyMoveOps.SmbDiskShareRenameAdapter,
+        rootRelPath: String,
+        deadlineMs: Long,
+        clockMs: () -> Long = ::defaultElapsedMs
+    ): BoundedDirWalkStats {
+        var filesCount = 0
+        var totalBytes = 0L
+        var truncated = false
+        val stack = ArrayDeque<String>()
+        stack.addLast(rootRelPath)
+        while (stack.isNotEmpty()) {
+            if (clockMs() >= deadlineMs) {
+                truncated = true
+                break
+            }
+            val dirRel = stack.removeLast()
+            val children = runCatching { adapter.listDirectoryChildren(dirRel) }.getOrNull() ?: run {
+                truncated = true
+                break
+            }
+            var seenInDir = 0
+            for (child in children) {
+                val childName = child.name
+                if (childName.isEmpty() || childName == "." || childName == "..") continue
+                if (child.isDirectory) {
+                    stack.addLast("$dirRel\\$childName")
+                } else {
+                    filesCount++
+                    totalBytes += child.sizeBytes.coerceAtLeast(0L)
+                }
+                seenInDir++
+                if ((seenInDir and 63) == 0 && clockMs() >= deadlineMs) {
+                    truncated = true
+                    break
+                }
+            }
+            if (truncated) break
+        }
+        return BoundedDirWalkStats(filesCount, totalBytes, truncated)
+    }
+
     /**
      * Executes an SMB move with:
      * - exact-case self-move no-op,
@@ -135,7 +201,11 @@ internal object SmbServerMergeAndOverwriteOps {
         conflictPolicy: MergeConflictPolicy = if (overwrite) MergeConflictPolicy.OVERWRITE else MergeConflictPolicy.SKIP,
         srcVirtualPath: String = "/${srcBackslashPath.replace('\\', '/')}",
         dstVirtualPath: String = "/${dstBackslashPath.replace('\\', '/')}",
-        sharingRetryBackoffMs: Long = 120L
+        sharingRetryBackoffMs: Long = 120L,
+        sourceSizeBytesHint: Long = 0L,
+        countBudgetMs: Long = WHOLE_DIR_COUNT_BUDGET_MS,
+        clockMs: () -> Long = ::defaultElapsedMs,
+        onProgress: ServerTransferProgressCallback? = null
     ): MoveExecutionOutcome {
         val cleanSrc = SmbServerCopyMoveOps.formatDiskShareBackslashPath(srcBackslashPath)
         val rawDst = SmbServerCopyMoveOps.formatDiskShareBackslashPath(dstBackslashPath)
@@ -168,23 +238,56 @@ internal object SmbServerMergeAndOverwriteOps {
             throw IOException("Cannot move a folder into itself or a subfolder.")
         }
 
+        val resolvedFileSizePre = if (initialIsDir) 0L else {
+            if (sourceSizeBytesHint > 0L) sourceSizeBytesHint else adapter.queryFileSizeOrZero(cleanSrc).coerceAtLeast(0L)
+        }
+        val dstLeafName = cleanDst.substringAfterLast('\\')
+
         val isCaseOnlyRename = cleanSrc.equals(cleanDst, ignoreCase = true) && cleanSrc != cleanDst
         if (isCaseOnlyRename) {
             performCaseOnlyRename(adapter, cleanSrc, cleanDst, initialIsDir)
+            if (initialIsDir) {
+                val walk = countDirectoryTreeWithinBudget(adapter, cleanDst, clockMs() + countBudgetMs, clockMs)
+                onProgress?.invoke(walk.filesCount, 1, walk.logicalBytes, dstLeafName)
+                return MoveExecutionOutcome(
+                    movedIsDirectory = true,
+                    finalDstBackslashPath = cleanDst,
+                    thumbMigrations = listOf(
+                        ThumbMigrationRecord(
+                            srcParentVirtual = ExplorerPathUtils.parentPath(srcVirtualPath, "/") ?: "/",
+                            dstParentVirtual = ExplorerPathUtils.parentPath(effectiveDstVirtual, "/") ?: "/",
+                            srcName = cleanSrc.substringAfterLast('\\'),
+                            dstName = dstLeafName,
+                            sizeBytes = 0L,
+                            modifiedMs = 0L,
+                            isDirectory = true
+                        )
+                    ),
+                    filesProcessed = walk.filesCount,
+                    foldersProcessed = 1,
+                    logicalBytesProcessed = walk.logicalBytes,
+                    countTruncatedByBudget = walk.truncated
+                )
+            }
+            val finalSize = if (resolvedFileSizePre > 0L) resolvedFileSizePre else adapter.queryFileSizeOrZero(cleanDst).coerceAtLeast(0L)
+            onProgress?.invoke(1, 0, finalSize, dstLeafName)
             return MoveExecutionOutcome(
-                movedIsDirectory = initialIsDir,
+                movedIsDirectory = false,
                 finalDstBackslashPath = cleanDst,
                 thumbMigrations = listOf(
                     ThumbMigrationRecord(
                         srcParentVirtual = ExplorerPathUtils.parentPath(srcVirtualPath, "/") ?: "/",
                         dstParentVirtual = ExplorerPathUtils.parentPath(effectiveDstVirtual, "/") ?: "/",
                         srcName = cleanSrc.substringAfterLast('\\'),
-                        dstName = cleanDst.substringAfterLast('\\'),
-                        sizeBytes = if (initialIsDir) 0L else adapter.queryFileSizeOrZero(cleanDst),
+                        dstName = dstLeafName,
+                        sizeBytes = finalSize,
                         modifiedMs = 0L,
-                        isDirectory = initialIsDir
+                        isDirectory = false
                     )
-                )
+                ),
+                filesProcessed = 1,
+                foldersProcessed = 0,
+                logicalBytesProcessed = finalSize
             )
         }
 
@@ -194,16 +297,22 @@ internal object SmbServerMergeAndOverwriteOps {
         val dstIsFile = !dstIsFolder && adapter.fileExists(cleanDst)
 
         if (!overwrite && (dstIsFolder || dstIsFile)) {
-            throw IOException("Target already exists: ${cleanDst.substringAfterLast('\\')}")
+            throw IOException("Target already exists: $dstLeafName")
         }
 
         if (isDir) {
             if (!dstIsFolder && !dstIsFile) {
                 try {
                     adapter.openDirectoryForRename(cleanSrc).use { it.rename(cleanDst, false) }
+                    val walk = countDirectoryTreeWithinBudget(adapter, cleanDst, clockMs() + countBudgetMs, clockMs)
+                    onProgress?.invoke(walk.filesCount, 1, walk.logicalBytes, dstLeafName)
                     return MoveExecutionOutcome(
                         movedIsDirectory = true,
-                        finalDstBackslashPath = cleanDst
+                        finalDstBackslashPath = cleanDst,
+                        filesProcessed = walk.filesCount,
+                        foldersProcessed = 1,
+                        logicalBytesProcessed = walk.logicalBytes,
+                        countTruncatedByBudget = walk.truncated
                     )
                 } catch (e: SMBApiException) {
                     if (!overwrite || (!isOverwriteFallbackTriggerStatus(e) && !adapter.folderExists(cleanDst))) {
@@ -212,56 +321,109 @@ internal object SmbServerMergeAndOverwriteOps {
                 }
             }
             if (adapter.folderExists(cleanDst)) {
-                val (skipped, migrations) = mergeMoveDirectoryIterative(
+                val mergeStats = mergeMoveDirectoryIterativeWithStats(
                     adapter = adapter,
                     srcRootRel = cleanSrc,
                     dstRootRel = cleanDst,
                     srcRootVirtual = srcVirtualPath,
                     dstRootVirtual = effectiveDstVirtual,
                     conflictPolicy = conflictPolicy,
-                    sharingRetryBackoffMs = sharingRetryBackoffMs
+                    sharingRetryBackoffMs = sharingRetryBackoffMs,
+                    countBudgetMs = countBudgetMs,
+                    clockMs = clockMs,
+                    onProgress = onProgress
                 )
                 return MoveExecutionOutcome(
                     movedIsDirectory = true,
-                    skippedEntriesCount = skipped,
+                    skippedEntriesCount = mergeStats.skippedCount,
                     mergedDirectory = true,
                     finalDstBackslashPath = cleanDst,
-                    thumbMigrations = migrations
+                    thumbMigrations = mergeStats.migrations,
+                    filesProcessed = mergeStats.filesProcessed,
+                    foldersProcessed = 1,
+                    logicalBytesProcessed = mergeStats.logicalBytesProcessed,
+                    countTruncatedByBudget = mergeStats.countTruncatedByBudget
                 )
             }
             // Destination is a colliding file while source is a directory and overwrite == true
             replaceCollidingFileWithDirectoryRollbackSafe(adapter, cleanSrc, cleanDst)
-            return MoveExecutionOutcome(movedIsDirectory = true, finalDstBackslashPath = cleanDst)
+            val walk = countDirectoryTreeWithinBudget(adapter, cleanDst, clockMs() + countBudgetMs, clockMs)
+            onProgress?.invoke(walk.filesCount, 1, walk.logicalBytes, dstLeafName)
+            return MoveExecutionOutcome(
+                movedIsDirectory = true,
+                finalDstBackslashPath = cleanDst,
+                filesProcessed = walk.filesCount,
+                foldersProcessed = 1,
+                logicalBytesProcessed = walk.logicalBytes,
+                countTruncatedByBudget = walk.truncated
+            )
         }
 
         // Source is a file
         if (dstIsFolder) {
             // Genuine file-vs-same-named-directory collision
-            throw IOException("Cannot overwrite folder with file: ${cleanDst.substringAfterLast('\\')}")
+            throw IOException("Cannot overwrite folder with file: $dstLeafName")
         }
+        var measuredFileSize = resolvedFileSizePre
         if (!dstIsFile) {
             try {
-                adapter.openFileForRename(cleanSrc).use { it.rename(cleanDst, false) }
-                return MoveExecutionOutcome(movedIsDirectory = false, finalDstBackslashPath = cleanDst)
+                adapter.openFileForRename(cleanSrc).use { handle ->
+                    if (measuredFileSize <= 0L) {
+                        measuredFileSize = handle.queryOpenFileSizeOrZero().coerceAtLeast(0L)
+                    }
+                    handle.rename(cleanDst, false)
+                }
+                onProgress?.invoke(1, 0, measuredFileSize, dstLeafName)
+                return MoveExecutionOutcome(
+                    movedIsDirectory = false,
+                    finalDstBackslashPath = cleanDst,
+                    filesProcessed = 1,
+                    foldersProcessed = 0,
+                    logicalBytesProcessed = measuredFileSize
+                )
             } catch (e: SMBApiException) {
                 if (SmbServerCopyMoveOps.isFileIsADirectoryStatus(e)) {
                     isDir = true
                     if (overwrite && adapter.folderExists(cleanDst)) {
-                        val (skipped, migrations) = mergeMoveDirectoryIterative(
+                        val mergeStats = mergeMoveDirectoryIterativeWithStats(
                             adapter, cleanSrc, cleanDst, srcVirtualPath, effectiveDstVirtual,
-                            conflictPolicy, sharingRetryBackoffMs
+                            conflictPolicy, sharingRetryBackoffMs, countBudgetMs, clockMs, onProgress
                         )
-                        return MoveExecutionOutcome(true, skippedEntriesCount = skipped, mergedDirectory = true, finalDstBackslashPath = cleanDst, thumbMigrations = migrations)
+                        return MoveExecutionOutcome(
+                            true, skippedEntriesCount = mergeStats.skippedCount, mergedDirectory = true,
+                            finalDstBackslashPath = cleanDst, thumbMigrations = mergeStats.migrations,
+                            filesProcessed = mergeStats.filesProcessed, foldersProcessed = 1,
+                            logicalBytesProcessed = mergeStats.logicalBytesProcessed,
+                            countTruncatedByBudget = mergeStats.countTruncatedByBudget
+                        )
                     }
                     adapter.openDirectoryForRename(cleanSrc).use { it.rename(cleanDst, false) }
-                    return MoveExecutionOutcome(movedIsDirectory = isDir, finalDstBackslashPath = cleanDst)
+                    val walk = countDirectoryTreeWithinBudget(adapter, cleanDst, clockMs() + countBudgetMs, clockMs)
+                    onProgress?.invoke(walk.filesCount, 1, walk.logicalBytes, dstLeafName)
+                    return MoveExecutionOutcome(
+                        movedIsDirectory = isDir,
+                        finalDstBackslashPath = cleanDst,
+                        filesProcessed = walk.filesCount,
+                        foldersProcessed = 1,
+                        logicalBytesProcessed = walk.logicalBytes,
+                        countTruncatedByBudget = walk.truncated
+                    )
                 }
                 if (!overwrite || !isOverwriteFallbackTriggerStatus(e)) throw e
             }
         }
 
-        overwriteMoveFileRollbackSafe(adapter, cleanSrc, cleanDst, sharingRetryBackoffMs)
-        return MoveExecutionOutcome(movedIsDirectory = false, finalDstBackslashPath = cleanDst)
+        val overwrittenSize = overwriteMoveFileRollbackSafeWithSize(
+            adapter, cleanSrc, cleanDst, sharingRetryBackoffMs, measuredFileSize
+        )
+        onProgress?.invoke(1, 0, overwrittenSize, dstLeafName)
+        return MoveExecutionOutcome(
+            movedIsDirectory = false,
+            finalDstBackslashPath = cleanDst,
+            filesProcessed = 1,
+            foldersProcessed = 0,
+            logicalBytesProcessed = overwrittenSize
+        )
     }
 
     /**
@@ -277,10 +439,54 @@ internal object SmbServerMergeAndOverwriteOps {
         conflictPolicy: MergeConflictPolicy,
         sharingRetryBackoffMs: Long = 120L
     ): Pair<Int, List<ThumbMigrationRecord>> {
+        val stats = mergeMoveDirectoryIterativeWithStats(
+            adapter, srcRootRel, dstRootRel, srcRootVirtual, dstRootVirtual, conflictPolicy, sharingRetryBackoffMs
+        )
+        return stats.skippedCount to stats.migrations
+    }
+
+    private fun mergeMoveDirectoryIterativeWithStats(
+        adapter: SmbServerCopyMoveOps.SmbDiskShareRenameAdapter,
+        srcRootRel: String,
+        dstRootRel: String,
+        srcRootVirtual: String,
+        dstRootVirtual: String,
+        conflictPolicy: MergeConflictPolicy,
+        sharingRetryBackoffMs: Long = 120L,
+        countBudgetMs: Long = WHOLE_DIR_COUNT_BUDGET_MS,
+        clockMs: () -> Long = ::defaultElapsedMs,
+        onProgress: ServerTransferProgressCallback? = null
+    ): MergeOutcomeStats {
         val stack = ArrayDeque<MergeFrame>()
         val migrations = ArrayList<ThumbMigrationRecord>()
         var skippedCount = 0
+        var filesProcessed = 0
+        var logicalBytesProcessed = 0L
+        var countTruncatedByBudget = false
+        val walkDeadlineMs = clockMs() + countBudgetMs
+        var lastEmitMs = clockMs()
         val parentSkippedFlag = HashMap<String, Boolean>()
+
+        fun emitChildProgress(itemName: String) {
+            val cb = onProgress ?: return
+            val now = clockMs()
+            if (now - lastEmitMs >= PROGRESS_THROTTLE_MS) {
+                lastEmitMs = now
+                cb(filesProcessed, 1, logicalBytesProcessed, itemName)
+            }
+        }
+
+        fun accumulateRenamedSubdir(targetSubRel: String, itemName: String) {
+            if (countTruncatedByBudget || clockMs() >= walkDeadlineMs) {
+                countTruncatedByBudget = true
+                return
+            }
+            val walk = countDirectoryTreeWithinBudget(adapter, targetSubRel, walkDeadlineMs, clockMs)
+            filesProcessed += walk.filesCount
+            logicalBytesProcessed += walk.logicalBytes
+            if (walk.truncated) countTruncatedByBudget = true
+            emitChildProgress(itemName)
+        }
 
         stack.addLast(
             MergeFrame(
@@ -335,6 +541,7 @@ internal object SmbServerMergeAndOverwriteOps {
                                     frame.srcDirVirtual, frame.dstDirVirtual,
                                     childName, childName, 0L, 0L, isDirectory = true
                                 )
+                                accumulateRenamedSubdir(childDstRel, childName)
                             } catch (e: SMBApiException) {
                                 if (adapter.folderExists(childDstRel)) {
                                     stack.addLast(
@@ -375,6 +582,7 @@ internal object SmbServerMergeAndOverwriteOps {
                                     frame.srcDirVirtual, frame.dstDirVirtual,
                                     childName, uniqueName, 0L, 0L, isDirectory = true
                                 )
+                                accumulateRenamedSubdir(uniqueDstRel, uniqueName)
                             }
                             MergeConflictPolicy.OVERWRITE -> {
                                 replaceCollidingFileWithDirectoryRollbackSafe(adapter, childSrcRel, childDstRel)
@@ -382,18 +590,23 @@ internal object SmbServerMergeAndOverwriteOps {
                                     frame.srcDirVirtual, frame.dstDirVirtual,
                                     childName, childName, 0L, 0L, isDirectory = true
                                 )
+                                accumulateRenamedSubdir(childDstRel, childName)
                             }
                         }
                     }
                 } else {
+                    val childSize = child.sizeBytes.coerceAtLeast(0L)
                     val dstExists = adapter.fileExists(childDstRel) || adapter.folderExists(childDstRel)
                     if (!dstExists) {
                         try {
                             adapter.openFileForRename(childSrcRel).use { it.rename(childDstRel, false) }
                             migrations += ThumbMigrationRecord(
                                 frame.srcDirVirtual, frame.dstDirVirtual,
-                                childName, childName, child.sizeBytes, child.lastModifiedMs, isDirectory = false
+                                childName, childName, childSize, child.lastModifiedMs, isDirectory = false
                             )
+                            filesProcessed++
+                            logicalBytesProcessed += childSize
+                            emitChildProgress(childName)
                             continue
                         } catch (e: SMBApiException) {
                             if (!isOverwriteFallbackTriggerStatus(e) && !adapter.fileExists(childDstRel)) throw e
@@ -410,24 +623,39 @@ internal object SmbServerMergeAndOverwriteOps {
                             adapter.openFileForRename(childSrcRel).use { it.rename(uniqueDstRel, false) }
                             migrations += ThumbMigrationRecord(
                                 frame.srcDirVirtual, frame.dstDirVirtual,
-                                childName, uniqueName, child.sizeBytes, child.lastModifiedMs, isDirectory = false
+                                childName, uniqueName, childSize, child.lastModifiedMs, isDirectory = false
                             )
+                            filesProcessed++
+                            logicalBytesProcessed += childSize
+                            emitChildProgress(uniqueName)
                         }
                         MergeConflictPolicy.OVERWRITE -> {
                             if (adapter.folderExists(childDstRel)) {
                                 throw IOException("Cannot overwrite folder with file: $childName")
                             }
-                            overwriteMoveFileRollbackSafe(adapter, childSrcRel, childDstRel, sharingRetryBackoffMs)
+                            val finalSize = overwriteMoveFileRollbackSafeWithSize(
+                                adapter, childSrcRel, childDstRel, sharingRetryBackoffMs, childSize
+                            )
                             migrations += ThumbMigrationRecord(
                                 frame.srcDirVirtual, frame.dstDirVirtual,
-                                childName, childName, child.sizeBytes, child.lastModifiedMs, isDirectory = false
+                                childName, childName, finalSize, child.lastModifiedMs, isDirectory = false
                             )
+                            filesProcessed++
+                            logicalBytesProcessed += finalSize
+                            emitChildProgress(childName)
                         }
                     }
                 }
             }
         }
-        return skippedCount to migrations
+        onProgress?.invoke(filesProcessed, 1, logicalBytesProcessed, dstRootRel.substringAfterLast('\\'))
+        return MergeOutcomeStats(
+            skippedCount = skippedCount,
+            migrations = migrations,
+            filesProcessed = filesProcessed,
+            logicalBytesProcessed = logicalBytesProcessed,
+            countTruncatedByBudget = countTruncatedByBudget
+        )
     }
 
     /**
@@ -445,11 +673,27 @@ internal object SmbServerMergeAndOverwriteOps {
         dstRelPath: String,
         sharingRetryBackoffMs: Long = 120L
     ) {
+        overwriteMoveFileRollbackSafeWithSize(adapter, srcRelPath, dstRelPath, sharingRetryBackoffMs, 0L)
+    }
+
+    private fun overwriteMoveFileRollbackSafeWithSize(
+        adapter: SmbServerCopyMoveOps.SmbDiskShareRenameAdapter,
+        srcRelPath: String,
+        dstRelPath: String,
+        sharingRetryBackoffMs: Long = 120L,
+        knownSourceSizeBytes: Long = 0L
+    ): Long {
+        var resolvedSize = knownSourceSizeBytes.coerceAtLeast(0L)
         var sharingAttempts = 0
         while (true) {
             try {
-                adapter.openFileForRename(srcRelPath).use { it.rename(dstRelPath, true) }
-                return
+                adapter.openFileForRename(srcRelPath).use { handle ->
+                    if (resolvedSize <= 0L) {
+                        resolvedSize = handle.queryOpenFileSizeOrZero().coerceAtLeast(0L)
+                    }
+                    handle.rename(dstRelPath, true)
+                }
+                return resolvedSize
             } catch (e: SMBApiException) {
                 if (SmbServerCopyMoveOps.isSharingViolationStatus(e) && sharingAttempts < 1) {
                     sharingAttempts++
@@ -470,7 +714,12 @@ internal object SmbServerMergeAndOverwriteOps {
 
                 if (backupCreated) {
                     val swapError: Throwable? = try {
-                        adapter.openFileForRename(srcRelPath).use { it.rename(dstRelPath, false) }
+                        adapter.openFileForRename(srcRelPath).use { handle ->
+                            if (resolvedSize <= 0L) {
+                                resolvedSize = handle.queryOpenFileSizeOrZero().coerceAtLeast(0L)
+                            }
+                            handle.rename(dstRelPath, false)
+                        }
                         null
                     } catch (moveErr: Throwable) {
                         // Restore original destination immediately so target bytes are never lost!
@@ -482,29 +731,29 @@ internal object SmbServerMergeAndOverwriteOps {
                     if (swapError == null) {
                         runCatching { adapter.clearReadOnlyAttributeIfSet(backupRelPath) }
                         runCatching { adapter.rm(backupRelPath) }
-                        return
+                        return resolvedSize
                     }
                     // Step 3 fallback after clean rollback
-                    val copiedOk = runCatching {
-                        adapter.copyOrStreamOverwriteFile(srcRelPath, dstRelPath)
+                    val copiedBytes = runCatching {
+                        val sz = adapter.copyOrStreamOverwriteFile(srcRelPath, dstRelPath)
                         runCatching { adapter.clearReadOnlyAttributeIfSet(srcRelPath) }
                         adapter.rm(srcRelPath)
-                        true
-                    }.getOrDefault(false)
-                    if (copiedOk) return
+                        sz
+                    }.getOrNull()
+                    if (copiedBytes != null) return maxOf(resolvedSize, copiedBytes)
                     throw swapError
                 }
 
                 // Step 3 fallback when VFS rejected stage-rename on dst
-                val copiedOk = try {
-                    adapter.copyOrStreamOverwriteFile(srcRelPath, dstRelPath)
+                val copiedBytes = try {
+                    val sz = adapter.copyOrStreamOverwriteFile(srcRelPath, dstRelPath)
                     runCatching { adapter.clearReadOnlyAttributeIfSet(srcRelPath) }
                     adapter.rm(srcRelPath)
-                    true
+                    sz
                 } catch (_: Throwable) {
-                    false
+                    null
                 }
-                if (copiedOk) return
+                if (copiedBytes != null) return maxOf(resolvedSize, copiedBytes)
                 throw e
             }
         }

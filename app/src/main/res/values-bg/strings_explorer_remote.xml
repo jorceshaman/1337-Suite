@@ -2727,6 +2727,47 @@
         <item quantity="one">Копиран %1$d елемент</item>
         <item quantity="other">Копирани %1$d елемента</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Преместен %1$s файл (%2$s)</item>
+        <item quantity="other">Преместени %1$s файла (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Копиран %1$s файл (%2$s)</item>
+        <item quantity="other">Копирани %1$s файла (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Преместен %1$s файл</item>
+        <item quantity="other">Преместени %1$s файла</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Копиран %1$s файл</item>
+        <item quantity="other">Копирани %1$s файла</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Преместена %1$d папка (%2$s+ файла • %3$s)</item>
+        <item quantity="other">Преместени %1$d папки (%2$s+ файла • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Копирана %1$d папка (%2$s+ файла • %3$s)</item>
+        <item quantity="other">Копирани %1$d папки (%2$s+ файла • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Преместена %1$d папка (%2$s+ файла)</item>
+        <item quantity="other">Преместени %1$d папки (%2$s+ файла)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Копирана %1$d папка (%2$s+ файла)</item>
+        <item quantity="other">Копирани %1$d папки (%2$s+ файла)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Преместена %1$d папка на сървъра</item>
+        <item quantity="other">Преместени %1$d папки на сървъра</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Копирана %1$d папка на сървъра</item>
+        <item quantity="other">Копирани %1$d папки на сървъра</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Завършено на сървъра</string>
     <string name="transfer_stage_failed_title">Прехвърлянето е неуспешно: %1$s</string>
     <string name="transfer_stage_technical_details">Технически подробности</string>
     <string name="transfer_stage_dismiss">Отхвърляне</string>

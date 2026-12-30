@@ -2253,4 +2253,13 @@
     <string name="crop_saving_progress">Захаванне абрэзанай выявы…</string>
     <string name="crop_replace_confirm_title">Замяніць арыгінальную выяву?</string>
     <string name="crop_replace_confirm_body">Перазапісаць %1$s абрэзанай і павернутай выявай?</string>
+    <string name="crop_apply_dialog_title">Ужыць абразанне</string>
+    <string name="crop_apply_dialog_body">Захаваць %1$s як абрэзаную копію ў той жа папцы ці замяніць арыгінальны файл?</string>
+    <string name="studio_staging_remote_progress">Спампоўка з выдаленага сховішча… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Спампоўка з выдаленага сховішча… (%1$s)</string>
+    <string name="studio_export_destination_label">Месца захавання</string>
+    <string name="studio_export_dest_default">Папка экспарту па змаўчанні</string>
+    <string name="studio_export_dest_remote_source">Зыходная выдаленая папка (%1$s)</string>
+    <string name="studio_remote_saved_back">Захавана ў выдаленую папку: %1$s</string>
+    <string name="studio_remote_upload_failed">Экспартавана лакальна, але не ўдалося загрузіць у выдаленую папку: %1$s</string>
 </resources>

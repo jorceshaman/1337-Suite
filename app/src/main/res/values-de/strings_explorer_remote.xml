@@ -2727,6 +2727,47 @@
         <item quantity="one">%1$d Objekt kopiert</item>
         <item quantity="other">%1$d Objekte kopiert</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">%1$s Datei verschoben (%2$s)</item>
+        <item quantity="other">%1$s Dateien verschoben (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">%1$s Datei kopiert (%2$s)</item>
+        <item quantity="other">%1$s Dateien kopiert (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">%1$s Datei verschoben</item>
+        <item quantity="other">%1$s Dateien verschoben</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">%1$s Datei kopiert</item>
+        <item quantity="other">%1$s Dateien kopiert</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">%1$d Ordner verschoben (%2$s+ Dateien • %3$s)</item>
+        <item quantity="other">%1$d Ordner verschoben (%2$s+ Dateien • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">%1$d Ordner kopiert (%2$s+ Dateien • %3$s)</item>
+        <item quantity="other">%1$d Ordner kopiert (%2$s+ Dateien • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">%1$d Ordner verschoben (%2$s+ Dateien)</item>
+        <item quantity="other">%1$d Ordner verschoben (%2$s+ Dateien)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">%1$d Ordner kopiert (%2$s+ Dateien)</item>
+        <item quantity="other">%1$d Ordner kopiert (%2$s+ Dateien)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">%1$d Ordner auf dem Server verschoben</item>
+        <item quantity="other">%1$d Ordner auf dem Server verschoben</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">%1$d Ordner auf dem Server kopiert</item>
+        <item quantity="other">%1$d Ordner auf dem Server kopiert</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Auf dem Server abgeschlossen</string>
     <string name="transfer_stage_failed_title">Übertragung fehlgeschlagen: %1$s</string>
     <string name="transfer_stage_technical_details">Technische Details</string>
     <string name="transfer_stage_dismiss">Verwerfen</string>

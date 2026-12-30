@@ -95,6 +95,31 @@ interface RemoteProtocolStorageClient {
         overwrite: Boolean = false
     ): ExplorerNode? = null
 
+    suspend fun moveOnServerWithStats(
+        sourceClient: RemoteProtocolStorageClient,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String? = null,
+        overwrite: Boolean = false,
+        sourceIsDirectory: Boolean? = null,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback? = null
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult {
+        val preSize = if (sourceIsDirectory != true && sourceSizeBytesHint <= 0L) {
+            runCatching { sourceClient.stat(sourcePath)?.sizeBytes ?: 0L }.getOrDefault(0L)
+        } else 0L
+        val node = moveOnServer(sourceClient, sourcePath, targetParentPath, targetName, overwrite)
+            ?: return com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+        val bytes = if (node.isDirectory) maxOf(node.sizeBytes, sourceSizeBytesHint).coerceAtLeast(0L)
+        else maxOf(node.sizeBytes, sourceSizeBytesHint, preSize).coerceAtLeast(0L)
+        val files = if (node.isDirectory) 0 else 1
+        val folders = if (node.isDirectory) 1 else 0
+        onProgress?.invoke(files, folders, bytes, node.name)
+        return com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult(
+            node, com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, files, folders, bytes)
+        )
+    }
+
     suspend fun copyOnServer(
         sourceClient: RemoteProtocolStorageClient,
         sourcePath: String,
@@ -103,6 +128,31 @@ interface RemoteProtocolStorageClient {
         overwrite: Boolean = false,
         onProgress: (bytesCopied: Long, totalBytes: Long) -> Unit = { _, _ -> }
     ): ExplorerNode? = null
+
+    suspend fun copyOnServerWithStats(
+        sourceClient: RemoteProtocolStorageClient,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String? = null,
+        overwrite: Boolean = false,
+        sourceIsDirectory: Boolean? = null,
+        sourceSizeBytesHint: Long = 0L,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback? = null
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult {
+        val preSize = if (sourceIsDirectory != true && sourceSizeBytesHint <= 0L) {
+            runCatching { sourceClient.stat(sourcePath)?.sizeBytes ?: 0L }.getOrDefault(0L)
+        } else 0L
+        var lastCopied = 0L
+        val node = copyOnServer(sourceClient, sourcePath, targetParentPath, targetName, overwrite) { copied, _ ->
+            if (copied > lastCopied) lastCopied = copied
+            onProgress?.invoke(if (sourceIsDirectory == true) 0 else 1, if (sourceIsDirectory == true) 1 else 0, lastCopied, targetName ?: sourcePath.substringAfterLast('/'))
+        } ?: return com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+        val bytes = maxOf(lastCopied, node.sizeBytes, sourceSizeBytesHint, preSize).coerceAtLeast(0L)
+        val isDir = node.isDirectory
+        return com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult(
+            node, com.danielsapps.suite1337.core.explorer.fs.ServerTransferStats(true, if (isDir) 0 else 1, if (isDir) 1 else 0, bytes)
+        )
+    }
 
     suspend fun moveToServerTrash(
         virtualPath: String,
@@ -431,6 +481,42 @@ class ProtocolExplorerFileSystem(
     ): ExplorerNode? = withContext(Dispatchers.IO) {
         val srcProtocol = sourceFs as? ProtocolExplorerFileSystem ?: return@withContext null
         client.copyOnServer(srcProtocol.client, sourcePath, targetParentPath, targetName, overwrite, onProgress)
+    }
+
+    override suspend fun moveOnServerWithStats(
+        sourceFs: ExplorerFileSystem,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean?,
+        sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult = withContext(Dispatchers.IO) {
+        val srcProtocol = sourceFs as? ProtocolExplorerFileSystem
+            ?: return@withContext com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+        client.moveOnServerWithStats(
+            srcProtocol.client, sourcePath, targetParentPath, targetName, overwrite,
+            sourceIsDirectory, sourceSizeBytesHint, onProgress
+        )
+    }
+
+    override suspend fun copyOnServerWithStats(
+        sourceFs: ExplorerFileSystem,
+        sourcePath: String,
+        targetParentPath: String,
+        targetName: String?,
+        overwrite: Boolean,
+        sourceIsDirectory: Boolean?,
+        sourceSizeBytesHint: Long,
+        onProgress: com.danielsapps.suite1337.core.explorer.fs.ServerTransferProgressCallback?
+    ): com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult = withContext(Dispatchers.IO) {
+        val srcProtocol = sourceFs as? ProtocolExplorerFileSystem
+            ?: return@withContext com.danielsapps.suite1337.core.explorer.fs.ServerTransferResult.UNSUPPORTED
+        client.copyOnServerWithStats(
+            srcProtocol.client, sourcePath, targetParentPath, targetName, overwrite,
+            sourceIsDirectory, sourceSizeBytesHint, onProgress
+        )
     }
 
     override suspend fun moveToServerTrash(path: String, epochMs: Long): ExplorerNode? =

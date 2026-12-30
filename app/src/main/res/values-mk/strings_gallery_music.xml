@@ -2091,4 +2091,13 @@
     <string name="crop_saving_progress">Се зачувува исечената слика…</string>
     <string name="crop_replace_confirm_title">Да се замени оригиналната слика?</string>
     <string name="crop_replace_confirm_body">Да се презапише %1$s со исечената и ротирана слика?</string>
+    <string name="crop_apply_dialog_title">Примени отсекување</string>
+    <string name="crop_apply_dialog_body">Зачувај %1$s како исечена копија во истата папка или заменете ја оригиналната датотека?</string>
+    <string name="studio_staging_remote_progress">Се презема од далечинско складиште… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Се презема од далечинско складиште… (%1$s)</string>
+    <string name="studio_export_destination_label">Дестинација за зачувување</string>
+    <string name="studio_export_dest_default">Стандардна папка за извоз</string>
+    <string name="studio_export_dest_remote_source">Изворна далечинска папка (%1$s)</string>
+    <string name="studio_remote_saved_back">Зачувано во далечинска папка: %1$s</string>
+    <string name="studio_remote_upload_failed">Извезено локално, но не успеа да се прикачи во далечинската папка: %1$s</string>
 </resources>

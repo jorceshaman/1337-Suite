@@ -131,6 +131,8 @@ fun MediaViewerScreen(
     var isVideoScrubbingSeekbar by remember { mutableStateOf(false) }
     var videoBoundsRect by remember { mutableStateOf<android.graphics.Rect?>(null) }
     var hasJumpedToInitial by remember { mutableStateOf(false) }
+    var activePhotoBitmap by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var activePhotoSourceDims by remember { mutableStateOf(0 to 0) }
 
     // Zero-allocation live RGB/Luma histogram & clipping zebra state
     val histogramWorkspace = remember { HistogramWorkspace() }
@@ -172,6 +174,8 @@ fun MediaViewerScreen(
         ui.photoRotationDeg = 0
         ui.photoMirrorHorizontal = false
         activeVideoSurface = null
+        activePhotoBitmap = null
+        activePhotoSourceDims = 0 to 0
         viewModel.onViewerPageChanged(pagerState.currentPage)
         viewModel.onActiveItemChanged(currentItem)
     }
@@ -623,6 +627,12 @@ fun MediaViewerScreen(
                         pageIndex = page,
                         ephemeralPhotoLoader = viewModel.ephemeralPhotoLoader,
                         mountRegistry = mountRegistry,
+                        onActivePhotoBitmapReady = if (isActivePage) {
+                            { bmp, sw, sh ->
+                                activePhotoBitmap = bmp
+                                activePhotoSourceDims = sw to sh
+                            }
+                        } else null,
                         onZoomChanged = { zoomed ->
                             if (isActivePage) {
                                 ui.isCurrentPageZoomed = zoomed
@@ -694,11 +704,20 @@ fun MediaViewerScreen(
             com.danielsapps.suite1337.ui.gallery.viewer.QuickPhotoCropOverlay(
                 item = currentItem,
                 mountRegistry = mountRegistry,
+                remoteStorageCoordinator = viewModel.remoteStorageCoordinatorProvider?.invoke(),
+                transcoder = viewModel.imageFormatTranscoder,
+                initialBitmap = activePhotoBitmap,
+                initialSourceWidth = activePhotoSourceDims.first,
+                initialSourceHeight = activePhotoSourceDims.second,
                 isSaving = state.isTransferring,
                 onDismiss = { ui.showQuickCropOverlay = false },
                 onSave = { cropState, saveMode ->
                     viewModel.saveQuickCroppedPhoto(currentItem, cropState, saveMode) { ok ->
-                        if (ok) ui.showQuickCropOverlay = false
+                        if (ok) {
+                            activePhotoBitmap = null
+                            activePhotoSourceDims = 0 to 0
+                            ui.showQuickCropOverlay = false
+                        }
                     }
                 }
             )

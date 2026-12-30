@@ -2253,4 +2253,13 @@
     <string name="crop_saving_progress">Ukladá sa orezaný obrázok…</string>
     <string name="crop_replace_confirm_title">Nahradiť pôvodný obrázok?</string>
     <string name="crop_replace_confirm_body">Prepísať %1$s orezaným a otočeným obrázkom?</string>
+    <string name="crop_apply_dialog_title">Použiť orezanie</string>
+    <string name="crop_apply_dialog_body">Uložiť %1$s ako orezanú kópiu do toho istého priečinka alebo nahradiť pôvodný súbor?</string>
+    <string name="studio_staging_remote_progress">Sťahovanie zo vzdialeného úložiska… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Sťahovanie zo vzdialeného úložiska… (%1$s)</string>
+    <string name="studio_export_destination_label">Cieľ uloženia</string>
+    <string name="studio_export_dest_default">Predvolený priečinok Exporty</string>
+    <string name="studio_export_dest_remote_source">Zdrojový vzdialený priečinok (%1$s)</string>
+    <string name="studio_remote_saved_back">Uložené do vzdialeného priečinka: %1$s</string>
+    <string name="studio_remote_upload_failed">Exportované lokálne, ale nahrávanie do vzdialeného priečinka zlyhalo: %1$s</string>
 </resources>

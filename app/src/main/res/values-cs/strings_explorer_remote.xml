@@ -2877,6 +2877,67 @@
         <item quantity="many">Zkopírováno %1$d položek</item>
         <item quantity="other">Zkopírováno %1$d položek</item>
     </plurals>
+    <plurals name="transfer_done_moved_files_with_size">
+        <item quantity="one">Přesunut %1$s soubor (%2$s)</item>
+        <item quantity="few">Přesunuty %1$s soubory (%2$s)</item>
+        <item quantity="many">Přesunuty %1$s soubory (%2$s)</item>
+        <item quantity="other">Přesunuty %1$s soubory (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_with_size">
+        <item quantity="one">Zkopírován %1$s soubor (%2$s)</item>
+        <item quantity="few">Zkopírovány %1$s soubory (%2$s)</item>
+        <item quantity="many">Zkopírovány %1$s soubory (%2$s)</item>
+        <item quantity="other">Zkopírovány %1$s soubory (%2$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_files_only">
+        <item quantity="one">Přesunut %1$s soubor</item>
+        <item quantity="few">Přesunuty %1$s soubory</item>
+        <item quantity="many">Přesunuty %1$s soubory</item>
+        <item quantity="other">Přesunuty %1$s soubory</item>
+    </plurals>
+    <plurals name="transfer_done_copied_files_only">
+        <item quantity="one">Zkopírován %1$s soubor</item>
+        <item quantity="few">Zkopírovány %1$s soubory</item>
+        <item quantity="many">Zkopírovány %1$s soubory</item>
+        <item quantity="other">Zkopírovány %1$s soubory</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_with_size">
+        <item quantity="one">Přesunuta %1$d složka (%2$s+ souborů • %3$s)</item>
+        <item quantity="few">Přesunuty %1$d složky (%2$s+ souborů • %3$s)</item>
+        <item quantity="many">Přesunuto %1$d složek (%2$s+ souborů • %3$s)</item>
+        <item quantity="other">Přesunuto %1$d složek (%2$s+ souborů • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_with_size">
+        <item quantity="one">Zkopírována %1$d složka (%2$s+ souborů • %3$s)</item>
+        <item quantity="few">Zkopírovány %1$d složky (%2$s+ souborů • %3$s)</item>
+        <item quantity="many">Zkopírováno %1$d složek (%2$s+ souborů • %3$s)</item>
+        <item quantity="other">Zkopírováno %1$d složek (%2$s+ souborů • %3$s)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_partial_no_size">
+        <item quantity="one">Přesunuta %1$d složka (%2$s+ souborů)</item>
+        <item quantity="few">Přesunuty %1$d složky (%2$s+ souborů)</item>
+        <item quantity="many">Přesunuto %1$d složek (%2$s+ souborů)</item>
+        <item quantity="other">Přesunuto %1$d složek (%2$s+ souborů)</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_partial_no_size">
+        <item quantity="one">Zkopírována %1$d složka (%2$s+ souborů)</item>
+        <item quantity="few">Zkopírovány %1$d složky (%2$s+ souborů)</item>
+        <item quantity="many">Zkopírováno %1$d složek (%2$s+ souborů)</item>
+        <item quantity="other">Zkopírováno %1$d složek (%2$s+ souborů)</item>
+    </plurals>
+    <plurals name="transfer_done_moved_folders_server">
+        <item quantity="one">Přesunuta %1$d složka na serveru</item>
+        <item quantity="few">Přesunuty %1$d složky na serveru</item>
+        <item quantity="many">Přesunuto %1$d složek na serveru</item>
+        <item quantity="other">Přesunuto %1$d složek na serveru</item>
+    </plurals>
+    <plurals name="transfer_done_copied_folders_server">
+        <item quantity="one">Zkopírována %1$d složka na serveru</item>
+        <item quantity="few">Zkopírovány %1$d složky na serveru</item>
+        <item quantity="many">Zkopírováno %1$d složek na serveru</item>
+        <item quantity="other">Zkopírováno %1$d složek na serveru</item>
+    </plurals>
+    <string name="transfers_queue_completed_on_server">Dokončeno na serveru</string>
     <string name="transfer_stage_failed_title">Přenos selhal: %1$s</string>
     <string name="transfer_stage_technical_details">Technické podrobnosti</string>
     <string name="transfer_stage_dismiss">Zavřít</string>

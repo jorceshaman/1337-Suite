@@ -41,7 +41,9 @@ object ExplorerMediaGalleryBridge {
         val mountId: String,
         val normalizedFolderPath: String,
         val lastViewedEntryName: String?,
-        val removedEntryNames: Set<String>
+        val removedEntryNames: Set<String>,
+        val folderMutated: Boolean = false,
+        val mutatedEntries: Map<String, ExplorerNode> = emptyMap()
     )
 
     class ExplorerViewerSession(
@@ -60,43 +62,85 @@ object ExplorerMediaGalleryBridge {
             folderEntries[visualIndices[initialIndex.coerceIn(0, visualIndices.lastIndex)]].name
         } else null
 
+        @Volatile
+        var folderMutated: Boolean = false
+
+        private val mutationLock = Any()
+        @Volatile
+        private var currentEntries: List<ExplorerNode> = folderEntries
+        @Volatile
+        private var currentVisualIndices: IntArray = visualIndices
+
+        val mutatedEntries: MutableMap<String, ExplorerNode> =
+            java.util.Collections.synchronizedMap(LinkedHashMap())
+
         val removedEntryNames: MutableSet<String> =
             java.util.Collections.synchronizedSet(LinkedHashSet())
 
-        val nodes: List<ExplorerNode> = IndexedExplorerNodeList(folderEntries, visualIndices)
+        val nodes: List<ExplorerNode> = IndexedExplorerNodeList({ currentEntries }, { currentVisualIndices })
         val lazyMediaItems: List<GalleryMediaItem> = LazyExplorerGalleryItemList(
-            folderEntries, visualIndices, mountId, folderPath, hasNomediaSentinel
+            { currentEntries }, { currentVisualIndices }, mountId, folderPath, hasNomediaSentinel
         )
         val initialItemId: String
             get() {
-                if (visualIndices.isEmpty()) return ""
-                val entryIdx = visualIndices[initialIndex.coerceIn(0, visualIndices.lastIndex)]
-                return nodeItemId(folderEntries[entryIdx])
+                val idxs = currentVisualIndices
+                if (idxs.isEmpty()) return ""
+                val entryIdx = idxs[initialIndex.coerceIn(0, idxs.lastIndex)]
+                return nodeItemId(currentEntries[entryIdx])
             }
+
+        internal fun applyEntryMutation(replacedName: String?, updatedNode: ExplorerNode) {
+            synchronized(mutationLock) {
+                val mutable = ArrayList(currentEntries)
+                var idxs = currentVisualIndices
+                val replaceIdx = if (!replacedName.isNullOrBlank()) {
+                    mutable.indexOfFirst { it.name == replacedName }
+                } else {
+                    mutable.indexOfFirst { it.name == updatedNode.name }
+                }
+                if (replaceIdx >= 0) {
+                    mutable[replaceIdx] = updatedNode
+                } else {
+                    val newEntryIdx = mutable.size
+                    mutable.add(updatedNode)
+                    if (isVisualMedia(updatedNode)) {
+                        val copy = idxs.copyOf(idxs.size + 1)
+                        copy[idxs.size] = newEntryIdx
+                        idxs = copy
+                    }
+                }
+                currentEntries = mutable
+                currentVisualIndices = idxs
+                mutatedEntries[updatedNode.name] = updatedNode
+                folderMutated = true
+            }
+        }
     }
 
     private class IndexedExplorerNodeList(
-        private val folderEntries: List<ExplorerNode>,
-        private val visualIndices: IntArray
+        private val entriesProvider: () -> List<ExplorerNode>,
+        private val indicesProvider: () -> IntArray
     ) : AbstractList<ExplorerNode>() {
-        override val size: Int get() = visualIndices.size
-        override fun get(index: Int): ExplorerNode = folderEntries[visualIndices[index]]
+        override val size: Int get() = indicesProvider().size
+        override fun get(index: Int): ExplorerNode = entriesProvider()[indicesProvider()[index]]
     }
 
     private class LazyExplorerGalleryItemList(
-        private val folderEntries: List<ExplorerNode>,
-        private val visualIndices: IntArray,
+        private val entriesProvider: () -> List<ExplorerNode>,
+        private val indicesProvider: () -> IntArray,
         private val mountId: String,
         private val folderPath: String,
         private val hasNomedia: Boolean
     ) : AbstractList<GalleryMediaItem>() {
-        override val size: Int get() = visualIndices.size
+        override val size: Int get() = indicesProvider().size
 
-        fun pageKey(page: Int): String? =
-            if (page in visualIndices.indices) folderEntries[visualIndices[page]].name else null
+        fun pageKey(page: Int): String? {
+            val idxs = indicesProvider()
+            return if (page in idxs.indices) entriesProvider()[idxs[page]].name else null
+        }
 
         override fun get(index: Int): GalleryMediaItem {
-            val node = folderEntries[visualIndices[index]]
+            val node = entriesProvider()[indicesProvider()[index]]
             val uriStr = canonicalStreamUriFor(node)
             val parsedUri = uriParserOverrideForTest?.invoke(uriStr)
                 ?: runCatching { Uri.parse(uriStr) }.getOrNull()
@@ -129,6 +173,8 @@ object ExplorerMediaGalleryBridge {
 
     private val sessions = ConcurrentHashMap<String, ExplorerViewerSession>()
     private val returnOutcomes = ConcurrentHashMap<String, ExplorerViewerReturnOutcome>()
+    private val _sessionRevisions = kotlinx.coroutines.flow.MutableStateFlow(0L)
+    val sessionRevisions: kotlinx.coroutines.flow.StateFlow<Long> = _sessionRevisions
     private val insertionOrder = ArrayDeque<String>()
     private val orderLock = Any()
 
@@ -141,14 +187,26 @@ object ExplorerMediaGalleryBridge {
         val removedSnapshot = synchronized(session.removedEntryNames) {
             if (session.removedEntryNames.isEmpty()) emptySet() else LinkedHashSet(session.removedEntryNames)
         }
+        val mutatedSnapshot = synchronized(session.mutatedEntries) {
+            if (session.mutatedEntries.isEmpty()) emptyMap() else LinkedHashMap(session.mutatedEntries)
+        }
         returnOutcomes[outcomeKey(session.sourceTabId, session.mountId, normFolder)] =
             ExplorerViewerReturnOutcome(
                 sourceTabId = session.sourceTabId,
                 mountId = session.mountId,
                 normalizedFolderPath = normFolder,
                 lastViewedEntryName = session.lastViewedEntryName,
-                removedEntryNames = removedSnapshot
+                removedEntryNames = removedSnapshot,
+                folderMutated = session.folderMutated || mutatedSnapshot.isNotEmpty(),
+                mutatedEntries = mutatedSnapshot
             )
+    }
+
+    fun recordEntryMutated(sessionId: String?, replacedName: String?, updatedNode: ExplorerNode) {
+        val session = getSession(sessionId) ?: return
+        session.applyEntryMutation(replacedName, updatedNode)
+        syncOutcome(session)
+        _sessionRevisions.value = _sessionRevisions.value + 1L
     }
 
     fun recordPageSettled(sessionId: String?, item: GalleryMediaItem?) {

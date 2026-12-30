@@ -2172,4 +2172,13 @@
     <string name="crop_saving_progress">Salvando imagem cortada…</string>
     <string name="crop_replace_confirm_title">Substituir imagem original?</string>
     <string name="crop_replace_confirm_body">Sobrescrever %1$s com a imagem cortada e girada?</string>
+    <string name="crop_apply_dialog_title">Aplicar corte</string>
+    <string name="crop_apply_dialog_body">Salvar %1$s como uma cópia recortada na mesma pasta ou substituir o arquivo original?</string>
+    <string name="studio_staging_remote_progress">Baixando do armazenamento remoto… %1$d%% (%2$s / %3$s)</string>
+    <string name="studio_staging_remote_indeterminate">Baixando do armazenamento remoto… (%1$s)</string>
+    <string name="studio_export_destination_label">Destino de salvamento</string>
+    <string name="studio_export_dest_default">Pasta de exportações padrão</string>
+    <string name="studio_export_dest_remote_source">Pasta remota de origem (%1$s)</string>
+    <string name="studio_remote_saved_back">Salvo na pasta remota: %1$s</string>
+    <string name="studio_remote_upload_failed">Exportado localmente, mas a carga para a pasta remota falhou: %1$s</string>
 </resources>
