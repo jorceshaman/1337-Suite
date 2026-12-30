@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Végleges kitakarás alkalmazása</string>
     <string name="pdf_redact_done_snack">%1$d terület kitakarva, %2$d folyamat művelet eltávolítva, %3$d kép tisztítva</string>
     <string name="pdf_redact_need_target">Először adjon hozzá egy kitakaró dobozt, kifejezést vagy regex mintát.</string>
+    <string name="studio_basic_editing_heading">Alapszerkesztés</string>
+    <string name="studio_advanced_section_title">Speciális kódolás, szűrők és metaadatok</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d módosítva</item>
+        <item quantity="other">%1$d módosítva</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Körbevágás, egyenesítés és elforgatás</string>
+    <string name="studio_photo_crop_card_untouched">Koppintson a körbevágáshoz, egyenesítéshez, elforgatáshoz vagy interaktív tükrözéshez</string>
+    <string name="studio_photo_crop_card_summary">Körbevágás %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Körbevágás</string>
+    <string name="studio_photo_light_color_title">Gyors fény- és színbeállítások</string>
+    <string name="studio_photo_brightness">Fényerő</string>
+    <string name="studio_photo_contrast">Kontraszt</string>
+    <string name="studio_photo_saturation">Színtelítettség</string>
+    <string name="studio_photo_warmth">Melegség</string>
+    <string name="studio_photo_reset_light_color">Beállítások alaphelyzetbe állítása</string>
+    <string name="studio_video_mute_audio">Hang némítása</string>
+    <string name="studio_video_volume_label">Hangerő: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Speciális stúdiók</string>
+    <string name="studio_open_layer_studio">Rétegkezelő</string>
+    <string name="studio_open_raw_develop">16 bites RAW-előhívás</string>
+    <string name="studio_open_ai_studio">AI Stúdió</string>
+    <string name="studio_basic_resize_label">Átméretezés / Méretek</string>
+    <string name="studio_basic_output_format_label">Kimeneti formátum</string>
+    <string name="studio_basic_speed_label">Lejátszási sebesség</string>
+    <string name="studio_basic_resolution_label">Átméretezés / Felbontás</string>
+    <string name="studio_basic_volume_norm_label">Hangerő és normalizálás</string>
 </resources>

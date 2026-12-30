@@ -2221,4 +2221,30 @@
     <string name="pdf_redact_apply_btn">应用永久修订</string>
     <string name="pdf_redact_done_snack">已修订 %1$d 个区域，剥离了 %2$d 个流运算符，清理了 %3$d 个图像</string>
     <string name="pdf_redact_need_target">请先添加修订框、术语或正则表达式。</string>
+    <string name="studio_basic_editing_heading">基础编辑</string>
+    <string name="studio_advanced_section_title">高级编码、滤镜与元数据</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="other">%1$d 个已修改</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">裁剪、拉直与旋转</string>
+    <string name="studio_photo_crop_card_untouched">点击以交互方式进行裁剪、拉直、旋转或翻转</string>
+    <string name="studio_photo_crop_card_summary">裁剪 %1$d × %2$d 像素</string>
+    <string name="studio_photo_crop_open_btn">裁剪</string>
+    <string name="studio_photo_light_color_title">快捷光效与色彩</string>
+    <string name="studio_photo_brightness">亮度</string>
+    <string name="studio_photo_contrast">对比度</string>
+    <string name="studio_photo_saturation">饱和度</string>
+    <string name="studio_photo_warmth">色温</string>
+    <string name="studio_photo_reset_light_color">重置调整</string>
+    <string name="studio_video_mute_audio">静音音频</string>
+    <string name="studio_video_volume_label">音量：%1$d%%</string>
+    <string name="studio_advanced_studios_heading">专业工作室</string>
+    <string name="studio_open_layer_studio">图层工作室</string>
+    <string name="studio_open_raw_develop">16 位 RAW 开发</string>
+    <string name="studio_open_ai_studio">AI 工作室</string>
+    <string name="studio_basic_resize_label">调整大小 / 尺寸</string>
+    <string name="studio_basic_output_format_label">输出格式</string>
+    <string name="studio_basic_speed_label">播放速度</string>
+    <string name="studio_basic_resolution_label">调整大小 / 分辨率</string>
+    <string name="studio_basic_volume_norm_label">音量与标准化</string>
 </resources>

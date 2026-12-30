@@ -2221,4 +2221,30 @@
     <string name="pdf_redact_apply_btn">Áp dụng chỉnh sửa vĩnh viễn</string>
     <string name="pdf_redact_done_snack">Đã chỉnh sửa %1$d vùng, loại bỏ %2$d toán tử luồng, dọn dẹp %3$d hình ảnh</string>
     <string name="pdf_redact_need_target">Vui lòng thêm hộp chỉnh sửa, thuật ngữ hoặc mẫu regex trước.</string>
+    <string name="studio_basic_editing_heading">Chỉnh sửa cơ bản</string>
+    <string name="studio_advanced_section_title">Mã hóa nâng cao, Bộ lọc &amp; Siêu dữ liệu</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="other">%1$d đã sửa đổi</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Cắt, Làm thẳng &amp; Xoay</string>
+    <string name="studio_photo_crop_card_untouched">Chạm để cắt, làm thẳng, xoay hoặc lật tương tác</string>
+    <string name="studio_photo_crop_card_summary">Cắt %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Cắt</string>
+    <string name="studio_photo_light_color_title">Ánh sáng &amp; Màu sắc nhanh</string>
+    <string name="studio_photo_brightness">Độ sáng</string>
+    <string name="studio_photo_contrast">Độ tương phản</string>
+    <string name="studio_photo_saturation">Độ bão hòa</string>
+    <string name="studio_photo_warmth">Độ ấm</string>
+    <string name="studio_photo_reset_light_color">Đặt lại điều chỉnh</string>
+    <string name="studio_video_mute_audio">Tắt âm thanh</string>
+    <string name="studio_video_volume_label">Âm lượng: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Studio chuyên dụng</string>
+    <string name="studio_open_layer_studio">Layer Studio</string>
+    <string name="studio_open_raw_develop">Phát triển RAW 16-bit</string>
+    <string name="studio_open_ai_studio">AI Studio</string>
+    <string name="studio_basic_resize_label">Thay đổi kích thước / Kích thước</string>
+    <string name="studio_basic_output_format_label">Định dạng đầu ra</string>
+    <string name="studio_basic_speed_label">Tốc độ phát lại</string>
+    <string name="studio_basic_resolution_label">Thay đổi kích thước / Độ phân giải</string>
+    <string name="studio_basic_volume_norm_label">Âm lượng &amp; Chuẩn hóa</string>
 </resources>

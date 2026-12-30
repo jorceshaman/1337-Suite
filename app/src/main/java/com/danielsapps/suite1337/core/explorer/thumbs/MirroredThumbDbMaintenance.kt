@@ -349,15 +349,20 @@ internal object MirroredThumbDbMaintenance {
             if (!srcDir.isDirectory) return@withContext false
             if (srcDir.canonicalPathSafe().equals(dstDir.canonicalPathSafe(), ignoreCase = true)) return@withContext false
             ensureWritableDir(dstParentDir)
-            if (dstDir.exists()) store.deleteSubtree(dstDir)
-            val moved = runCatching {
-                Files.move(srcDir.toPath(), dstDir.toPath(), StandardCopyOption.REPLACE_EXISTING); true
-            }.getOrElse {
+            val moved = if (dstDir.exists()) {
+                // Non-destructive directory merge: preserve untouched destination thumb/hash slices
+                // while overwriting colliding names from srcDir, then delete srcDir cleanly.
+                mergeMirroredSubtree(store, srcDir, dstDir, srcSpec, dstSpec, srcName, dstName, root)
+            } else {
                 runCatching {
-                    srcDir.copyRecursively(dstDir, overwrite = true)
-                    srcDir.deleteRecursively()
-                    true
-                }.getOrDefault(false)
+                    Files.move(srcDir.toPath(), dstDir.toPath(), StandardCopyOption.REPLACE_EXISTING); true
+                }.getOrElse {
+                    runCatching {
+                        srcDir.copyRecursively(dstDir, overwrite = true)
+                        srcDir.deleteRecursively()
+                        true
+                    }.getOrDefault(false)
+                }
             }
             if (moved) {
                 val srcRelPrefix = relativeFromRoot(root, srcDir)?.replace('\\', '/')
@@ -485,6 +490,68 @@ internal object MirroredThumbDbMaintenance {
         )
         store.pruneDeletedEntries(srcSpec, listOf(cSrc))
         true
+    }
+
+    private suspend fun mergeMirroredSubtree(
+        store: MirroredThumbDbStore,
+        srcDir: File,
+        dstDir: File,
+        srcSpec: MirroredThumbFolderSpec,
+        dstSpec: MirroredThumbFolderSpec,
+        srcName: String,
+        dstName: String,
+        root: File
+    ): Boolean {
+        val srcBaseFolder = ExplorerPathUtils.joinPath(srcSpec.folderPath, srcName)
+        val dstBaseFolder = ExplorerPathUtils.joinPath(dstSpec.folderPath, dstName)
+        val dirs = ArrayList<File>()
+        srcDir.walkTopDown().forEach { f -> if (f.isDirectory) dirs += f }
+        for (childSrcDir in dirs) {
+            val relFromSrc = childSrcDir.relativeTo(srcDir).path.replace('\\', '/').trim('/')
+            val childDstDir = if (relFromSrc.isEmpty()) dstDir else File(dstDir, relFromSrc)
+            val childSrcFolderPath = if (relFromSrc.isEmpty()) srcBaseFolder else ExplorerPathUtils.normalizePath("$srcBaseFolder/$relFromSrc")
+            val childDstFolderPath = if (relFromSrc.isEmpty()) dstBaseFolder else ExplorerPathUtils.normalizePath("$dstBaseFolder/$relFromSrc")
+            val childSrcSpec = srcSpec.copy(folderPath = childSrcFolderPath)
+            val childDstSpec = dstSpec.copy(folderPath = childDstFolderPath)
+
+            val srcDbFile = File(childSrcDir, MirroredThumbDbStore.DB_FILE_NAME)
+            if (srcDbFile.isFile) {
+                val items = store.lockForDbFile(srcDbFile).withLock {
+                    val idx = store.loadIndexIfFresh(childSrcSpec.folderKey, srcDbFile)
+                    idx?.entries?.values?.mapNotNull { rec ->
+                        val slice = readSlicePositional(srcDbFile, rec.blobOffset, rec.blobLength) ?: return@mapNotNull null
+                        PackWriteItem(
+                            fileName = rec.fileName,
+                            sourceSizeBytes = rec.sourceSizeBytes,
+                            sourceModifiedMs = rec.sourceModifiedMs,
+                            width = rec.width,
+                            height = rec.height,
+                            format = rec.format,
+                            encodedBytes = slice
+                        )
+                    }.orEmpty()
+                }
+                if (items.isNotEmpty()) {
+                    ensureWritableDir(childDstDir)
+                    store.upsertEntries(childDstSpec, items)
+                }
+            }
+
+            val srcHashFile = File(childSrcDir, MirroredHashListStore.HASH_FILE_NAME)
+            if (srcHashFile.isFile) {
+                val hashEntries = store.hashListStore.loadFolderEntries(childSrcSpec)
+                if (hashEntries.isNotEmpty()) {
+                    ensureWritableDir(childDstDir)
+                    store.hashListStore.upsertEntries(childDstSpec, hashEntries.values)
+                }
+            }
+            val dstDbFile = File(childDstDir, MirroredThumbDbStore.DB_FILE_NAME)
+            if (dstDbFile.isFile || File(childDstDir, MirroredHashListStore.HASH_FILE_NAME).isFile) {
+                store.recordSourceMapping(root, dstDbFile, childDstSpec)
+            }
+        }
+        store.deleteSubtree(srcDir)
+        return true
     }
 
     private fun compactEntriesOnlyLocked(

@@ -2950,4 +2950,5 @@
         <item quantity="two">ל-%1$d קבצים יש את אותו שם אך גיבובים שונים. הקש כדי לבחור שנה שם או החלף.</item>
         <item quantity="other">ל-%1$d קבצים יש את אותו שם אך גיבובים שונים. הקש כדי לבחור שנה שם או החלף.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">לא ניתן לדרוס את התיקייה \"%1$s\" עם קובץ.</string>
 </resources>

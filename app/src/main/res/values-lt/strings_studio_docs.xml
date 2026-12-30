@@ -2350,4 +2350,33 @@
     <string name="pdf_redact_apply_btn">Taikyti nuolatinį redagavimą</string>
     <string name="pdf_redact_done_snack">Redaguota %1$d sritis(-ys), pašalinta %2$d srauto operacija(-os), išvalyta %3$d vaizdas(-ai)</string>
     <string name="pdf_redact_need_target">Pirmiausia pridėkite redagavimo laukelį, terminą arba regex šabloną.</string>
+    <string name="studio_basic_editing_heading">Pagrindinis redagavimas</string>
+    <string name="studio_advanced_section_title">Papildomas kodavimas, filtrai ir metaduomenys</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modifikuotas</item>
+        <item quantity="few">%1$d modifikuoti</item>
+        <item quantity="many">%1$d modifikuotų</item>
+        <item quantity="other">%1$d modifikuotų</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Apkirpti, ištiesinti ir pasukti</string>
+    <string name="studio_photo_crop_card_untouched">Bakstelėkite norėdami interaktyviai apkirpti, ištiesinti, pasukti arba apversti</string>
+    <string name="studio_photo_crop_card_summary">Apkirpti %1$d × %2$d piksl.</string>
+    <string name="studio_photo_crop_open_btn">Apkirpti</string>
+    <string name="studio_photo_light_color_title">Spartus šviesumas ir spalva</string>
+    <string name="studio_photo_brightness">Ryškumas</string>
+    <string name="studio_photo_contrast">Kontrastas</string>
+    <string name="studio_photo_saturation">Sodrumas</string>
+    <string name="studio_photo_warmth">Šiltumas</string>
+    <string name="studio_photo_reset_light_color">Atstatyti pakeitimus</string>
+    <string name="studio_video_mute_audio">Nutildyti garsą</string>
+    <string name="studio_video_volume_label">Garsumas: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specializuotos studijos</string>
+    <string name="studio_open_layer_studio">Sluoksnių studija</string>
+    <string name="studio_open_raw_develop">16-bitų RAW kūrimas</string>
+    <string name="studio_open_ai_studio">DI studija</string>
+    <string name="studio_basic_resize_label">Keisti dydį / matmenis</string>
+    <string name="studio_basic_output_format_label">Išvesties formatas</string>
+    <string name="studio_basic_speed_label">Atkūrimo greitis</string>
+    <string name="studio_basic_resolution_label">Keisti dydį / skiriamąją gebą</string>
+    <string name="studio_basic_volume_norm_label">Garsumas ir normalizavimas</string>
 </resources>

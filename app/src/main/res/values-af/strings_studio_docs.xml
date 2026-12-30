@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Pas Permanente Redaksie toe</string>
     <string name="pdf_redact_done_snack">Geredigeer %1$d streek(streke), gestroop %2$d stroom-op(s), geskrop %3$d beeld(e)</string>
     <string name="pdf_redact_need_target">Voeg eers \'n redaksieboks, term of regex-patroon by.</string>
+    <string name="studio_basic_editing_heading">Basiese redigering</string>
+    <string name="studio_advanced_section_title">Gevorderde kodering, filters &amp; metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d gewysig</item>
+        <item quantity="other">%1$d gewysig</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Sny, reguit maak &amp; draai</string>
+    <string name="studio_photo_crop_card_untouched">Tik om interaktief te sny, reguit te maak, te draai of te flip</string>
+    <string name="studio_photo_crop_card_summary">Sny %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Sny</string>
+    <string name="studio_photo_light_color_title">Vinnige lig &amp; kleur</string>
+    <string name="studio_photo_brightness">Helderheid</string>
+    <string name="studio_photo_contrast">Kontras</string>
+    <string name="studio_photo_saturation">Versadiging</string>
+    <string name="studio_photo_warmth">Warmte</string>
+    <string name="studio_photo_reset_light_color">Stel aanpassings terug</string>
+    <string name="studio_video_mute_audio">Demp oudio</string>
+    <string name="studio_video_volume_label">Volume: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Gespecialiseerde ateljees</string>
+    <string name="studio_open_layer_studio">Laagateljee</string>
+    <string name="studio_open_raw_develop">16-bis RAW-ontwikkeling</string>
+    <string name="studio_open_ai_studio">KI-ateljee</string>
+    <string name="studio_basic_resize_label">Herskaleer / Dimensies</string>
+    <string name="studio_basic_output_format_label">Uitvoerformaat</string>
+    <string name="studio_basic_speed_label">Terugspeelspoed</string>
+    <string name="studio_basic_resolution_label">Herskaleer / Resolusie</string>
+    <string name="studio_basic_volume_norm_label">Volume &amp; Normalisering</string>
 </resources>

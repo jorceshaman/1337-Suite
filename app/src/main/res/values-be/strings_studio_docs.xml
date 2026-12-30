@@ -2350,4 +2350,33 @@
     <string name="pdf_redact_apply_btn">Прымяніць пастаяннае рэдагаванне</string>
     <string name="pdf_redact_done_snack">Зарэдагавана %1$d вобласць(-ці), выдалена %2$d аперацыя(-й) патоку, ачышчана %3$d малюнак(-каў)</string>
     <string name="pdf_redact_need_target">Спачатку дадайце поле рэдагавання, тэрмін або рэгулярны выраз.</string>
+    <string name="studio_basic_editing_heading">Базавае рэдагаванне</string>
+    <string name="studio_advanced_section_title">Пашыранае кадаванне, фільтры і метаданыя</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d зменены</item>
+        <item quantity="few">%1$d змененыя</item>
+        <item quantity="many">%1$d змененых</item>
+        <item quantity="other">%1$d змененых</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Абразаць, выраўнаваць і павярнуць</string>
+    <string name="studio_photo_crop_card_untouched">Націсніце, каб інтэрактыўна абразаць, выраўнаваць, павярнуць або адлюстраваць</string>
+    <string name="studio_photo_crop_card_summary">Абразаць %1$d × %2$d пікс.</string>
+    <string name="studio_photo_crop_open_btn">Абразаць</string>
+    <string name="studio_photo_light_color_title">Хуткая карэкцыя святла і колеру</string>
+    <string name="studio_photo_brightness">Яркасць</string>
+    <string name="studio_photo_contrast">Кантраст</string>
+    <string name="studio_photo_saturation">Насычанасць</string>
+    <string name="studio_photo_warmth">Цёплыня</string>
+    <string name="studio_photo_reset_light_color">Скінуць налады</string>
+    <string name="studio_video_mute_audio">Выключыць гук</string>
+    <string name="studio_video_volume_label">Гучнасць: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Спецыялізаваныя студыі</string>
+    <string name="studio_open_layer_studio">Студыя слаёў</string>
+    <string name="studio_open_raw_develop">16-бітная распрацоўка RAW</string>
+    <string name="studio_open_ai_studio">AI Студыя</string>
+    <string name="studio_basic_resize_label">Змяніць памер / Памеры</string>
+    <string name="studio_basic_output_format_label">Фармат вываду</string>
+    <string name="studio_basic_speed_label">Хуткасць прайгравання</string>
+    <string name="studio_basic_resolution_label">Змяніць памер / Разрозненне</string>
+    <string name="studio_basic_volume_norm_label">Гучнасць і нармалізацыя</string>
 </resources>

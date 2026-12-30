@@ -2950,4 +2950,5 @@
         <item quantity="many">%1$d archivos tienen el mismo nombre pero hashes diferentes. Toca para elegir Renombrar o Reemplazar.</item>
         <item quantity="other">%1$d archivos tienen el mismo nombre pero hashes diferentes. Toca para elegir Renombrar o Reemplazar.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">No se puede sobrescribir la carpeta \"%1$s\" con un archivo.</string>
 </resources>

@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Anvend permanent redigering</string>
     <string name="pdf_redact_done_snack">Redigerede %1$d område(r), fjernede %2$d stream-op(er), rensede %3$d billede(r)</string>
     <string name="pdf_redact_need_target">Tilføj en redigeringsboks, et begreb eller et regex-mønster først.</string>
+    <string name="studio_basic_editing_heading">Grundlæggende redigering</string>
+    <string name="studio_advanced_section_title">Avanceret kodning, filtre og metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d ændret</item>
+        <item quantity="other">%1$d ændrede</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Beskær, ret op og roter</string>
+    <string name="studio_photo_crop_card_untouched">Tryk for at beskære, rette op, rotere eller vende interaktivt</string>
+    <string name="studio_photo_crop_card_summary">Beskær %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Beskær</string>
+    <string name="studio_photo_light_color_title">Hurtigt lys og farve</string>
+    <string name="studio_photo_brightness">Lysstyrke</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Mætning</string>
+    <string name="studio_photo_warmth">Varme</string>
+    <string name="studio_photo_reset_light_color">Nulstil justeringer</string>
+    <string name="studio_video_mute_audio">Slå lyd fra</string>
+    <string name="studio_video_volume_label">Lydstyrke: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specialiserede studier</string>
+    <string name="studio_open_layer_studio">Lagstudie</string>
+    <string name="studio_open_raw_develop">16-bit RAW-fremkaldelse</string>
+    <string name="studio_open_ai_studio">AI-studie</string>
+    <string name="studio_basic_resize_label">Størrelse / Dimensioner</string>
+    <string name="studio_basic_output_format_label">Outputformat</string>
+    <string name="studio_basic_speed_label">Afspilningshastighed</string>
+    <string name="studio_basic_resolution_label">Ændr størrelse / Opløsning</string>
+    <string name="studio_basic_volume_norm_label">Lydstyrke &amp; Normalisering</string>
 </resources>

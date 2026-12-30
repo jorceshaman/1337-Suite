@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Apliki permanentan redaktadon</string>
     <string name="pdf_redact_done_snack">Redaktitaj %1$d regiono(j), forigitaj %2$d fluaj operacio(j), purigitaj %3$d bildo(j)</string>
     <string name="pdf_redact_need_target">Unue aldonu redaktan keston, terminon aŭ regex-ŝablonon.</string>
+    <string name="studio_basic_editing_heading">Baza redaktado</string>
+    <string name="studio_advanced_section_title">Altnivela kodigado, filtriloj &amp; metadatumoj</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modifita</item>
+        <item quantity="other">%1$d modifitaj</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Kroppi, rektigi &amp; rotacii</string>
+    <string name="studio_photo_crop_card_untouched">Tuŝu por kroppi, rektigi, rotacii aŭ speguli interage</string>
+    <string name="studio_photo_crop_card_summary">Kroppi %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Kropp</string>
+    <string name="studio_photo_light_color_title">Rapida lumo &amp; koloro</string>
+    <string name="studio_photo_brightness">Brileco</string>
+    <string name="studio_photo_contrast">Kontrasto</string>
+    <string name="studio_photo_saturation">Satureco</string>
+    <string name="studio_photo_warmth">Varmo</string>
+    <string name="studio_photo_reset_light_color">Restarigi agordojn</string>
+    <string name="studio_video_mute_audio">Silentigi aŭdion</string>
+    <string name="studio_video_volume_label">Volumeno: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specialigitaj studioj</string>
+    <string name="studio_open_layer_studio">Tavola Studio</string>
+    <string name="studio_open_raw_develop">16-bita RAW-disvolviĝo</string>
+    <string name="studio_open_ai_studio">AI Studio</string>
+    <string name="studio_basic_resize_label">Resigrandigi / Dimensioj</string>
+    <string name="studio_basic_output_format_label">Formato de eligo</string>
+    <string name="studio_basic_speed_label">Luda Rapido</string>
+    <string name="studio_basic_resolution_label">Grandeco / Rezolucio</string>
+    <string name="studio_basic_volume_norm_label">Volumeno &amp; Normaligo</string>
 </resources>

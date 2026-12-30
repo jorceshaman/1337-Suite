@@ -2350,4 +2350,33 @@
     <string name="pdf_redact_apply_btn">Застосувати постійне редагування</string>
     <string name="pdf_redact_done_snack">Відредаговано %1$d регіон(ів), видалено %2$d операцій потоку, очищено %3$d зображення(ь)</string>
     <string name="pdf_redact_need_target">Спочатку додайте область редагування, термін або Regex-шаблон.</string>
+    <string name="studio_basic_editing_heading">Базове редагування</string>
+    <string name="studio_advanced_section_title">Розширене кодування, фільтри та метадані</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d змінено</item>
+        <item quantity="few">%1$d змінено</item>
+        <item quantity="many">%1$d змінено</item>
+        <item quantity="other">%1$d змінено</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Обрізати, вирівняти та повернути</string>
+    <string name="studio_photo_crop_card_untouched">Натисніть, щоб інтерактивно обрізати, вирівняти, повернути або віддзеркалити</string>
+    <string name="studio_photo_crop_card_summary">Обрізати %1$d × %2$d пікс.</string>
+    <string name="studio_photo_crop_open_btn">Обрізати</string>
+    <string name="studio_photo_light_color_title">Швидка корекція світла та кольору</string>
+    <string name="studio_photo_brightness">Яскравість</string>
+    <string name="studio_photo_contrast">Контраст</string>
+    <string name="studio_photo_saturation">Насиченість</string>
+    <string name="studio_photo_warmth">Теплота</string>
+    <string name="studio_photo_reset_light_color">Скинути налаштування</string>
+    <string name="studio_video_mute_audio">Вимкнути звук</string>
+    <string name="studio_video_volume_label">Гучність: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Спеціалізовані студії</string>
+    <string name="studio_open_layer_studio">Студія шарів</string>
+    <string name="studio_open_raw_develop">16-бітна розробка RAW</string>
+    <string name="studio_open_ai_studio">AI студія</string>
+    <string name="studio_basic_resize_label">Зміна розміру / Розміри</string>
+    <string name="studio_basic_output_format_label">Формат виводу</string>
+    <string name="studio_basic_speed_label">Швидкість відтворення</string>
+    <string name="studio_basic_resolution_label">Зміна розміру / Роздільна здатність</string>
+    <string name="studio_basic_volume_norm_label">Гучність та нормалізація</string>
 </resources>

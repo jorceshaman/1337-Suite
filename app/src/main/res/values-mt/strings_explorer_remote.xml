@@ -3108,4 +3108,5 @@
         <item quantity="many">%1$d-il fajl għandhom l-istess isem iżda hashes differenti. Tektek biex tagħżel Rename jew Replace.</item>
         <item quantity="other">%1$d fajl għandhom l-istess isem iżda hashes differenti. Tektek biex tagħżel Rename jew Replace.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Ma tistax tikteb fuq il-folder \"%1$s\" b\'fajl.</string>
 </resources>

@@ -2950,4 +2950,5 @@
         <item quantity="many">%1$d fichiers ont le même nom mais des hachages différents. Appuyez pour choisir Renommer ou Remplacer.</item>
         <item quantity="other">%1$d fichiers ont le même nom mais des hachages différents. Appuyez pour choisir Renommer ou Remplacer.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Impossible d\'écraser le dossier « %1$s » avec un fichier.</string>
 </resources>

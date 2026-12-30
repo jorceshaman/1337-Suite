@@ -2221,4 +2221,30 @@
     <string name="pdf_redact_apply_btn">Terapkan Redaksi Permanen</string>
     <string name="pdf_redact_done_snack">Tersunting %1$d wilayah, menghapus %2$d operasi aliran, membersihkan %3$d gambar</string>
     <string name="pdf_redact_need_target">Tambahkan kotak redaksi, istilah, atau pola regex terlebih dahulu.</string>
+    <string name="studio_basic_editing_heading">Pengeditan Dasar</string>
+    <string name="studio_advanced_section_title">Enkode, Filter &amp; Metadata Lanjutan</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="other">%1$d dimodifikasi</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Pangkas, Luruskan &amp; Putar</string>
+    <string name="studio_photo_crop_card_untouched">Ketuk untuk memangkas, meluruskan, memutar, atau membalik secara interaktif</string>
+    <string name="studio_photo_crop_card_summary">Pangkas %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Pangkas</string>
+    <string name="studio_photo_light_color_title">Cahaya &amp; Warna Cepat</string>
+    <string name="studio_photo_brightness">Kecerahan</string>
+    <string name="studio_photo_contrast">Kontras</string>
+    <string name="studio_photo_saturation">Saturasi</string>
+    <string name="studio_photo_warmth">Kehangatan</string>
+    <string name="studio_photo_reset_light_color">Atur Ulang Penyesuaian</string>
+    <string name="studio_video_mute_audio">Senyapkan Audio</string>
+    <string name="studio_video_volume_label">Volume: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Studio Khusus</string>
+    <string name="studio_open_layer_studio">Studio Lapisan</string>
+    <string name="studio_open_raw_develop">Pengembangan RAW 16-Bit</string>
+    <string name="studio_open_ai_studio">Studio AI</string>
+    <string name="studio_basic_resize_label">Ubah Ukuran / Dimensi</string>
+    <string name="studio_basic_output_format_label">Format Output</string>
+    <string name="studio_basic_speed_label">Kecepatan Pemutaran</string>
+    <string name="studio_basic_resolution_label">Ubah Ukuran / Resolusi</string>
+    <string name="studio_basic_volume_norm_label">Volume &amp; Normalisasi</string>
 </resources>

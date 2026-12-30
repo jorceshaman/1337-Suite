@@ -2950,4 +2950,5 @@
         <item quantity="one">%1$d failam ir vienāds nosaukums, bet atšķirīgs jaucējkods. Pieskarieties, lai izvēlētos Pārdēvēt vai Aizstāt.</item>
         <item quantity="other">%1$d failiem ir vienāds nosaukums, bet atšķirīgi jaucējkodi. Pieskarieties, lai izvēlētos Pārdēvēt vai Aizstāt.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Nevar pārrakstīt mapi \"%1$s\" ar failu.</string>
 </resources>

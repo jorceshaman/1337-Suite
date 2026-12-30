@@ -80,6 +80,11 @@ internal class MediaViewerOverlayUiState {
     var currentPageScale by mutableFloatStateOf(ViewerGestureEngine.MIN_ZOOM)
     var resetZoomEpoch by mutableIntStateOf(0)
     var showViewerOverflow by mutableStateOf(false)
+    var showActionsSheet by mutableStateOf(false)
+    var showQuickCropOverlay by mutableStateOf(false)
+    var showRenameDialog by mutableStateOf(false)
+    var showAbLoopDialog by mutableStateOf(false)
+    var showDecoderDialog by mutableStateOf(false)
     var videoInteractionEpoch by mutableIntStateOf(0)
     var bottomActionBarTopY by mutableStateOf<Float?>(null)
     var showInfoSheet by mutableStateOf(false)
@@ -134,9 +139,9 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
     onPlayAsBackgroundAudio: ((GalleryMediaItem, Long, Float) -> Unit)?
 ) {
         val pipHost = LocalPipHostController.current
-        // Top Overlay Bar
+        // Top Overlay Bar — clean: Back, Title/Subtitle, Favorite, Info, More (⋮ -> ViewerActionsSheet)
         AnimatedVisibility(
-            visible = ui.chromeVisible && !isInPip,
+            visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.align(Alignment.TopCenter)
@@ -185,88 +190,10 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
                                 Icon(
                                     imageVector = if (isCurrentFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                     contentDescription = stringResource(
-                                        if (isCurrentFavorite) {
-                                            R.string.viewer_fav_remove_desc
-                                        } else {
-                                            R.string.viewer_fav_add_desc
-                                        }
+                                        if (isCurrentFavorite) R.string.viewer_fav_remove_desc else R.string.viewer_fav_add_desc
                                     ),
                                     tint = if (isCurrentFavorite) Color(0xFFFF5252) else Color.White
                                 )
-                            }
-                            if (state.items.size > 1) {
-                                IconButton(
-                                    onClick = {
-                                        if (ui.slideshowActive) {
-                                            ui.slideshowActive = false
-                                        } else {
-                                            ui.showSlideshowSheet = true
-                                        }
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = if (ui.slideshowActive) Icons.Default.StopCircle else Icons.Default.Slideshow,
-                                        contentDescription = stringResource(
-                                            if (ui.slideshowActive) {
-                                                R.string.viewer_slideshow_stop_desc
-                                            } else {
-                                                R.string.viewer_slideshow_start_desc
-                                            }
-                                        ),
-                                        tint = if (ui.slideshowActive) Color(0xFF80D8FF) else Color.White
-                                    )
-                                }
-                            }
-                            if (dlnaCastController != null &&
-                                onBuildDlnaCastSpec != null &&
-                                settings.isFeatureVisible(AppFeature.DLNA_CASTING) &&
-                                (item.isVideo || item.isAudio)
-                            ) {
-                                IconButton(onClick = { ui.showCastSheet = true }) {
-                                    Icon(
-                                        imageVector = Icons.Default.Cast,
-                                        contentDescription = stringResource(R.string.viewer_cast_dlna_cd),
-                                        tint = Color.White
-                                    )
-                                }
-                            }
-                            if (item.isVideo && settings.isFeatureVisible(AppFeature.PIP_PLAYBACK) && pipHost != null) {
-                                IconButton(
-                                    onClick = {
-                                        val effW = playerState.videoWidth.takeIf { it > 0 } ?: (item.width.takeIf { it > 0 } ?: 16)
-                                        val effH = playerState.videoHeight.takeIf { it > 0 } ?: (item.height.takeIf { it > 0 } ?: 9)
-                                        pipHost.requestEnterPip(effW, effH)
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.PictureInPictureAlt,
-                                        contentDescription = stringResource(R.string.viewer_pip_desc),
-                                        tint = Color.White
-                                    )
-                                }
-                            }
-                            if (item.isVideo && settings.isFeatureVisible(AppFeature.BACKGROUND_AUDIO) && settings.backgroundAudioEnabled) {
-                                IconButton(
-                                    onClick = {
-                                        val pos = viewModel.releaseVideoForBackgroundAudioHandoff()
-                                        if (onPlayAsBackgroundAudio != null) {
-                                            onPlayAsBackgroundAudio(item, pos, playerState.playbackSpeed)
-                                        } else {
-                                            BackgroundAudioPlaybackService.startBackgroundPlayback(
-                                                context = context,
-                                                uri = item.uri,
-                                                title = item.displayName,
-                                                positionMs = pos
-                                            )
-                                        }
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Headphones,
-                                        contentDescription = stringResource(R.string.viewer_play_background_desc),
-                                        tint = Color.White
-                                    )
-                                }
                             }
                             IconButton(onClick = { openInfoForCurrent() }) {
                                 Icon(
@@ -275,91 +202,17 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
                                     tint = Color.White
                                 )
                             }
-                            if (!item.isAudio) {
-                                IconButton(onClick = { ui.showHistogram = !ui.showHistogram }) {
-                                    Icon(
-                                        imageVector = Icons.Default.BarChart,
-                                        contentDescription = stringResource(R.string.hist_toggle_cd),
-                                        tint = if (ui.showHistogram) Color(0xFF80D8FF) else Color.White
-                                    )
+                            IconButton(
+                                onClick = {
+                                    ui.showActionsSheet = true
+                                    ui.videoInteractionEpoch++
                                 }
-                            }
-                            val topConvLauncher = com.danielsapps.suite1337.ui.conversion.LocalFormatConversionLauncher.current
-                            val topConvRef = remember(item) {
-                                com.danielsapps.suite1337.core.conversion.FormatConversionRegistry.fromGalleryMediaItem(item)
-                            }
-                            val canConvertTopItem = topConvLauncher != null &&
-                                com.danielsapps.suite1337.core.conversion.FormatConversionRegistry.canConvert(listOf(topConvRef), settings)
-                            Box {
-                                IconButton(
-                                    onClick = {
-                                        ui.showViewerOverflow = !ui.showViewerOverflow
-                                        ui.videoInteractionEpoch++
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.MoreVert,
-                                        contentDescription = stringResource(R.string.viewer_cd_more_options),
-                                        tint = Color.White
-                                    )
-                                }
-                                DropdownMenu(
-                                    expanded = ui.showViewerOverflow,
-                                    onDismissRequest = {
-                                        ui.showViewerOverflow = false
-                                        ui.videoInteractionEpoch++
-                                    }
-                                ) {
-                                    if (ui.currentPageScale > ViewerGestureEngine.ZOOMED_THRESHOLD) {
-                                        DropdownMenuItem(
-                                            leadingIcon = { Icon(Icons.Default.AspectRatio, contentDescription = null) },
-                                            text = { Text(stringResource(R.string.viewer_reset_zoom_chip)) },
-                                            onClick = {
-                                                ui.showViewerOverflow = false
-                                                ui.resetZoomEpoch++
-                                                ui.videoInteractionEpoch++
-                                            }
-                                        )
-                                    }
-                                    DropdownMenuItem(
-                                        leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
-                                        text = { Text(stringResource(R.string.viewer_info_exif_desc)) },
-                                        onClick = {
-                                            ui.showViewerOverflow = false
-                                            openInfoForCurrent()
-                                        }
-                                    )
-                                    DropdownMenuItem(
-                                        leadingIcon = { Icon(Icons.Default.Info, contentDescription = null) },
-                                        text = { Text(stringResource(R.string.props_sheet_title)) },
-                                        onClick = {
-                                            ui.showViewerOverflow = false
-                                            ui.showPropertiesSheet = true
-                                        }
-                                    )
-                                    if (!item.isAudio) {
-                                        DropdownMenuItem(
-                                            leadingIcon = { Icon(Icons.Default.BarChart, contentDescription = null) },
-                                            text = { Text(stringResource(R.string.hist_toggle_cd)) },
-                                            onClick = {
-                                                ui.showViewerOverflow = false
-                                                ui.showHistogram = !ui.showHistogram
-                                                ui.videoInteractionEpoch++
-                                            }
-                                        )
-                                    }
-                                    if (canConvertTopItem) {
-                                        DropdownMenuItem(
-                                            leadingIcon = { Icon(Icons.Default.Transform, contentDescription = null) },
-                                            text = { Text(stringResource(R.string.conversion_action_convert_format)) },
-                                            onClick = {
-                                                ui.showViewerOverflow = false
-                                                viewModel.pauseVideo()
-                                                topConvLauncher(listOf(topConvRef))
-                                            }
-                                        )
-                                    }
-                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.MoreVert,
+                                    contentDescription = stringResource(R.string.viewer_cd_more_options),
+                                    tint = Color.White
+                                )
                             }
                         }
                     }
@@ -372,7 +225,7 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
 
         // Compact Reset Zoom (1.0x) chip whenever overlay is visible while zoomed in
         AnimatedVisibility(
-            visible = ui.chromeVisible && !isInPip && ui.currentPageScale > ViewerGestureEngine.ZOOMED_THRESHOLD,
+            visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay && ui.currentPageScale > ViewerGestureEngine.ZOOMED_THRESHOLD,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
@@ -414,7 +267,7 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
 
         // Active Slideshow Floating Pill (when running)
         AnimatedVisibility(
-            visible = ui.slideshowActive && !isInPip,
+            visible = ui.slideshowActive && !isInPip && !ui.showQuickCropOverlay,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
@@ -462,7 +315,7 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
             (ui.photoRotationDeg != 0 || ui.photoMirrorHorizontal)
 
         AnimatedVisibility(
-            visible = ui.chromeVisible && !isInPip && hasPendingPhotoTransform,
+            visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay && hasPendingPhotoTransform,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
@@ -527,7 +380,7 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
             settings.isFeatureVisible(AppFeature.MOTION_PHOTO_EXTRACTOR)
 
         AnimatedVisibility(
-            visible = ui.chromeVisible && !isInPip && isActiveMotionPhoto,
+            visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay && isActiveMotionPhoto,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier

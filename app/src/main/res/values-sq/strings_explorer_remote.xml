@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d skedar ka të njëjtin emër por hash të ndryshëm. Prek për të zgjedhur Riemërto ose Zëvendëso.</item>
         <item quantity="other">%1$d skedarë kanë të njëjtin emër por hash-e të ndryshme. Prek për të zgjedhur Riemërto ose Zëvendëso.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Nuk mund të mbishkruhet dosja \"%1$s\" me një skedar.</string>
 </resources>

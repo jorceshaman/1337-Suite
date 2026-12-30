@@ -420,7 +420,7 @@ class SftpStorageClient(
             val srcRemote = toRemotePath(lease.spec.basePath, ExplorerPathUtils.normalizePath(sourceVirtualPath))
             val dstRemote = toRemotePath(lease.spec.basePath, ExplorerPathUtils.normalizePath(targetVirtualPath))
             SftpAuthAndHostKeySupport.ensureRemoteParentDirs(sftp, dstRemote)
-            SftpAuthAndHostKeySupport.renameSftpWithOverwrite(sftp, srcRemote, dstRemote, overwrite)
+            SftpAuthAndHostKeySupport.moveSftpWithDirectoryMerge(sftp, srcRemote, dstRemote, overwrite)
         }
     }
 
@@ -448,7 +448,7 @@ class SftpStorageClient(
             SftpAuthAndHostKeySupport.ensureRemoteParentDirs(sftp, dstRemote)
             val attrs = sftp.lstat(srcRemote)
             val isDir = attrs.type == FileMode.Type.DIRECTORY
-            SftpAuthAndHostKeySupport.renameSftpWithOverwrite(sftp, srcRemote, dstRemote, overwrite)
+            SftpAuthAndHostKeySupport.moveSftpWithDirectoryMerge(sftp, srcRemote, dstRemote, overwrite)
             RemoteEndpointHelper.toExplorerNode(
                 mountId = mountId,
                 scheme = scheme,

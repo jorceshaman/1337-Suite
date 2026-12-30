@@ -2221,4 +2221,30 @@
     <string name="pdf_redact_apply_btn">Gunakan Penyuntingan Kekal</string>
     <string name="pdf_redact_done_snack">Telah disunting %1$d kawasan, menanggalkan %2$d operasi strim, membersihkan %3$d imej</string>
     <string name="pdf_redact_need_target">Tambah kotak penyuntingan, istilah atau corak regex terlebih dahulu.</string>
+    <string name="studio_basic_editing_heading">Penyuntingan Asas</string>
+    <string name="studio_advanced_section_title">Pengekodan Lanjutan, Penapis &amp; Metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="other">%1$d diubah suai</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Pangkas, Luruskan &amp; Putar</string>
+    <string name="studio_photo_crop_card_untouched">Ketik untuk memangkas, meluruskan, memutar atau membalik secara interaktif</string>
+    <string name="studio_photo_crop_card_summary">Pangkas %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Pangkas</string>
+    <string name="studio_photo_light_color_title">Cahaya &amp; Warna Pantas</string>
+    <string name="studio_photo_brightness">Kecerahan</string>
+    <string name="studio_photo_contrast">Kontras</string>
+    <string name="studio_photo_saturation">Ketepuan</string>
+    <string name="studio_photo_warmth">Kehangatan</string>
+    <string name="studio_photo_reset_light_color">Tetapkan Semula Pelarasan</string>
+    <string name="studio_video_mute_audio">Redam Audio</string>
+    <string name="studio_video_volume_label">Kelantangan: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Studio Khusus</string>
+    <string name="studio_open_layer_studio">Studio Lapisan</string>
+    <string name="studio_open_raw_develop">Pembangunan RAW 16-Bit</string>
+    <string name="studio_open_ai_studio">Studio AI</string>
+    <string name="studio_basic_resize_label">Ubah Saiz / Dimensi</string>
+    <string name="studio_basic_output_format_label">Format Output</string>
+    <string name="studio_basic_speed_label">Kelajuan Main Balik</string>
+    <string name="studio_basic_resolution_label">Ubah Saiz / Resolusi</string>
+    <string name="studio_basic_volume_norm_label">Kelantangan &amp; Penormalan</string>
 </resources>

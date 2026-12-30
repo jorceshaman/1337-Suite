@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Ilapat ang Permanenteng Redaction</string>
     <string name="pdf_redact_done_snack">Na-redact ang %1$d na (mga) rehiyon, tinanggal ang %2$d na (mga) stream op, nilinis ang %3$d na (mga) imahe</string>
     <string name="pdf_redact_need_target">Magdagdag muna ng kahon ng redaction, termino, o regex pattern.</string>
+    <string name="studio_basic_editing_heading">Pangunahing Pag-edit</string>
+    <string name="studio_advanced_section_title">Advanced na Pag-encode, Mga Filter at Metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d binago</item>
+        <item quantity="other">%1$d binago</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">I-crop, I-straighten at I-rotate</string>
+    <string name="studio_photo_crop_card_untouched">I-tap para i-crop, i-straighten, i-rotate, o i-flip nang interactive</string>
+    <string name="studio_photo_crop_card_summary">I-crop ang %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">I-crop</string>
+    <string name="studio_photo_light_color_title">Mabilis na Liwanag at Kulay</string>
+    <string name="studio_photo_brightness">Liwanag</string>
+    <string name="studio_photo_contrast">Contrast</string>
+    <string name="studio_photo_saturation">Saturation</string>
+    <string name="studio_photo_warmth">Init</string>
+    <string name="studio_photo_reset_light_color">I-reset ang Mga Pagsasaayos</string>
+    <string name="studio_video_mute_audio">I-mute ang Audio</string>
+    <string name="studio_video_volume_label">Volume: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Mga Dalubhasang Studio</string>
+    <string name="studio_open_layer_studio">Layer Studio</string>
+    <string name="studio_open_raw_develop">16-Bit RAW Develop</string>
+    <string name="studio_open_ai_studio">AI Studio</string>
+    <string name="studio_basic_resize_label">I-resize / Mga Dimensyon</string>
+    <string name="studio_basic_output_format_label">Format ng Output</string>
+    <string name="studio_basic_speed_label">Bilis ng Pag-play</string>
+    <string name="studio_basic_resolution_label">Resize / Resolusyon</string>
+    <string name="studio_basic_volume_norm_label">Volume &amp; Normalization</string>
 </resources>

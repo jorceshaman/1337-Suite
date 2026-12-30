@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d fájl ugyanazzal a névvel, de eltérő hash-sel rendelkezik. Koppintson az átnevezéshez vagy cseréhez.</item>
         <item quantity="other">%1$d fájl ugyanazzal a névvel, de eltérő hash-sel rendelkezik. Koppintson az átnevezéshez vagy cseréhez.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">A(z) „%1$s” mappa nem írható felül fájllal.</string>
 </resources>

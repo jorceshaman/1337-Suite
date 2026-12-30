@@ -2436,4 +2436,35 @@
     <string name="pdf_redact_apply_btn">Gweithredu Golygu Parhaol</string>
     <string name="pdf_redact_done_snack">Wedi golygu %1$d ardal(oedd), wedi tynnu %2$d gweithrediad(au) ffrydio, wedi sgriblo %3$d delwedd(au)</string>
     <string name="pdf_redact_need_target">Ychwanegwch flwch golygu, term, neu batrwm regex yn gyntaf.</string>
+    <string name="studio_basic_editing_heading">Golygu Sylfaenol</string>
+    <string name="studio_advanced_section_title">Amgodio Uwch, Hidlyddion a Metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="zero">%1$d wedi\'u haddasu</item>
+        <item quantity="one">%1$d wedi\'i addasu</item>
+        <item quantity="two">%1$d wedi\'u haddasu</item>
+        <item quantity="few">%1$d wedi\'u haddasu</item>
+        <item quantity="many">%1$d wedi\'u haddasu</item>
+        <item quantity="other">%1$d wedi\'u haddasu</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Cnydio, Sythu a Chylchdroi</string>
+    <string name="studio_photo_crop_card_untouched">Tapio i docio, sythu, cylchdroi, neu fflipio\'n rhyngweithiol</string>
+    <string name="studio_photo_crop_card_summary">Docio %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Cnydio</string>
+    <string name="studio_photo_light_color_title">Golau a Lliw Cyflym</string>
+    <string name="studio_photo_brightness">Disgleirdeb</string>
+    <string name="studio_photo_contrast">Cyferbyniad</string>
+    <string name="studio_photo_saturation">Dirlawnder</string>
+    <string name="studio_photo_warmth">Cynhesrwydd</string>
+    <string name="studio_photo_reset_light_color">Ailosod Addasiadau</string>
+    <string name="studio_video_mute_audio">Mudo Sain</string>
+    <string name="studio_video_volume_label">Cyfaint: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Stiwdios Arbenigol</string>
+    <string name="studio_open_layer_studio">Stiwdio Haenau</string>
+    <string name="studio_open_raw_develop">Datblygu RAW 16-Bit</string>
+    <string name="studio_open_ai_studio">Stiwdio AI</string>
+    <string name="studio_basic_resize_label">Ailfeintio / Dimensiynau</string>
+    <string name="studio_basic_output_format_label">Fformat Allbwn</string>
+    <string name="studio_basic_speed_label">Cyflymder Chwarae</string>
+    <string name="studio_basic_resolution_label">Ailfeintio / Cydraniad</string>
+    <string name="studio_basic_volume_norm_label">Lefel Sain a Normaleiddio</string>
 </resources>

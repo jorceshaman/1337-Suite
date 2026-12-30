@@ -210,6 +210,7 @@ internal object SftpAuthAndHostKeySupport {
     }
 
     fun renameSftpWithOverwrite(sftp: SFTPClient, srcRemote: String, dstRemote: String, overwrite: Boolean) {
+        if (srcRemote == dstRemote) return
         if (!overwrite) {
             sftp.rename(srcRemote, dstRemote)
             return
@@ -224,17 +225,95 @@ internal object SftpAuthAndHostKeySupport {
             if (resp.type == PacketType.STATUS) {
                 val statusCode = resp.readUInt32().toInt()
                 if (statusCode == Response.StatusCode.OK.code) return
-                throw IOException("SFTP posix-rename failed (status $statusCode)")
             }
-            return
         }
         val overwriteViaFlag = runCatching {
             sftp.rename(srcRemote, dstRemote, EnumSet.of(RenameFlags.OVERWRITE))
             true
         }.getOrDefault(false)
         if (overwriteViaFlag) return
-        if (runCatching { sftp.lstat(dstRemote) }.isSuccess) runCatching { sftp.rm(dstRemote) }
-        sftp.rename(srcRemote, dstRemote)
+        val dstExists = runCatching { sftp.lstat(dstRemote) }.isSuccess
+        if (!dstExists) {
+            sftp.rename(srcRemote, dstRemote)
+            return
+        }
+        // Rollback-safe two-step .1337ovw_<uuid8> swap so destination bytes are never lost mid-move
+        val backupRemote = "$dstRemote.1337ovw_${java.util.UUID.randomUUID().toString().replace("-", "").take(8)}"
+        sftp.rename(dstRemote, backupRemote)
+        try {
+            sftp.rename(srcRemote, dstRemote)
+        } catch (t: Throwable) {
+            runCatching { sftp.rename(backupRemote, dstRemote) }
+            throw t
+        }
+        runCatching { sftp.rm(backupRemote) }
+    }
+
+    /**
+     * Iterative server-side SFTP directory merge-move when overwriting an existing destination directory.
+     */
+    fun moveSftpWithDirectoryMerge(sftp: SFTPClient, srcRemote: String, dstRemote: String, overwrite: Boolean) {
+        if (srcRemote == dstRemote) return
+        val srcAttrs = sftp.lstat(srcRemote)
+        if (srcAttrs.type != FileMode.Type.DIRECTORY) {
+            renameSftpWithOverwrite(sftp, srcRemote, dstRemote, overwrite)
+            return
+        }
+        val dstAttrs = runCatching { sftp.lstat(dstRemote) }.getOrNull()
+        if (dstAttrs == null) {
+            sftp.rename(srcRemote, dstRemote)
+            return
+        }
+        if (!overwrite) throw IOException("Remote SFTP folder already exists: $dstRemote")
+        if (dstAttrs.type != FileMode.Type.DIRECTORY) {
+            val backupRemote = "$dstRemote.1337ovw_${java.util.UUID.randomUUID().toString().replace("-", "").take(8)}"
+            sftp.rename(dstRemote, backupRemote)
+            try {
+                sftp.rename(srcRemote, dstRemote)
+            } catch (t: Throwable) {
+                runCatching { sftp.rename(backupRemote, dstRemote) }
+                throw t
+            }
+            runCatching { sftp.rm(backupRemote) }
+            return
+        }
+        data class Frame(val srcDir: String, val dstDir: String, val cleanup: Boolean)
+        val stack = ArrayDeque<Frame>()
+        stack.addLast(Frame(srcRemote, dstRemote, cleanup = false))
+        while (stack.isNotEmpty()) {
+            val frame = stack.removeLast()
+            if (frame.cleanup) {
+                sftp.rmdir(frame.srcDir)
+                continue
+            }
+            if (runCatching { sftp.stat(frame.dstDir) }.isFailure) {
+                sftp.mkdir(frame.dstDir)
+            }
+            val children = sftp.ls(frame.srcDir).filter { it.name != "." && it.name != ".." }
+            stack.addLast(Frame(frame.srcDir, frame.dstDir, cleanup = true))
+            for (child in children) {
+                val cSrc = if (frame.srcDir == "/") "/${child.name}" else "${frame.srcDir}/${child.name}"
+                val cDst = if (frame.dstDir == "/") "/${child.name}" else "${frame.dstDir}/${child.name}"
+                val cDstAttrs = runCatching { sftp.lstat(cDst) }.getOrNull()
+                if (child.attributes.type == FileMode.Type.DIRECTORY) {
+                    if (cDstAttrs == null) {
+                        sftp.rename(cSrc, cDst)
+                    } else if (cDstAttrs.type == FileMode.Type.DIRECTORY) {
+                        stack.addLast(Frame(cSrc, cDst, cleanup = false))
+                    } else {
+                        val backup = "$cDst.1337ovw_${java.util.UUID.randomUUID().toString().replace("-", "").take(8)}"
+                        sftp.rename(cDst, backup)
+                        try { sftp.rename(cSrc, cDst) } catch (t: Throwable) { runCatching { sftp.rename(backup, cDst) }; throw t }
+                        runCatching { sftp.rm(backup) }
+                    }
+                } else {
+                    if (cDstAttrs?.type == FileMode.Type.DIRECTORY) {
+                        throw IOException("Cannot overwrite SFTP folder with file: $cDst")
+                    }
+                    renameSftpWithOverwrite(sftp, cSrc, cDst, overwrite = true)
+                }
+            }
+        }
     }
 
     fun ensureRemoteParentDirs(sftp: SFTPClient, remoteFilePath: String) {

@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Permanente Schwärzung anwenden</string>
     <string name="pdf_redact_done_snack">%1$d Bereich(e) geschwärzt, %2$d Stream-Operation(en) entfernt, %3$d Bild(er) bereinigt</string>
     <string name="pdf_redact_need_target">Fügen Sie zuerst einen Schwärzungsbereich, einen Begriff oder ein Regex-Muster hinzu.</string>
+    <string name="studio_basic_editing_heading">Grundlegende Bearbeitung</string>
+    <string name="studio_advanced_section_title">Erweiterte Kodierung, Filter &amp; Metadaten</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modifiziert</item>
+        <item quantity="other">%1$d modifiziert</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Zuschneiden, Begradigen &amp; Drehen</string>
+    <string name="studio_photo_crop_card_untouched">Tippen zum interaktiven Zuschneiden, Begradigen, Drehen oder Spiegeln</string>
+    <string name="studio_photo_crop_card_summary">Zuschneiden %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Zuschneiden</string>
+    <string name="studio_photo_light_color_title">Schnelles Licht &amp; Farbe</string>
+    <string name="studio_photo_brightness">Helligkeit</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Sättigung</string>
+    <string name="studio_photo_warmth">Wärme</string>
+    <string name="studio_photo_reset_light_color">Anpassungen zurücksetzen</string>
+    <string name="studio_video_mute_audio">Audio stummschalten</string>
+    <string name="studio_video_volume_label">Lautstärke: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Spezialisierte Studios</string>
+    <string name="studio_open_layer_studio">Ebenen-Studio</string>
+    <string name="studio_open_raw_develop">16-Bit-RAW-Entwicklung</string>
+    <string name="studio_open_ai_studio">KI-Studio</string>
+    <string name="studio_basic_resize_label">Größe ändern / Dimensionen</string>
+    <string name="studio_basic_output_format_label">Ausgabeformat</string>
+    <string name="studio_basic_speed_label">Wiedergabegeschwindigkeit</string>
+    <string name="studio_basic_resolution_label">Größe ändern / Auflösung</string>
+    <string name="studio_basic_volume_norm_label">Lautstärke &amp; Normalisierung</string>
 </resources>

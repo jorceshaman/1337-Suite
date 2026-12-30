@@ -3029,4 +3029,5 @@
         <item quantity="many">%1$d súborov má rovnaký názov, ale rôzne hashe. Klepnutím vyberte premenovanie alebo nahradenie.</item>
         <item quantity="other">%1$d súborov má rovnaký názov, ale rôzne hashe. Klepnutím vyberte premenovanie alebo nahradenie.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Priečinok „%1$s“ nemožno prepísať súborom.</string>
 </resources>

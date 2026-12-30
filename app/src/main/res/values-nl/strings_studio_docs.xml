@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Permanente redactie toepassen</string>
     <string name="pdf_redact_done_snack">%1$d regio(\'s) geredigeerd, %2$d stream-op(s) verwijderd, %3$d afbeelding(en) opgeschoond</string>
     <string name="pdf_redact_need_target">Voeg eerst een redactiekader, term of regex-patroon toe.</string>
+    <string name="studio_basic_editing_heading">Basisbewerking</string>
+    <string name="studio_advanced_section_title">Geavanceerde codering, filters &amp; metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d gewijzigd</item>
+        <item quantity="other">%1$d gewijzigd</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Bijsnijden, rechttrekken &amp; roteren</string>
+    <string name="studio_photo_crop_card_untouched">Tik om interactief bij te snijden, recht te trekken, te roteren of te spiegelen</string>
+    <string name="studio_photo_crop_card_summary">Bijsnijden %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Bijsnijden</string>
+    <string name="studio_photo_light_color_title">Snel licht &amp; kleur</string>
+    <string name="studio_photo_brightness">Helderheid</string>
+    <string name="studio_photo_contrast">Contrast</string>
+    <string name="studio_photo_saturation">Verzadiging</string>
+    <string name="studio_photo_warmth">Warmte</string>
+    <string name="studio_photo_reset_light_color">Aanpassingen herstellen</string>
+    <string name="studio_video_mute_audio">Audio dempen</string>
+    <string name="studio_video_volume_label">Volume: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Gespecialiseerde studio\'s</string>
+    <string name="studio_open_layer_studio">Laagstudio</string>
+    <string name="studio_open_raw_develop">16-bit RAW-ontwikkeling</string>
+    <string name="studio_open_ai_studio">AI-studio</string>
+    <string name="studio_basic_resize_label">Formaat wijzigen / Afmetingen</string>
+    <string name="studio_basic_output_format_label">Uitvoerformaat</string>
+    <string name="studio_basic_speed_label">Afspeelsnelheid</string>
+    <string name="studio_basic_resolution_label">Formaat wijzigen / Resolutie</string>
+    <string name="studio_basic_volume_norm_label">Volume &amp; Normalisatie</string>
 </resources>

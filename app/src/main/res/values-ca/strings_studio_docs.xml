@@ -2307,4 +2307,32 @@
     <string name="pdf_redact_apply_btn">Aplica la redacció permanent</string>
     <string name="pdf_redact_done_snack">Redactades %1$d regió(ns), eliminats %2$d operador(s) de flux, netejades %3$d imatge(s)</string>
     <string name="pdf_redact_need_target">Afegiu primer una caixa de redacció, un terme o un patró regex.</string>
+    <string name="studio_basic_editing_heading">Edició bàsica</string>
+    <string name="studio_advanced_section_title">Codificació, filtres i metadades avançats</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modificat</item>
+        <item quantity="many">%1$d modificats</item>
+        <item quantity="other">%1$d modificats</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Retalla, endreça i gira</string>
+    <string name="studio_photo_crop_card_untouched">Toca per retallar, endreçar, girar o invertir de manera interactiva</string>
+    <string name="studio_photo_crop_card_summary">Retalla %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Retalla</string>
+    <string name="studio_photo_light_color_title">Llum i color ràpids</string>
+    <string name="studio_photo_brightness">Brillantor</string>
+    <string name="studio_photo_contrast">Contrast</string>
+    <string name="studio_photo_saturation">Saturació</string>
+    <string name="studio_photo_warmth">Calidesa</string>
+    <string name="studio_photo_reset_light_color">Restableix els ajustos</string>
+    <string name="studio_video_mute_audio">Silencia l\'àudio</string>
+    <string name="studio_video_volume_label">Volum: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Estudis especialitzats</string>
+    <string name="studio_open_layer_studio">Estudi de capes</string>
+    <string name="studio_open_raw_develop">Revelat RAW de 16 bits</string>
+    <string name="studio_open_ai_studio">Estudi d\'IA</string>
+    <string name="studio_basic_resize_label">Redimensiona / Dimensions</string>
+    <string name="studio_basic_output_format_label">Format de sortida</string>
+    <string name="studio_basic_speed_label">Velocitat de reproducció</string>
+    <string name="studio_basic_resolution_label">Redimensiona / Resolució</string>
+    <string name="studio_basic_volume_norm_label">Volum i normalització</string>
 </resources>

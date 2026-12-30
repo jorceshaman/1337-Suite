@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">நிரந்தர மறைப்பைப் பயன்படுத்து</string>
     <string name="pdf_redact_done_snack">%1$d பிராந்தியங்கள் மறைக்கப்பட்டுள்ளன, %2$d ஸ்ட்ரீம் ஆப்(கள்) நீக்கப்பட்டுள்ளன, %3$d படம்(கள்) துடைக்கப்பட்டுள்ளன</string>
     <string name="pdf_redact_need_target">முதலில் ஒரு மறைப்புப் பெட்டி, சொல் அல்லது Regex பேட்டர்னைச் சேர்க்கவும்.</string>
+    <string name="studio_basic_editing_heading">அடிப்படை எடிட்டிங்</string>
+    <string name="studio_advanced_section_title">மேம்பட்ட என்கோடிங், ஃபில்டர்கள் &amp; மெட்டாடேட்டா</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d மாற்றப்பட்டது</item>
+        <item quantity="other">%1$d மாற்றப்பட்டன</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">செதுக்குதல், நேராக்குதல் &amp; சுழற்றுதல்</string>
+    <string name="studio_photo_crop_card_untouched">ஊடாடும் வகையில் செதுக்க, நேராக்க, சுழற்ற அல்லது திருப்ப தட்டவும்</string>
+    <string name="studio_photo_crop_card_summary">செதுக்கு %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">செதுக்கு</string>
+    <string name="studio_photo_light_color_title">விரைவான ஒளி &amp; வண்ணம்</string>
+    <string name="studio_photo_brightness">பிரகாசம்</string>
+    <string name="studio_photo_contrast">மாறுபாடு</string>
+    <string name="studio_photo_saturation">செறிவு</string>
+    <string name="studio_photo_warmth">வெப்பம்</string>
+    <string name="studio_photo_reset_light_color">சரிசெய்தல்களை மீட்டமைக்கவும்</string>
+    <string name="studio_video_mute_audio">ஆடியோவை முடக்கு</string>
+    <string name="studio_video_volume_label">ஒலியளவு: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">சிறப்பு ஸ்டுடியோக்கள்</string>
+    <string name="studio_open_layer_studio">லேயர் ஸ்டுடியோ</string>
+    <string name="studio_open_raw_develop">16-பிட் RAW மேம்பாடு</string>
+    <string name="studio_open_ai_studio">AI ஸ்டுடியோ</string>
+    <string name="studio_basic_resize_label">மறுஅளவிடு / பரிமாணங்கள்</string>
+    <string name="studio_basic_output_format_label">வெளியீட்டு வடிவம்</string>
+    <string name="studio_basic_speed_label">பிளேபேக் வேகம்</string>
+    <string name="studio_basic_resolution_label">மறுஅளவிடுதல் / தெளிவுத்திறன்</string>
+    <string name="studio_basic_volume_norm_label">ஒலியளவு &amp; இயல்பாக்கம்</string>
 </resources>

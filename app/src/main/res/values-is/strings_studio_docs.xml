@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Virkja varanlega yfirstrikun</string>
     <string name="pdf_redact_done_snack">Yfirstrikaði %1$d svæði, fjarlægði %2$d straumaðgerðir, hreinsaði %3$d myndir</string>
     <string name="pdf_redact_need_target">Bættu við yfirstrikunarreit, hugtaki eða regex mynstri fyrst.</string>
+    <string name="studio_basic_editing_heading">Grunnbreytingar</string>
+    <string name="studio_advanced_section_title">Ítarleg umkóðun, síur og lýsigögn</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d breytt</item>
+        <item quantity="other">%1$d breytt</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Skerða, rétta af og snúa</string>
+    <string name="studio_photo_crop_card_untouched">Pikkaðu til að skera, rétta af, snúa eða fletta gagnvirkt</string>
+    <string name="studio_photo_crop_card_summary">Skerða %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Utan skerðing</string>
+    <string name="studio_photo_light_color_title">Fljótleg birta og litur</string>
+    <string name="studio_photo_brightness">Birtustig</string>
+    <string name="studio_photo_contrast">Samanburður</string>
+    <string name="studio_photo_saturation">Metlun</string>
+    <string name="studio_photo_warmth">Hlýja</string>
+    <string name="studio_photo_reset_light_color">Endurstilla breytingar</string>
+    <string name="studio_video_mute_audio">Þagga hljóð</string>
+    <string name="studio_video_volume_label">Hljóðstyrkur: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Sérhæfðar vinnustofur</string>
+    <string name="studio_open_layer_studio">Lagsstúdíó</string>
+    <string name="studio_open_raw_develop">16-bita RAW þróun</string>
+    <string name="studio_open_ai_studio">AI stúdíó</string>
+    <string name="studio_basic_resize_label">Breyta stærð / Mál</string>
+    <string name="studio_basic_output_format_label">Úttakssnið</string>
+    <string name="studio_basic_speed_label">Spilunarhraði</string>
+    <string name="studio_basic_resolution_label">Endurstærð / Upplausn</string>
+    <string name="studio_basic_volume_norm_label">Hljóðstyrkur og Normalisering</string>
 </resources>

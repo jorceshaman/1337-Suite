@@ -121,6 +121,15 @@ class SmbStorageClient(
     }
 
     @Volatile
+    internal var mirroredThumbDbStoreProvider: (() -> com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore?)? = null
+
+    @Volatile
+    internal var serverLabelProvider: (() -> String)? = null
+
+    internal fun serverLabelForThumbs(): String =
+        serverLabelProvider?.invoke()?.takeIf { it.isNotBlank() } ?: mountId
+
+    @Volatile
     var testEventListener: ((event: String, path: String) -> Unit)? = null
 
     fun resetDiagnosticCountersForTest() {
@@ -609,6 +618,23 @@ class SmbStorageClient(
         sourceIsDirectory: Boolean? = null
     ): ExplorerNode? = SmbServerCopyMoveOps.moveOnServer(
         this, sourceClient, sourcePath, targetParentPath, targetName, overwrite, sourceIsDirectory
+    )
+
+    suspend fun moveOnServer(
+        sourceUri: String,
+        targetUri: String,
+        overwrite: Boolean = false,
+        sourceClient: SmbStorageClient = this,
+        sourceIsDirectory: Boolean? = null
+    ): ExplorerNode? = SmbServerCopyMoveOps.moveOnServer(
+        targetClient = this,
+        sourceClient = sourceClient,
+        sourcePath = sourceUri,
+        targetParentPath = targetUri,
+        targetName = null,
+        overwrite = overwrite,
+        sourceIsDirectory = sourceIsDirectory,
+        targetUriIsFullCandidate = true
     )
 
     suspend fun copyOnServer(

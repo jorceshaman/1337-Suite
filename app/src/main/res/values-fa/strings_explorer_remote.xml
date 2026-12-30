@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d فایل دارای نام یکسان اما هش متفاوت است. برای انتخاب تغییر نام یا جایگزینی ضربه بزنید.</item>
         <item quantity="other">%1$d فایل دارای نام یکسان اما هش‌های متفاوت هستند. برای انتخاب تغییر نام یا جایگزینی ضربه بزنید.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">پوشه \"%1$s\" را نمی‌توان با یک فایل جایگزین کرد.</string>
 </resources>

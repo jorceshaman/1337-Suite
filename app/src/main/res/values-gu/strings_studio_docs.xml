@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">કાયમી રિડેક્શન લાગુ કરો</string>
     <string name="pdf_redact_done_snack">%1$d પ્રદેશ(ઓ) રિડેક્ટ કર્યા, %2$d સ્ટ્રીમ ઓપરેશન(ઓ) દૂર કર્યા, %3$d ઈમેજ(ઓ) સાફ કરી</string>
     <string name="pdf_redact_need_target">પહેલા રિડેક્શન બોક્સ, શબ્દ અથવા રેજેક્સ પેટર્ન ઉમેરો.</string>
+    <string name="studio_basic_editing_heading">બેઝિક એડિટિંગ</string>
+    <string name="studio_advanced_section_title">એડવાન્સ્ડ એન્કોડિંગ, ફિલ્ટર્સ અને મેટાડેટા</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d સુધારેલ</item>
+        <item quantity="other">%1$d સુધારેલ</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">ક્રોપ, સીધું કરો અને રોટેટ</string>
+    <string name="studio_photo_crop_card_untouched">ઇન્ટરેક્ટિવ રીતે ક્રોપ કરવા, સીધું કરવા, રોટેટ કરવા અથવા ફ્લિપ કરવા માટે ટેપ કરો</string>
+    <string name="studio_photo_crop_card_summary">ક્રોપ %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">ક્રોપ</string>
+    <string name="studio_photo_light_color_title">ક્વિક લાઇટ અને કલર</string>
+    <string name="studio_photo_brightness">બ્રાઇટનેસ</string>
+    <string name="studio_photo_contrast">કોન્ટ્રાસ્ટ</string>
+    <string name="studio_photo_saturation">સેચ્યુરેશન</string>
+    <string name="studio_photo_warmth">વોર્મથ</string>
+    <string name="studio_photo_reset_light_color">એડજસ્ટમેન્ટ્સ રીસેટ કરો</string>
+    <string name="studio_video_mute_audio">ઓડિયો મ્યૂટ કરો</string>
+    <string name="studio_video_volume_label">વોલ્યુમ: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">સ્પેશિયલાઇઝ્ડ સ્ટુડિયો</string>
+    <string name="studio_open_layer_studio">લેયર સ્ટુડિયો</string>
+    <string name="studio_open_raw_develop">16-બીટ RAW ડેવલપ</string>
+    <string name="studio_open_ai_studio">AI સ્ટુડિયો</string>
+    <string name="studio_basic_resize_label">રીસાઇઝ / પરિમાણો</string>
+    <string name="studio_basic_output_format_label">આઉટપુટ ફોર્મેટ</string>
+    <string name="studio_basic_speed_label">પ્લેબેક સ્પીડ</string>
+    <string name="studio_basic_resolution_label">રીસાઇઝ / રિઝોલ્યુશન</string>
+    <string name="studio_basic_volume_norm_label">વોલ્યુમ અને નોર્મલાઇઝેશન</string>
 </resources>

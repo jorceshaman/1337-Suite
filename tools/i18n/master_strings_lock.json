@@ -2244,6 +2244,18 @@
       "sha256": "edeb30a8a737b90c6b65cee950cfe5ebc74e1e4e2efbbc9d3122b6d3ef0523e9",
       "type": "plurals"
     },
+    "plurals:studio_advanced_modified_badge": {
+      "file": "strings_studio_docs.xml",
+      "id": "plurals:studio_advanced_modified_badge",
+      "name": "studio_advanced_modified_badge",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "%1$d modified",
+        "other": "%1$d modified"
+      },
+      "sha256": "6c3dee5c172b03b837ef6b9abd650557d624e06bffb6e06bb8998d58d1fbd68a",
+      "type": "plurals"
+    },
     "plurals:studio_batch_notice": {
       "file": "strings_studio_docs.xml",
       "id": "plurals:studio_batch_notice",
@@ -2614,6 +2626,18 @@
         "other": "Split Into %1$d Files"
       },
       "sha256": "32f4591b0c9ff6d2ae16f38e22a4ecae179054397e3071ceaf4d5808fc91d02d",
+      "type": "plurals"
+    },
+    "plurals:viewer_actions_advanced_count": {
+      "file": "strings_gallery_music.xml",
+      "id": "plurals:viewer_actions_advanced_count",
+      "name": "viewer_actions_advanced_count",
+      "preserve_quotes_by_qty": {},
+      "quantities": {
+        "one": "%1$d tool",
+        "other": "%1$d tools"
+      },
+      "sha256": "2cb51a5658918aa20d331d33255aeb08f714985a745683eb05ead899e56cd7bc",
       "type": "plurals"
     },
     "plurals:viewer_added_ai_tags_count": {
@@ -15989,6 +16013,168 @@
       "sha256": "ec3a0f6aea890b5a833b4ad1a2a5ea2a56ba5a4d5c601dab1999c11f19f3ea19",
       "type": "string",
       "value": "Offline Kokoro/Piper TTS to chaptered .m4b with cover & optional .srt/.smil"
+    },
+    "string:crop_apply_to_studio_btn": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_apply_to_studio_btn",
+      "name": "crop_apply_to_studio_btn",
+      "preserve_quotes": false,
+      "sha256": "5978a2172360944f568296330b2f43add14c58f2013253ccd954b69f17572a73",
+      "type": "string",
+      "value": "Apply"
+    },
+    "string:crop_aspect_free": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_aspect_free",
+      "name": "crop_aspect_free",
+      "preserve_quotes": false,
+      "sha256": "c5a95f91225b91d9e4027637e1a7a92928d758a56a1305168d266d3f309a1f5e",
+      "type": "string",
+      "value": "Free"
+    },
+    "string:crop_aspect_original": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_aspect_original",
+      "name": "crop_aspect_original",
+      "preserve_quotes": false,
+      "sha256": "a62d69b31f7492a54ca1cfff66d6394f778cd59657233c26adea4a8b42f32aa4",
+      "type": "string",
+      "value": "Original"
+    },
+    "string:crop_decode_failed": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_decode_failed",
+      "name": "crop_decode_failed",
+      "preserve_quotes": false,
+      "sha256": "7e6b70d9725bec3c7f64315e23870d2db5e8968c6bb7fff6073815d31f728d18",
+      "type": "string",
+      "value": "Could not load image preview for cropping."
+    },
+    "string:crop_flip_h": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_flip_h",
+      "name": "crop_flip_h",
+      "preserve_quotes": false,
+      "sha256": "09e324c575395057ce2fef1ce8947dbddf4ac8d2be8c8df4861357a9fde6a6f1",
+      "type": "string",
+      "value": "Flip H"
+    },
+    "string:crop_flip_v": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_flip_v",
+      "name": "crop_flip_v",
+      "preserve_quotes": false,
+      "sha256": "9dffe38f908776d7962d15d2b83c42ef780d9acd0b6721e9226e34a8b38c5d17",
+      "type": "string",
+      "value": "Flip V"
+    },
+    "string:crop_loading_preview": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_loading_preview",
+      "name": "crop_loading_preview",
+      "preserve_quotes": false,
+      "sha256": "b4a370ea6f551bd2e09e204668ec63921c86e1e18f066c3be7eca91bbe8e624d",
+      "type": "string",
+      "value": "Loading preview…"
+    },
+    "string:crop_overlay_close_cd": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_overlay_close_cd",
+      "name": "crop_overlay_close_cd",
+      "preserve_quotes": false,
+      "sha256": "515c57f30214cf4d39240438ce4b5877b91dd7631ef506349836eb0bb06a827a",
+      "type": "string",
+      "value": "Close crop"
+    },
+    "string:crop_overlay_dims_badge": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_overlay_dims_badge",
+      "name": "crop_overlay_dims_badge",
+      "preserve_quotes": false,
+      "sha256": "fe03bfa0cfc651a93e71cefe5acf93194f78c5fd4da2c7ad64b336e2ba890960",
+      "type": "string",
+      "value": "%1$d × %2$d px"
+    },
+    "string:crop_overlay_title": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_overlay_title",
+      "name": "crop_overlay_title",
+      "preserve_quotes": false,
+      "sha256": "bdd83d9957a5e91948b2ac41f1f82aa225545a27f1d79b178ea608788ba17644",
+      "type": "string",
+      "value": "Crop & Rotate"
+    },
+    "string:crop_replace_confirm_body": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_replace_confirm_body",
+      "name": "crop_replace_confirm_body",
+      "preserve_quotes": false,
+      "sha256": "5f17aad2d2116035d7aa124608bb84b5798194d1f607c22ac5e27df12f7c2420",
+      "type": "string",
+      "value": "Overwrite %1$s with the cropped and rotated image?"
+    },
+    "string:crop_replace_confirm_title": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_replace_confirm_title",
+      "name": "crop_replace_confirm_title",
+      "preserve_quotes": false,
+      "sha256": "0095b098bc202eb23d8fba690af2d075407da272a596ffdc1cee81e84f7831b0",
+      "type": "string",
+      "value": "Replace original image?"
+    },
+    "string:crop_replace_original_btn": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_replace_original_btn",
+      "name": "crop_replace_original_btn",
+      "preserve_quotes": false,
+      "sha256": "11311c96e2dc6f5f2f1096dad7796d59212ec768462a7dfb0069c6b11b65db87",
+      "type": "string",
+      "value": "Replace Original"
+    },
+    "string:crop_rotate_90": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_rotate_90",
+      "name": "crop_rotate_90",
+      "preserve_quotes": false,
+      "sha256": "6998dc3ab80f7f1d26ecba600f4779abc0b471ad20f9eb07769e8805cc50f3b7",
+      "type": "string",
+      "value": "Rotate 90°"
+    },
+    "string:crop_save_copy_btn": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_save_copy_btn",
+      "name": "crop_save_copy_btn",
+      "preserve_quotes": false,
+      "sha256": "3061d8b38ff11ee55f5745f00793d3101976ecf9738af3d97bdbdf16809d8d42",
+      "type": "string",
+      "value": "Save Copy"
+    },
+    "string:crop_saving_progress": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_saving_progress",
+      "name": "crop_saving_progress",
+      "preserve_quotes": false,
+      "sha256": "038e0dbfb8af4f867de337e363f4d3918a43115dd0fdf5bdd9fa3d423e06d560",
+      "type": "string",
+      "value": "Saving cropped image…"
+    },
+    "string:crop_straighten_deg_value": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_straighten_deg_value",
+      "name": "crop_straighten_deg_value",
+      "preserve_quotes": false,
+      "sha256": "4f1f15e3f061522351d0508d23bd47bd9ccb8b0d214398494eb5f493a0b20712",
+      "type": "string",
+      "value": "%1$+.1f°"
+    },
+    "string:crop_straighten_label": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:crop_straighten_label",
+      "name": "crop_straighten_label",
+      "preserve_quotes": false,
+      "sha256": "f42774462c6e67165ec3643003a76e4088a8189dfd493ef5090f745ec2e8b891",
+      "type": "string",
+      "value": "Straighten"
     },
     "string:cryptomator_action_add_existing": {
       "file": "strings_explorer_remote.xml",
@@ -67560,6 +67746,15 @@
       "type": "string",
       "value": "Smart Playlists"
     },
+    "string:smb_move_cannot_overwrite_dir_with_file": {
+      "file": "strings_explorer_remote.xml",
+      "id": "string:smb_move_cannot_overwrite_dir_with_file",
+      "name": "smb_move_cannot_overwrite_dir_with_file",
+      "preserve_quotes": false,
+      "sha256": "baf8e0770d902c999e2608b76644019255565cc32162df1c17008a31b780efa2",
+      "type": "string",
+      "value": "Cannot overwrite folder \"%1$s\" with a file."
+    },
     "string:snapotter_after_label": {
       "file": "strings_ai.xml",
       "id": "string:snapotter_after_label",
@@ -70539,6 +70734,24 @@
       "type": "string",
       "value": "Add Cover Photo to Make Video"
     },
+    "string:studio_advanced_section_title": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_advanced_section_title",
+      "name": "studio_advanced_section_title",
+      "preserve_quotes": false,
+      "sha256": "f1406bd3fad547f292e8484780e10253cf587259ab38a3edd513e04d2ddbd53c",
+      "type": "string",
+      "value": "Advanced Encoding, Filters & Metadata"
+    },
+    "string:studio_advanced_studios_heading": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_advanced_studios_heading",
+      "name": "studio_advanced_studios_heading",
+      "preserve_quotes": false,
+      "sha256": "f7d8afc4620f2883dd3d226d8b078ce418e57bbee3e9d5e89f11ff5051c891a2",
+      "type": "string",
+      "value": "Specialized Studios"
+    },
     "string:studio_anim_export_btn": {
       "file": "strings_studio_docs.xml",
       "id": "string:studio_anim_export_btn",
@@ -70718,6 +70931,60 @@
       "sha256": "d26444e2f3af6df3eb9f577835244e8982db3014acd206086a1fce8acbfcdec7",
       "type": "string",
       "value": "Track #%1$d (%2$s)"
+    },
+    "string:studio_basic_editing_heading": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_basic_editing_heading",
+      "name": "studio_basic_editing_heading",
+      "preserve_quotes": false,
+      "sha256": "d7958a906ab7629aca598d6348d240d95f6f35aeb41812e4c3fc3499ef8c4bac",
+      "type": "string",
+      "value": "Basic Editing"
+    },
+    "string:studio_basic_output_format_label": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_basic_output_format_label",
+      "name": "studio_basic_output_format_label",
+      "preserve_quotes": false,
+      "sha256": "0a0630166f3883e2acfeda65389cfc9b548e6ddbe09e1b1b655ad26c8f54fba6",
+      "type": "string",
+      "value": "Output Format"
+    },
+    "string:studio_basic_resize_label": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_basic_resize_label",
+      "name": "studio_basic_resize_label",
+      "preserve_quotes": false,
+      "sha256": "aff0b5f3f9eeb278778785166188ef9845dfdf8c935167a7b5cade4c6d532a3e",
+      "type": "string",
+      "value": "Resize / Dimensions"
+    },
+    "string:studio_basic_resolution_label": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_basic_resolution_label",
+      "name": "studio_basic_resolution_label",
+      "preserve_quotes": false,
+      "sha256": "4426e9eb817cf062c463118e8be983c23ebed23092f826bace79a9e98907ed5e",
+      "type": "string",
+      "value": "Resize / Resolution"
+    },
+    "string:studio_basic_speed_label": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_basic_speed_label",
+      "name": "studio_basic_speed_label",
+      "preserve_quotes": false,
+      "sha256": "8f24b1831809732726d5c9afd5c3469ac9d7ac22a95865ce1aebcde893a7e6b2",
+      "type": "string",
+      "value": "Playback Speed"
+    },
+    "string:studio_basic_volume_norm_label": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_basic_volume_norm_label",
+      "name": "studio_basic_volume_norm_label",
+      "preserve_quotes": false,
+      "sha256": "2767d3ca6414d15e7e002b410523433294ca78eae94964c1a55bd44a6be4b918",
+      "type": "string",
+      "value": "Volume & Normalization"
     },
     "string:studio_blur_pad_slider": {
       "file": "strings_studio_docs.xml",
@@ -71673,6 +71940,15 @@
       "type": "string",
       "value": "Reduce Background Hiss & Noise"
     },
+    "string:studio_open_ai_studio": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_open_ai_studio",
+      "name": "studio_open_ai_studio",
+      "preserve_quotes": false,
+      "sha256": "32b4eecb664f8aa0aee6fb686d1ad01f9d1a93a26d3e5a05cc5d20bb4dfe49b4",
+      "type": "string",
+      "value": "AI Studio"
+    },
     "string:studio_open_export_btn": {
       "file": "strings_studio_docs.xml",
       "id": "string:studio_open_export_btn",
@@ -71700,6 +71976,15 @@
       "type": "string",
       "value": "Open custom FFmpeg command console"
     },
+    "string:studio_open_layer_studio": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_open_layer_studio",
+      "name": "studio_open_layer_studio",
+      "preserve_quotes": false,
+      "sha256": "e7f6cfacca3524b56fad67b4fb62590d2a73701fb4717560cc3e9aba04ef65c2",
+      "type": "string",
+      "value": "Layer Studio"
+    },
     "string:studio_open_merger_btn": {
       "file": "strings_studio_docs.xml",
       "id": "string:studio_open_merger_btn",
@@ -71708,6 +71993,15 @@
       "sha256": "2e1eada6ac068fde6562c7da6d9db33d1bb758b6a43777d196e62b0077ca4bf9",
       "type": "string",
       "value": "Open Multi-Clip Merger"
+    },
+    "string:studio_open_raw_develop": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_open_raw_develop",
+      "name": "studio_open_raw_develop",
+      "preserve_quotes": false,
+      "sha256": "d8b9b80421094f68ea100d93055dca95a12ce709dc77876348bc635d30c5c67d",
+      "type": "string",
+      "value": "16-Bit RAW Develop"
     },
     "string:studio_opt_off": {
       "file": "strings_studio_docs.xml",
@@ -72069,6 +72363,60 @@
       "type": "string",
       "value": "Video & Export"
     },
+    "string:studio_photo_brightness": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_brightness",
+      "name": "studio_photo_brightness",
+      "preserve_quotes": false,
+      "sha256": "4152bdb45de1f1032366125020edde80f9070e68be7d485a8fe51490d00399cb",
+      "type": "string",
+      "value": "Brightness"
+    },
+    "string:studio_photo_contrast": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_contrast",
+      "name": "studio_photo_contrast",
+      "preserve_quotes": false,
+      "sha256": "1cdc12ad539a9766f272cbcf57ce213153c216f3ef1b926f2df318e5865a631f",
+      "type": "string",
+      "value": "Contrast"
+    },
+    "string:studio_photo_crop_card_summary": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_crop_card_summary",
+      "name": "studio_photo_crop_card_summary",
+      "preserve_quotes": false,
+      "sha256": "18423d3e8dcd2b9f1ccd54fdf6a765b79464fcf965f8b9ccde4417919a8ad0ae",
+      "type": "string",
+      "value": "Crop %1$d × %2$d px"
+    },
+    "string:studio_photo_crop_card_title": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_crop_card_title",
+      "name": "studio_photo_crop_card_title",
+      "preserve_quotes": false,
+      "sha256": "a2379a91522dfd0bd343c48fa8eb4c7b04ffb172474721339e26861444cf18c3",
+      "type": "string",
+      "value": "Crop, Straighten & Rotate"
+    },
+    "string:studio_photo_crop_card_untouched": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_crop_card_untouched",
+      "name": "studio_photo_crop_card_untouched",
+      "preserve_quotes": false,
+      "sha256": "b7846359b0638e14744335b62c9b52b378a01b126784a1e9abb8f86596244946",
+      "type": "string",
+      "value": "Tap to crop, straighten, rotate, or flip interactively"
+    },
+    "string:studio_photo_crop_open_btn": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_crop_open_btn",
+      "name": "studio_photo_crop_open_btn",
+      "preserve_quotes": false,
+      "sha256": "2c260050ce7369d924baabd469778b893bc6e091cf140f3b244bfee1b815c92f",
+      "type": "string",
+      "value": "Crop"
+    },
     "string:studio_photo_dim_label": {
       "file": "strings_studio_docs.xml",
       "id": "string:studio_photo_dim_label",
@@ -72122,6 +72470,15 @@
       "sha256": "146e82077170250e7a3f822406c36e809b3a4173c18102397786b71b587046a9",
       "type": "string",
       "value": "Bright HDR Highlight Layer"
+    },
+    "string:studio_photo_light_color_title": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_light_color_title",
+      "name": "studio_photo_light_color_title",
+      "preserve_quotes": false,
+      "sha256": "efa00b4d3ef865dfbfa3cd272383c77d990ce79f8d140e6d26a36d28295f4a6f",
+      "type": "string",
+      "value": "Quick Light & Color"
     },
     "string:studio_photo_longest_side": {
       "file": "strings_studio_docs.xml",
@@ -72212,6 +72569,33 @@
       "sha256": "e4fb7cadfa3952aafd3ed6fd74c0f56d41f0c62eeb822ff29245d04823edc8a6",
       "type": "string",
       "value": "Quality %1$d%%"
+    },
+    "string:studio_photo_reset_light_color": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_reset_light_color",
+      "name": "studio_photo_reset_light_color",
+      "preserve_quotes": false,
+      "sha256": "f6ef5b6a84c241adafc2e28b563af92eb90591c19cc118fff9d638e10ae9184d",
+      "type": "string",
+      "value": "Reset Adjustments"
+    },
+    "string:studio_photo_saturation": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_saturation",
+      "name": "studio_photo_saturation",
+      "preserve_quotes": false,
+      "sha256": "b25b9b2f1d0e271e67edf6784ccfa8674c301a2b96fd8cf581c90881da08a943",
+      "type": "string",
+      "value": "Saturation"
+    },
+    "string:studio_photo_warmth": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_photo_warmth",
+      "name": "studio_photo_warmth",
+      "preserve_quotes": false,
+      "sha256": "26ac865773162f48ba207d31f51fad872e729ed3dd0abf59a2d8f0ee2374c2a5",
+      "type": "string",
+      "value": "Warmth"
     },
     "string:studio_picker_body": {
       "file": "strings_studio_docs.xml",
@@ -73184,6 +73568,24 @@
       "sha256": "8fb795eeea83e743016db996f532c1b67f32be46d95043a35099d146ea580454",
       "type": "string",
       "value": "Video Cover: %1$s"
+    },
+    "string:studio_video_mute_audio": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_video_mute_audio",
+      "name": "studio_video_mute_audio",
+      "preserve_quotes": false,
+      "sha256": "8f6ddc37bbf61119679ba25709c00f14fde50a89ec067962d22c4720e7c557d1",
+      "type": "string",
+      "value": "Mute Audio"
+    },
+    "string:studio_video_volume_label": {
+      "file": "strings_studio_docs.xml",
+      "id": "string:studio_video_volume_label",
+      "name": "studio_video_volume_label",
+      "preserve_quotes": false,
+      "sha256": "f51fc4c743cee20ffd7ba8003ae1c6637e41fd23b4e7347b171fbfc2c7608321",
+      "type": "string",
+      "value": "Volume: %1$d%%"
     },
     "string:studio_vm_batch_done": {
       "file": "strings_studio_docs.xml",
@@ -79593,6 +79995,15 @@
       "type": "string",
       "value": "Clear A-B"
     },
+    "string:viewer_ab_dialog_title": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_ab_dialog_title",
+      "name": "viewer_ab_dialog_title",
+      "preserve_quotes": false,
+      "sha256": "c366305a2aeb13f91816a7b1b3844c5ae258e1261c2e96a5bd9b1be205846cf0",
+      "type": "string",
+      "value": "A–B Loop Controls"
+    },
     "string:viewer_ab_loop": {
       "file": "strings_gallery_music.xml",
       "id": "string:viewer_ab_loop",
@@ -79637,6 +80048,15 @@
       "sha256": "77b5cf1890abc3c627ca7aa38f975a75bc56d082935909d6550f1639d6c397f9",
       "type": "string",
       "value": "A: %1$s"
+    },
+    "string:viewer_action_ab_loop_controls": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_action_ab_loop_controls",
+      "name": "viewer_action_ab_loop_controls",
+      "preserve_quotes": false,
+      "sha256": "c366305a2aeb13f91816a7b1b3844c5ae258e1261c2e96a5bd9b1be205846cf0",
+      "type": "string",
+      "value": "A–B Loop Controls"
     },
     "string:viewer_action_ai_enhancer": {
       "file": "strings_gallery_music.xml",
@@ -79719,6 +80139,15 @@
       "type": "string",
       "value": "Layer Studio"
     },
+    "string:viewer_action_manual_decoder": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_action_manual_decoder",
+      "name": "viewer_action_manual_decoder",
+      "preserve_quotes": false,
+      "sha256": "ca011dc828c2768d6052694cf5cd0128cc0a0820acf0f4a2b541ff492f441ca2",
+      "type": "string",
+      "value": "Decoder Engine"
+    },
     "string:viewer_action_mirror": {
       "file": "strings_gallery_music.xml",
       "id": "string:viewer_action_mirror",
@@ -79727,6 +80156,24 @@
       "sha256": "0ad150027a73715a9bf9793670eda1ed899be81dd6c683f6fda57227c492739a",
       "type": "string",
       "value": "Mirror"
+    },
+    "string:viewer_action_mute": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_action_mute",
+      "name": "viewer_action_mute",
+      "preserve_quotes": false,
+      "sha256": "af5d18075a1288bd0f914e90ddc9a0b706677c9cb1a02b489b0037bcf0400e84",
+      "type": "string",
+      "value": "Mute"
+    },
+    "string:viewer_action_rename": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_action_rename",
+      "name": "viewer_action_rename",
+      "preserve_quotes": false,
+      "sha256": "71720164714f0ce2f457168c36be8fd30420e3a21a9171e3521a6032dd29099b",
+      "type": "string",
+      "value": "Rename"
     },
     "string:viewer_action_repair": {
       "file": "strings_gallery_music.xml",
@@ -79818,6 +80265,15 @@
       "type": "string",
       "value": "Trim / Split"
     },
+    "string:viewer_action_unmute": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_action_unmute",
+      "name": "viewer_action_unmute",
+      "preserve_quotes": false,
+      "sha256": "6021128476eed7edfe3f59497a961a13024f645b8f0f22e5d1a8c0189581542d",
+      "type": "string",
+      "value": "Unmute"
+    },
     "string:viewer_action_wallpaper": {
       "file": "strings_gallery_music.xml",
       "id": "string:viewer_action_wallpaper",
@@ -79826,6 +80282,24 @@
       "sha256": "53b4a372b52aa0e81612f87745b16edb8a891ba7963450d14922abd89bb06c89",
       "type": "string",
       "value": "Wallpaper"
+    },
+    "string:viewer_actions_advanced_heading": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_actions_advanced_heading",
+      "name": "viewer_actions_advanced_heading",
+      "preserve_quotes": false,
+      "sha256": "f4bda5ccad6c5ae85c382651fad57a7b826de6d983202850c35a508e9d399d0b",
+      "type": "string",
+      "value": "Advanced Tools & Studios"
+    },
+    "string:viewer_actions_sheet_title": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_actions_sheet_title",
+      "name": "viewer_actions_sheet_title",
+      "preserve_quotes": false,
+      "sha256": "1deb073e7b9e185f23ce336c3fc3cec63b3d9ade6c0f03b1a010abec9198c381",
+      "type": "string",
+      "value": "More Actions"
     },
     "string:viewer_cast_dlna_cd": {
       "file": "strings_gallery_music.xml",
@@ -79871,6 +80345,15 @@
       "sha256": "c9c3420b6da2ac0cf215539814fd2b4c525624a0490ebfcfbfdfbf0828692a1f",
       "type": "string",
       "value": "Set as Wallpaper / Lock Screen"
+    },
+    "string:viewer_decoder_dialog_title": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_decoder_dialog_title",
+      "name": "viewer_decoder_dialog_title",
+      "preserve_quotes": false,
+      "sha256": "ca011dc828c2768d6052694cf5cd0128cc0a0820acf0f4a2b541ff492f441ca2",
+      "type": "string",
+      "value": "Decoder Engine"
     },
     "string:viewer_delete_permanent_body": {
       "file": "strings_gallery_music.xml",
@@ -80043,6 +80526,60 @@
       "type": "string",
       "value": "Play in Background"
     },
+    "string:viewer_primary_crop": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_primary_crop",
+      "name": "viewer_primary_crop",
+      "preserve_quotes": false,
+      "sha256": "48afeb5c3bd6eecf87a1dc5a3660e58885194eeecef1ac3b33f13031e5ee6750",
+      "type": "string",
+      "value": "Crop"
+    },
+    "string:viewer_primary_delete": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_primary_delete",
+      "name": "viewer_primary_delete",
+      "preserve_quotes": false,
+      "sha256": "4cc2fe243edf8110dc5442b8ae53096a4670c974cc7b992cc28b5dd2868b4005",
+      "type": "string",
+      "value": "Delete"
+    },
+    "string:viewer_primary_edit": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_primary_edit",
+      "name": "viewer_primary_edit",
+      "preserve_quotes": false,
+      "sha256": "b8ba8a12ef48177f43fabcf4a63194c955406bfbafeb4900c2b97af656ae9c20",
+      "type": "string",
+      "value": "Edit"
+    },
+    "string:viewer_primary_more": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_primary_more",
+      "name": "viewer_primary_more",
+      "preserve_quotes": false,
+      "sha256": "1dd0bb5ae1b436edc7adcc6c237ce9e040d8d1c52daeda5b6b1b89e875a2da78",
+      "type": "string",
+      "value": "More"
+    },
+    "string:viewer_primary_share": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_primary_share",
+      "name": "viewer_primary_share",
+      "preserve_quotes": false,
+      "sha256": "d8efe99c3e8e2da309061eb514270cc8727d731c0c470c90bee40a1b3e661e0c",
+      "type": "string",
+      "value": "Share"
+    },
+    "string:viewer_primary_trim_crop": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_primary_trim_crop",
+      "name": "viewer_primary_trim_crop",
+      "preserve_quotes": false,
+      "sha256": "0cb4fb7bc1635f572c61659596522b6171e6d05b06345b1f55243cbea3793553",
+      "type": "string",
+      "value": "Trim / Crop"
+    },
     "string:viewer_qr_clip_label": {
       "file": "strings_gallery_music.xml",
       "id": "string:viewer_qr_clip_label",
@@ -80141,6 +80678,24 @@
       "sha256": "fe0c77f133cfd69134546f33bde6a43f4de468731b1af8d7ceb8056139bf6597",
       "type": "string",
       "value": "Password: %1$s"
+    },
+    "string:viewer_rename_dialog_label": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_rename_dialog_label",
+      "name": "viewer_rename_dialog_label",
+      "preserve_quotes": false,
+      "sha256": "d259ae254060b0ae5757571f788d09fcfd7db5149c8bd1132c5d45fc3a2a179c",
+      "type": "string",
+      "value": "New file name"
+    },
+    "string:viewer_rename_dialog_title": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_rename_dialog_title",
+      "name": "viewer_rename_dialog_title",
+      "preserve_quotes": false,
+      "sha256": "efd73af7169f5e69238d2a3146129f7f49b52f83bcf5d3df32641ec914e929a2",
+      "type": "string",
+      "value": "Rename File"
     },
     "string:viewer_reset_zoom_chip": {
       "file": "strings_gallery_music.xml",
@@ -80349,6 +80904,51 @@
       "type": "string",
       "value": "Copy failed: %1$s"
     },
+    "string:viewer_status_crop_failed": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_status_crop_failed",
+      "name": "viewer_status_crop_failed",
+      "preserve_quotes": false,
+      "sha256": "99b53a211eabe2e231cae20c7e7b4471c11534089a35ed2d992f1d84512c0430",
+      "type": "string",
+      "value": "Crop failed: %1$s"
+    },
+    "string:viewer_status_crop_readonly_copy": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_status_crop_readonly_copy",
+      "name": "viewer_status_crop_readonly_copy",
+      "preserve_quotes": false,
+      "sha256": "aab49ae4cdc79d998dd6d7846362e05904028186f2732b66149a86765d7093bd",
+      "type": "string",
+      "value": "Location is read-only — saved cropped copy: %1$s"
+    },
+    "string:viewer_status_crop_replaced": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_status_crop_replaced",
+      "name": "viewer_status_crop_replaced",
+      "preserve_quotes": false,
+      "sha256": "c1bb30b30406207f403db8dc407c1ed15cb4f9c35ab352d91a86f003e68142bc",
+      "type": "string",
+      "value": "Replaced original: %1$s"
+    },
+    "string:viewer_status_crop_saved_copy": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_status_crop_saved_copy",
+      "name": "viewer_status_crop_saved_copy",
+      "preserve_quotes": false,
+      "sha256": "ef45c4389c9351244891e816732ed5c2d5b4244703daf00d444533ef9f56cb9b",
+      "type": "string",
+      "value": "Saved cropped copy: %1$s"
+    },
+    "string:viewer_status_crop_write_denied": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_status_crop_write_denied",
+      "name": "viewer_status_crop_write_denied",
+      "preserve_quotes": false,
+      "sha256": "9da73964e1093224e02a36985d73719f2696fd93c91034066aae969c2fca42c7",
+      "type": "string",
+      "value": "Write permission denied; original file was kept unchanged."
+    },
     "string:viewer_status_date_update_failed": {
       "file": "strings_gallery_music.xml",
       "id": "string:viewer_status_date_update_failed",
@@ -80510,6 +81110,24 @@
       "sha256": "6bc2360553e398d5f312fbfd988bde600a2b9b472d179300f5bc4f93a5a413af",
       "type": "string",
       "value": "Removed tag \"%1$s\""
+    },
+    "string:viewer_status_rename_failed": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_status_rename_failed",
+      "name": "viewer_status_rename_failed",
+      "preserve_quotes": false,
+      "sha256": "03d76259e99828ac904a1b20d724fd667ea7b6d19014828b514b8f1ce230e490",
+      "type": "string",
+      "value": "Rename failed: %1$s"
+    },
+    "string:viewer_status_renamed": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:viewer_status_renamed",
+      "name": "viewer_status_renamed",
+      "preserve_quotes": false,
+      "sha256": "da72bcf741956c3eca004a36a915d2ad35b9a0b59652bf3326297a571a2f8eff",
+      "type": "string",
+      "value": "Renamed to %1$s"
     },
     "string:viewer_status_saved_transform": {
       "file": "strings_gallery_music.xml",
@@ -83263,9 +83881,9 @@
     "strings_ai.xml": "d65e604b877c4eb5af5267fa6e366e4c07212e235de58fd1303edda9c4d6703e",
     "strings_common.xml": "1a9a97cec4ab38892e67a775ca26963b1d085fc4677401075de3b1fda3c4d0b8",
     "strings_conversion.xml": "54c7842a989ec8dfde4cf5cd421790163156143ba1fd263f33fff8476bb68ff9",
-    "strings_explorer_remote.xml": "fcec01c06f29f0780acc25a6450fc5671a1618cde911957fceabeba808e910c0",
-    "strings_gallery_music.xml": "12af30e2b27cccf7946116718ad820a10eb1ce463c4e349870b6716df735b356",
+    "strings_explorer_remote.xml": "e48cc45373395890327896d32425070b1d4661688167f794c8efbe8bfaf9fb42",
+    "strings_gallery_music.xml": "343dd085bfecc425c15a41f96771030528e2342e80dd31cfee42a820045934e5",
     "strings_nav_settings.xml": "830d2b2b7b21609c0f87430a94c769efd06ea5bb80b61050a9b8c8c92a8d132f",
-    "strings_studio_docs.xml": "9027ba06728d21dcf0e9bfe4baa174914b449173ea4815e55c102b5c3e3da4b6"
+    "strings_studio_docs.xml": "c7b853cad45a25abdcf65f2035ee8098d0afeab19834ecc7d1a894e3f3f3ea1d"
   }
 }

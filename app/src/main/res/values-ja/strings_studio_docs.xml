@@ -2221,4 +2221,30 @@
     <string name="pdf_redact_apply_btn">永続的な墨消しを適用</string>
     <string name="pdf_redact_done_snack">%1$d 個の領域を墨消しし、%2$d 個のストリーム演算子を削除、%3$d 個の画像をクリーンアップしました</string>
     <string name="pdf_redact_need_target">先に墨消しボックス、用語、または正規表現パターンを追加してください。</string>
+    <string name="studio_basic_editing_heading">基本編集</string>
+    <string name="studio_advanced_section_title">高度なエンコード、フィルター、メタデータ</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="other">%1$d個が変更されました</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">切り抜き、傾き補正、回転</string>
+    <string name="studio_photo_crop_card_untouched">タップして対話的に切り抜き、傾き補正、回転、または反転を行います</string>
+    <string name="studio_photo_crop_card_summary">切り抜き %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">切り抜き</string>
+    <string name="studio_photo_light_color_title">クイックライトとカラー</string>
+    <string name="studio_photo_brightness">明るさ</string>
+    <string name="studio_photo_contrast">コントラスト</string>
+    <string name="studio_photo_saturation">彩度</string>
+    <string name="studio_photo_warmth">色温度</string>
+    <string name="studio_photo_reset_light_color">調整をリセット</string>
+    <string name="studio_video_mute_audio">音声をミュート</string>
+    <string name="studio_video_volume_label">音量: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">専門スタジオ</string>
+    <string name="studio_open_layer_studio">レイヤースタジオ</string>
+    <string name="studio_open_raw_develop">16-Bit RAW現像</string>
+    <string name="studio_open_ai_studio">AIスタジオ</string>
+    <string name="studio_basic_resize_label">サイズ変更 / 寸法</string>
+    <string name="studio_basic_output_format_label">出力フォーマット</string>
+    <string name="studio_basic_speed_label">再生速度</string>
+    <string name="studio_basic_resolution_label">サイズ変更 / 解像度</string>
+    <string name="studio_basic_volume_norm_label">音量とノーマライズ</string>
 </resources>

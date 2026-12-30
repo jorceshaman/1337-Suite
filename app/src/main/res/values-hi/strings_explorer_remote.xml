@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d फ़ाइल का नाम समान है लेकिन हैश भिन्न है। रीनेम या रिप्लेस चुनने के लिए टैप करें।</item>
         <item quantity="other">%1$d फ़ाइलों का नाम समान है लेकिन हैश भिन्न हैं। रीनेम या रिप्लेस चुनने के लिए टैप करें।</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">फ़ोल्डर \"%1$s\" को फ़ाइल से ओवरराइट नहीं किया जा सकता।</string>
 </resources>

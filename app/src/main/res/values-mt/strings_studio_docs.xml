@@ -2393,4 +2393,34 @@
     <string name="pdf_redact_apply_btn">Applika Redazzjoni Permanenti</string>
     <string name="pdf_redact_done_snack">Redazzjoni ta\' %1$d reġjun(i), tneħħew %2$d operatur(i) stream, imnaddfa %3$d immaġni(jiet)</string>
     <string name="pdf_redact_need_target">Żid kaxxa ta\' redazzjoni, terminu, jew mudell regex l-ewwel.</string>
+    <string name="studio_basic_editing_heading">Editjar Bażiku</string>
+    <string name="studio_advanced_section_title">Kodifikazzjoni Avvanzata, Filtri u Metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modifikat</item>
+        <item quantity="two">%1$d modifikati</item>
+        <item quantity="few">%1$d modifikati</item>
+        <item quantity="many">%1$d-il modifikat</item>
+        <item quantity="other">%1$d modifikat</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Aqta\', Iddritta u Dawwar</string>
+    <string name="studio_photo_crop_card_untouched">Tektek biex taqta\', tiddritta, iddur, jew taqleb b\'mod interattiv</string>
+    <string name="studio_photo_crop_card_summary">Aqta\' %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Iqsar</string>
+    <string name="studio_photo_light_color_title">Dawl u Kulur Mgħaġġel</string>
+    <string name="studio_photo_brightness">Luminożità</string>
+    <string name="studio_photo_contrast">Kuntrast</string>
+    <string name="studio_photo_saturation">Saturazzjoni</string>
+    <string name="studio_photo_warmth">Sħana</string>
+    <string name="studio_photo_reset_light_color">Irrisettja l-Aġġustamenti</string>
+    <string name="studio_video_mute_audio">Mute Audio</string>
+    <string name="studio_video_volume_label">Volum: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Studios Speċjalizzati</string>
+    <string name="studio_open_layer_studio">Studio tas-Saffi</string>
+    <string name="studio_open_raw_develop">Żvilupp RAW 16-Bit</string>
+    <string name="studio_open_ai_studio">AI Studio</string>
+    <string name="studio_basic_resize_label">Irrisimenza / Dimensjonijiet</string>
+    <string name="studio_basic_output_format_label">Format tal-Output</string>
+    <string name="studio_basic_speed_label">Veloċità tal-Pleibek</string>
+    <string name="studio_basic_resolution_label">Irrisimenza / Riżoluzzjoni</string>
+    <string name="studio_basic_volume_norm_label">Volum u Normalizzazzjoni</string>
 </resources>

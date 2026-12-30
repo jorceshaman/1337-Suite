@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d file ang may parehong pangalan pero ibang hash. I-tap para pumili ng I-rename o I-replace.</item>
         <item quantity="other">%1$d file ang may parehong pangalan pero ibang mga hash. I-tap para pumili ng I-rename o I-replace.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Hindi maaaring i-overwrite ang folder na \"%1$s\" gamit ang file.</string>
 </resources>

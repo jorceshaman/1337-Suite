@@ -2221,4 +2221,30 @@
     <string name="pdf_redact_apply_btn">ใช้การปกปิดข้อมูลแบบถาวร</string>
     <string name="pdf_redact_done_snack">ปกปิด %1$d พื้นที่, ลบ %2$d การดำเนินการสตรีม, ล้าง %3$d รูปภาพ</string>
     <string name="pdf_redact_need_target">โปรดเพิ่มกล่องปกปิดข้อมูล, คำ หรือรูปแบบ regex ก่อน</string>
+    <string name="studio_basic_editing_heading">การแก้ไขพื้นฐาน</string>
+    <string name="studio_advanced_section_title">การเข้ารหัส ตัวกรอง และข้อมูลเมตาขั้นสูง</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="other">แก้ไขแล้ว %1$d รายการ</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">ครอบตัด ปรับตรง และหมุน</string>
+    <string name="studio_photo_crop_card_untouched">แตะเพื่อครอบตัด ปรับตรง หมุน หรือพลิกแบบอินเทอร์แอกทีฟ</string>
+    <string name="studio_photo_crop_card_summary">ครอบตัด %1$d × %2$d พิกเซล</string>
+    <string name="studio_photo_crop_open_btn">ครอบตัด</string>
+    <string name="studio_photo_light_color_title">แสงและสีแบบด่วน</string>
+    <string name="studio_photo_brightness">ความสว่าง</string>
+    <string name="studio_photo_contrast">ความคมชัด</string>
+    <string name="studio_photo_saturation">ความอิ่มตัวของสี</string>
+    <string name="studio_photo_warmth">ความอบอุ่น</string>
+    <string name="studio_photo_reset_light_color">รีเซ็ตการปรับแต่ง</string>
+    <string name="studio_video_mute_audio">ปิดเสียง</string>
+    <string name="studio_video_volume_label">ระดับเสียง: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">สตูดิโอเฉพาะทาง</string>
+    <string name="studio_open_layer_studio">สตูดิโอเลเยอร์</string>
+    <string name="studio_open_raw_develop">พัฒนาไฟล์ RAW 16 บิต</string>
+    <string name="studio_open_ai_studio">AI สตูดิโอ</string>
+    <string name="studio_basic_resize_label">ปรับขนาด / มิติข้อมูล</string>
+    <string name="studio_basic_output_format_label">รูปแบบเอาต์พุต</string>
+    <string name="studio_basic_speed_label">ความเร็วในการเล่น</string>
+    <string name="studio_basic_resolution_label">ปรับขนาด / ความละเอียด</string>
+    <string name="studio_basic_volume_norm_label">ระดับเสียงและการปรับให้เป็นมาตรฐาน</string>
 </resources>

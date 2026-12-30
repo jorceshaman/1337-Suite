@@ -2223,4 +2223,52 @@
     <string name="read_along_view_prose">Prose Read-Along</string>
     <string name="read_along_lyrics_source_transcript">Transcript</string>
     <string name="read_along_lyrics_source_podcast">Podcast Transcript</string>
+
+    <!-- Viewer 5-Action Primary Bar, Actions Sheet & Quick Crop Overlay -->
+    <string name="viewer_primary_crop">Crop</string>
+    <string name="viewer_primary_edit">Edit</string>
+    <string name="viewer_primary_share">Share</string>
+    <string name="viewer_primary_delete">Delete</string>
+    <string name="viewer_primary_more">More</string>
+    <string name="viewer_primary_trim_crop">Trim / Crop</string>
+    <string name="viewer_actions_sheet_title">More Actions</string>
+    <string name="viewer_actions_advanced_heading">Advanced Tools &amp; Studios</string>
+    <plurals name="viewer_actions_advanced_count">
+        <item quantity="one">%1$d tool</item>
+        <item quantity="other">%1$d tools</item>
+    </plurals>
+    <string name="viewer_action_rename">Rename</string>
+    <string name="viewer_action_ab_loop_controls">A–B Loop Controls</string>
+    <string name="viewer_action_manual_decoder">Decoder Engine</string>
+    <string name="viewer_action_mute">Mute</string>
+    <string name="viewer_action_unmute">Unmute</string>
+    <string name="viewer_rename_dialog_title">Rename File</string>
+    <string name="viewer_rename_dialog_label">New file name</string>
+    <string name="viewer_status_renamed">Renamed to %1$s</string>
+    <string name="viewer_status_rename_failed">Rename failed: %1$s</string>
+    <string name="viewer_status_crop_saved_copy">Saved cropped copy: %1$s</string>
+    <string name="viewer_status_crop_replaced">Replaced original: %1$s</string>
+    <string name="viewer_status_crop_readonly_copy">Location is read-only — saved cropped copy: %1$s</string>
+    <string name="viewer_status_crop_failed">Crop failed: %1$s</string>
+    <string name="viewer_status_crop_write_denied">Write permission denied; original file was kept unchanged.</string>
+    <string name="viewer_ab_dialog_title">A–B Loop Controls</string>
+    <string name="viewer_decoder_dialog_title">Decoder Engine</string>
+    <string name="crop_overlay_title">Crop &amp; Rotate</string>
+    <string name="crop_overlay_close_cd">Close crop</string>
+    <string name="crop_overlay_dims_badge">%1$d × %2$d px</string>
+    <string name="crop_aspect_free">Free</string>
+    <string name="crop_aspect_original">Original</string>
+    <string name="crop_rotate_90">Rotate 90°</string>
+    <string name="crop_flip_h">Flip H</string>
+    <string name="crop_flip_v">Flip V</string>
+    <string name="crop_straighten_label">Straighten</string>
+    <string name="crop_straighten_deg_value">%1$+.1f°</string>
+    <string name="crop_save_copy_btn">Save Copy</string>
+    <string name="crop_replace_original_btn">Replace Original</string>
+    <string name="crop_apply_to_studio_btn">Apply</string>
+    <string name="crop_loading_preview">Loading preview…</string>
+    <string name="crop_decode_failed">Could not load image preview for cropping.</string>
+    <string name="crop_saving_progress">Saving cropped image…</string>
+    <string name="crop_replace_confirm_title">Replace original image?</string>
+    <string name="crop_replace_confirm_body">Overwrite %1$s with the cropped and rotated image?</string>
 </resources>

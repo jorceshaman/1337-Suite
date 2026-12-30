@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">მუდმივი ცენზურის გამოყენება</string>
     <string name="pdf_redact_done_snack">დაიცენზურა %1$d რეგიონი(ები), მოცილდა %2$d ნაკადის ოპერაცია(ები), გასუფთავდა %3$d გამოსახულება(ები)</string>
     <string name="pdf_redact_need_target">ჯერ დაამატეთ ცენზურის ჩარჩო, ტერმინი ან regex შაბლონი.</string>
+    <string name="studio_basic_editing_heading">ძირითადი რედაქტირება</string>
+    <string name="studio_advanced_section_title">Advanced Encoding, Filters &amp; Metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d შეცვლილია</item>
+        <item quantity="other">%1$d შეცვლილია</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">ამოჭრა, გასწორება და მობრუნება</string>
+    <string name="studio_photo_crop_card_untouched">შეეხეთ ინტერაქტიულად ამოჭრისთვის, გასწორებისთვის, მობრუნებისთვის ან არეკვლისთვის</string>
+    <string name="studio_photo_crop_card_summary">ამოჭრა %1$d × %2$d პიქს.</string>
+    <string name="studio_photo_crop_open_btn">ამოჭრა</string>
+    <string name="studio_photo_light_color_title">სწრაფი სინათლე და ფერი</string>
+    <string name="studio_photo_brightness">სიკაშკაშე</string>
+    <string name="studio_photo_contrast">კონტრასტი</string>
+    <string name="studio_photo_saturation">გაჯერება</string>
+    <string name="studio_photo_warmth">სითბო</string>
+    <string name="studio_photo_reset_light_color">ცვლილებების გადატვირთვა</string>
+    <string name="studio_video_mute_audio">აუდიოს დადუმება</string>
+    <string name="studio_video_volume_label">ხმის დონე: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">სპეციალიზებული სტუდიები</string>
+    <string name="studio_open_layer_studio">ფენების სტუდია</string>
+    <string name="studio_open_raw_develop">16-Bit RAW Develop</string>
+    <string name="studio_open_ai_studio">AI სტუდია</string>
+    <string name="studio_basic_resize_label">ზომის შეცვლა / განზომილებები</string>
+    <string name="studio_basic_output_format_label">გამომავალი ფორმატი</string>
+    <string name="studio_basic_speed_label">დაკვრის სიჩქარე</string>
+    <string name="studio_basic_resolution_label">ზომის შეცვლა / გაფართოება</string>
+    <string name="studio_basic_volume_norm_label">ხმის დონე და ნორმალიზაცია</string>
 </resources>

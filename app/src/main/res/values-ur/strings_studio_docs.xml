@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">مستقل ریڈیکشن لاگو کریں</string>
     <string name="pdf_redact_done_snack">%1$d خطہ(جات) ریڈیکٹ کیے گئے، %2$d سٹریم آپریشن(ز) ہٹائے گئے، %3$d امیج(ز) صاف کیے گئے</string>
     <string name="pdf_redact_need_target">پہلے ریڈیکشن باکس، اصطلاح، یا ریجیکس پیٹرن شامل کریں۔</string>
+    <string name="studio_basic_editing_heading">بنیادی ایڈیٹنگ</string>
+    <string name="studio_advanced_section_title">ایڈوانسڈ انکوڈنگ، فلٹرز اور میٹا ڈیٹا</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d ترمیم شدہ</item>
+        <item quantity="other">%1$d ترمیم شدہ</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">کراپ، سیدھا کریں اور گھمائیں</string>
+    <string name="studio_photo_crop_card_untouched">انٹرایکٹو طریقے سے کراپ، سیدھا، گھمانے یا پلٹنے کے لیے تھپتھپائیں</string>
+    <string name="studio_photo_crop_card_summary">کراپ %1$d × %2$d پکسلز</string>
+    <string name="studio_photo_crop_open_btn">کراپ</string>
+    <string name="studio_photo_light_color_title">فوری لائٹ اور کلر</string>
+    <string name="studio_photo_brightness">چمک</string>
+    <string name="studio_photo_contrast">کونٹراسٹ</string>
+    <string name="studio_photo_saturation">سیچوریشن</string>
+    <string name="studio_photo_warmth">گرماہٹ</string>
+    <string name="studio_photo_reset_light_color">ایڈجسٹمنٹس ری سیٹ کریں</string>
+    <string name="studio_video_mute_audio">آڈیو میوٹ کریں</string>
+    <string name="studio_video_volume_label">والیوم: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">اسپیشلائزڈ اسٹوڈیوز</string>
+    <string name="studio_open_layer_studio">لیئر اسٹوڈیو</string>
+    <string name="studio_open_raw_develop">16-بٹ RAW ڈویلپ</string>
+    <string name="studio_open_ai_studio">AI اسٹوڈیو</string>
+    <string name="studio_basic_resize_label">سائز تبدیل کریں / طول و عرض</string>
+    <string name="studio_basic_output_format_label">آؤٹ پٹ فارمیٹ</string>
+    <string name="studio_basic_speed_label">پلے بیک کی رفتار</string>
+    <string name="studio_basic_resolution_label">سائز تبدیل کریں / ریزولوشن</string>
+    <string name="studio_basic_volume_norm_label">والیوم اور نارملائزیشن</string>
 </resources>

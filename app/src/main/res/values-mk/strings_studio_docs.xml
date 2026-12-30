@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Примени трајна редакција</string>
     <string name="pdf_redact_done_snack">Редактирани %1$d регион(и), отстранети %2$d стрим оператор(и), исчистени %3$d слика(и)</string>
     <string name="pdf_redact_need_target">Најпрво додајте поле за редакција, термин или regex шема.</string>
+    <string name="studio_basic_editing_heading">Основни уредувања</string>
+    <string name="studio_advanced_section_title">Напредно кодирање, филтри и метаподатоци</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d модифицирана</item>
+        <item quantity="other">%1$d модифицирани</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Исечи, исправи и ротирај</string>
+    <string name="studio_photo_crop_card_untouched">Допрете за интерактивно исечување, исправување, ротирање или превртување</string>
+    <string name="studio_photo_crop_card_summary">Исечи %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Исечи</string>
+    <string name="studio_photo_light_color_title">Брза светлина и боја</string>
+    <string name="studio_photo_brightness">Осветленост</string>
+    <string name="studio_photo_contrast">Контраст</string>
+    <string name="studio_photo_saturation">Заситеност</string>
+    <string name="studio_photo_warmth">Топлина</string>
+    <string name="studio_photo_reset_light_color">Ресетирај ги прилагодувањата</string>
+    <string name="studio_video_mute_audio">Исклучи звук</string>
+    <string name="studio_video_volume_label">Јачина на звук: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Специјализирани студија</string>
+    <string name="studio_open_layer_studio">Студио за слоеви</string>
+    <string name="studio_open_raw_develop">16-битен RAW развој</string>
+    <string name="studio_open_ai_studio">AI студио</string>
+    <string name="studio_basic_resize_label">Промени големина / Димензии</string>
+    <string name="studio_basic_output_format_label">Формат на излез</string>
+    <string name="studio_basic_speed_label">Брзина на репродукција</string>
+    <string name="studio_basic_resolution_label">Промена на големина / Резолуција</string>
+    <string name="studio_basic_volume_norm_label">Јачина на звук и нормализација</string>
 </resources>

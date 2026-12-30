@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Audiotrack
@@ -47,6 +48,8 @@ import androidx.compose.material.icons.filled.BrightnessHigh
 import androidx.compose.material.icons.filled.Loop
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -122,6 +125,8 @@ internal fun ViewerVideoPage(
     onSwipeUpInfo: () -> Unit,
     onSwipeDownDismiss: () -> Unit,
     onTogglePlayPause: () -> Unit,
+    onToggleMute: () -> Unit = {},
+    onOpenAbLoopControls: () -> Unit = {},
     onSeekTo: (Long) -> Unit,
     onSelectEngine: (PlayerEnginePreference) -> Unit,
     onSelectSpeed: (Float) -> Unit,
@@ -566,7 +571,8 @@ internal fun ViewerVideoPage(
                         }
                     }
 
-                    // Scale mode + Track switcher + A-B Loop + Speed + Manual Decoder chips
+                    // Clean Row 2: Mute, Audio/Subtitles Tracks, compact Speed dropdown, Fit/Fill, active A-B indicator only
+                    var showSpeedMenu by remember { mutableStateOf(false) }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -575,21 +581,33 @@ internal fun ViewerVideoPage(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         FilterChip(
-                            selected = videoScaleMode == VideoScaleMode.ZOOM_TO_FILL,
-                            onClick = onToggleScaleMode,
+                            selected = playerState.isMuted,
+                            onClick = {
+                                onToggleMute()
+                                onUserInteraction()
+                            },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.AspectRatio,
+                                    imageVector = if (playerState.isMuted) {
+                                        Icons.AutoMirrored.Filled.VolumeOff
+                                    } else {
+                                        Icons.AutoMirrored.Filled.VolumeUp
+                                    },
                                     contentDescription = null,
                                     modifier = Modifier.size(16.dp)
                                 )
                             },
                             label = {
                                 Text(
-                                    stringResource(videoScaleMode.labelRes),
-                                    style = MaterialTheme.typography.labelSmall
+                                    stringResource(
+                                        if (playerState.isMuted) R.string.viewer_action_unmute else R.string.viewer_action_mute
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                 )
-                            }
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp)
                         )
 
                         val trackCount = playerState.audioTracks.size + playerState.subtitleTracks.size
@@ -610,90 +628,105 @@ internal fun ViewerVideoPage(
                                     } else {
                                         stringResource(R.string.viewer_tracks_button_default)
                                     },
-                                    style = MaterialTheme.typography.labelSmall
+                                    style = MaterialTheme.typography.labelSmall,
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                 )
-                            }
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp)
                         )
 
+                        Box {
+                            FilterChip(
+                                selected = abs(playerState.playbackSpeed - 1.0f) >= 0.05f,
+                                onClick = {
+                                    showSpeedMenu = true
+                                    onUserInteraction()
+                                },
+                                label = {
+                                    Text(
+                                        stringResource(R.string.player_speed_chip, playerState.playbackSpeed),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        maxLines = 1,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                    )
+                                },
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            )
+                            DropdownMenu(
+                                expanded = showSpeedMenu,
+                                onDismissRequest = { showSpeedMenu = false }
+                            ) {
+                                listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f).forEach { spd ->
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.player_speed_chip, spd)) },
+                                        onClick = {
+                                            showSpeedMenu = false
+                                            onSelectSpeed(spd)
+                                        }
+                                    )
+                                }
+                            }
+                        }
+
                         FilterChip(
-                            selected = abLoop.isEnabled,
-                            onClick = onToggleAbLoop,
+                            selected = videoScaleMode == VideoScaleMode.ZOOM_TO_FILL,
+                            onClick = onToggleScaleMode,
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Default.Loop,
+                                    imageVector = Icons.Default.AspectRatio,
                                     contentDescription = null,
                                     modifier = Modifier.size(16.dp)
                                 )
                             },
                             label = {
-                                val text = when {
-                                    abLoop.isEnabled && abLoop.startMs != null && abLoop.endMs != null ->
-                                        stringResource(
-                                            R.string.viewer_ab_range,
-                                            formatShortDuration(abLoop.startMs),
-                                            formatShortDuration(abLoop.endMs)
-                                        )
-                                    abLoop.startMs != null ->
-                                        stringResource(
-                                            R.string.viewer_ab_start_only,
-                                            formatShortDuration(abLoop.startMs)
-                                        )
-                                    else -> stringResource(R.string.viewer_ab_loop)
-                                }
-                                Text(text, style = MaterialTheme.typography.labelSmall)
-                            }
-                        )
-                        FilterChip(
-                            selected = abLoop.startMs != null,
-                            onClick = onSetAbStart,
-                            label = {
-                                Text(stringResource(R.string.viewer_ab_set_a), style = MaterialTheme.typography.labelSmall)
-                            }
-                        )
-                        FilterChip(
-                            selected = abLoop.endMs != null,
-                            onClick = onSetAbEnd,
-                            label = {
-                                Text(stringResource(R.string.viewer_ab_set_b), style = MaterialTheme.typography.labelSmall)
-                            }
-                        )
-                        if (abLoop.startMs != null || abLoop.endMs != null) {
-                            FilterChip(
-                                selected = false,
-                                onClick = onClearAbLoop,
-                                label = {
-                                    Text(
-                                        stringResource(R.string.viewer_ab_clear),
-                                        style = MaterialTheme.typography.labelSmall
-                                    )
-                                }
-                            )
-                        }
-
-                        if (showManualDecoderSwitch) {
-                            Spacer(modifier = Modifier.size(4.dp))
-                            PlayerEnginePreference.entries.forEach { pref ->
-                                FilterChip(
-                                    selected = playerState.preference == pref,
-                                    onClick = { onSelectEngine(pref) },
-                                    label = {
-                                        Text(stringResource(pref.labelRes), style = MaterialTheme.typography.labelSmall)
-                                    }
+                                Text(
+                                    stringResource(videoScaleMode.labelRes),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                 )
-                            }
-                        }
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        )
 
-                        Spacer(modifier = Modifier.size(4.dp))
-                        listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f).forEach { spd ->
+                        if (abLoop.startMs != null || abLoop.endMs != null || abLoop.isEnabled) {
                             FilterChip(
-                                selected = abs(playerState.playbackSpeed - spd) < 0.05f,
-                                onClick = { onSelectSpeed(spd) },
-                                label = {
-                                    Text(
-                                        stringResource(R.string.player_speed_chip, spd),
-                                        style = MaterialTheme.typography.labelSmall
+                                selected = abLoop.isEnabled,
+                                onClick = {
+                                    onOpenAbLoopControls()
+                                    onUserInteraction()
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.Default.Loop,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
                                     )
-                                }
+                                },
+                                label = {
+                                    val text = when {
+                                        abLoop.isEnabled && abLoop.startMs != null && abLoop.endMs != null ->
+                                            stringResource(
+                                                R.string.viewer_ab_range,
+                                                formatShortDuration(abLoop.startMs),
+                                                formatShortDuration(abLoop.endMs)
+                                            )
+                                        abLoop.startMs != null ->
+                                            stringResource(
+                                                R.string.viewer_ab_start_only,
+                                                formatShortDuration(abLoop.startMs)
+                                            )
+                                        else -> stringResource(R.string.viewer_ab_loop)
+                                    }
+                                    Text(
+                                        text,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        maxLines = 1,
+                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                    )
+                                },
+                                modifier = Modifier.heightIn(min = 48.dp)
                             )
                         }
                     }

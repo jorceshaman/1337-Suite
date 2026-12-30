@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d ફાઇલનું નામ સમાન છે પરંતુ હેશ અલગ છે. નામ બદલવા અથવા બદલવા માટે ટેપ કરો.</item>
         <item quantity="other">%1$d ફાઇલોના નામ સમાન છે પરંતુ હેશ અલગ છે. નામ બદલવા અથવા બદલવા માટે ટેપ કરો.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">ફોલ્ડર \"%1$s\" ને ફાઇલ વડે ઓવરરાઈટ કરી શકાતું નથી.</string>
 </resources>

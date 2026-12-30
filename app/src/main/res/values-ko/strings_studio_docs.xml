@@ -2221,4 +2221,30 @@
     <string name="pdf_redact_apply_btn">영구 수정 적용</string>
     <string name="pdf_redact_done_snack">%1$d개의 영역이 수정되었고, %2$d개의 스트림 연산자가 제거되었으며, %3$d개의 이미지가 삭제되었습니다</string>
     <string name="pdf_redact_need_target">먼저 수정 상자, 용어 또는 정규식 패턴을 추가하세요.</string>
+    <string name="studio_basic_editing_heading">기본 편집</string>
+    <string name="studio_advanced_section_title">고급 인코딩, 필터 및 메타데이터</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="other">수정됨 %1$d</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">자르기, 수평 맞추기 및 회전</string>
+    <string name="studio_photo_crop_card_untouched">탭하여 대화형으로 자르기, 수평 맞추기, 회전 또는 반전하기</string>
+    <string name="studio_photo_crop_card_summary">자르기 %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">자르기</string>
+    <string name="studio_photo_light_color_title">빠른 밝기 및 색상</string>
+    <string name="studio_photo_brightness">밝기</string>
+    <string name="studio_photo_contrast">대비</string>
+    <string name="studio_photo_saturation">채도</string>
+    <string name="studio_photo_warmth">따뜻함</string>
+    <string name="studio_photo_reset_light_color">조정 초기화</string>
+    <string name="studio_video_mute_audio">오디오 음소거</string>
+    <string name="studio_video_volume_label">볼륨: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">특수 스튜디오</string>
+    <string name="studio_open_layer_studio">레이어 스튜디오</string>
+    <string name="studio_open_raw_develop">16비트 RAW 현상</string>
+    <string name="studio_open_ai_studio">AI 스튜디오</string>
+    <string name="studio_basic_resize_label">크기 조절 / 치수</string>
+    <string name="studio_basic_output_format_label">출력 형식</string>
+    <string name="studio_basic_speed_label">재생 속도</string>
+    <string name="studio_basic_resolution_label">크기 조절 / 해상도</string>
+    <string name="studio_basic_volume_norm_label">볼륨 및 정규화</string>
 </resources>

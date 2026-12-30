@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d failil on sama nimi, kuid erinev räsisumma. Puuduta, et valida ümbernimetamine või asendamine.</item>
         <item quantity="other">%1$d failil on sama nimi, kuid erinev räsisumma. Puuduta, et valida ümbernimetamine või asendamine.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Kausta \"%1$s\" ei saa failiga üle kirjutada.</string>
 </resources>

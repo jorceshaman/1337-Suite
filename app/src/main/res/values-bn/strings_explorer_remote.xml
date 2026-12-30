@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$dটি ফাইলের নাম একই কিন্তু হ্যাশ ভিন্ন। রিনেম বা রিপ্লেস বেছে নিতে ট্যাপ করুন।</item>
         <item quantity="other">%1$dটি ফাইলের নাম একই কিন্তু হ্যাশ ভিন্ন। রিনেম বা রিপ্লেস বেছে নিতে ট্যাপ করুন।</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">ফাইল দিয়ে \"%1$s\" ফোল্ডারটি ওভাররাইট করা যাবে না।</string>
 </resources>

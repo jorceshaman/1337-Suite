@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d skrá hefur sama nafn en mismunandi hash. Pikkaðu til að velja Endurnefna eða Skipta út.</item>
         <item quantity="other">%1$d skrár hafa sama nafn en mismunandi hashes. Pikkaðu til að velja Endurnefna eða Skipta út.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Ekki hægt að skrifa yfir möppuna „%1$s“ með skrá.</string>
 </resources>

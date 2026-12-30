@@ -2350,4 +2350,33 @@
     <string name="pdf_redact_apply_btn">Uporabi trajno redakcijo</string>
     <string name="pdf_redact_done_snack">Redigirano %1$d območij, odstranjeno %2$d tokovnih operacij, očiščeno %3$d slik</string>
     <string name="pdf_redact_need_target">Najprej dodajte polje za redakcijo, izraz ali vzorec regex.</string>
+    <string name="studio_basic_editing_heading">Osnovno urejanje</string>
+    <string name="studio_advanced_section_title">Napredno kodiranje, filtri in metapodatki</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d spremenjena</item>
+        <item quantity="two">%1$d spremenjeni</item>
+        <item quantity="few">%1$d spremenjene</item>
+        <item quantity="other">%1$d spremenjenih</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Obreži, poravnaj in zavrti</string>
+    <string name="studio_photo_crop_card_untouched">Tapnite za interaktivno obrezovanje, poravnavanje, vrtenje ali zrcaljenje</string>
+    <string name="studio_photo_crop_card_summary">Obreži %1$d × %2$d sl. pik</string>
+    <string name="studio_photo_crop_open_btn">Obreži</string>
+    <string name="studio_photo_light_color_title">Hitra svetloba in barva</string>
+    <string name="studio_photo_brightness">Svetlost</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Nasičenost</string>
+    <string name="studio_photo_warmth">Toplina</string>
+    <string name="studio_photo_reset_light_color">Ponastavi prilagoditve</string>
+    <string name="studio_video_mute_audio">Izklopi zvok</string>
+    <string name="studio_video_volume_label">Glasnost: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specializirani studii</string>
+    <string name="studio_open_layer_studio">Studio plasti</string>
+    <string name="studio_open_raw_develop">16-bitni razvoj RAW</string>
+    <string name="studio_open_ai_studio">AI Studio</string>
+    <string name="studio_basic_resize_label">Spremeni velikost / Dimenzije</string>
+    <string name="studio_basic_output_format_label">Format izhoda</string>
+    <string name="studio_basic_speed_label">Hitrost predvajanja</string>
+    <string name="studio_basic_resolution_label">Spremeni velikost / Ločljivost</string>
+    <string name="studio_basic_volume_norm_label">Glasnost in normalizacija</string>
 </resources>

@@ -165,6 +165,8 @@ fun MediaViewerScreen(
         ui.isCurrentPageZoomed = false
         ui.currentPageScale = ViewerGestureEngine.MIN_ZOOM
         ui.showViewerOverflow = false
+        ui.showActionsSheet = false
+        ui.showQuickCropOverlay = false
         activeDismissDragPx = 0f
         isVideoScrubbingSeekbar = false
         ui.photoRotationDeg = 0
@@ -197,6 +199,11 @@ fun MediaViewerScreen(
         ui.showSlideshowSheet ||
         ui.showCastSheet ||
         ui.showViewerOverflow ||
+        ui.showActionsSheet ||
+        ui.showQuickCropOverlay ||
+        ui.showRenameDialog ||
+        ui.showAbLoopDialog ||
+        ui.showDecoderDialog ||
         ui.activeAlbumAction != null ||
         ui.showDeleteDialog ||
         state.qrScanResult != null
@@ -361,6 +368,19 @@ fun MediaViewerScreen(
         deleteSenderLauncher.launch(IntentSenderRequest.Builder(sender).build())
     }
 
+    val cropWriteSenderLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        viewModel.onSystemCropWriteCompleted(result.resultCode == Activity.RESULT_OK) { ok ->
+            if (ok) ui.showQuickCropOverlay = false
+        }
+    }
+
+    LaunchedEffect(state.pendingCropWriteIntentSender) {
+        val sender = state.pendingCropWriteIntentSender ?: return@LaunchedEffect
+        cropWriteSenderLauncher.launch(IntentSenderRequest.Builder(sender).build())
+    }
+
     LaunchedEffect(state.statusMessage) {
         val msg = state.statusMessage ?: return@LaunchedEffect
         snackbarHostState.showSnackbar(msg.asString(context))
@@ -459,7 +479,7 @@ fun MediaViewerScreen(
         } else {
             HorizontalPager(
                 state = pagerState,
-                userScrollEnabled = !ui.isCurrentPageZoomed && activeDismissDragPx <= 0f,
+                userScrollEnabled = !ui.isCurrentPageZoomed && !ui.showQuickCropOverlay && activeDismissDragPx <= 0f,
                 beyondViewportPageCount = 0,
                 key = { page ->
                     com.danielsapps.suite1337.core.explorer.viewer.ExplorerMediaGalleryBridge
@@ -504,6 +524,14 @@ fun MediaViewerScreen(
                         onSwipeDownDismiss = handleSwipeDismissExit,
                         onTogglePlayPause = {
                             viewModel.togglePlayPause()
+                            ui.videoInteractionEpoch++
+                        },
+                        onToggleMute = {
+                            viewModel.toggleMute()
+                            ui.videoInteractionEpoch++
+                        },
+                        onOpenAbLoopControls = {
+                            ui.showAbLoopDialog = true
                             ui.videoInteractionEpoch++
                         },
                         onSeekTo = { ms ->
@@ -590,6 +618,7 @@ fun MediaViewerScreen(
                             if (isActivePage) ui.currentPageScale = nextScale
                         },
                         isExplorerSession = viewModel.isExplorerSession,
+                        cropRefreshEpoch = state.cropRefreshEpoch,
                         onTrackMemoryKey = { k -> viewModel.ephemeralPhotoLoader.trackMemoryCacheKey(page, k) },
                         pageIndex = page,
                         ephemeralPhotoLoader = viewModel.ephemeralPhotoLoader,
@@ -661,6 +690,20 @@ fun MediaViewerScreen(
             launchWallpaperPicker = ::launchWallpaperPicker, launchExternalEditor = ::launchExternalEditor
         )
 
+        if (ui.showQuickCropOverlay && currentItem != null && !currentItem.isVideo && !currentItem.isAudio) {
+            com.danielsapps.suite1337.ui.gallery.viewer.QuickPhotoCropOverlay(
+                item = currentItem,
+                mountRegistry = mountRegistry,
+                isSaving = state.isTransferring,
+                onDismiss = { ui.showQuickCropOverlay = false },
+                onSave = { cropState, saveMode ->
+                    viewModel.saveQuickCroppedPhoto(currentItem, cropState, saveMode) { ok ->
+                        if (ok) ui.showQuickCropOverlay = false
+                    }
+                }
+            )
+        }
+
         SnackbarHost(
             hostState = snackbarHostState,
             modifier = Modifier
@@ -676,6 +719,13 @@ fun MediaViewerScreen(
         onOpenAutoTaggerModels = onOpenAutoTaggerModels, onOpenVisionAiStudio = onOpenVisionAiStudio,
         onOpenFullInspector = onOpenFullInspector, resources = resources,
         snackbarHostState = snackbarHostState, mountRegistry = mountRegistry,
-        onEditPhotoStripExif = onEditPhotoStripExif
+        onEditPhotoStripExif = onEditPhotoStripExif, openInfoForCurrent = ::openInfoForCurrent,
+        onRevealInExplorer = onRevealInExplorer, onOpenLayerStudio = onOpenLayerStudio,
+        onOpenRawLutStudio = onOpenRawLutStudio, onOpenColorPicker = onOpenColorPicker,
+        onArchiveToPaperless = onArchiveToPaperless, onScanAsDocument = onScanAsDocument,
+        onOpenLocalAiStudio = onOpenLocalAiStudio, onOpenInAiEnhancer = onOpenInAiEnhancer,
+        onEditVideoPower = onEditVideoPower, onEditVideoFrameGrab = onEditVideoFrameGrab,
+        onTryRepairUri = onTryRepairUri, onPlayAsBackgroundAudio = onPlayAsBackgroundAudio,
+        launchWallpaperPicker = ::launchWallpaperPicker, launchExternalEditor = ::launchExternalEditor
     )
 }

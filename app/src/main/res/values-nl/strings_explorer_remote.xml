@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d bestand heeft dezelfde naam maar een andere hash. Tik om Hernoemen of Vervangen te kiezen.</item>
         <item quantity="other">%1$d bestanden hebben dezelfde naam maar verschillende hashes. Tik om Hernoemen of Vervangen te kiezen.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Kan map \"%1$s\" niet overschrijven met een bestand.</string>
 </resources>

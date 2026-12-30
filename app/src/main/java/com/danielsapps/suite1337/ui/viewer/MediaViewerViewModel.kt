@@ -104,7 +104,9 @@ data class MediaViewerUiState(
     val isAutoTagging: Boolean = false,
     val isTransferring: Boolean = false,
     val statusMessage: UiText? = null,
-    val pendingDeleteIntentSender: IntentSender? = null
+    val pendingDeleteIntentSender: IntentSender? = null,
+    val cropRefreshEpoch: Int = 0,
+    val pendingCropWriteIntentSender: IntentSender? = null
 )
 
 /**
@@ -142,6 +144,8 @@ class MediaViewerViewModel(
     internal val mountRegistryProvider: (() -> MountRegistry?)? = null,
     internal val playbackProgressStore: com.danielsapps.suite1337.core.player.PlaybackProgressStore? = null,
     internal val folderAudioSessionController: com.danielsapps.suite1337.core.player.FolderAudioSessionController? = null,
+    internal val exportDestinationManager: com.danielsapps.suite1337.core.storage.ExportDestinationManager? = null,
+    internal val remoteStorageCoordinatorProvider: (() -> com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator?)? = null,
     internal val memoryCacheEvictor: (MemoryCache.Key) -> Unit = {}
 ) : ViewModel() {
     internal val isExplorerSession: Boolean = ExplorerMediaGalleryBridge.isSessionScope(bucketId)
@@ -172,6 +176,9 @@ class MediaViewerViewModel(
     internal val isTransferringFlow = MutableStateFlow(false)
     internal val statusMessageFlow = MutableStateFlow<UiText?>(null)
     internal val pendingDeleteSenderFlow = MutableStateFlow<IntentSender?>(null)
+    internal val cropRefreshEpochFlow = MutableStateFlow(0)
+    internal val pendingCropWriteSenderFlow = MutableStateFlow<IntentSender?>(null)
+    internal var pendingCropWriteRetry: PendingCropWriteRetry? = null
     internal val videoScaleModeFlow = MutableStateFlow(VideoScaleMode.FIT)
     internal val abLoopFlow = MutableStateFlow(AbLoopState())
 
@@ -318,11 +325,13 @@ class MediaViewerViewModel(
             activeTagsFlow,
             favoriteUrisFlow,
             videoScaleModeFlow,
-            combine(abLoopFlow, qrScanStateFlow, autoTagStateFlow) { ab, qr, ai ->
-                Triple(ab, qr, ai)
-            }
-        ) { motionPair, tags, favs, scaleMode, tri ->
-            Extras(motionPair, tags, favs, scaleMode, tri.first, tri.second, tri.third)
+            combine(
+                combine(abLoopFlow, qrScanStateFlow, autoTagStateFlow) { ab, qr, ai -> Triple(ab, qr, ai) },
+                cropRefreshEpochFlow,
+                pendingCropWriteSenderFlow
+            ) { tri, cropEpoch, cropSender -> Triple(tri, cropEpoch, cropSender) }
+        ) { motionPair, tags, favs, scaleMode, outer ->
+            Extras(motionPair, tags, favs, scaleMode, outer.first.first, outer.first.second, outer.first.third, outer.second, outer.third)
         }
     ) { first, second, extras ->
         MediaViewerUiState(
@@ -344,7 +353,9 @@ class MediaViewerViewModel(
             isAutoTagging = extras.autoTagState.second,
             isTransferring = second.b,
             statusMessage = second.c,
-            pendingDeleteIntentSender = second.d
+            pendingDeleteIntentSender = second.d,
+            cropRefreshEpoch = extras.cropRefreshEpoch,
+            pendingCropWriteIntentSender = extras.pendingCropWriteSender
         )
     }.stateIn(
         scope = viewModelScope,
@@ -639,6 +650,15 @@ class MediaViewerViewModel(
     fun saveCleanMotionPhotoStill(item: GalleryMediaItem) = saveCleanMotionPhotoStillExt(item)
     fun selectTiffPage(pageIndex: Int) = selectTiffPageExt(pageIndex)
     fun togglePlayPause() = togglePlayPauseExt()
+    fun toggleMute() = hybridPlayer.toggleMute()
+    fun saveQuickCroppedPhoto(
+        item: GalleryMediaItem,
+        cropState: com.danielsapps.suite1337.ui.gallery.viewer.QuickPhotoCropState,
+        saveMode: com.danielsapps.suite1337.ui.gallery.viewer.QuickCropSaveMode,
+        onCompleted: (Boolean) -> Unit = {}
+    ) = saveQuickCroppedPhotoExt(item, cropState, saveMode, onCompleted)
+    fun onSystemCropWriteCompleted(granted: Boolean, onDone: (Boolean) -> Unit = {}) = onSystemCropWriteCompletedExt(granted, onDone)
+    fun renameCurrentItem(item: GalleryMediaItem, newName: String) = renameCurrentItemExt(item, newName)
     fun pauseVideo() = pauseVideoExt()
     fun releaseVideoForBackgroundAudioHandoff(): Long = releaseVideoForBackgroundAudioHandoffExt()
     fun seekTo(ms: Long) = seekToExt(ms)
@@ -709,7 +729,9 @@ class MediaViewerViewModel(
         val scaleMode: VideoScaleMode,
         val abLoop: AbLoopState,
         val qrState: Pair<Boolean, QrScanResult?>,
-        val autoTagState: Pair<Boolean, Boolean>
+        val autoTagState: Pair<Boolean, Boolean>,
+        val cropRefreshEpoch: Int,
+        val pendingCropWriteSender: IntentSender?
     )
 
     companion object {
@@ -739,36 +761,20 @@ class MediaViewerViewModel(
             mountRegistryProvider: (() -> MountRegistry?)? = null,
             playbackProgressStore: com.danielsapps.suite1337.core.player.PlaybackProgressStore? = null,
             folderAudioSessionController: com.danielsapps.suite1337.core.player.FolderAudioSessionController? = null,
+            exportDestinationManager: com.danielsapps.suite1337.core.storage.ExportDestinationManager? = null,
+            remoteStorageCoordinatorProvider: (() -> com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator?)? = null,
             memoryCacheEvictor: (MemoryCache.Key) -> Unit = {}
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return MediaViewerViewModel(
-                    appContext = context.applicationContext,
-                    bucketId = bucketId,
-                    repository = repository,
-                    fileOperations = fileOperations,
-                    inspector = inspector,
-                    recycleBinManager = recycleBinManager,
-                    settingsPreferences = settingsPreferences,
-                    motionPhotoExtractor = motionPhotoExtractor,
-                    fileTransferManager = fileTransferManager,
-                    mediaTagDao = mediaTagDao,
-                    metadataCacheDao = metadataCacheDao,
-                    batchRenameDateFixer = batchRenameDateFixer,
-                    scopedStorage = scopedStorage,
-                    imageFormatTranscoder = imageFormatTranscoder,
-                    localAiImageEngine = localAiImageEngine,
-                    localAiModelRepository = localAiModelRepository,
-                    standaloneUri = standaloneUri,
-                    standaloneMimeType = standaloneMimeType,
-                    jellyfinStreamFactoryProvider = jellyfinStreamFactoryProvider,
-                    mountRegistryProvider = mountRegistryProvider,
-                    playbackProgressStore = playbackProgressStore,
-                    folderAudioSessionController = folderAudioSessionController,
-                    memoryCacheEvictor = memoryCacheEvictor
-                ) as T
-            }
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = MediaViewerViewModel(
+                context.applicationContext, bucketId, repository, fileOperations, inspector,
+                recycleBinManager, settingsPreferences, motionPhotoExtractor, fileTransferManager,
+                mediaTagDao, metadataCacheDao, batchRenameDateFixer, scopedStorage,
+                imageFormatTranscoder, localAiImageEngine, localAiModelRepository,
+                standaloneUri, standaloneMimeType, jellyfinStreamFactoryProvider, mountRegistryProvider,
+                playbackProgressStore, folderAudioSessionController, exportDestinationManager,
+                remoteStorageCoordinatorProvider, memoryCacheEvictor
+            ) as T
         }
     }
 }

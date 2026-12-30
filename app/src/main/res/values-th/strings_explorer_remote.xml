@@ -2792,4 +2792,5 @@
     <plurals name="sync_hash_notif_conflict_text">
         <item quantity="other">ไฟล์ %1$d รายการมีชื่อเหมือนกันแต่แฮชต่างกัน แตะเพื่อเลือกเปลี่ยนชื่อหรือแทนที่</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">ไม่สามารถเขียนทับโฟลเดอร์ \"%1$s\" ด้วยไฟล์ได้</string>
 </resources>

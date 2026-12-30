@@ -2792,4 +2792,5 @@
     <plurals name="sync_hash_notif_conflict_text">
         <item quantity="other">%1$d tệp có cùng tên nhưng mã băm khác nhau. Nhấn để chọn Đổi tên hoặc Thay thế.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Không thể ghi đè thư mục \"%1$s\" bằng một tệp.</string>
 </resources>

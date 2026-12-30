@@ -2436,4 +2436,35 @@
     <string name="pdf_redact_apply_btn">تطبيق التنقيح الدائم</string>
     <string name="pdf_redact_done_snack">تم تنقيح %1$d منطقة، وإزالة %2$d عملية تدفق، وتنظيف %3$d صورة</string>
     <string name="pdf_redact_need_target">أضف مربع تنقيح أو مصطلح أو نمط تعبير نمطي أولاً.</string>
+    <string name="studio_basic_editing_heading">تعديل أساسي</string>
+    <string name="studio_advanced_section_title">ترميز متقدم، فلاتر وبيانات وصفية</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="zero">%1$d تم تعديلها</item>
+        <item quantity="one">تم تعديل %1$d</item>
+        <item quantity="two">تم تعديل %1$d</item>
+        <item quantity="few">%1$d تم تعديلها</item>
+        <item quantity="many">%1$d تم تعديلها</item>
+        <item quantity="other">%1$d تم تعديلها</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">قص، استقامة وتدوير</string>
+    <string name="studio_photo_crop_card_untouched">انقر للقص، أو الضبط، أو التدوير، أو القلب بشكل تفاعلي</string>
+    <string name="studio_photo_crop_card_summary">قص %1$d × %2$d بكسل</string>
+    <string name="studio_photo_crop_open_btn">قص</string>
+    <string name="studio_photo_light_color_title">الضوء واللون السريع</string>
+    <string name="studio_photo_brightness">السطوع</string>
+    <string name="studio_photo_contrast">التباين</string>
+    <string name="studio_photo_saturation">تشبع اللون</string>
+    <string name="studio_photo_warmth">الدفء</string>
+    <string name="studio_photo_reset_light_color">إعادة تعيين التعديلات</string>
+    <string name="studio_video_mute_audio">كتم الصوت</string>
+    <string name="studio_video_volume_label">مستوى الصوت: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">استوديوهات متخصصة</string>
+    <string name="studio_open_layer_studio">استوديو الطبقات</string>
+    <string name="studio_open_raw_develop">تطوير ملفات RAW بـ 16 بت</string>
+    <string name="studio_open_ai_studio">استوديو الذكاء الاصطناعي</string>
+    <string name="studio_basic_resize_label">تغيير الحجم / الأبعاد</string>
+    <string name="studio_basic_output_format_label">تنسيق الإخراج</string>
+    <string name="studio_basic_speed_label">سرعة التشغيل</string>
+    <string name="studio_basic_resolution_label">تغيير الحجم / الدقة</string>
+    <string name="studio_basic_volume_norm_label">مستوى الصوت والتطبيع</string>
 </resources>

@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d Datei hat den gleichen Namen, aber einen anderen Hash. Tippen Sie hier, um Umbenennen oder Ersetzen zu wählen.</item>
         <item quantity="other">%1$d Dateien haben den gleichen Namen, aber andere Hashes. Tippen Sie hier, um Umbenennen oder Ersetzen zu wählen.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Ordner „%1$s“ kann nicht mit einer Datei überschrieben werden.</string>
 </resources>

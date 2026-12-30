@@ -118,6 +118,8 @@ internal fun NavGraphBuilder.viewerAndSettingsRoutes(
                 mountRegistryProvider = { container.mountRegistry },
                 playbackProgressStore = container.playbackProgressStore,
                 folderAudioSessionController = container.folderAudioSessionController,
+                exportDestinationManager = container.exportDestinationManager,
+                remoteStorageCoordinatorProvider = { container.remoteStorageCoordinator },
                 memoryCacheEvictor = { key ->
                     runCatching { container.wideFormatImageLoader.memoryCache?.remove(key) }
                     runCatching { container.remoteImageLoader.memoryCache?.remove(key) }
@@ -312,8 +314,11 @@ internal fun NavGraphBuilder.viewerAndSettingsRoutes(
                 standaloneUri = targetUri,
                 standaloneMimeType = mimeArg,
                 jellyfinStreamFactoryProvider = { container.jellyfinMedia3StreamFactory },
+                mountRegistryProvider = { container.mountRegistry },
                 playbackProgressStore = container.playbackProgressStore,
-                folderAudioSessionController = container.folderAudioSessionController
+                folderAudioSessionController = container.folderAudioSessionController,
+                exportDestinationManager = container.exportDestinationManager,
+                remoteStorageCoordinatorProvider = { container.remoteStorageCoordinator }
             )
         )
         MediaViewerScreen(

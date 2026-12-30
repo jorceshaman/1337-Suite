@@ -2350,4 +2350,33 @@
     <string name="pdf_redact_apply_btn">Použiť trvalú redakciu</string>
     <string name="pdf_redact_done_snack">Redigovaných %1$d oblastí, odstránených %2$d operácií prúdu, vyčistených %3$d obrázkov</string>
     <string name="pdf_redact_need_target">Najprv pridajte pole na redigovanie, výraz alebo vzor regex.</string>
+    <string name="studio_basic_editing_heading">Základné úpravy</string>
+    <string name="studio_advanced_section_title">Rozšírené kódovanie, filtre a metaúdaje</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d upravený</item>
+        <item quantity="few">%1$d upravené</item>
+        <item quantity="many">%1$d upravených</item>
+        <item quantity="other">%1$d upravených</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Orezať, vyrovnať a otočiť</string>
+    <string name="studio_photo_crop_card_untouched">Klepnutím interaktívne orezáte, vyrovnáte, otočíte alebo prevrátite</string>
+    <string name="studio_photo_crop_card_summary">Orezať %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Orezať</string>
+    <string name="studio_photo_light_color_title">Rýchle svetlo a farby</string>
+    <string name="studio_photo_brightness">Jas</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Sýtosť</string>
+    <string name="studio_photo_warmth">Teplota</string>
+    <string name="studio_photo_reset_light_color">Obnoviť úpravy</string>
+    <string name="studio_video_mute_audio">Stlmiť zvuk</string>
+    <string name="studio_video_volume_label">Hlasitosť: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Špecializované štúdiá</string>
+    <string name="studio_open_layer_studio">Vrstvové štúdio</string>
+    <string name="studio_open_raw_develop">16-bitové vyvolávanie RAW</string>
+    <string name="studio_open_ai_studio">AI štúdio</string>
+    <string name="studio_basic_resize_label">Zmeniť veľkosť / Rozmery</string>
+    <string name="studio_basic_output_format_label">Výstupný formát</string>
+    <string name="studio_basic_speed_label">Rýchlosť prehrávania</string>
+    <string name="studio_basic_resolution_label">Zmeniť veľkosť / Rozlíšenie</string>
+    <string name="studio_basic_volume_norm_label">Hlasitosť a normalizácia</string>
 </resources>

@@ -2792,4 +2792,5 @@
     <plurals name="sync_hash_notif_conflict_text">
         <item quantity="other">%1$d fail mempunyai nama yang sama tetapi hash berbeza. Ketik untuk memilih Namakan Semula atau Ganti.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Tidak dapat menulis ganti folder \"%1$s\" dengan fail.</string>
 </resources>

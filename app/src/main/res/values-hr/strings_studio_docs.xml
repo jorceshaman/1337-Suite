@@ -2307,4 +2307,32 @@
     <string name="pdf_redact_apply_btn">Primijeni trajnu redakciju</string>
     <string name="pdf_redact_done_snack">Redigirano %1$d područje(a), uklonjeno %2$d stream operacija, očišćeno %3$d slika</string>
     <string name="pdf_redact_need_target">Najprije dodajte okvir za redakciju, pojam ili regex uzorak.</string>
+    <string name="studio_basic_editing_heading">Osnovno uređivanje</string>
+    <string name="studio_advanced_section_title">Napredno kodiranje, filtri i metapodaci</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d izmijenjen</item>
+        <item quantity="few">%1$d izmijenjena</item>
+        <item quantity="other">%1$d izmijenjenih</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Obreži, izravnaj i rotiraj</string>
+    <string name="studio_photo_crop_card_untouched">Dodirnite za interaktivno obrezivanje, izravnavanje, rotiranje ili zrcaljenje</string>
+    <string name="studio_photo_crop_card_summary">Obreži %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Obreži</string>
+    <string name="studio_photo_light_color_title">Brzo svjetlo i boja</string>
+    <string name="studio_photo_brightness">Svjetlina</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Zasićenost</string>
+    <string name="studio_photo_warmth">Toplina</string>
+    <string name="studio_photo_reset_light_color">Poništi prilagodbe</string>
+    <string name="studio_video_mute_audio">Utišaj zvuk</string>
+    <string name="studio_video_volume_label">Glasnoća: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specijalizirani studiji</string>
+    <string name="studio_open_layer_studio">Studio za slojeve</string>
+    <string name="studio_open_raw_develop">Razvoj 16-bitnog RAW formata</string>
+    <string name="studio_open_ai_studio">AI studio</string>
+    <string name="studio_basic_resize_label">Promjena veličine / Dimenzije</string>
+    <string name="studio_basic_output_format_label">Izlazni format</string>
+    <string name="studio_basic_speed_label">Brzina reprodukcije</string>
+    <string name="studio_basic_resolution_label">Promjena veličine / Razlučivost</string>
+    <string name="studio_basic_volume_norm_label">Glasnoća i normalizacija</string>
 </resources>

@@ -3187,4 +3187,5 @@
         <item quantity="many">%1$d ملفاً لها نفس الاسم ولكنها تختلف في التجزئة (Hash). اضغط للاختيار بين إعادة التسمية أو الاستبدال.</item>
         <item quantity="other">%1$d ملف لها نفس الاسم ولكنها تختلف في التجزئة (Hash). اضغط للاختيار بين إعادة التسمية أو الاستبدال.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">لا يمكن استبدال المجلد \"%1$s\" بملف.</string>
 </resources>

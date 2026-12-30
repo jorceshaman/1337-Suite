@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Tekeleza Uhariri wa Kudumu</string>
     <string name="pdf_redact_done_snack">Imehariri maeneo %1$d, imeondoa operesheni %2$d za mtiririko, imefuta picha %3$d</string>
     <string name="pdf_redact_need_target">Ongeza sanduku la uhariri, neno, au muundo wa regex kwanza.</string>
+    <string name="studio_basic_editing_heading">Uhariri wa Msingi</string>
+    <string name="studio_advanced_section_title">Usimbaji, Vichujio &amp; Metadata ya Hali ya Juu</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d iliyorekebishwa</item>
+        <item quantity="other">%1$d zilizorekebishwa</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Punguza, Nyoosha &amp; Zungusha</string>
+    <string name="studio_photo_crop_card_untouched">Gonga ili kupunguza, kunyoosha, kuzungusha, au kugeuza kwa mwingiliano</string>
+    <string name="studio_photo_crop_card_summary">Punguza %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Punguza</string>
+    <string name="studio_photo_light_color_title">Mwanga &amp; Rangi ya Haraka</string>
+    <string name="studio_photo_brightness">Mwangaza</string>
+    <string name="studio_photo_contrast">Tofauti</string>
+    <string name="studio_photo_saturation">Ujazi</string>
+    <string name="studio_photo_warmth">Joto</string>
+    <string name="studio_photo_reset_light_color">Weka Upya Marekebisho</string>
+    <string name="studio_video_mute_audio">Nyamazisha Sauti</string>
+    <string name="studio_video_volume_label">Sauti: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Studio Maalumu</string>
+    <string name="studio_open_layer_studio">Studio ya Tabaka</string>
+    <string name="studio_open_raw_develop">Ukuzaji wa RAW wa Bit 16</string>
+    <string name="studio_open_ai_studio">Studio ya AI</string>
+    <string name="studio_basic_resize_label">Badilisha ukubwa / Vipimo</string>
+    <string name="studio_basic_output_format_label">Umbizo la Pato</string>
+    <string name="studio_basic_speed_label">Kasi ya Uchezaji</string>
+    <string name="studio_basic_resolution_label">Badili Ukubwa / Azimio</string>
+    <string name="studio_basic_volume_norm_label">Sauti na Urekebishaji</string>
 </resources>

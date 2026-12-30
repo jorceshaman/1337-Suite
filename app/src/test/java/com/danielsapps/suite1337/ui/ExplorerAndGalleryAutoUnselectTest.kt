@@ -138,6 +138,9 @@ class ExplorerAndGalleryAutoUnselectTest {
             assertEquals(1, vm.selectedUris.size)
             vm.cutSelectionToClipboard()
             assertTrue(vm.selectedUris.isEmpty())
+            withTimeout(2_000L) {
+                while (vm.uiState.value.selectedNodes.isNotEmpty()) delay(5L)
+            }
             assertTrue(vm.uiState.value.selectedNodes.isEmpty())
             assertTrue(transferQueue.clipboard.value?.isCut == true)
 

@@ -2307,4 +2307,32 @@
     <string name="pdf_redact_apply_btn">Aplicar Redação Permanente</string>
     <string name="pdf_redact_done_snack">Redigido %1$d região(ões), removido %2$d operação(ões) de fluxo, limpo %3$d imagem(ns)</string>
     <string name="pdf_redact_need_target">Adicione uma caixa de redação, termo ou padrão regex primeiro.</string>
+    <string name="studio_basic_editing_heading">Edição Básica</string>
+    <string name="studio_advanced_section_title">Codificação Avançada, Filtros &amp; Metadados</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modificado</item>
+        <item quantity="many">%1$d modificados</item>
+        <item quantity="other">%1$d modificados</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Cortar, Endireitar &amp; Girar</string>
+    <string name="studio_photo_crop_card_untouched">Toque para cortar, endireitar, girar ou inverter interativamente</string>
+    <string name="studio_photo_crop_card_summary">Cortar %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Cortar</string>
+    <string name="studio_photo_light_color_title">Luz &amp; Cor Rápida</string>
+    <string name="studio_photo_brightness">Luminosidade</string>
+    <string name="studio_photo_contrast">Contraste</string>
+    <string name="studio_photo_saturation">Saturação</string>
+    <string name="studio_photo_warmth">Calor</string>
+    <string name="studio_photo_reset_light_color">Redefinir Ajustes</string>
+    <string name="studio_video_mute_audio">Silenciar Áudio</string>
+    <string name="studio_video_volume_label">Volume: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Estúdios Especializados</string>
+    <string name="studio_open_layer_studio">Estúdio de camadas</string>
+    <string name="studio_open_raw_develop">Desenvolvimento RAW de 16 bits</string>
+    <string name="studio_open_ai_studio">Estúdio de IA</string>
+    <string name="studio_basic_resize_label">Redimensionar / Dimensões</string>
+    <string name="studio_basic_output_format_label">Formato de Saída</string>
+    <string name="studio_basic_speed_label">Velocidade de Reprodução</string>
+    <string name="studio_basic_resolution_label">Redimensionar / Resolução</string>
+    <string name="studio_basic_volume_norm_label">Volume e Normalização</string>
 </resources>

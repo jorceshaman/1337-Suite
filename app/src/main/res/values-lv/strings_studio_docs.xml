@@ -2307,4 +2307,32 @@
     <string name="pdf_redact_apply_btn">Lietot pastāvīgu redakciju</string>
     <string name="pdf_redact_done_snack">Rediģēti %1$d apgabali, noņemti %2$d straumes operatori, notīrīti %3$d attēli</string>
     <string name="pdf_redact_need_target">Vispirms pievienojiet rediģēšanas lodziņu, terminu vai regex šablonu.</string>
+    <string name="studio_basic_editing_heading">Pamata rediģēšana</string>
+    <string name="studio_advanced_section_title">Papildu kodēšana, filtri un metadati</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="zero">%1$d modificēti</item>
+        <item quantity="one">%1$d modificēts</item>
+        <item quantity="other">%1$d modificēti</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Apgriezt, iztaisnot un pagriezt</string>
+    <string name="studio_photo_crop_card_untouched">Pieskarieties, lai interaktīvi apgrieztu, iztaisnotu, pagrieztu vai apmestu</string>
+    <string name="studio_photo_crop_card_summary">Apgriezt %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Apgriezt</string>
+    <string name="studio_photo_light_color_title">Ātrā gaisma un krāsa</string>
+    <string name="studio_photo_brightness">Spilgtums</string>
+    <string name="studio_photo_contrast">Kontrasts</string>
+    <string name="studio_photo_saturation">Piesātinājums</string>
+    <string name="studio_photo_warmth">Siltums</string>
+    <string name="studio_photo_reset_light_color">Atiestatīt pielāgojumus</string>
+    <string name="studio_video_mute_audio">Izslēgt audio</string>
+    <string name="studio_video_volume_label">Skaļums: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specializētās studijas</string>
+    <string name="studio_open_layer_studio">Slāņu studija</string>
+    <string name="studio_open_raw_develop">16-bitu RAW izstrāde</string>
+    <string name="studio_open_ai_studio">AI studija</string>
+    <string name="studio_basic_resize_label">Mainīt izmēru / Izmēri</string>
+    <string name="studio_basic_output_format_label">Izvades formāts</string>
+    <string name="studio_basic_speed_label">Atskaņošanas ātrums</string>
+    <string name="studio_basic_resolution_label">Mainīt izmēru / Izšķirtspēja</string>
+    <string name="studio_basic_volume_norm_label">Skaļums un normalizēšana</string>
 </resources>

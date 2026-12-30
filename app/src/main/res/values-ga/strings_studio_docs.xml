@@ -2393,4 +2393,34 @@
     <string name="pdf_redact_apply_btn">Cuir Athfhoilsiú Buan i bhFeidhm</string>
     <string name="pdf_redact_done_snack">Athfhoilsíodh %1$d réigiún, bainte %2$d oibríocht srutha, scrobadh %3$d íomhá</string>
     <string name="pdf_redact_need_target">Cuir bosca athfhoilsithe, téarma, nó patrún regex leis ar dtús.</string>
+    <string name="studio_basic_editing_heading">Eagarthóireacht Bhunúsach</string>
+    <string name="studio_advanced_section_title">Ionchódú Ardleibhéil, Scagairí &amp; Meiteashonraí</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modhnaithe</item>
+        <item quantity="two">%1$d mhodhnaithe</item>
+        <item quantity="few">%1$d mhodhnaithe</item>
+        <item quantity="many">%1$d mhodhnaithe</item>
+        <item quantity="other">%1$d modhnaithe</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Bearr, Dírigh &amp; Rothlaigh</string>
+    <string name="studio_photo_crop_card_untouched">Beartaigh chun bearradh, dírigh, rothlaigh, nó smeach go hidirghníomhach</string>
+    <string name="studio_photo_crop_card_summary">Bearr %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Bearr</string>
+    <string name="studio_photo_light_color_title">Solas &amp; Dath Tapa</string>
+    <string name="studio_photo_brightness">Gile</string>
+    <string name="studio_photo_contrast">Codarsnacht</string>
+    <string name="studio_photo_saturation">Sáithiú</string>
+    <string name="studio_photo_warmth">Teas</string>
+    <string name="studio_photo_reset_light_color">Athshocraigh Coigeartuithe</string>
+    <string name="studio_video_mute_audio">Múch Fuaim</string>
+    <string name="studio_video_volume_label">Imleabhar: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Stiúideonna Speisialaithe</string>
+    <string name="studio_open_layer_studio">Stiúideo Sraitheanna</string>
+    <string name="studio_open_raw_develop">Forbairt RAW 16-Giotán</string>
+    <string name="studio_open_ai_studio">Stiúideo AI</string>
+    <string name="studio_basic_resize_label">Athraigh Méid / Toisí</string>
+    <string name="studio_basic_output_format_label">Formáid Aschuir</string>
+    <string name="studio_basic_speed_label">Luas Athsheinm</string>
+    <string name="studio_basic_resolution_label">Athraigh Méid / Réiteach</string>
+    <string name="studio_basic_volume_norm_label">Toirt &amp; Normalú</string>
 </resources>

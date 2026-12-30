@@ -89,7 +89,22 @@ internal fun MediaViewerSheetsHost(
     resources: android.content.res.Resources,
     snackbarHostState: SnackbarHostState,
     mountRegistry: com.danielsapps.suite1337.core.explorer.fs.MountRegistry?,
-    onEditPhotoStripExif: (Uri) -> Unit
+    onEditPhotoStripExif: (Uri) -> Unit,
+    openInfoForCurrent: () -> Unit = {},
+    onRevealInExplorer: ((GalleryMediaItem) -> Unit)? = null,
+    onOpenLayerStudio: ((Uri) -> Unit)? = null,
+    onOpenRawLutStudio: ((Uri) -> Unit)? = null,
+    onOpenColorPicker: ((Uri) -> Unit)? = null,
+    onArchiveToPaperless: ((GalleryMediaItem) -> Unit)? = null,
+    onScanAsDocument: ((Uri) -> Unit)? = null,
+    onOpenLocalAiStudio: ((Uri) -> Unit)? = null,
+    onOpenInAiEnhancer: ((Uri) -> Unit)? = null,
+    onEditVideoPower: ((Uri) -> Unit)? = null,
+    onEditVideoFrameGrab: ((Uri) -> Unit)? = null,
+    onTryRepairUri: ((Uri) -> Unit)? = null,
+    onPlayAsBackgroundAudio: ((GalleryMediaItem, Long, Float) -> Unit)? = null,
+    launchWallpaperPicker: ((GalleryMediaItem) -> Unit)? = null,
+    launchExternalEditor: ((GalleryMediaItem) -> Unit)? = null
 ) {
     // Root Explorer-style File Properties & Checksums Sheet
     if (ui.showPropertiesSheet && currentItem != null) {
@@ -577,6 +592,197 @@ internal fun MediaViewerSheetsHost(
                 TextButton(onClick = { ui.showDeleteDialog = false }) {
                     Text(stringResource(R.string.common_cancel))
                 }
+            }
+        )
+    }
+
+    if (ui.showActionsSheet && currentItem != null) {
+        val convLauncher = com.danielsapps.suite1337.ui.conversion.LocalFormatConversionLauncher.current
+        val convRef = androidx.compose.runtime.remember(currentItem) {
+            com.danielsapps.suite1337.core.conversion.FormatConversionRegistry.fromGalleryMediaItem(currentItem)
+        }
+        val canConvert = convLauncher != null &&
+            com.danielsapps.suite1337.core.conversion.FormatConversionRegistry.canConvert(listOf(convRef), settings)
+        val pipHost = com.danielsapps.suite1337.LocalPipHostController.current
+        val extLower = currentItem.extension.lowercase(java.util.Locale.US)
+        val isRaw = com.danielsapps.suite1337.core.media.MediaFormatRegistry
+            .resolve(extension = currentItem.extension, mimeType = currentItem.mimeType)
+            ?.imageCategory == com.danielsapps.suite1337.core.media.ImageCategory.RAW ||
+            extLower in setOf("dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "raf", "pef", "srw")
+        val caps = com.danielsapps.suite1337.ui.gallery.viewer.ViewerActionCapabilities(
+            isVideo = currentItem.isVideo,
+            isAudio = currentItem.isAudio,
+            isRaw = isRaw,
+            canShare = settings.isFeatureVisible(AppFeature.SMART_SHARE),
+            canRevealInExplorer = onRevealInExplorer != null && settings.isFeatureVisible(AppFeature.FILE_EXPLORER),
+            canConvertFormat = canConvert,
+            canOpenRawLutStudio = onOpenRawLutStudio != null && settings.isFeatureVisible(AppFeature.RAW_LUT_STUDIO),
+            canOpenLayerStudio = onOpenLayerStudio != null && settings.isFeatureVisible(AppFeature.LAYER_COLLAGE_STUDIO),
+            canOpenAiEnhancer = onOpenInAiEnhancer != null && settings.isFeatureVisible(AppFeature.AI_IMAGE_ENHANCER),
+            canOpenAiStudio = onOpenLocalAiStudio != null && (
+                settings.isFeatureVisible(AppFeature.LOCAL_AI_BG_REMOVER) ||
+                    settings.isFeatureVisible(AppFeature.LOCAL_AI_MAGIC_ERASER) ||
+                    settings.isFeatureVisible(AppFeature.LOCAL_AI_UPSCALER_FACE) ||
+                    settings.isFeatureVisible(AppFeature.LOCAL_AI_OCR) ||
+                    settings.isFeatureVisible(AppFeature.LOCAL_AI_AUTO_TAGGING)
+                ),
+            canScanDocument = onScanAsDocument != null &&
+                com.danielsapps.suite1337.core.documents.DocumentHandoffPolicy.canScanAsDocument(currentItem, settings),
+            canScanQrAndColor = settings.isFeatureVisible(AppFeature.COLOR_QR_TOOLS),
+            canStripExif = settings.isFeatureVisible(AppFeature.BATCH_IMAGE),
+            canSlideshow = state.items.size > 1,
+            canPlayBackgroundAudio = settings.isFeatureVisible(AppFeature.BACKGROUND_AUDIO) && settings.backgroundAudioEnabled,
+            canCastDlna = dlnaCastController != null && onBuildDlnaCastSpec != null && settings.isFeatureVisible(AppFeature.DLNA_CASTING),
+            canPip = pipHost != null && settings.isFeatureVisible(AppFeature.PIP_PLAYBACK),
+            canArchivePaperless = onArchiveToPaperless != null &&
+                com.danielsapps.suite1337.core.documents.DocumentHandoffPolicy.paperlessUploadMime(currentItem) != null,
+            canFrameGrab = onEditVideoFrameGrab != null && settings.isFeatureVisible(AppFeature.FRAME_GRAB),
+            canStabilizeOrSubtitles = onEditVideoPower != null && (
+                settings.isFeatureVisible(AppFeature.STABILIZE_VIDEO) || settings.isFeatureVisible(AppFeature.SUBTITLES)
+                ),
+            canManualDecoder = settings.isFeatureVisible(AppFeature.MANUAL_DECODER_OVERRIDE),
+            canRepairMedia = onTryRepairUri != null && settings.isFeatureVisible(AppFeature.MEDIA_REPAIR)
+        )
+        val partition = androidx.compose.runtime.remember(caps) {
+            com.danielsapps.suite1337.ui.gallery.viewer.ViewerActionsModelBuilder.buildPartition(caps)
+        }
+        com.danielsapps.suite1337.ui.gallery.viewer.ViewerActionsSheet(
+            partition = partition,
+            onDismiss = { ui.showActionsSheet = false },
+            onActionClick = { actionId ->
+                when (actionId) {
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.MOVE_TO -> ui.activeAlbumAction = AlbumTransferAction.MOVE
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.COPY_TO -> ui.activeAlbumAction = AlbumTransferAction.COPY
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.RENAME -> ui.showRenameDialog = true
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.REVEAL_IN_EXPLORER -> {
+                        viewModel.pauseVideo(); onRevealInExplorer?.invoke(currentItem)
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.ROTATE_90 -> ui.photoRotationDeg = (ui.photoRotationDeg + 90) % 360
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.MIRROR_HORIZONTAL -> ui.photoMirrorHorizontal = !ui.photoMirrorHorizontal
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.FILE_INFO_EXIF -> openInfoForCurrent()
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.FILE_PROPERTIES -> ui.showPropertiesSheet = true
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.CONVERT_FORMAT -> {
+                        viewModel.pauseVideo(); convLauncher?.invoke(listOf(convRef))
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.DEVELOP_RAW -> onOpenRawLutStudio?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.LAYER_STUDIO -> onOpenLayerStudio?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.AI_ENHANCER -> onOpenInAiEnhancer?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.AI_STUDIO -> onOpenLocalAiStudio?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.SCAN_DOCUMENT -> onScanAsDocument?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.SCAN_QR -> viewModel.scanQrBarcode(currentItem)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.COLOR_PICKER -> onOpenColorPicker?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.STRIP_EXIF -> onEditPhotoStripExif(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.SET_WALLPAPER -> launchWallpaperPicker?.invoke(currentItem)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.SET_FOLDER_COVER -> viewModel.setAsFolderCover(currentItem)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.SLIDESHOW -> {
+                        if (ui.slideshowActive) ui.slideshowActive = false else ui.showSlideshowSheet = true
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.HISTOGRAM -> ui.showHistogram = !ui.showHistogram
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.PLAY_BACKGROUND_AUDIO -> {
+                        val pos = viewModel.releaseVideoForBackgroundAudioHandoff()
+                        if (onPlayAsBackgroundAudio != null) onPlayAsBackgroundAudio(currentItem, pos, playerState.playbackSpeed)
+                        else com.danielsapps.suite1337.core.player.BackgroundAudioPlaybackService.startBackgroundPlayback(
+                            context, currentItem.uri, currentItem.displayName, pos
+                        )
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.CAST_DLNA -> ui.showCastSheet = true
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.PIP_MODE -> {
+                        val w = playerState.videoWidth.takeIf { it > 0 } ?: currentItem.width.takeIf { it > 0 } ?: 16
+                        val h = playerState.videoHeight.takeIf { it > 0 } ?: currentItem.height.takeIf { it > 0 } ?: 9
+                        pipHost?.requestEnterPip(w, h)
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.ARCHIVE_PAPERLESS -> onArchiveToPaperless?.invoke(currentItem)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.FRAME_GRAB -> {
+                        viewModel.pauseVideo(); onEditVideoFrameGrab?.invoke(currentItem.uri)
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.STABILIZE_SUBTITLES -> {
+                        viewModel.pauseVideo(); onEditVideoPower?.invoke(currentItem.uri)
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.AB_LOOP_CONTROLS -> ui.showAbLoopDialog = true
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.MANUAL_DECODER -> ui.showDecoderDialog = true
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.MEDIA_REPAIR -> {
+                        viewModel.pauseVideo(); onTryRepairUri?.invoke(currentItem.uri)
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.OPEN_EXTERNAL_EDITOR -> launchExternalEditor?.invoke(currentItem)
+                }
+            }
+        )
+    }
+
+    if (ui.showRenameDialog && currentItem != null) {
+        com.danielsapps.suite1337.ui.explorer.ExplorerTextPromptDialog(
+            title = stringResource(R.string.viewer_rename_dialog_title),
+            label = stringResource(R.string.viewer_rename_dialog_label),
+            initialValue = currentItem.displayName,
+            confirmLabel = stringResource(R.string.viewer_action_rename),
+            onConfirm = { newName ->
+                ui.showRenameDialog = false
+                viewModel.renameCurrentItem(currentItem, newName)
+            },
+            onDismiss = { ui.showRenameDialog = false }
+        )
+    }
+
+    if (ui.showAbLoopDialog) {
+        AlertDialog(
+            onDismissRequest = { ui.showAbLoopDialog = false },
+            title = { Text(stringResource(R.string.viewer_ab_dialog_title)) },
+            text = {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = state.abLoop.startMs != null,
+                        onClick = viewModel::setAbLoopStart,
+                        label = { Text(stringResource(R.string.viewer_ab_set_a)) },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    )
+                    FilterChip(
+                        selected = state.abLoop.endMs != null,
+                        onClick = viewModel::setAbLoopEnd,
+                        label = { Text(stringResource(R.string.viewer_ab_set_b)) },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    )
+                    FilterChip(
+                        selected = state.abLoop.isEnabled,
+                        onClick = viewModel::toggleAbLoop,
+                        label = { Text(stringResource(R.string.viewer_ab_loop)) },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    )
+                    if (state.abLoop.startMs != null || state.abLoop.endMs != null) {
+                        FilterChip(
+                            selected = false,
+                            onClick = viewModel::clearAbLoop,
+                            label = { Text(stringResource(R.string.viewer_ab_clear)) },
+                            modifier = Modifier.heightIn(min = 48.dp)
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { ui.showAbLoopDialog = false }) { Text(stringResource(R.string.common_dismiss)) }
+            }
+        )
+    }
+
+    if (ui.showDecoderDialog) {
+        AlertDialog(
+            onDismissRequest = { ui.showDecoderDialog = false },
+            title = { Text(stringResource(R.string.viewer_decoder_dialog_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    com.danielsapps.suite1337.core.player.PlayerEnginePreference.entries.forEach { pref ->
+                        TrackOptionRow(
+                            label = stringResource(pref.labelRes),
+                            selected = playerState.preference == pref,
+                            onClick = {
+                                viewModel.setEnginePreference(pref)
+                                ui.showDecoderDialog = false
+                            }
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { ui.showDecoderDialog = false }) { Text(stringResource(R.string.common_dismiss)) }
             }
         )
     }

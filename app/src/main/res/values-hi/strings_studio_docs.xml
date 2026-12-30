@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">स्थायी रिडैक्शन लागू करें</string>
     <string name="pdf_redact_done_snack">%1$d क्षेत्र रिडैक्ट किए गए, %2$d स्ट्रीम ऑपरेटर हटाए गए, %3$d चित्र साफ़ किए गए</string>
     <string name="pdf_redact_need_target">पहले एक रिडैक्शन बॉक्स, शब्द या रेगेक्स पैटर्न जोड़ें।</string>
+    <string name="studio_basic_editing_heading">बेसिक एडिटिंग</string>
+    <string name="studio_advanced_section_title">उन्नत एन्कोडिंग, फ़िल्टर और मेटाडेटा</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d संशोधित</item>
+        <item quantity="other">%1$d संशोधित</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">क्रॉप, सीधा करें और रोटेट करें</string>
+    <string name="studio_photo_crop_card_untouched">इंटरैक्टिव रूप से क्रॉप, सीधा, रोटेट या फ्लिप करने के लिए टैप करें</string>
+    <string name="studio_photo_crop_card_summary">क्रॉप %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">क्रॉप करें</string>
+    <string name="studio_photo_light_color_title">त्वरित लाइट और रंग</string>
+    <string name="studio_photo_brightness">ब्राइटनेस</string>
+    <string name="studio_photo_contrast">कंट्रास्ट</string>
+    <string name="studio_photo_saturation">सैचुरेशन</string>
+    <string name="studio_photo_warmth">वार्मथ</string>
+    <string name="studio_photo_reset_light_color">समायोजन रीसेट करें</string>
+    <string name="studio_video_mute_audio">ऑडियो म्यूट करें</string>
+    <string name="studio_video_volume_label">वॉल्यूम: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">विशिष्ट स्टूडियो</string>
+    <string name="studio_open_layer_studio">लेयर स्टूडियो</string>
+    <string name="studio_open_raw_develop">16-बिट RAW डेवलप</string>
+    <string name="studio_open_ai_studio">AI स्टूडियो</string>
+    <string name="studio_basic_resize_label">रीसाइज / आयाम</string>
+    <string name="studio_basic_output_format_label">आउटपुट प्रारूप</string>
+    <string name="studio_basic_speed_label">प्लेबैक गति</string>
+    <string name="studio_basic_resolution_label">आकार बदलें / रिज़ॉल्यूशन</string>
+    <string name="studio_basic_volume_norm_label">वॉल्यूम और सामान्यीकरण</string>
 </resources>

@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">कायमस्वरूपी रिडॅक्शन लागू करा</string>
     <string name="pdf_redact_done_snack">%1$d क्षेत्र(s) रिडॅक्ट केले, %2$d स्ट्रीम ऑप(s) काढून टाकले, %3$d प्रतिमा(s) साफ केल्या</string>
     <string name="pdf_redact_need_target">प्रथम रिडॅक्शन बॉक्स, शब्द किंवा रेजेक्स पॅटर्न जोडा.</string>
+    <string name="studio_basic_editing_heading">मूलभूत संपादन</string>
+    <string name="studio_advanced_section_title">प्रगत एन्कोडिंग, फिल्टर्स आणि मेटाडेटा</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d बदलले</item>
+        <item quantity="other">%1$d बदलले</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">क्रॉप, सरळ आणि रोटेट करा</string>
+    <string name="studio_photo_crop_card_untouched">इंटरअॅक्टिव्ह पद्धतीने क्रॉप, सरळ, रोटेट किंवा फ्लिप करण्यासाठी टॅप करा</string>
+    <string name="studio_photo_crop_card_summary">क्रॉप %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">क्रॉप (कापणी)</string>
+    <string name="studio_photo_light_color_title">त्वरित लाईट आणि कलर</string>
+    <string name="studio_photo_brightness">ब्राइटनेस</string>
+    <string name="studio_photo_contrast">कॉन्ट्रास्ट</string>
+    <string name="studio_photo_saturation">सॅच्युरेशन</string>
+    <string name="studio_photo_warmth">वॉर्मथ</string>
+    <string name="studio_photo_reset_light_color">अ‍ॅडजस्टमेंट्स रीसेट करा</string>
+    <string name="studio_video_mute_audio">ऑडिओ म्यूट करा</string>
+    <string name="studio_video_volume_label">व्हॉल्यूम: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">विशेष स्टुडिओ</string>
+    <string name="studio_open_layer_studio">लेयर स्टुडिओ</string>
+    <string name="studio_open_raw_develop">16-बिट RAW डेव्हलप</string>
+    <string name="studio_open_ai_studio">AI स्टुडिओ</string>
+    <string name="studio_basic_resize_label">रिसाईज / डायमेन्शन्स</string>
+    <string name="studio_basic_output_format_label">आउटपुट फॉरमॅट</string>
+    <string name="studio_basic_speed_label">प्लेबॅक गती</string>
+    <string name="studio_basic_resolution_label">रिसाईझ / रिझोल्युशन</string>
+    <string name="studio_basic_volume_norm_label">व्हॉल्यूम आणि नॉर्मलायझेशन</string>
 </resources>

@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Kalıcı Karartmayı Uygula</string>
     <string name="pdf_redact_done_snack">%1$d bölge karartıldı, %2$d akış operatörü silindi, %3$d görsel temizlendi</string>
     <string name="pdf_redact_need_target">Önce bir karartma kutusu, terim veya regex deseni ekleyin.</string>
+    <string name="studio_basic_editing_heading">Temel Düzenleme</string>
+    <string name="studio_advanced_section_title">Gelişmiş Kodlama, Filtreler ve Meta Veriler</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d değişiklik yapıldı</item>
+        <item quantity="other">%1$d değişiklik yapıldı</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Kırp, Düzleştir ve Döndür</string>
+    <string name="studio_photo_crop_card_untouched">Etkileşimli olarak kırpmak, düzleştirmek, döndürmek veya çevirmek için dokunun</string>
+    <string name="studio_photo_crop_card_summary">Kırp %1$d × %2$d piksel</string>
+    <string name="studio_photo_crop_open_btn">Kırp</string>
+    <string name="studio_photo_light_color_title">Hızlı Işık ve Renk</string>
+    <string name="studio_photo_brightness">Parlaklık</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Doygunluk</string>
+    <string name="studio_photo_warmth">Sıcaklık</string>
+    <string name="studio_photo_reset_light_color">Ayarları Sıfırla</string>
+    <string name="studio_video_mute_audio">Sesi Kapat</string>
+    <string name="studio_video_volume_label">Ses düzeyi: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Özelleşmiş Stüdyolar</string>
+    <string name="studio_open_layer_studio">Katman Stüdyosu</string>
+    <string name="studio_open_raw_develop">16-Bit RAW Geliştirme</string>
+    <string name="studio_open_ai_studio">Yapay Zeka Stüdyosu</string>
+    <string name="studio_basic_resize_label">Yeniden Boyutlandır / Boyutlar</string>
+    <string name="studio_basic_output_format_label">Çıktı Biçimi</string>
+    <string name="studio_basic_speed_label">Oynatma Hızı</string>
+    <string name="studio_basic_resolution_label">Yeniden Boyutlandırma / Çözünürlük</string>
+    <string name="studio_basic_volume_norm_label">Ses Seviyesi ve Normalleştirme</string>
 </resources>

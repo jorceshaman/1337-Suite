@@ -3163,4 +3163,5 @@
         <item quantity="one">%1$d file has the same name but a different hash. Tap to choose Rename or Replace.</item>
         <item quantity="other">%1$d files have the same name but different hashes. Tap to choose Rename or Replace.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Cannot overwrite folder &quot;%1$s&quot; with a file.</string>
 </resources>

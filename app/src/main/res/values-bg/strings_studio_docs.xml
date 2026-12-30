@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Прилагане на постоянно редактиране</string>
     <string name="pdf_redact_done_snack">Редактирани %1$d региона, премахнати %2$d поточни операции, почистени %3$d изображения</string>
     <string name="pdf_redact_need_target">Първо добавете поле за редактиране, термин или regex шаблон.</string>
+    <string name="studio_basic_editing_heading">Основно редактиране</string>
+    <string name="studio_advanced_section_title">Разширено кодиране, филтри и метаданни</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d модифициран</item>
+        <item quantity="other">%1$d модифицирани</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Изрязване, изправяне и завъртане</string>
+    <string name="studio_photo_crop_card_untouched">Докоснете за интерактивно изрязване, изправяне, завъртане или обръщане</string>
+    <string name="studio_photo_crop_card_summary">Изрязване на %1$d × %2$d пиксела</string>
+    <string name="studio_photo_crop_open_btn">Изрязване</string>
+    <string name="studio_photo_light_color_title">Бърза настройка на светлина и цвят</string>
+    <string name="studio_photo_brightness">Яркост</string>
+    <string name="studio_photo_contrast">Контраст</string>
+    <string name="studio_photo_saturation">Наситеност</string>
+    <string name="studio_photo_warmth">Топлина</string>
+    <string name="studio_photo_reset_light_color">Нулиране на корекциите</string>
+    <string name="studio_video_mute_audio">Изключване на аудиото</string>
+    <string name="studio_video_volume_label">Сила на звука: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Специализирани студия</string>
+    <string name="studio_open_layer_studio">Студио за слоеве</string>
+    <string name="studio_open_raw_develop">16-битова RAW обработка</string>
+    <string name="studio_open_ai_studio">AI студио</string>
+    <string name="studio_basic_resize_label">Преоразмеряване / Размери</string>
+    <string name="studio_basic_output_format_label">Формат на изхода</string>
+    <string name="studio_basic_speed_label">Скорост на възпроизвеждане</string>
+    <string name="studio_basic_resolution_label">Преоразмеряване / Резолюция</string>
+    <string name="studio_basic_volume_norm_label">Сила на звука и нормализация</string>
 </resources>

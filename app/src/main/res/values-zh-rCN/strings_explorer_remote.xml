@@ -2792,4 +2792,5 @@
     <plurals name="sync_hash_notif_conflict_text">
         <item quantity="other">%1$d 个文件名称相同但哈希不同。点击以选择重命名或替换。</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">无法用文件覆盖文件夹“%1$s”。</string>
 </resources>

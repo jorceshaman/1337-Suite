@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d fichye gen menm non men hash diferan. Tape pou chwazi Renmen oswa Ranplase.</item>
         <item quantity="other">%1$d fichye gen menm non men hash diferan. Tape pou chwazi Renmen oswa Ranplase.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Pa ka ranplase katab \"%1$s\" ak yon fichye.</string>
 </resources>

@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">శాశ్వత రిడాక్షన్‌ను వర్తింపజేయండి</string>
     <string name="pdf_redact_done_snack">%1$d ప్రాంతం(లు) రిడాక్ట్ చేయబడ్డాయి, %2$d స్ట్రీమ్ ఆప్(లు) తొలగించబడ్డాయి, %3$d ఇమేజ్(లు) తొలగించబడ్డాయి</string>
     <string name="pdf_redact_need_target">ముందుగా రిడాక్షన్ బాక్స్, పదం లేదా regex పద్ధతిని జోడించండి.</string>
+    <string name="studio_basic_editing_heading">ప్రాథమిక ఎడిటింగ్</string>
+    <string name="studio_advanced_section_title">అడ్వాన్స్‌డ్ ఎన్‌కోడింగ్, ఫిల్టర్లు &amp; మెటాడేటా</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d సవరించబడింది</item>
+        <item quantity="other">%1$d సవరించబడ్డాయి</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">క్రాప్, స్ట్రెయిటెన్ &amp; రొటేట్</string>
+    <string name="studio_photo_crop_card_untouched">ఇంటరాక్టివ్‌గా క్రాప్ చేయడానికి, స్ట్రెయిటెన్ చేయడానికి, రొటేట్ చేయడానికి లేదా ఫ్లిప్ చేయడానికి నొక్కండి</string>
+    <string name="studio_photo_crop_card_summary">క్రాప్ %1$d × %2$d పిక్సెల్‌లు</string>
+    <string name="studio_photo_crop_open_btn">క్రాప్ (Crop)</string>
+    <string name="studio_photo_light_color_title">క్విక్ లైట్ &amp; కలర్</string>
+    <string name="studio_photo_brightness">ప్రకాశం</string>
+    <string name="studio_photo_contrast">కాంట్రాస్ట్</string>
+    <string name="studio_photo_saturation">శాచురేషన్</string>
+    <string name="studio_photo_warmth">వెచ్చదనం</string>
+    <string name="studio_photo_reset_light_color">సర్దుబాట్లను రీసెట్ చేయి</string>
+    <string name="studio_video_mute_audio">ఆడియోను మ్యూట్ చేయి</string>
+    <string name="studio_video_volume_label">వాల్యూమ్: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">స్పెషలైజ్డ్ స్టూడియోలు</string>
+    <string name="studio_open_layer_studio">లేయర్ స్టూడియో</string>
+    <string name="studio_open_raw_develop">16-బిట్ RAW డెవలప్</string>
+    <string name="studio_open_ai_studio">AI స్టూడియో</string>
+    <string name="studio_basic_resize_label">పరిమాణాన్ని మార్చు / కొలతలు</string>
+    <string name="studio_basic_output_format_label">అవుట్‌పుట్ ఫార్మాట్</string>
+    <string name="studio_basic_speed_label">ప్లేబ్యాక్ వేగం</string>
+    <string name="studio_basic_resolution_label">పరిమాణాన్ని మార్చండి / రిజల్యూషన్</string>
+    <string name="studio_basic_volume_norm_label">వాల్యూమ్ &amp; నార్మలైజేషన్</string>
 </resources>

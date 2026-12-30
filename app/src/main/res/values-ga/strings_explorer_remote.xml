@@ -3108,4 +3108,5 @@
         <item quantity="many">Tá %1$d chomhad leis an ainm céanna ach le haischóid dhifriúla. Beartaigh chun Athainmnigh nó Ionadaigh a roghnú.</item>
         <item quantity="other">Tá %1$d comhad leis an ainm céanna ach le haischóid dhifriúla. Beartaigh chun Athainmnigh nó Ionadaigh a roghnú.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Ní féidir fillteán \"%1$s\" a fhorscríobh le comhad.</string>
 </resources>

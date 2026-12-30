@@ -2950,4 +2950,5 @@
         <item quantity="few">%1$d datoteke imaju isti naziv, ali različite hashove. Dodirnite za odabir preimenovanja ili zamjene.</item>
         <item quantity="other">%1$d datoteka ima isti naziv, ali različite hashove. Dodirnite za odabir preimenovanja ili zamjene.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Nije moguće prepisati mapu \"%1$s\" datotekom.</string>
 </resources>

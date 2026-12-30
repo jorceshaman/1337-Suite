@@ -3029,4 +3029,5 @@
         <item quantity="many">%1$d plików ma tę samą nazwę, ale różne sumy kontrolne. Stuknij, aby wybrać Zmień nazwę lub Zastąp.</item>
         <item quantity="other">%1$d plików ma tę samą nazwę, ale różne sumy kontrolne. Stuknij, aby wybrać Zmień nazwę lub Zastąp.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Nie można zastąpić folderu \"%1$s\" plikiem.</string>
 </resources>

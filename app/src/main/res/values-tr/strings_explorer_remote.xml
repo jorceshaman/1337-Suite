@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d dosya aynı ada ancak farklı özete sahip. Yeniden Adlandır veya Değiştir\'i seçmek için dokunun.</item>
         <item quantity="other">%1$d dosya aynı ada ancak farklı özetlere sahip. Yeniden Adlandır veya Değiştir\'i seçmek için dokunun.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">\"%1$s\" klasörü bir dosya ile üzerine yazılamaz.</string>
 </resources>

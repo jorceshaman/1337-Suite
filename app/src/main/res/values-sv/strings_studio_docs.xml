@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Tillämpa permanent maskning</string>
     <string name="pdf_redact_done_snack">Maskerade %1$d region(er), rensade %2$d strömsoperation(er), rensade %3$d bild(er)</string>
     <string name="pdf_redact_need_target">Lägg till en maskeringsruta, term eller regex-mönster först.</string>
+    <string name="studio_basic_editing_heading">Grundläggande redigering</string>
+    <string name="studio_advanced_section_title">Avancerad kodning, filter och metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d ändrad</item>
+        <item quantity="other">%1$d ändrade</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Beskär, räta ut och rotera</string>
+    <string name="studio_photo_crop_card_untouched">Tryck för att beskära, räta ut, rotera eller spegla interaktivt</string>
+    <string name="studio_photo_crop_card_summary">Beskär %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Beskär</string>
+    <string name="studio_photo_light_color_title">Snabb ljus- och färgjustering</string>
+    <string name="studio_photo_brightness">Ljusstyrka</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Mättnad</string>
+    <string name="studio_photo_warmth">Värme</string>
+    <string name="studio_photo_reset_light_color">Återställ justeringar</string>
+    <string name="studio_video_mute_audio">Stäng av ljud</string>
+    <string name="studio_video_volume_label">Volym: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specialiserade studior</string>
+    <string name="studio_open_layer_studio">Lagerstudio</string>
+    <string name="studio_open_raw_develop">16-bitars RAW-framkallning</string>
+    <string name="studio_open_ai_studio">AI-studio</string>
+    <string name="studio_basic_resize_label">Ändra storlek / Dimensioner</string>
+    <string name="studio_basic_output_format_label">Utdataformat</string>
+    <string name="studio_basic_speed_label">Uppspelningshastighet</string>
+    <string name="studio_basic_resolution_label">Ändra storlek / Upplösning</string>
+    <string name="studio_basic_volume_norm_label">Volym &amp; Normalisering</string>
 </resources>

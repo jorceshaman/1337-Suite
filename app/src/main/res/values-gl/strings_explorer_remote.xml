@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d ficheiro ten o mesmo nome pero un hash diferente. Toque para escoller Renomear ou Substituír.</item>
         <item quantity="other">%1$d ficheiros teñen o mesmo nome pero hashes diferentes. Toque para escoller Renomear ou Substituír.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Non se pode sobrescribir o cartafol \"%1$s\" cun ficheiro.</string>
 </resources>

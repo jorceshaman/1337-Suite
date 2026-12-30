@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Käytä pysyvää tekstin poistoa</string>
     <string name="pdf_redact_done_snack">Poistettu %1$d aluetta, riisuttu %2$d operaatiota, puhdistettu %3$d kuvaa</string>
     <string name="pdf_redact_need_target">Lisää ensin poistolaatikko, termi tai regex-malli.</string>
+    <string name="studio_basic_editing_heading">Perusmuokkaus</string>
+    <string name="studio_advanced_section_title">Lisäasetusten koodaus, suodattimet ja metatiedot</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d muokattu</item>
+        <item quantity="other">%1$d muokattua</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Rajaa, suorista ja kierrä</string>
+    <string name="studio_photo_crop_card_untouched">Napauta rajataksesi, suoristaaksesi, kääntääksesi tai peilataksesi interaktiivisesti</string>
+    <string name="studio_photo_crop_card_summary">Rajaa %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Rajaa</string>
+    <string name="studio_photo_light_color_title">Pikavalot ja -värit</string>
+    <string name="studio_photo_brightness">Kirkkaus</string>
+    <string name="studio_photo_contrast">Kontrasti</string>
+    <string name="studio_photo_saturation">Kylläisyys</string>
+    <string name="studio_photo_warmth">Lämpö</string>
+    <string name="studio_photo_reset_light_color">Nollaa säädöt</string>
+    <string name="studio_video_mute_audio">Mykistä ääni</string>
+    <string name="studio_video_volume_label">Äänenvoimakkuus: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Erikoistuneet studiot</string>
+    <string name="studio_open_layer_studio">Tasostudio</string>
+    <string name="studio_open_raw_develop">16-bittinen RAW-kehitys</string>
+    <string name="studio_open_ai_studio">Tekoälystudio</string>
+    <string name="studio_basic_resize_label">Muuta kokoa / Mitat</string>
+    <string name="studio_basic_output_format_label">Tulostusmuoto</string>
+    <string name="studio_basic_speed_label">Toistonopeus</string>
+    <string name="studio_basic_resolution_label">Koon muutos / Resoluutio</string>
+    <string name="studio_basic_volume_norm_label">Äänenvoimakkuus ja normalisointi</string>
 </resources>

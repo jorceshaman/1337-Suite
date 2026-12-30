@@ -2350,4 +2350,33 @@
     <string name="pdf_redact_apply_btn">Zastosuj trwałą redakcję</string>
     <string name="pdf_redact_done_snack">Zredagowano %1$d region(-y), usunięto %2$d operację(-e) strumieniową(-e), wyczyszczono %3$d obraz(-y)</string>
     <string name="pdf_redact_need_target">Najpierw dodaj pole redakcji, wyrażenie lub wzorzec wyrażenia regularnego.</string>
+    <string name="studio_basic_editing_heading">Podstawowa edycja</string>
+    <string name="studio_advanced_section_title">Zaawansowane kodowanie, filtry i metadane</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d zmodyfikowany</item>
+        <item quantity="few">%1$d zmodyfikowane</item>
+        <item quantity="many">%1$d zmodyfikowanych</item>
+        <item quantity="other">%1$d zmodyfikowanych</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Przytnij, wyprostuj i obróć</string>
+    <string name="studio_photo_crop_card_untouched">Dotknij, aby interaktywnie przyciąć, wyprostować, obrócić lub odbić</string>
+    <string name="studio_photo_crop_card_summary">Przytnij %1$d × %2$d pikseli</string>
+    <string name="studio_photo_crop_open_btn">Przytnij</string>
+    <string name="studio_photo_light_color_title">Szybkie światło i kolor</string>
+    <string name="studio_photo_brightness">Jasność</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Nasycenie</string>
+    <string name="studio_photo_warmth">Temperatura barwowa</string>
+    <string name="studio_photo_reset_light_color">Resetuj ustawienia</string>
+    <string name="studio_video_mute_audio">Wycisz dźwięk</string>
+    <string name="studio_video_volume_label">Głośność: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specjalistyczne studia</string>
+    <string name="studio_open_layer_studio">Studio warstw</string>
+    <string name="studio_open_raw_develop">Wywoływanie 16-bitowego pliku RAW</string>
+    <string name="studio_open_ai_studio">Studio AI</string>
+    <string name="studio_basic_resize_label">Zmiana rozmiaru / Wymiary</string>
+    <string name="studio_basic_output_format_label">Format wyjściowy</string>
+    <string name="studio_basic_speed_label">Szybkość odtwarzania</string>
+    <string name="studio_basic_resolution_label">Zmiana rozmiaru / Rozdzielczość</string>
+    <string name="studio_basic_volume_norm_label">Głośność i normalizacja</string>
 </resources>

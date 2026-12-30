@@ -143,7 +143,10 @@ class RemoteStorageCoordinator(
             quotaMonitor = quotaMonitor,
             sessionPool = smbSessionPool,
             thumbPackCache = thumbPackCache
-        )
+        ).also { client ->
+            client.mirroredThumbDbStoreProvider = { mirroredThumbDbStore }
+            client.serverLabelProvider = { serverLabelForMountId(SmbStorageClient.DEFAULT_MOUNT_ID) }
+        }
     }
     val smbClient: SmbStorageClient get() = smbClientLazy.value
 
@@ -337,7 +340,11 @@ class RemoteStorageCoordinator(
                 transferPolicy = transferPolicy,
                 quotaMonitor = quotaMonitor,
                 smbSessionPool = smbSessionPool,
-                thumbPackCache = thumbPackCache
+                thumbPackCache = thumbPackCache,
+                mirroredThumbDbStoreProvider = { mirroredThumbDbStore },
+                serverLabelProvider = {
+                    serverLabelForMountId(extraMountIdFor(profile.config.serviceId, profile.profileId))
+                }
             )?.also { extraClients[it.mountId] = it }
 
     init {

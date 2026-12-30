@@ -3029,4 +3029,5 @@
         <item quantity="few">%1$d datoteke imajo isto ime, vendar različne zbirne vrednosti. Tapnite za izbiro Preimenuj ali Zamenjaj.</item>
         <item quantity="other">%1$d datotek ima isto ime, vendar različne zbirne vrednosti. Tapnite za izbiro Preimenuj ali Zamenjaj.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Mape \"%1$s\" ni mogoče prepisati z datoteko.</string>
 </resources>

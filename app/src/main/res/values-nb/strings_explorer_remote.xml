@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d fil har samme navn, men ulik hash. Trykk for å velge Gi nytt navn eller Erstatt.</item>
         <item quantity="other">%1$d filer har samme navn, men ulik hash. Trykk for å velge Gi nytt navn eller Erstatt.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Kan ikke overskrive mappen \"%1$s\" med en fil.</string>
 </resources>

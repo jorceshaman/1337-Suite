@@ -57,16 +57,16 @@ class LibarchiveRarAndObtainiumReleaseTest {
     }
 
     @Test
-    fun `Obtainium SemVer versionName is clean 1_0_0 and BuildConfig BUILD_STAMP_UTC is populated`() {
-        assertEquals("1.0.0", BuildConfig.VERSION_NAME)
+    fun `Obtainium SemVer versionName is clean 1_0_1 and BuildConfig BUILD_STAMP_UTC is populated`() {
+        assertEquals("1.0.1", BuildConfig.VERSION_NAME)
         assertTrue(BuildConfig.BUILD_STAMP_UTC.isNotBlank())
         assertTrue(
             "Expected yyyy.MM.dd-HHmm UTC stamp, got '${BuildConfig.BUILD_STAMP_UTC}'",
             Regex("""^\d{4}\.\d{2}\.\d{2}-\d{4}$""").matches(BuildConfig.BUILD_STAMP_UTC)
         )
-        assertEquals("1.0.0", resolveInstalledVersionName(null))
-        assertEquals("1.0.0", resolveInstalledVersionName(""))
-        assertEquals("1.0.0", resolveInstalledVersionName("   "))
+        assertEquals("1.0.1", resolveInstalledVersionName(null))
+        assertEquals("1.0.1", resolveInstalledVersionName(""))
+        assertEquals("1.0.1", resolveInstalledVersionName("   "))
         assertEquals("2.3.4", resolveInstalledVersionName("2.3.4"))
     }
 

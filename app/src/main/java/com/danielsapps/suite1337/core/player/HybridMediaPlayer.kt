@@ -135,6 +135,7 @@ data class HybridPlayerState(
     val positionMs: Long = 0L,
     val durationMs: Long = 0L,
     val playbackSpeed: Float = 1.0f,
+    val isMuted: Boolean = false,
     val videoScaleMode: VideoScaleMode = VideoScaleMode.FIT,
     val audioSessionId: Int = AudioManager.AUDIO_SESSION_ID_GENERATE,
     val audioTracks: List<PlayerTrackOption> = emptyList(),
@@ -252,17 +253,21 @@ class HybridMediaPlayer(
                 }
             }
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> {
-                if (_state.value.activeEngine == ActivePlayerEngine.LIB_VLC) {
-                    runCatching { vlcPlayer?.volume = 35 }
-                } else if (_state.value.activeEngine == ActivePlayerEngine.ANDROID_MIDI) {
-                    runCatching { midiPlayer?.setVolume(0.35f, 0.35f) }
+                if (!_state.value.isMuted) {
+                    if (_state.value.activeEngine == ActivePlayerEngine.LIB_VLC) {
+                        runCatching { vlcPlayer?.volume = 35 }
+                    } else if (_state.value.activeEngine == ActivePlayerEngine.ANDROID_MIDI) {
+                        runCatching { midiPlayer?.setVolume(0.35f, 0.35f) }
+                    }
                 }
             }
             AudioManager.AUDIOFOCUS_GAIN -> {
-                if (_state.value.activeEngine == ActivePlayerEngine.LIB_VLC) {
-                    runCatching { vlcPlayer?.volume = 100 }
-                } else if (_state.value.activeEngine == ActivePlayerEngine.ANDROID_MIDI) {
-                    runCatching { midiPlayer?.setVolume(1.0f, 1.0f) }
+                if (!_state.value.isMuted) {
+                    if (_state.value.activeEngine == ActivePlayerEngine.LIB_VLC) {
+                        runCatching { vlcPlayer?.volume = 100 }
+                    } else if (_state.value.activeEngine == ActivePlayerEngine.ANDROID_MIDI) {
+                        runCatching { midiPlayer?.setVolume(1.0f, 1.0f) }
+                    }
                 }
             }
         }
@@ -664,6 +669,8 @@ class HybridMediaPlayer(
     fun togglePlayPause() = runOnMainImmediateOrLaunch { togglePlayPauseExt() }
     fun seekTo(positionMs: Long) = runOnMainImmediateOrLaunch { seekToExt(positionMs) }
     fun setPlaybackSpeed(speed: Float) = runOnMainImmediateOrLaunch { setPlaybackSpeedExt(speed) }
+    fun setMuted(muted: Boolean) = runOnMainImmediateOrLaunch { setMutedExt(muted) }
+    fun toggleMute() = runOnMainImmediateOrLaunch { setMutedExt(!_state.value.isMuted) }
     fun selectAudioTrack(option: PlayerTrackOption) = runOnMainImmediateOrLaunch { selectAudioTrackExt(option) }
     fun selectSubtitleTrack(option: PlayerTrackOption?) = runOnMainImmediateOrLaunch { selectSubtitleTrackExt(option) }
     fun currentPositionMs(): Long = currentPositionMsExt()

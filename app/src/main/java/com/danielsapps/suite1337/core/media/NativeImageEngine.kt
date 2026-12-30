@@ -3,10 +3,15 @@ package com.danielsapps.suite1337.core.media
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Build
 import com.danielsapps.suite1337.R
+import com.danielsapps.suite1337.ui.gallery.viewer.QuickPhotoCropMath
+import kotlin.math.abs
 import com.danielsapps.suite1337.core.media.photo.CollageRenderer
 import com.danielsapps.suite1337.core.media.photo.LayerCompositor
 import com.danielsapps.suite1337.core.media.photo.PhotoStitchSplitProcessor
@@ -178,7 +183,13 @@ class NativeImageEngine(
             rotationDegrees = job.rotationDegrees,
             flipHorizontal = job.flipHorizontal,
             flipVertical = job.flipVertical,
-            dropGainmap = job.dropGainmap
+            dropGainmap = job.dropGainmap,
+            crop = job.crop,
+            straightenDegrees = job.straightenDegrees,
+            brightness = job.brightness,
+            contrast = job.contrast,
+            saturation = job.saturation,
+            warmth = job.warmth
         )
         if (!job.lutFilePath.isNullOrBlank() && job.lutIntensity > 0.005f) {
             val lut = lutRepository?.loadTable(job.lutFilePath)
@@ -297,7 +308,13 @@ class NativeImageEngine(
         rotationDegrees: Int,
         flipHorizontal: Boolean,
         flipVertical: Boolean,
-        dropGainmap: Boolean
+        dropGainmap: Boolean,
+        crop: NormalizedCrop? = null,
+        straightenDegrees: Float = 0f,
+        brightness: Float = 0f,
+        contrast: Float = 0f,
+        saturation: Float = 0f,
+        warmth: Float = 0f
     ): Bitmap {
         var current = source
         val rot = ((rotationDegrees % 360) + 360) % 360
@@ -310,6 +327,53 @@ class NativeImageEngine(
             val flipped = ImageFormatTranscoder.flipBitmapPreservingGainmap(current, flipHorizontal, flipVertical)
             if (flipped !== current) current.recycle()
             current = flipped
+        }
+        if (abs(straightenDegrees) >= 0.05f) {
+            val scale = QuickPhotoCropMath.straightenSafeScale(
+                current.width.toFloat(), current.height.toFloat(), straightenDegrees
+            )
+            val straightened = Bitmap.createBitmap(current.width, current.height, current.config ?: Bitmap.Config.ARGB_8888)
+            val matrix = Matrix().apply {
+                postTranslate(-current.width * 0.5f, -current.height * 0.5f)
+                postRotate(straightenDegrees)
+                postScale(scale, scale)
+                postTranslate(straightened.width * 0.5f, straightened.height * 0.5f)
+            }
+            Canvas(straightened).drawBitmap(current, matrix, Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+            if (!dropGainmap) ImageFormatTranscoder.copyGainmapIfPresent(current, straightened)
+            if (current !== source) current.recycle()
+            current = straightened
+        }
+        if (crop != null && !crop.isIdentity) {
+            val cropped = ImageFormatTranscoder.cropBitmapPreservingGainmap(current, crop)
+            if (cropped !== current) current.recycle()
+            current = cropped
+        }
+        val hasColorAdjust = abs(brightness) >= 0.5f || abs(contrast) >= 0.5f ||
+            abs(saturation) >= 0.5f || abs(warmth) >= 0.5f
+        if (hasColorAdjust) {
+            val cm = ColorMatrix()
+            val c = (1f + contrast / 100f).coerceIn(0.1f, 2.5f)
+            val bShift = brightness * 2.55f
+            val cTranslate = 128f * (1f - c) + bShift
+            val w = (warmth / 100f).coerceIn(-1f, 1f)
+            val toneMatrix = ColorMatrix(
+                floatArrayOf(
+                    c * (1f + w * 0.22f), 0f, 0f, 0f, cTranslate,
+                    0f, c * (1f + w * 0.04f), 0f, 0f, cTranslate,
+                    0f, 0f, c * (1f - w * 0.22f), 0f, cTranslate,
+                    0f, 0f, 0f, 1f, 0f
+                )
+            )
+            val satMatrix = ColorMatrix().apply { setSaturation((1f + saturation / 100f).coerceIn(0f, 2f)) }
+            cm.postConcat(toneMatrix)
+            cm.postConcat(satMatrix)
+            val adjusted = Bitmap.createBitmap(current.width, current.height, Bitmap.Config.ARGB_8888)
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { colorFilter = ColorMatrixColorFilter(cm) }
+            Canvas(adjusted).drawBitmap(current, 0f, 0f, paint)
+            if (!dropGainmap) ImageFormatTranscoder.copyGainmapIfPresent(current, adjusted)
+            if (current !== source) current.recycle()
+            current = adjusted
         }
         if (dropGainmap && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && current.hasGainmap()) {
             val plain = current.copy(Bitmap.Config.ARGB_8888, true)

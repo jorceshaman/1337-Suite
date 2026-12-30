@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d tiedostolla on sama nimi mutta eri tiiviste. Napauta valitaksesi uudelleennimeämisen tai korvaamisen.</item>
         <item quantity="other">%1$d tiedostolla on sama nimi mutta eri tiiviste. Napauta valitaksesi uudelleennimeämisen tai korvaamisen.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Kansiota \"%1$s\" ei voi korvata tiedostolla.</string>
 </resources>

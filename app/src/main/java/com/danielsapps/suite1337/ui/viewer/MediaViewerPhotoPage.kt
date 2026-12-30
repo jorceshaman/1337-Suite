@@ -110,6 +110,7 @@ internal fun ViewerPhotoPage(
     resetZoomEpoch: Int = 0,
     onScaleChanged: (Float) -> Unit = {},
     isExplorerSession: Boolean = false,
+    cropRefreshEpoch: Int = 0,
     onTrackMemoryKey: (coil3.memory.MemoryCache.Key) -> Unit = {},
     pageIndex: Int = 0,
     ephemeralPhotoLoader: com.danielsapps.suite1337.core.explorer.viewer.EphemeralViewerPhotoLoader? = null,
@@ -150,7 +151,7 @@ internal fun ViewerPhotoPage(
         onDismissDragChanged(dismissYAnim.value.coerceAtLeast(0f))
     }
 
-    var ephemeralPayload by remember(item.uri, item.dateModifiedSec) {
+    var ephemeralPayload by remember(item.uri, item.dateModifiedSec, cropRefreshEpoch) {
         mutableStateOf<com.danielsapps.suite1337.core.explorer.viewer.EphemeralViewerPhotoLoader.EphemeralPhotoPayload?>(null)
     }
     // Every Explorer-session photo/RAW/GIF (local file:// and smb/sftp/webdav/cloud/s3/Cryptomator URIs)
@@ -165,8 +166,8 @@ internal fun ViewerPhotoPage(
                         .isExplorerCustomStreamUri(uriStr))
             )
     }
-    var ephemeralFinished by remember(item.uri, item.dateModifiedSec) { mutableStateOf(false) }
-    LaunchedEffect(useRamRandomAccess, item.uri, item.dateModifiedSec, pageIndex) {
+    var ephemeralFinished by remember(item.uri, item.dateModifiedSec, cropRefreshEpoch) { mutableStateOf(false) }
+    LaunchedEffect(useRamRandomAccess, item.uri, item.dateModifiedSec, pageIndex, cropRefreshEpoch) {
         if (!useRamRandomAccess || ephemeralPhotoLoader == null) {
             ephemeralPayload = null
             return@LaunchedEffect
@@ -184,11 +185,14 @@ internal fun ViewerPhotoPage(
         onDispose { ephemeralPayload = null }
     }
 
-    val request = remember(item.uri, item.dateModifiedSec, useRamRandomAccess) {
+    val request = remember(item.uri, item.dateModifiedSec, useRamRandomAccess, cropRefreshEpoch) {
         if (useRamRandomAccess) null else {
             ImageRequest.Builder(context)
                 .data(item.coilModel)
-                .apply { if (isExplorerSession) diskCachePolicy(coil3.request.CachePolicy.DISABLED) }
+                .apply {
+                    if (isExplorerSession || cropRefreshEpoch > 0) diskCachePolicy(coil3.request.CachePolicy.DISABLED)
+                    if (cropRefreshEpoch > 0) memoryCacheKey("${item.uri}#crop$cropRefreshEpoch")
+                }
                 .listener(onSuccess = { _, result -> if (isExplorerSession) result.memoryCacheKey?.let(onTrackMemoryKey) })
                 .build()
         }

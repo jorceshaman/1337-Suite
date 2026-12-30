@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">স্থায়ী রিডাকশন প্রয়োগ করুন</string>
     <string name="pdf_redact_done_snack">%1$d টি অঞ্চল রিড্যাক্ট করা হয়েছে, %2$d টি স্ট্রিম অপারেশন মুছে ফেলা হয়েছে, %3$d টি ছবি পরিষ্কার করা হয়েছে</string>
     <string name="pdf_redact_need_target">প্রথমে একটি রিডাকশন বক্স, শব্দ বা রেজেক্স প্যাটার্ন যোগ করুন।</string>
+    <string name="studio_basic_editing_heading">বেসিক এডিটিং</string>
+    <string name="studio_advanced_section_title">অ্যাডভান্সড এনকোডিং, ফিল্টার ও মেটাডেটা</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$dটি মডিফাই করা হয়েছে</item>
+        <item quantity="other">%1$dটি মডিফাই করা হয়েছে</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">ক্রপ, সোজা করা ও রোটেট করা</string>
+    <string name="studio_photo_crop_card_untouched">ইন্টারঅ্যাক্টিভভাবে ক্রপ, সোজা করা, রোটেট বা ফ্লিপ করতে ট্যাপ করুন</string>
+    <string name="studio_photo_crop_card_summary">ক্রপ %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">ক্রপ</string>
+    <string name="studio_photo_light_color_title">কুইক লাইট ও কালার</string>
+    <string name="studio_photo_brightness">ব্রাইটনেস</string>
+    <string name="studio_photo_contrast">কনট্রাস্ট</string>
+    <string name="studio_photo_saturation">স্যাচুরেশন</string>
+    <string name="studio_photo_warmth">ওয়ার্মথ</string>
+    <string name="studio_photo_reset_light_color">অ্যাডজাস্টমেন্ট রিসেট করুন</string>
+    <string name="studio_video_mute_audio">অডিও নিঃশব্দ করুন</string>
+    <string name="studio_video_volume_label">ভলিউম: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">স্পেশালাইজড স্টুডিও</string>
+    <string name="studio_open_layer_studio">লেয়ার স্টুডিও</string>
+    <string name="studio_open_raw_develop">১৬-বিট RAW ডেভেলপ</string>
+    <string name="studio_open_ai_studio">AI স্টুডিও</string>
+    <string name="studio_basic_resize_label">রিসাইজ / ডাইমেনশন</string>
+    <string name="studio_basic_output_format_label">আউটপুট ফরম্যাট</string>
+    <string name="studio_basic_speed_label">প্লেব্যাক গতি</string>
+    <string name="studio_basic_resolution_label">রিসাইজ / রেজোলিউশন</string>
+    <string name="studio_basic_volume_norm_label">ভলিউম এবং নরমালাইজেশন</string>
 </resources>

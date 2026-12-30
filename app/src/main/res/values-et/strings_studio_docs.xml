@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Rakenda püsiv redigeerimine</string>
     <string name="pdf_redact_done_snack">Redigeeritud %1$d piirkond(a), eemaldatud %2$d voooperatsioon(i), puhastatud %3$d pilt(i)</string>
     <string name="pdf_redact_need_target">Lisage esmalt redigeerimiskast, termin või regulaaravaldis.</string>
+    <string name="studio_basic_editing_heading">Põhiline redigeerimine</string>
+    <string name="studio_advanced_section_title">Täpsem kodeerimine, filtrid ja metaandmed</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d muudetud</item>
+        <item quantity="other">%1$d muudetud</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Kärbi, joonda ja pööra</string>
+    <string name="studio_photo_crop_card_untouched">Puudutage kärpimiseks, joondamiseks, pööramiseks või interaktiivseks peegeldamiseks</string>
+    <string name="studio_photo_crop_card_summary">Kärbi %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Kärbi</string>
+    <string name="studio_photo_light_color_title">Kiire valgus ja värv</string>
+    <string name="studio_photo_brightness">Heledus</string>
+    <string name="studio_photo_contrast">Kontrast</string>
+    <string name="studio_photo_saturation">Küllastus</string>
+    <string name="studio_photo_warmth">Soojus</string>
+    <string name="studio_photo_reset_light_color">Lähtesta kohandused</string>
+    <string name="studio_video_mute_audio">Vaigista heli</string>
+    <string name="studio_video_volume_label">Helitugevus: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Spetsialiseeritud stuudiod</string>
+    <string name="studio_open_layer_studio">Kihtide stuudio</string>
+    <string name="studio_open_raw_develop">16-bitine RAW-arendus</string>
+    <string name="studio_open_ai_studio">AI Studio</string>
+    <string name="studio_basic_resize_label">Muuda suurust / Mõõtmed</string>
+    <string name="studio_basic_output_format_label">Väljundvorming</string>
+    <string name="studio_basic_speed_label">Taasesituse kiirus</string>
+    <string name="studio_basic_resolution_label">Suuruse muutmine / eraldusvõime</string>
+    <string name="studio_basic_volume_norm_label">Helitugevus ja normaliseerimine</string>
 </resources>

@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">Aplike Redaksyon Pèmanan</string>
     <string name="pdf_redact_done_snack">Redije %1$d rejyon(yo), retire %2$d operatè kouran(yo), netwaye %3$d imaj(yo)</string>
     <string name="pdf_redact_need_target">Ajoute yon bwat redaksyon, tèm, oswa modèl regex an premye.</string>
+    <string name="studio_basic_editing_heading">Edisyon de baz</string>
+    <string name="studio_advanced_section_title">Kodaj avanse, Filtè &amp; Metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modifye</item>
+        <item quantity="other">%1$d modifye</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Koupe, Redrese &amp; Wotasyon</string>
+    <string name="studio_photo_crop_card_untouched">Tape pou koupe, redrese, vire, oswa ranvèse entèaktivman</string>
+    <string name="studio_photo_crop_card_summary">Koupe %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Koupe</string>
+    <string name="studio_photo_light_color_title">Limyè &amp; Koulè Rapid</string>
+    <string name="studio_photo_brightness">Klète</string>
+    <string name="studio_photo_contrast">Kontras</string>
+    <string name="studio_photo_saturation">Saturation</string>
+    <string name="studio_photo_warmth">Chalè</string>
+    <string name="studio_photo_reset_light_color">Reyajiste Ajisteman yo</string>
+    <string name="studio_video_mute_audio">Koupe Odyo</string>
+    <string name="studio_video_volume_label">Volim: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Studios Espesyalize</string>
+    <string name="studio_open_layer_studio">Estidyo Kouch</string>
+    <string name="studio_open_raw_develop">Devlopman RAW 16-Bit</string>
+    <string name="studio_open_ai_studio">Estidyo AI</string>
+    <string name="studio_basic_resize_label">Redimansyone / Dimansyon</string>
+    <string name="studio_basic_output_format_label">Fòma Sòti</string>
+    <string name="studio_basic_speed_label">Vitès Lekti</string>
+    <string name="studio_basic_resolution_label">Redimansyonman / Rezolisyon</string>
+    <string name="studio_basic_volume_norm_label">Volim &amp; Nòmalizasyon</string>
 </resources>

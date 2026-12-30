@@ -196,7 +196,9 @@ internal object RemoteStorageMountSpecs {
         transferPolicy: ServiceTransferPolicy,
         quotaMonitor: ServiceQuotaMonitor,
         smbSessionPool: SmbSessionPool,
-        thumbPackCache: SmbThumbnailPackCache
+        thumbPackCache: SmbThumbnailPackCache,
+        mirroredThumbDbStoreProvider: (() -> com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore?)? = null,
+        serverLabelProvider: ((String) -> String)? = null
     ): ExtraClientHandle? {
         val cfg = profile.config
         if (SPECS.none { it.serviceId == cfg.serviceId }) return null
@@ -204,7 +206,10 @@ internal object RemoteStorageMountSpecs {
         val provider: suspend () -> RemoteServiceConfig? = { serverConfigRepository.getExtraProfile(profile.profileId)?.config }
         return when (cfg.serviceId) {
             RemoteServiceId.SMB -> {
-                val c = SmbStorageClient(serverConfigRepository, endpointResolver, transferPolicy, quotaMonitor, smbSessionPool, thumbPackCache, mountId, configProvider = provider)
+                val c = SmbStorageClient(serverConfigRepository, endpointResolver, transferPolicy, quotaMonitor, smbSessionPool, thumbPackCache, mountId, configProvider = provider).also { client ->
+                    client.mirroredThumbDbStoreProvider = mirroredThumbDbStoreProvider
+                    client.serverLabelProvider = serverLabelProvider?.let { fn -> { fn(mountId) } }
+                }
                 ExtraClientHandle(profile.profileId, cfg.serviceId, mountId, SmbExplorerFileSystem(c, mountId, cfg.displayLabel), c, { p, o -> c.openInputStream(p, o) }, { p -> c.openRemoteRandomAccessSource(p) }, { smbSessionPool.evictAll() })
             }
             RemoteServiceId.SFTP -> {

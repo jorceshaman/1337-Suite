@@ -3187,4 +3187,5 @@
         <item quantity="many">Mae gan %1$d o ffeiliau yr un enw ond stwnshis gwahanol. Tapiwch i ddewis Ailenwi neu Amnewid.</item>
         <item quantity="other">Mae gan %1$d o ffeiliau yr un enw ond stwnshis gwahanol. Tapiwch i ddewis Ailenwi neu Amnewid.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Ni ellir trosysgrifo ffolder \"%1$s\" gyda ffeil.</string>
 </resources>

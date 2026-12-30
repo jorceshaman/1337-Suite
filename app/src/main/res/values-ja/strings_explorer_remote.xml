@@ -2792,4 +2792,5 @@
     <plurals name="sync_hash_notif_conflict_text">
         <item quantity="other">%1$d個のファイルの名前が同じですが、ハッシュが異なります。タップして名前変更または置換を選択してください。</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">フォルダー「%1$s」をファイルで上書きすることはできません。</string>
 </resources>

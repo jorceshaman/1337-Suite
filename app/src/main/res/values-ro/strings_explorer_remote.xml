@@ -2950,4 +2950,5 @@
         <item quantity="few">%1$d fișiere au același nume, dar hash-uri diferite. Atinge pentru a alege Redenumire sau Înlocuire.</item>
         <item quantity="other">%1$d de fișiere au același nume, dar hash-uri diferite. Atinge pentru a alege Redenumire sau Înlocuire.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Nu se poate suprascrie folderul „%1$s” cu un fișier.</string>
 </resources>

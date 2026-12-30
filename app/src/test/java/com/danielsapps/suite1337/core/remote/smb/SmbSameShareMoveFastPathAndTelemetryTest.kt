@@ -105,16 +105,14 @@ class SmbSameShareMoveFastPathAndTelemetryTest {
             sharingRetryBackoffMs = 1L
         )
         assertFalse(movedIsDir)
-        // First open fails overwrite with collision; target is unlinked and source is reopened once for retry.
-        assertEquals(listOf("Source\\Clip 01.mp4", "Source\\Clip 01.mp4"), fake.openedFiles)
-        assertEquals(listOf("Dest\\My Videos\\Clip 01.mp4"), fake.removedFiles)
-        assertEquals(
-            listOf(
-                Triple("Source\\Clip 01.mp4", "Dest\\My Videos\\Clip 01.mp4", true),
-                Triple("Source\\Clip 01.mp4", "Dest\\My Videos\\Clip 01.mp4", false)
-            ),
-            fake.renameCalls
-        )
+        // Direct replaceIfExists throws collision -> rollback-safe two-step .1337ovw_* backup swap:
+        // 1) rename dst -> backup, 2) rename src -> dst (false), 3) rm backup.
+        assertEquals(1, fake.removedFiles.size)
+        assertTrue(fake.removedFiles.single().startsWith("Dest\\My Videos\\Clip 01.mp4.1337ovw_"))
+        assertEquals(3, fake.renameCalls.size)
+        assertEquals(Triple("Source\\Clip 01.mp4", "Dest\\My Videos\\Clip 01.mp4", true), fake.renameCalls[0])
+        assertTrue(fake.renameCalls[1].first == "Dest\\My Videos\\Clip 01.mp4" && fake.renameCalls[1].second.contains(".1337ovw_") && !fake.renameCalls[1].third)
+        assertEquals(Triple("Source\\Clip 01.mp4", "Dest\\My Videos\\Clip 01.mp4", false), fake.renameCalls[2])
 
         val folderMoved = SmbServerCopyMoveOps.executeDiskEntryRename(
             adapter = fake,
@@ -339,6 +337,12 @@ class SmbSameShareMoveFastPathAndTelemetryTest {
                 if (replaceIfExists && !failedOnce && failFirstOverwriteWith != null) {
                     failedOnce = true
                     throw failFirstOverwriteWith
+                }
+                val normSrc = srcPath.replace('/', '\\')
+                val normDst = newShareRelativeBackslashPath.replace('/', '\\')
+                if (normSrc in files || normSrc.replace('\\', '/') in files) {
+                    files.remove(normSrc); files.remove(normSrc.replace('\\', '/'))
+                    files += normDst.replace('\\', '/')
                 }
             }
             override fun close() = Unit

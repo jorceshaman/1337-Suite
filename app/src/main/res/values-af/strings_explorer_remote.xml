@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d lêer het dieselfde naam maar \'n ander hash. Tik om Hernoem of Vervang te kies.</item>
         <item quantity="other">%1$d lêers het dieselfde naam maar ander hashinge. Tik om Hernoem of Vervang te kies.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Kan nie gids \"%1$s\" met \'n lêer oorskryf nie.</string>
 </resources>

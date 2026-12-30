@@ -2792,4 +2792,5 @@
     <plurals name="sync_hash_notif_conflict_text">
         <item quantity="other">%1$d file memiliki nama yang sama tetapi hash berbeda. Ketuk untuk memilih Ganti Nama atau Ganti.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Tidak dapat menimpa folder \"%1$s\" dengan sebuah file.</string>
 </resources>

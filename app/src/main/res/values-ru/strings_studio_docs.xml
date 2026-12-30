@@ -2350,4 +2350,33 @@
     <string name="pdf_redact_apply_btn">Применить постоянную цензуру</string>
     <string name="pdf_redact_done_snack">Зацензурено %1$d областей, удалено %2$d потоковых операций, очищено %3$d изображений</string>
     <string name="pdf_redact_need_target">Сначала добавьте область цензуры, термин или Regex-шаблон.</string>
+    <string name="studio_basic_editing_heading">Базовое редактирование</string>
+    <string name="studio_advanced_section_title">Дополнительное кодирование, фильтры и метаданные</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d изменён</item>
+        <item quantity="few">%1$d изменено</item>
+        <item quantity="many">%1$d изменено</item>
+        <item quantity="other">%1$d изменено</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Обрезать, выровнять и повернуть</string>
+    <string name="studio_photo_crop_card_untouched">Нажмите, чтобы интерактивно обрезать, выровнять, повернуть или отразить</string>
+    <string name="studio_photo_crop_card_summary">Обрезать %1$d × %2$d пкс</string>
+    <string name="studio_photo_crop_open_btn">Обрезать</string>
+    <string name="studio_photo_light_color_title">Быстрая настройка света и цвета</string>
+    <string name="studio_photo_brightness">Яркость</string>
+    <string name="studio_photo_contrast">Контрастность</string>
+    <string name="studio_photo_saturation">Насыщенность</string>
+    <string name="studio_photo_warmth">Теплота</string>
+    <string name="studio_photo_reset_light_color">Сбросить настройки</string>
+    <string name="studio_video_mute_audio">Отключить звук</string>
+    <string name="studio_video_volume_label">Громкость: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Специализированные студии</string>
+    <string name="studio_open_layer_studio">Студия слоев</string>
+    <string name="studio_open_raw_develop">16-битное проявление RAW</string>
+    <string name="studio_open_ai_studio">ИИ-студия</string>
+    <string name="studio_basic_resize_label">Изменение размера / Размеры</string>
+    <string name="studio_basic_output_format_label">Формат вывода</string>
+    <string name="studio_basic_speed_label">Скорость воспроизведения</string>
+    <string name="studio_basic_resolution_label">Изменение размера / Разрешение</string>
+    <string name="studio_basic_volume_norm_label">Громкость и нормализация</string>
 </resources>

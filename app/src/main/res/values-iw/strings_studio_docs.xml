@@ -2307,4 +2307,32 @@
     <string name="pdf_redact_apply_btn">החל הסתרה קבועה</string>
     <string name="pdf_redact_done_snack">הוסתרו %1$d אזורים, הוסרו %2$d אופרטורי זרם, נוקו %3$d תמונות</string>
     <string name="pdf_redact_need_target">הוסף תיבת הסתרה, מונח או תבנית regex תחילה.</string>
+    <string name="studio_basic_editing_heading">עריכה בסיסית</string>
+    <string name="studio_advanced_section_title">קידוד מתקדם, מסננים ומטא-נתונים</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">פריט %1$d שונה</item>
+        <item quantity="two">%1$d פריטים שונו</item>
+        <item quantity="other">%1$d פריטים שונו</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">חיתוך, יישור וסיבוב</string>
+    <string name="studio_photo_crop_card_untouched">הקש כדי לחתוך, ליישר, לסובב או לשקף באופן אינטראקטיבי</string>
+    <string name="studio_photo_crop_card_summary">חיתוך %1$d × %2$d פיקסלים</string>
+    <string name="studio_photo_crop_open_btn">חיתוך</string>
+    <string name="studio_photo_light_color_title">אור וצבע מהירים</string>
+    <string name="studio_photo_brightness">בהירות</string>
+    <string name="studio_photo_contrast">ניגודיות</string>
+    <string name="studio_photo_saturation">רוויה</string>
+    <string name="studio_photo_warmth">חמימות</string>
+    <string name="studio_photo_reset_light_color">איפוס התאמות</string>
+    <string name="studio_video_mute_audio">השתק שמע</string>
+    <string name="studio_video_volume_label">עוצמת שמע: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">אולפנים מיוחדים</string>
+    <string name="studio_open_layer_studio">סטודיו שכבות</string>
+    <string name="studio_open_raw_develop">פיתוח RAW של 16-ביט</string>
+    <string name="studio_open_ai_studio">סטודיו AI</string>
+    <string name="studio_basic_resize_label">שינוי גודל / ממדים</string>
+    <string name="studio_basic_output_format_label">פורמט פלט</string>
+    <string name="studio_basic_speed_label">מהירות ניגון</string>
+    <string name="studio_basic_resolution_label">שינוי גודל / רזולוציה</string>
+    <string name="studio_basic_volume_norm_label">עוצמת קול ונורמליזציה</string>
 </resources>

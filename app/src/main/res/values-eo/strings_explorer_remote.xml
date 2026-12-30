@@ -2871,4 +2871,5 @@
         <item quantity="one">%1$d dosiero havas la saman nomon sed malsaman haŝon. Frapu por elekti Renomi aŭ Anstataŭigi.</item>
         <item quantity="other">%1$d dosieroj havas la saman nomon sed malsamajn haŝojn. Frapu por elekti Renomi aŭ Anstataŭigi.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Ne povas anstataŭigi dosierujon \"%1$s\" per dosiero.</string>
 </resources>

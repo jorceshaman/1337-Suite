@@ -2458,4 +2458,33 @@
     <string name="pdf_redact_apply_btn">Apply Permanent Redaction</string>
     <string name="pdf_redact_done_snack">Redacted %1$d region(s), stripped %2$d stream op(s), scrubbed %3$d image(s)</string>
     <string name="pdf_redact_need_target">Add a redaction box, term, or regex pattern first.</string>
+
+    <!-- Studio Basic vs. Collapsed Advanced Editing -->
+    <string name="studio_basic_editing_heading">Basic Editing</string>
+    <string name="studio_advanced_section_title">Advanced Encoding, Filters &amp; Metadata</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modified</item>
+        <item quantity="other">%1$d modified</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Crop, Straighten &amp; Rotate</string>
+    <string name="studio_photo_crop_card_untouched">Tap to crop, straighten, rotate, or flip interactively</string>
+    <string name="studio_photo_crop_card_summary">Crop %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Crop</string>
+    <string name="studio_photo_light_color_title">Quick Light &amp; Color</string>
+    <string name="studio_photo_brightness">Brightness</string>
+    <string name="studio_photo_contrast">Contrast</string>
+    <string name="studio_photo_saturation">Saturation</string>
+    <string name="studio_photo_warmth">Warmth</string>
+    <string name="studio_photo_reset_light_color">Reset Adjustments</string>
+    <string name="studio_video_mute_audio">Mute Audio</string>
+    <string name="studio_video_volume_label">Volume: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Specialized Studios</string>
+    <string name="studio_open_layer_studio">Layer Studio</string>
+    <string name="studio_open_raw_develop">16-Bit RAW Develop</string>
+    <string name="studio_open_ai_studio">AI Studio</string>
+    <string name="studio_basic_resize_label">Resize / Dimensions</string>
+    <string name="studio_basic_output_format_label">Output Format</string>
+    <string name="studio_basic_speed_label">Playback Speed</string>
+    <string name="studio_basic_resolution_label">Resize / Resolution</string>
+    <string name="studio_basic_volume_norm_label">Volume &amp; Normalization</string>
 </resources>

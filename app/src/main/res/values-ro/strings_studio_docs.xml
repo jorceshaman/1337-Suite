@@ -2307,4 +2307,32 @@
     <string name="pdf_redact_apply_btn">Aplică redactarea permanentă</string>
     <string name="pdf_redact_done_snack">Redactat %1$d regiune(i), eliminat %2$d operație(i) de flux, curățat %3$d imagine(i)</string>
     <string name="pdf_redact_need_target">Adăugați mai întâi o casetă de redactare, un termen sau un model regex.</string>
+    <string name="studio_basic_editing_heading">Editare de bază</string>
+    <string name="studio_advanced_section_title">Codificare, filtre și metadate avansate</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d modificat</item>
+        <item quantity="few">%1$d modificate</item>
+        <item quantity="other">%1$d modificate</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">Decupare, îndreptare și rotire</string>
+    <string name="studio_photo_crop_card_untouched">Atinge pentru a decupa, îndrepta, roti sau oglindi interactiv</string>
+    <string name="studio_photo_crop_card_summary">Decupare %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">Decupare</string>
+    <string name="studio_photo_light_color_title">Lumină și culoare rapide</string>
+    <string name="studio_photo_brightness">Luminozitate</string>
+    <string name="studio_photo_contrast">Contrast</string>
+    <string name="studio_photo_saturation">Saturație</string>
+    <string name="studio_photo_warmth">Căldură</string>
+    <string name="studio_photo_reset_light_color">Resetează ajustările</string>
+    <string name="studio_video_mute_audio">Dezactivează sunetul</string>
+    <string name="studio_video_volume_label">Volum: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">Studiouri specializate</string>
+    <string name="studio_open_layer_studio">Studio straturi</string>
+    <string name="studio_open_raw_develop">Procesare RAW 16-biți</string>
+    <string name="studio_open_ai_studio">Studio AI</string>
+    <string name="studio_basic_resize_label">Redimensionare / Dimensiuni</string>
+    <string name="studio_basic_output_format_label">Format ieșire</string>
+    <string name="studio_basic_speed_label">Viteză redare</string>
+    <string name="studio_basic_resolution_label">Redimensionare / Rezoluție</string>
+    <string name="studio_basic_volume_norm_label">Volum și Normalizare</string>
 </resources>

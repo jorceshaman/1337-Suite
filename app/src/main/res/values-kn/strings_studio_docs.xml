@@ -2264,4 +2264,31 @@
     <string name="pdf_redact_apply_btn">ಶಾಶ್ವತ ಸಂಪಾದನೆಯನ್ನು ಅನ್ವಯಿಸಿ</string>
     <string name="pdf_redact_done_snack">%1$d ಪ್ರದೇಶ(ಗಳನ್ನು) ಸಂಪಾದಿಸಲಾಗಿದೆ, %2$d ಸ್ಟ್ರೀಮ್ ಆಪ್(ಗಳ) ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ, %3$d ಚಿತ್ರ(ಗಳನ್ನು) ಸ್ಕ್ರಬ್ ಮಾಡಲಾಗಿದೆ</string>
     <string name="pdf_redact_need_target">ಮೊದಲು ಸಂಪಾದನೆ ಬಾಕ್ಸ್, ಪದ ಅಥವಾ regex ಮಾದರಿಯನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="studio_basic_editing_heading">ಮೂಲ ಸಂಪಾದನೆ</string>
+    <string name="studio_advanced_section_title">ಸುಧಾರಿತ ಎನ್ಕೋಡಿಂಗ್, ಫಿಲ್ಟರ್‌ಗಳು &amp; ಮೆಟಾಡೇಟಾ</string>
+    <plurals name="studio_advanced_modified_badge">
+        <item quantity="one">%1$d ಮಾರ್ಪಡಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%1$d ಮಾರ್ಪಡಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <string name="studio_photo_crop_card_title">ಕ್ರಾಪ್, ನೇರಗೊಳಿಸಿ &amp; ತಿರುಗಿಸಿ</string>
+    <string name="studio_photo_crop_card_untouched">ಇಂಟರ್ಯಾಕ್ಟಿವ್ ಆಗಿ ಕ್ರಾಪ್ ಮಾಡಲು, ನೇರಗೊಳಿಸಲು, ತಿರುಗಿಸಲು ಅಥವಾ ಫ್ಲಿಪ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="studio_photo_crop_card_summary">ಕ್ರಾಪ್ %1$d × %2$d px</string>
+    <string name="studio_photo_crop_open_btn">ಕ್ರಾಪ್</string>
+    <string name="studio_photo_light_color_title">ತ್ವರಿತ ಲೈಟ್ &amp; ಬಣ್ಣ</string>
+    <string name="studio_photo_brightness">ಬ್ರೈಟ್‌ನೆಸ್</string>
+    <string name="studio_photo_contrast">ಕಾಂಟ್ರಾಸ್ಟ್</string>
+    <string name="studio_photo_saturation">ಸ್ಯಾಚುರೇಶನ್</string>
+    <string name="studio_photo_warmth">ಉಷ್ಣತೆ</string>
+    <string name="studio_photo_reset_light_color">ಹೊಂದಾಣಿಕೆಗಳನ್ನು ಮರುಹೊಂದಿಸಿ</string>
+    <string name="studio_video_mute_audio">ಆಡಿಯೋವನ್ನು ಮ್ಯೂಟ್ ಮಾಡಿ</string>
+    <string name="studio_video_volume_label">ವಾಲ್ಯೂಮ್: %1$d%%</string>
+    <string name="studio_advanced_studios_heading">ವಿಶೇಷ ಸ್ಟುಡಿಯೋಗಳು</string>
+    <string name="studio_open_layer_studio">ಲೇಯರ್ ಸ್ಟುಡಿಯೋ</string>
+    <string name="studio_open_raw_develop">16-ಬಿಟ್ RAW ಡೆವಲಪ್</string>
+    <string name="studio_open_ai_studio">AI ಸ್ಟುಡಿಯೋ</string>
+    <string name="studio_basic_resize_label">ಮರುಗಾತ್ರಗೊಳಿಸಿ / ಆಯಾಮಗಳು</string>
+    <string name="studio_basic_output_format_label">ಔಟ್‌ಪುಟ್ ಫಾರ್ಮ್ಯಾಟ್</string>
+    <string name="studio_basic_speed_label">ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ</string>
+    <string name="studio_basic_resolution_label">ಮರುಗಾತ್ರಗೊಳಿಸಿ / ರೆಸಲ್ಯೂಶನ್</string>
+    <string name="studio_basic_volume_norm_label">ವಾಲ್ಯೂಮ್ ಮತ್ತು ನಾರ್ಮಲೈಸೇಶನ್</string>
 </resources>

@@ -2871,4 +2871,5 @@
         <item quantity="one">Faili %1$d ina jina sawa lakini hashi tofauti. Gusa ili kuchagua Badilisha Jina au Badilisha.</item>
         <item quantity="other">Faili %1$d zina jina sawa lakini hashi tofauti. Gusa ili kuchagua Badilisha Jina au Badilisha.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Haiwezi kuandika juu ya folda \"%1$s\" na faili.</string>
 </resources>

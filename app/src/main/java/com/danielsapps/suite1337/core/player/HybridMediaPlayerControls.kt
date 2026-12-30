@@ -533,12 +533,24 @@ internal fun HybridMediaPlayer.pauseWithSmoothFadeExt(enabled: Boolean) {
     }
 
 internal fun HybridMediaPlayer.setVolumeGain(gain: Float) {
-    val clamped = gain.coerceIn(0f, 1f)
+    val clamped = if (_state.value.isMuted) 0f else gain.coerceIn(0f, 1f)
     if (channelProcessor != null) {
         channelProcessor.fadeMultiplier = clamped
     }
     runCatching { exoPlayer?.volume = clamped }
     runCatching { vlcPlayer?.volume = (clamped * 100f).toInt().coerceIn(0, 100) }
+    runCatching { midiPlayer?.setVolume(clamped, clamped) }
+}
+
+internal fun HybridMediaPlayer.setMutedExt(muted: Boolean) {
+    _state.update { it.copy(isMuted = muted) }
+    val target = if (muted) 0f else 1f
+    if (channelProcessor != null) {
+        channelProcessor.fadeMultiplier = target
+    }
+    runCatching { exoPlayer?.volume = target }
+    runCatching { vlcPlayer?.volume = if (muted) 0 else 100 }
+    runCatching { midiPlayer?.setVolume(target, target) }
 }
 
 internal fun HybridMediaPlayer.stopLiveStreamForDataSavingPauseExt() {

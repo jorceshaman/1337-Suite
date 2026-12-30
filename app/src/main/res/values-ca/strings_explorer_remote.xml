@@ -2950,4 +2950,5 @@
         <item quantity="many">%1$d fitxers tenen el mateix nom però hashos diferents. Toca per triar Reanomena o Substitueix.</item>
         <item quantity="other">%1$d fitxers tenen el mateix nom però hashos diferents. Toca per triar Reanomena o Substitueix.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">No es pot sobreescriure la carpeta \"%1$s\" amb un fitxer.</string>
 </resources>

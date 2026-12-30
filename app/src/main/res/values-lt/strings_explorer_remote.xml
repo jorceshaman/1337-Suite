@@ -3029,4 +3029,5 @@
         <item quantity="many">%1$d failų turi tą patį pavadinimą, bet skirtingas maišos reikšmes. Palieskite, kad pasirinktumėte „Pervardyti“ arba „Pakeisti“.</item>
         <item quantity="other">%1$d failų turi tą patį pavadinimą, bet skirtingas maišos reikšmes. Palieskite, kad pasirinktumėte „Pervardyti“ arba „Pakeisti“.</item>
     </plurals>
+    <string name="smb_move_cannot_overwrite_dir_with_file">Negalima perrašyti aplanko „%1$s“ failu.</string>
 </resources>

@@ -306,9 +306,20 @@ class WebDavStorageClient(
         if (ExplorerPathUtils.isSameOrDescendantPath(normSrc, dstVirtual)) {
             throw IOException("Cannot ${if (isCopy) "copy" else "move"} a folder into itself or a subfolder.")
         }
+        val srcNode = runCatching { stat(normSrc) }.getOrNull()
+        val srcIsDir = srcNode?.isDirectory == true
+        if (!isCopy && overwrite && srcIsDir) {
+            val dstNode = runCatching { stat(dstVirtual) }.getOrNull()
+            if (dstNode?.isDirectory == true) {
+                mergeMoveDirectoryWebDav(resolved, spec, normSrc, dstVirtual)
+                return@withDavEndpoint RemoteEndpointHelper.toExplorerNode(
+                    mountId, scheme, providerType, dstVirtual, cleanName, true, 0L, System.currentTimeMillis()
+                )
+            }
+        }
         ensureRemoteParentDirs(spec, dstVirtual, false, resolved.config, resolved.isLocalTier)
-        val srcUrl = buildTargetUrl(spec, normSrc, false)
-        val dstUrl = buildTargetUrl(spec, dstVirtual, false)
+        val srcUrl = buildTargetUrl(spec, normSrc, srcIsDir)
+        val dstUrl = buildTargetUrl(spec, dstVirtual, srcIsDir)
         val headers = LinkedHashMap<String, String>().apply {
             put("Destination", dstUrl)
             put("Overwrite", if (overwrite) "T" else "F")
@@ -323,8 +334,83 @@ class WebDavStorageClient(
             }
         }
         RemoteEndpointHelper.toExplorerNode(
-            mountId, scheme, providerType, dstVirtual, cleanName, false, 0L, System.currentTimeMillis()
+            mountId, scheme, providerType, dstVirtual, cleanName, srcIsDir,
+            if (srcIsDir) 0L else (srcNode?.sizeBytes ?: 0L), System.currentTimeMillis()
         )
+    }
+
+    private suspend fun mergeMoveDirectoryWebDav(
+        resolved: ResolvedRemoteEndpoint,
+        spec: WebDavEndpointSpec,
+        srcRootVirtual: String,
+        dstRootVirtual: String
+    ) {
+        data class Frame(val srcDir: String, val dstDir: String, val cleanup: Boolean)
+        val stack = ArrayDeque<Frame>()
+        stack.addLast(Frame(srcRootVirtual, dstRootVirtual, cleanup = false))
+        while (stack.isNotEmpty()) {
+            val frame = stack.removeLast()
+            if (frame.cleanup) {
+                executeHttp("DELETE", buildTargetUrl(spec, frame.srcDir, true), emptyMap(), null, resolved.config, resolved.isLocalTier).use { resp ->
+                    if (resp.statusCode !in 200..299 && resp.statusCode != 404) {
+                        throw DavHttpStatusException(resp.statusCode, "WebDAV DELETE failed (${resp.statusCode})")
+                    }
+                }
+                continue
+            }
+            ensureRemoteParentDirs(spec, frame.dstDir, true, resolved.config, resolved.isLocalTier)
+            val srcChildren = listDirectory(frame.srcDir, includeHidden = true)
+            val dstChildrenByName = listDirectory(frame.dstDir, includeHidden = true).associateBy { it.name }
+            stack.addLast(Frame(frame.srcDir, frame.dstDir, cleanup = true))
+            for (child in srcChildren) {
+                val cSrc = ExplorerPathUtils.joinPath(frame.srcDir, child.name)
+                val cDst = ExplorerPathUtils.joinPath(frame.dstDir, child.name)
+                val existingDst = dstChildrenByName[child.name]
+                if (child.isDirectory) {
+                    when {
+                        existingDst == null -> {
+                            executeHttp(
+                                "MOVE",
+                                buildTargetUrl(spec, cSrc, true),
+                                mapOf("Destination" to buildTargetUrl(spec, cDst, true), "Overwrite" to "F"),
+                                null, resolved.config, resolved.isLocalTier
+                            ).use { resp ->
+                                if (resp.statusCode !in 200..299) {
+                                    throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
+                                }
+                            }
+                        }
+                        existingDst.isDirectory -> stack.addLast(Frame(cSrc, cDst, cleanup = false))
+                        else -> {
+                            executeHttp(
+                                "MOVE",
+                                buildTargetUrl(spec, cSrc, true),
+                                mapOf("Destination" to buildTargetUrl(spec, cDst, false), "Overwrite" to "T"),
+                                null, resolved.config, resolved.isLocalTier
+                            ).use { resp ->
+                                if (resp.statusCode !in 200..299) {
+                                    throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (existingDst?.isDirectory == true) {
+                        throw IOException("Cannot overwrite WebDAV folder with file: ${child.name}")
+                    }
+                    executeHttp(
+                        "MOVE",
+                        buildTargetUrl(spec, cSrc, false),
+                        mapOf("Destination" to buildTargetUrl(spec, cDst, false), "Overwrite" to "T"),
+                        null, resolved.config, resolved.isLocalTier
+                    ).use { resp ->
+                        if (resp.statusCode !in 200..299) {
+                            throw DavHttpStatusException(resp.statusCode, "WebDAV MOVE failed (${resp.statusCode})")
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override suspend fun delete(virtualPath: String, recursive: Boolean): Boolean =
