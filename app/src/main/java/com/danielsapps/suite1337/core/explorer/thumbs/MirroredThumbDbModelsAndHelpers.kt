@@ -90,7 +90,10 @@ internal object MirroredThumbDbHelpers {
         return deadBytes >= AUTO_COMPACT_MIN_DEAD_BYTES && dbFileBytes > 0L && deadBytes * 5L >= dbFileBytes
     }
 
-    fun computeMirroredRelativeDir(spec: MirroredThumbFolderSpec): String? {
+    fun computeMirroredRelativeDir(
+        spec: MirroredThumbFolderSpec,
+        canonicalServerSegmentResolver: ((mountId: String, providerType: ExplorerProviderType, rawServerLabelOrHost: String) -> String)? = null
+    ): String? {
         if (spec.isCryptomator) return null
         val cleanFolder = ExplorerPathUtils.normalizePath(spec.folderPath).replace('\\', '/')
         val segments = when (spec.providerType) {
@@ -127,16 +130,23 @@ internal object MirroredThumbDbHelpers {
                 }
             }
             ExplorerProviderType.SMB -> {
-                val server = sanitizeSegment(spec.serverLabelOrHost.ifBlank { spec.mountId })
+                val strippedLabel = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(spec.serverLabelOrHost)
+                val strippedMount = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(spec.mountId)
+                val server = canonicalServerSegmentResolver?.invoke(spec.mountId, spec.providerType, strippedLabel)
+                    ?.takeIf { it.isNotBlank() }?.let(::sanitizeSegment)
+                    ?: sanitizeSegment(strippedLabel.ifBlank { strippedMount })
+                val effectiveShareHint = spec.shareOrVolumeLabel.takeUnless {
+                    com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.isLikelyMountIdNotShare(it, spec.mountId)
+                }.orEmpty()
                 val parts = cleanFolder.trim('/').split('/').filter { it.isNotBlank() }
                 val share = sanitizeSegment(
-                    spec.shareOrVolumeLabel.ifBlank { parts.firstOrNull().orEmpty().ifBlank { "root" } }
+                    effectiveShareHint.ifBlank { parts.firstOrNull().orEmpty().ifBlank { "root" } }
                 )
-                val subParts = if (spec.shareOrVolumeLabel.isNotBlank() && parts.firstOrNull()
-                        ?.equals(spec.shareOrVolumeLabel, ignoreCase = true) == true
+                val subParts = if (effectiveShareHint.isNotBlank() && parts.firstOrNull()
+                        ?.equals(effectiveShareHint, ignoreCase = true) == true
                 ) {
                     parts.drop(1)
-                } else if (spec.shareOrVolumeLabel.isBlank() && parts.isNotEmpty()) {
+                } else if (effectiveShareHint.isBlank() && parts.isNotEmpty()) {
                     parts.drop(1)
                 } else {
                     parts
@@ -151,7 +161,11 @@ internal object MirroredThumbDbHelpers {
             ExplorerProviderType.ARCHIVE -> return null
             else -> {
                 val proto = protocolBranchName(spec.providerType)
-                val server = sanitizeSegment(spec.serverLabelOrHost.ifBlank { spec.mountId })
+                val strippedLabel = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(spec.serverLabelOrHost)
+                val strippedMount = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(spec.mountId)
+                val server = canonicalServerSegmentResolver?.invoke(spec.mountId, spec.providerType, strippedLabel)
+                    ?.takeIf { it.isNotBlank() }?.let(::sanitizeSegment)
+                    ?: sanitizeSegment(strippedLabel.ifBlank { strippedMount })
                 buildList {
                     add(proto)
                     add(server)

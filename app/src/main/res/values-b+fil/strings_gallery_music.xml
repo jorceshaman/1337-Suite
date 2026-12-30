@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Ipakita ang mga Network (LAN) Folder</string>
     <string name="gallery_quick_show_lan_folders_sub">Ipakita ang mga kasamang network folder na hindi naka-link sa mga Nakatagong Folder</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Naka-cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Pindutin para subukan muli</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Naka-link sa toggle na Ipakita ang mga Nakatagong Folder</string>
     <string name="lan_gallery_card_action_open">Buksan</string>
     <string name="lan_gallery_card_action_reveal_explorer">Ipakita sa File Explorer</string>

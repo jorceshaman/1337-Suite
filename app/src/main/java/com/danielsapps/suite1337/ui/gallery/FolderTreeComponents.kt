@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.danielsapps.suite1337.core.gallery.GalleryFolder
 import com.danielsapps.suite1337.core.gallery.GalleryGridSizing
@@ -93,7 +94,8 @@ internal fun ChildFolderCardsStrip(
     children: List<GalleryFolder>,
     onOpenFolder: (bucketId: String, label: String) -> Unit,
     modifier: Modifier = Modifier,
-    thumbnailFitMode: ThumbnailFitMode = ThumbnailFitMode.SQUARED_CROP
+    thumbnailFitMode: ThumbnailFitMode = ThumbnailFitMode.SQUARED_CROP,
+    explorerThumbnailImageLoader: coil3.ImageLoader? = null
 ) {
     if (children.isEmpty()) return
     LazyRow(
@@ -108,13 +110,14 @@ internal fun ChildFolderCardsStrip(
                 targetThumbnailPx = 384,
                 onClick = { onOpenFolder(folder.bucketId, folder.displayName) },
                 onLongClick = {},
-                modifier = Modifier.width(168.dp)
+                modifier = Modifier.width(168.dp),
+                explorerThumbnailImageLoader = explorerThumbnailImageLoader
             )
         }
     }
 }
 
-/** Full-height child grid used when the parent owns no files itself (System Tones, groups, virtual roots). */
+/** Full-height child grid used when the parent owns no direct files itself (System Tones, groups, LAN root). */
 @Composable
 internal fun ChildFolderCardsGrid(
     children: List<GalleryFolder>,
@@ -122,7 +125,9 @@ internal fun ChildFolderCardsGrid(
     modifier: Modifier = Modifier,
     folderGridColumns: Int = GalleryGridSizing.DEFAULT_FOLDER_GRID_COLUMNS,
     thumbnailFitMode: ThumbnailFitMode = ThumbnailFitMode.SQUARED_CROP,
-    onPinchColumns: ((Int) -> Unit)? = null
+    onPinchColumns: ((Int) -> Unit)? = null,
+    explorerThumbnailImageLoader: coil3.ImageLoader? = null,
+    bottomContentPadding: Dp = 0.dp
 ) {
     val clampedCols = GalleryGridSizing.clampFolderColumns(folderGridColumns)
     val density = LocalDensity.current
@@ -157,7 +162,7 @@ internal fun ChildFolderCardsGrid(
                         )
                     } else Modifier
                 ),
-            contentPadding = PaddingValues(12.dp),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = bottomContentPadding + 12.dp),
             horizontalArrangement = Arrangement.spacedBy(spacingDp),
             verticalArrangement = Arrangement.spacedBy(spacingDp)
         ) {
@@ -168,7 +173,8 @@ internal fun ChildFolderCardsGrid(
                     targetThumbnailPx = targetThumbnailPx,
                     compactMode = clampedCols >= 4,
                     onClick = { onOpenFolder(folder.bucketId, folder.displayName) },
-                    onLongClick = {}
+                    onLongClick = {},
+                    explorerThumbnailImageLoader = explorerThumbnailImageLoader
                 )
             }
         }

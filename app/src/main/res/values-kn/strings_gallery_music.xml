@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">ನೆಟ್‌ವರ್ಕ್ (LAN) ಫೋಲ್ಡರ್‌ಗಳನ್ನು ತೋರಿಸು</string>
     <string name="gallery_quick_show_lan_folders_sub">ಅಡಗಿಸಿದ ಫೋಲ್ಡರ್‌ಗಳಿಗೆ ಜೋಡಿಸದ ಸೇರಿಸಲಾದ ನೆಟ್‌ವರ್ಕ್ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ತೋರಿಸಿ</string>
     <string name="lan_gallery_badge_offline_cached">ಆಫ್‌ಲೈನ್ (ಕ್ಯಾಶ್ ಮಾಡಲಾಗಿದೆ)</string>
+    <string name="lan_gallery_badge_offline_retry">ಆಫ್‌ಲೈನ್ · ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="lan_gallery_badge_tied_hidden_cd">ಅಡಗಿಸಿದ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ತೋರಿಸು ಟಾಗಲ್‌ಗೆ ಜೋಡಿಸಲಾಗಿದೆ</string>
     <string name="lan_gallery_card_action_open">ತೆರೆಯಿರಿ ⟦X1337T0⟧</string>
     <string name="lan_gallery_card_action_reveal_explorer">ಫೈಲ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್‌ನಲ್ಲಿ ತೋರಿಸಿ</string>

@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">Hiển thị các thư mục mạng (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Hiển thị các thư mục mạng đã bao gồm không liên kết với Thư mục ẩn</string>
     <string name="lan_gallery_badge_offline_cached">Ngoại tuyến (Đã lưu bộ nhớ đệm)</string>
+    <string name="lan_gallery_badge_offline_retry">Ngoại tuyến · Nhấn để thử lại</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Liên kết với nút bật/tắt Hiển thị thư mục ẩn</string>
     <string name="lan_gallery_card_action_open">Mở</string>
     <string name="lan_gallery_card_action_reveal_explorer">Hiển thị trong trình quản lý tệp</string>

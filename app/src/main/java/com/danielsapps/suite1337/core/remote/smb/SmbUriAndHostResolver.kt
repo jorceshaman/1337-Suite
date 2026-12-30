@@ -400,12 +400,11 @@ object SmbServerAuthorityMatcher {
         activeMountIds: Set<String> = emptySet(),
         preferredService: RemoteServiceId? = null
     ): String? {
-        val clean = SmbUriAndHostResolver.extractCleanHost(rawAuthorityOrMountId)
-            .ifBlank {
-                SmbUriAndHostResolver.sanitizeNdrString(
-                    SmbUriAndHostResolver.decodeSingleUriSegment(rawAuthorityOrMountId)
-                )
-            }
+        val unbadged = RemoteCanonicalIdentity.stripProtocolBadgePrefix(
+            SmbUriAndHostResolver.decodeSingleUriSegment(rawAuthorityOrMountId)
+        )
+        val clean = SmbUriAndHostResolver.extractCleanHost(unbadged)
+            .ifBlank { SmbUriAndHostResolver.sanitizeNdrString(unbadged) }
         if (clean.isEmpty()) return null
 
         // 1. Virtual protocol roots

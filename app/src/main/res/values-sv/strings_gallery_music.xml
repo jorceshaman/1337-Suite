@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Visa nätverksmappar (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Visa inkluderade nätverksmappar som inte är kopplade till dolda mappar</string>
     <string name="lan_gallery_badge_offline_cached">Offline (cachad)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Tryck för att försöka igen</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Kopplad till reglaget Visa dolda mappar</string>
     <string name="lan_gallery_card_action_open">Öppna</string>
     <string name="lan_gallery_card_action_reveal_explorer">Visa i filhanteraren</string>

@@ -15,18 +15,30 @@ import com.danielsapps.suite1337.core.gallery.FolderRulesSnapshot
 import com.danielsapps.suite1337.core.gallery.FolderVisibilityRepository
 import com.danielsapps.suite1337.core.gallery.FolderVisibilityRuleMode
 import com.danielsapps.suite1337.core.gallery.FolderVisibilityScope
-import com.danielsapps.suite1337.core.gallery.RollupKind
 import com.danielsapps.suite1337.core.gallery.GalleryFileOperations
 import com.danielsapps.suite1337.core.gallery.GalleryFilterPreferences
 import com.danielsapps.suite1337.core.gallery.GalleryFolder
+import com.danielsapps.suite1337.core.gallery.GalleryGridSizing
 import com.danielsapps.suite1337.core.gallery.GalleryMediaFilter
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
 import com.danielsapps.suite1337.core.gallery.GalleryPreferencesState
 import com.danielsapps.suite1337.core.gallery.GallerySortOption
+import com.danielsapps.suite1337.core.gallery.GalleryViewMode
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.RecycleBinManager
+import com.danielsapps.suite1337.core.gallery.RollupKind
+import com.danielsapps.suite1337.core.gallery.ThumbnailFitMode
+import com.danielsapps.suite1337.core.gallery.TransferDestination
+import com.danielsapps.suite1337.core.gallery.lan.GallerySection
+import com.danielsapps.suite1337.core.gallery.lan.GallerySectionFilter
+import com.danielsapps.suite1337.core.gallery.lan.GallerySectionPartition
+import com.danielsapps.suite1337.core.gallery.lan.GallerySectionPartitioner
+import com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository
+import com.danielsapps.suite1337.core.gallery.lan.LanGalleryVisibilityEvaluator
 import com.danielsapps.suite1337.core.settings.AppSettings
 import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
+import com.danielsapps.suite1337.core.settings.LanGalleryVisibilityPolicy
+import com.danielsapps.suite1337.core.settings.PrivacyLockManager
 import com.danielsapps.suite1337.core.ui.UiText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,8 +48,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -56,29 +68,26 @@ data class GalleryUiState(
     val explicitSelectionMode: Boolean = false,
     val lastExcludedUndoBucketIds: Set<String> = emptySet(),
     val isTransferring: Boolean = false,
+    val isRefreshing: Boolean = false,
     val statusMessage: UiText? = null,
     val pendingDeleteIntentSender: IntentSender? = null,
     val folderRulesSnapshot: FolderRulesSnapshot = FolderRulesSnapshot(),
     val eligibleFoldersOnly: Boolean = false,
-    val sectionPartition: com.danielsapps.suite1337.core.gallery.lan.GallerySectionPartition =
-        com.danielsapps.suite1337.core.gallery.lan.GallerySectionPartition(
-            mainFolders = emptyList(),
-            hiddenFolders = emptyList(),
-            lanFolders = emptyList(),
-            visibleSections = listOf(com.danielsapps.suite1337.core.gallery.lan.GallerySection.MAIN),
-            effectiveFilter = com.danielsapps.suite1337.core.gallery.lan.GallerySectionFilter.ALL
-        ),
-    val collapsedSections: Set<com.danielsapps.suite1337.core.gallery.lan.GallerySection> = emptySet(),
-    val lanGalleryVisibilityPolicy: com.danielsapps.suite1337.core.settings.LanGalleryVisibilityPolicy =
-        com.danielsapps.suite1337.core.settings.LanGalleryVisibilityPolicy.PER_FOLDER_SETTING,
+    val sectionPartition: GallerySectionPartition = GallerySectionPartition(
+        mainFolders = emptyList(),
+        hiddenFolders = emptyList(),
+        lanFolders = emptyList(),
+        visibleSections = listOf(GallerySection.MAIN),
+        effectiveFilter = GallerySectionFilter.ALL
+    ),
+    val collapsedSections: Set<GallerySection> = emptySet(),
+    val lanGalleryVisibilityPolicy: LanGalleryVisibilityPolicy = LanGalleryVisibilityPolicy.PER_FOLDER_SETTING,
     val showUnlockedLanFolders: Boolean = true
 ) {
     val selectionMode: Boolean get() = explicitSelectionMode || selectedIds.isNotEmpty()
     val folderSelectionMode: Boolean get() = selectedFolderBucketIds.isNotEmpty()
-    val selectedItems: List<GalleryMediaItem>
-        get() = allMediaItems.filter { it.id in selectedIds }
-    val selectedFolders: List<GalleryFolder>
-        get() = visibleFolders.filter { it.bucketId in selectedFolderBucketIds }
+    val selectedItems: List<GalleryMediaItem> get() = allMediaItems.filter { it.id in selectedIds }
+    val selectedFolders: List<GalleryFolder> get() = visibleFolders.filter { it.bucketId in selectedFolderBucketIds }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
@@ -91,8 +100,8 @@ class GalleryViewModel(
     private val settingsPreferences: AppSettingsPreferences? = null,
     private val folderVisibilityRepository: FolderVisibilityRepository? = null,
     private val coroutineScopeOverride: CoroutineScope? = null,
-    private val lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null,
-    private val privacyLockManager: com.danielsapps.suite1337.core.settings.PrivacyLockManager? = null
+    private val lanGalleryRepository: LanGalleryRepository? = null,
+    private val privacyLockManager: PrivacyLockManager? = null
 ) : ViewModel() {
 
     private val vmScope: CoroutineScope = coroutineScopeOverride ?: viewModelScope
@@ -110,101 +119,88 @@ class GalleryViewModel(
     val selectedFolderBucketIds: Set<String> get() = selectedFoldersFlow.value
     private val lastExcludedUndoFlow = MutableStateFlow<Set<String>>(emptySet())
     private val isTransferringFlow = MutableStateFlow(false)
+    private val isRefreshingFlow = MutableStateFlow(false)
     private val statusMessageFlow = MutableStateFlow<UiText?>(null)
     private val pendingDeleteSenderFlow = MutableStateFlow<IntentSender?>(null)
-    private val activeSectionFilterFlow = MutableStateFlow(com.danielsapps.suite1337.core.gallery.lan.GallerySectionFilter.ALL)
-    private val collapsedSectionsFlow = MutableStateFlow<Set<com.danielsapps.suite1337.core.gallery.lan.GallerySection>>(emptySet())
+    private val activeSectionFilterFlow = MutableStateFlow(GallerySectionFilter.ALL)
+    private val collapsedSectionsFlow = MutableStateFlow<Set<GallerySection>>(emptySet())
 
-    private val debouncedSearchQueryFlow = searchQueryFlow.debounce { q ->
-        if (q.isEmpty()) 0L else 180L
-    }
+    private val fileOps = GalleryViewModelFileOps(
+        repository = repository,
+        fileOperations = fileOperations,
+        fileTransferManager = fileTransferManager,
+        recycleBinManager = recycleBinManager,
+        settingsPreferences = settingsPreferences,
+        isTransferringFlow = isTransferringFlow,
+        statusMessageFlow = statusMessageFlow,
+        pendingDeleteSenderFlow = pendingDeleteSenderFlow
+    )
 
-    private val visibleFoldersFlow = debouncedSearchQueryFlow.flatMapLatest { query ->
-        repository.observeFolders(searchQuery = query)
-    }
-
+    private val debouncedSearchQueryFlow = searchQueryFlow.debounce { q -> if (q.isEmpty()) 0L else 180L }
+    private val visibleFoldersFlow = debouncedSearchQueryFlow.flatMapLatest { repository.observeFolders(searchQuery = it) }
     private val allDiscoveredFoldersFlow = repository.observeAllDiscoveredFolders()
-
-    private val visibleLanFoldersFlow = combine(
-        debouncedSearchQueryFlow,
-        preferences.preferencesFlow
-    ) { query, prefs -> query to prefs.sortOption }
+    private val visibleLanFoldersFlow = combine(debouncedSearchQueryFlow, preferences.preferencesFlow) { q, p -> q to p.sortOption }
         .flatMapLatest { (query, sortOpt) ->
-            lanGalleryRepository?.observeVisibleLanFolders(searchQuery = query, sortOption = sortOpt)
-                ?: kotlinx.coroutines.flow.flowOf(emptyList())
+            lanGalleryRepository?.observeVisibleLanFolders(searchQuery = query, sortOption = sortOpt) ?: flowOf(emptyList())
         }
 
-    private val allMediaFlow = combine(
-        mediaFilterFlow,
-        debouncedSearchQueryFlow
-    ) { filter, query -> filter to query }
+    private val allMediaFlow = combine(mediaFilterFlow, debouncedSearchQueryFlow) { f, q -> f to q }
         .flatMapLatest { (filter, query) ->
             combine(
                 repository.observeAllMedia(filter = filter, searchQuery = query),
-                lanGalleryRepository?.observeVisibleLanMediaItems(filter = filter, searchQuery = query)
-                    ?: kotlinx.coroutines.flow.flowOf(emptyList())
-            ) { localItems, lanItems ->
-                if (lanItems.isEmpty()) localItems else localItems + lanItems
-            }
+                lanGalleryRepository?.observeVisibleLanMediaItems(filter = filter, searchQuery = query) ?: flowOf(emptyList())
+            ) { localItems, lanItems -> if (lanItems.isEmpty()) localItems else localItems + lanItems }
         }
         .onStart { emit(latestAllMediaItems) }
 
     val uiState: StateFlow<GalleryUiState> = combine(
-        combine(
-            preferences.preferencesFlow,
-            visibleFoldersFlow,
-            allDiscoveredFoldersFlow,
-            allMediaFlow,
-            visibleLanFoldersFlow
-        ) { prefs, folders, allFolders, media, lanFolders ->
-            Quint(prefs, folders, allFolders, media, lanFolders)
+        combine(preferences.preferencesFlow, visibleFoldersFlow, allDiscoveredFoldersFlow, allMediaFlow, visibleLanFoldersFlow) { p, f, af, m, l ->
+            Quint(p, f, af, m, l)
         },
-        combine(
-            mediaFilterFlow,
-            searchQueryFlow,
-            selectedIdsFlow,
-            selectedFoldersFlow,
-            lastExcludedUndoFlow
-        ) { filter, query, selected, selectedFolders, undoBuckets ->
-            SelectionSlice(filter, query, selected, selectedFolders, undoBuckets)
+        combine(mediaFilterFlow, searchQueryFlow, selectedIdsFlow, selectedFoldersFlow, lastExcludedUndoFlow) { f, q, s, sf, u ->
+            SelectionSlice(f, q, s, sf, u)
         },
         combine(
             isTransferringFlow,
             statusMessageFlow,
             pendingDeleteSenderFlow,
             explicitSelectionModeFlow,
-            combine(activeSectionFilterFlow, collapsedSectionsFlow) { f, c -> f to c }
+            combine(activeSectionFilterFlow, collapsedSectionsFlow, isRefreshingFlow) { f, c, r -> Triple(f, c, r) }
         ) { transferring, msg, sender, explicitSel, sectionUi ->
-            TransferSlice(transferring, msg, sender, explicitSel, sectionUi.first, sectionUi.second)
+            TransferSlice(transferring, msg, sender, explicitSel, sectionUi.first, sectionUi.second, sectionUi.third)
         },
-        folderVisibilityRepository?.rulesSnapshotFlow ?: kotlinx.coroutines.flow.flowOf(FolderRulesSnapshot()),
+        folderVisibilityRepository?.rulesSnapshotFlow ?: flowOf(FolderRulesSnapshot()),
         combine(
-            settingsPreferences?.settingsFlow ?: kotlinx.coroutines.flow.flowOf(AppSettings()),
-            privacyLockManager?.isUnlocked ?: kotlinx.coroutines.flow.flowOf(true)
+            settingsPreferences?.settingsFlow ?: flowOf(AppSettings()),
+            privacyLockManager?.isUnlocked ?: flowOf(true)
         ) { s, unlocked -> s to unlocked }
     ) { data, sel, transfer, rulesSnapshot, (appSettings, privacyUnlocked) ->
         val eligibleOnly = FolderVisibilityScope.GALLERY in appSettings.eligibleFoldersOnlyScopes
-        val scopedFolders = FolderVisibilityRepository.applyCategoryAndVisibilityToFolders(
-            folders = data.second,
+        // Strictly apply eligibleFoldersOnly / FolderRollup to LOCAL folders only; never collapse or hide LAN subfolders.
+        val scopedLocalFolders = FolderVisibilityRepository.applyCategoryAndVisibilityToFolders(
+            folders = data.second.filterNot { it.isLanFolder },
             snapshot = rulesSnapshot,
             scope = FolderVisibilityScope.GALLERY,
             eligibleFoldersOnly = eligibleOnly
         )
-        val sortedScopedFolders = if (data.first.sortOption == GallerySortOption.FOLDER_TYPE) {
-            scopedFolders.sortedWith(FolderVisibilityRepository.folderTypeComparator())
-        } else {
-            scopedFolders
-        }
-        val effectiveHiddenUnlocked = com.danielsapps.suite1337.core.gallery.lan.LanGalleryVisibilityEvaluator
-            .isEffectiveHiddenUnlocked(
-                showHiddenFolders = appSettings.showHiddenFolders,
-                isHiddenFoldersFeatureEnabled = appSettings.isHiddenFoldersFeatureEnabled,
-                requirePrivacyAuth = appSettings.requirePrivacyAuth,
-                isPrivacyUnlocked = privacyUnlocked
-            )
-        val partition = com.danielsapps.suite1337.core.gallery.lan.GallerySectionPartitioner.partition(
-            localFolders = sortedScopedFolders,
-            visibleLanFolders = data.fifth,
+        val sortedScopedLocal = if (data.first.sortOption == GallerySortOption.FOLDER_TYPE) {
+            scopedLocalFolders.sortedWith(FolderVisibilityRepository.folderTypeComparator())
+        } else scopedLocalFolders
+
+        val filterTag = data.first.folderMediaTypeFilter
+        val visibleLan = if (filterTag != null) {
+            data.fifth.filter { it.mediaTag == filterTag }
+        } else data.fifth
+
+        val effectiveHiddenUnlocked = LanGalleryVisibilityEvaluator.isEffectiveHiddenUnlocked(
+            showHiddenFolders = appSettings.showHiddenFolders,
+            isHiddenFoldersFeatureEnabled = appSettings.isHiddenFoldersFeatureEnabled,
+            requirePrivacyAuth = appSettings.requirePrivacyAuth,
+            isPrivacyUnlocked = privacyUnlocked
+        )
+        val partition = GallerySectionPartitioner.partition(
+            localFolders = sortedScopedLocal,
+            visibleLanFolders = visibleLan,
             effectiveHiddenUnlocked = effectiveHiddenUnlocked,
             activeFilter = transfer.activeSectionFilter
         )
@@ -226,6 +222,7 @@ class GalleryViewModel(
             explicitSelectionMode = transfer.explicitSelectionMode,
             lastExcludedUndoBucketIds = sel.undoBuckets,
             isTransferring = transfer.transferring,
+            isRefreshing = transfer.isRefreshing,
             statusMessage = transfer.msg,
             pendingDeleteIntentSender = transfer.sender,
             folderRulesSnapshot = rulesSnapshot,
@@ -239,38 +236,33 @@ class GalleryViewModel(
         latestVisibleFolders = state.visibleFolders
         latestAllMediaItems = state.allMediaItems
         latestPreferences = state.preferences
-    }.stateIn(
-        scope = vmScope,
-        started = SharingStarted.Lazily,
-        initialValue = GalleryUiState()
-    )
+    }.stateIn(scope = vmScope, started = SharingStarted.Lazily, initialValue = GalleryUiState())
 
     init {
-        if (lanGalleryRepository != null) {
-            vmScope.launch {
-                lanGalleryRepository.refreshAllVisible()
-            }
-        }
-    }
-
-    fun refresh() {
-        repository.refresh()
         if (lanGalleryRepository != null) {
             vmScope.launch { lanGalleryRepository.refreshAllVisible() }
         }
     }
 
-    fun setSectionFilter(filter: com.danielsapps.suite1337.core.gallery.lan.GallerySectionFilter) {
-        activeSectionFilterFlow.value = filter
-    }
-
-    fun toggleSectionCollapsed(section: com.danielsapps.suite1337.core.gallery.lan.GallerySection) {
-        collapsedSectionsFlow.update { current ->
-            if (section in current) current - section else current + section
+    fun refresh() {
+        vmScope.launch {
+            isRefreshingFlow.value = true
+            try {
+                repository.refresh()
+                lanGalleryRepository?.refreshAllVisible()
+            } finally {
+                isRefreshingFlow.value = false
+            }
         }
     }
 
-    fun setLanGalleryVisibilityPolicy(policy: com.danielsapps.suite1337.core.settings.LanGalleryVisibilityPolicy) {
+    fun setSectionFilter(filter: GallerySectionFilter) { activeSectionFilterFlow.value = filter }
+
+    fun toggleSectionCollapsed(section: GallerySection) {
+        collapsedSectionsFlow.update { current -> if (section in current) current - section else current + section }
+    }
+
+    fun setLanGalleryVisibilityPolicy(policy: LanGalleryVisibilityPolicy) {
         vmScope.launch { preferences.setLanGalleryVisibilityPolicy(policy) }
     }
 
@@ -304,18 +296,11 @@ class GalleryViewModel(
     fun toggleViewMode() {
         clearSelection()
         clearFolderSelection()
-        vmScope.launch {
-            preferences.toggleViewMode()
-        }
+        vmScope.launch { preferences.toggleViewMode() }
     }
 
-    fun setShowHiddenFolders(show: Boolean) {
-        vmScope.launch {
-            preferences.setShowHiddenFolders(show)
-        }
-    }
+    fun setShowHiddenFolders(show: Boolean) { vmScope.launch { preferences.setShowHiddenFolders(show) } }
 
-    /** SAF tree fallback for `.nomedia` discovery when All-files access is unavailable. */
     fun addNomediaSafTree(treeUri: Uri) {
         vmScope.launch {
             preferences.addNomediaSafTree(treeUri.toString())
@@ -323,18 +308,11 @@ class GalleryViewModel(
         }
     }
 
-    fun setCollapseSystemAudioFolders(collapse: Boolean) {
-        vmScope.launch { preferences.setCollapseSystemAudioFolders(collapse) }
-    }
+    fun setCollapseSystemAudioFolders(collapse: Boolean) { vmScope.launch { preferences.setCollapseSystemAudioFolders(collapse) } }
+    fun setCollapseNestedFolderTrees(collapse: Boolean) { vmScope.launch { preferences.setCollapseNestedFolderTrees(collapse) } }
 
-    fun setCollapseNestedFolderTrees(collapse: Boolean) {
-        vmScope.launch { preferences.setCollapseNestedFolderTrees(collapse) }
-    }
-
-    /** Long-press **Group Under Parent Card** for the currently selected folder cards. */
     fun groupSelectedFoldersUnderParent(name: String) {
-        val folders = selectedFoldersSnapshot()
-        val leafIds = expandToLeafBucketIds(folders.map { it.bucketId })
+        val leafIds = expandToLeafBucketIds(selectedFoldersSnapshot().map { it.bucketId })
             .filterNot { FolderRollup.isRollupId(it) || it == MediaStoreRepository.FAVORITES_BUCKET_ID }
         if (leafIds.isEmpty() || name.isBlank()) return
         clearFolderSelection()
@@ -354,17 +332,10 @@ class GalleryViewModel(
         clearFolderSelection()
         vmScope.launch {
             groups.forEach { preferences.ungroupFolders(it.displayName) }
-            statusMessageFlow.value = UiText.PluralResource(
-                R.plurals.gallery_status_unpacked_groups,
-                groups.size
-            )
+            statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_unpacked_groups, groups.size)
         }
     }
 
-    /**
-     * Rollup parent cards stand in for their children: operations (pin, protect, tag, hide, delete)
-     * always act on the real leaf buckets, never on virtual `__ROLLUP_*` ids.
-     */
     private fun expandToLeafBucketIds(bucketIds: Collection<String>): List<String> {
         val byId = latestVisibleFolders.ifEmpty { uiState.value.visibleFolders }.associateBy { it.bucketId }
         val resolvedFolders = bucketIds.mapNotNull { id -> byId[id] }
@@ -374,28 +345,18 @@ class GalleryViewModel(
 
     private fun selectedFoldersSnapshot(): List<GalleryFolder> {
         val ids = selectedFoldersFlow.value
-        if (ids.isEmpty()) return emptyList()
-        val folders = latestVisibleFolders.ifEmpty { uiState.value.visibleFolders }
-        return folders.filter { it.bucketId in ids }
+        return if (ids.isEmpty()) emptyList() else latestVisibleFolders.ifEmpty { uiState.value.visibleFolders }.filter { it.bucketId in ids }
     }
 
     private fun selectedItemsSnapshot(): List<GalleryMediaItem> {
         val ids = selectedIdsFlow.value
-        if (ids.isEmpty()) return emptyList()
-        val items = latestAllMediaItems.ifEmpty { uiState.value.allMediaItems }
-        return items.filter { it.id in ids }
+        return if (ids.isEmpty()) emptyList() else latestAllMediaItems.ifEmpty { uiState.value.allMediaItems }.filter { it.id in ids }
     }
 
-    fun setFolderMediaTypeFilter(tag: FolderMediaTag?) {
-        vmScope.launch {
-            preferences.setFolderMediaTypeFilter(tag)
-        }
-    }
+    fun setFolderMediaTypeFilter(tag: FolderMediaTag?) { vmScope.launch { preferences.setFolderMediaTypeFilter(tag) } }
 
     fun setGalleryEligibleFoldersOnly(enabled: Boolean) {
-        vmScope.launch {
-            settingsPreferences?.setScopeEligibleFoldersOnly(FolderVisibilityScope.GALLERY, enabled)
-        }
+        vmScope.launch { settingsPreferences?.setScopeEligibleFoldersOnly(FolderVisibilityScope.GALLERY, enabled) }
     }
 
     fun applyFolderCategoryAndVisibilityRules(
@@ -409,22 +370,17 @@ class GalleryViewModel(
         clearFolderSelection()
         vmScope.launch {
             repo.setBatchFolderCategoryOverride(cleanKeys, categoryOverride)
-            visibilityChanges.forEach { (scope, mode) ->
-                repo.setBatchFolderVisibilityRule(cleanKeys, scope, mode)
-            }
+            visibilityChanges.forEach { (scope, mode) -> repo.setBatchFolderVisibilityRule(cleanKeys, scope, mode) }
         }
     }
 
     fun toggleGroupFoldersByMediaType() {
         val next = !latestPreferences.groupFoldersByMediaType
-        vmScope.launch {
-            preferences.setGroupFoldersByMediaType(next)
-        }
+        vmScope.launch { preferences.setGroupFoldersByMediaType(next) }
     }
 
-    fun setManualFolderTag(bucketId: String, tag: FolderMediaTag?) {
+    fun setManualFolderTag(bucketId: String, tag: FolderMediaTag?) =
         setManualFolderTags(listOf(bucketId), if (tag == null) emptySet() else setOf(tag))
-    }
 
     fun setManualFolderTags(bucketIds: Collection<String>, tags: Set<FolderMediaTag>) {
         if (bucketIds.isEmpty()) return
@@ -435,120 +391,31 @@ class GalleryViewModel(
             statusMessageFlow.value = if (tags.isEmpty()) {
                 UiText.PluralResource(R.plurals.gallery_status_reset_folder_tags, bucketIds.size)
             } else {
-                UiText.PluralResource(
-                    R.plurals.gallery_status_assigned_folder_tags,
-                    bucketIds.size,
-                    bucketIds.size,
-                    joinTagLabels(tags)
-                )
+                UiText.PluralResource(R.plurals.gallery_status_assigned_folder_tags, bucketIds.size, bucketIds.size, joinTagLabels(tags))
             }
         }
     }
 
-    fun setFilterMode(mode: FolderFilterMode) {
-        vmScope.launch {
-            preferences.setFilterMode(mode)
-        }
-    }
+    fun setFilterMode(mode: FolderFilterMode) { vmScope.launch { preferences.setFilterMode(mode) } }
+    fun setFolderVisible(bucketId: String, visible: Boolean) { vmScope.launch { preferences.setFolderVisibilityInCurrentMode(bucketId, visible) } }
+    fun resetFolderFilters() { vmScope.launch { preferences.resetFolderFilters() } }
+    fun setGridColumns(columns: Int) = setMediaGridColumns(columns)
+    fun setMediaGridColumns(columns: Int) { vmScope.launch { preferences.setMediaGridColumns(GalleryGridSizing.clampMediaColumns(columns)) } }
+    fun setFolderGridColumns(columns: Int) { vmScope.launch { preferences.setFolderGridColumns(GalleryGridSizing.clampFolderColumns(columns)) } }
+    fun cycleGridColumns() = cycleMediaGridColumns()
+    fun cycleMediaGridColumns() = setMediaGridColumns(GalleryGridSizing.cycleMediaColumns(uiState.value.preferences.mediaGridColumns))
+    fun cycleFolderGridColumns() = setFolderGridColumns(GalleryGridSizing.cycleFolderColumns(uiState.value.preferences.folderGridColumns))
+    fun setViewMode(mode: GalleryViewMode) { vmScope.launch { preferences.setViewMode(mode) } }
+    fun setThumbnailFitMode(mode: ThumbnailFitMode) { vmScope.launch { preferences.setThumbnailFitMode(mode) } }
+    fun toggleThumbnailFitMode() { vmScope.launch { preferences.toggleThumbnailFitMode() } }
+    fun setSortOption(option: GallerySortOption) { vmScope.launch { preferences.setSortOption(option) } }
+    fun setMediaFilter(filter: GalleryMediaFilter) { mediaFilterFlow.value = filter }
+    fun setSearchQuery(query: String) { searchQueryFlow.value = query }
 
-    fun setFolderVisible(bucketId: String, visible: Boolean) {
-        vmScope.launch {
-            preferences.setFolderVisibilityInCurrentMode(bucketId, visible)
-        }
-    }
-
-    fun resetFolderFilters() {
-        vmScope.launch {
-            preferences.resetFolderFilters()
-        }
-    }
-
-    fun setGridColumns(columns: Int) {
-        setMediaGridColumns(columns)
-    }
-
-    fun setMediaGridColumns(columns: Int) {
-        vmScope.launch {
-            preferences.setMediaGridColumns(
-                com.danielsapps.suite1337.core.gallery.GalleryGridSizing.clampMediaColumns(columns)
-            )
-        }
-    }
-
-    fun setFolderGridColumns(columns: Int) {
-        vmScope.launch {
-            preferences.setFolderGridColumns(
-                com.danielsapps.suite1337.core.gallery.GalleryGridSizing.clampFolderColumns(columns)
-            )
-        }
-    }
-
-    fun cycleGridColumns() {
-        cycleMediaGridColumns()
-    }
-
-    fun cycleMediaGridColumns() {
-        val next = com.danielsapps.suite1337.core.gallery.GalleryGridSizing.cycleMediaColumns(
-            uiState.value.preferences.mediaGridColumns
-        )
-        setMediaGridColumns(next)
-    }
-
-    fun cycleFolderGridColumns() {
-        val next = com.danielsapps.suite1337.core.gallery.GalleryGridSizing.cycleFolderColumns(
-            uiState.value.preferences.folderGridColumns
-        )
-        setFolderGridColumns(next)
-    }
-
-    fun setViewMode(mode: com.danielsapps.suite1337.core.gallery.GalleryViewMode) {
-        vmScope.launch { preferences.setViewMode(mode) }
-    }
-
-    fun setThumbnailFitMode(mode: com.danielsapps.suite1337.core.gallery.ThumbnailFitMode) {
-        vmScope.launch { preferences.setThumbnailFitMode(mode) }
-    }
-
-    fun toggleThumbnailFitMode() {
-        vmScope.launch {
-            preferences.toggleThumbnailFitMode()
-        }
-    }
-
-    fun setSortOption(option: GallerySortOption) {
-        vmScope.launch {
-            preferences.setSortOption(option)
-        }
-    }
-
-    fun setMediaFilter(filter: GalleryMediaFilter) {
-        mediaFilterFlow.value = filter
-    }
-
-    fun setSearchQuery(query: String) {
-        searchQueryFlow.value = query
-    }
-
-    // ---- Media Item Multi-Select ----
-
-    fun toggleSelection(itemId: String) {
-        selectedIdsFlow.update { current ->
-            if (itemId in current) current - itemId else current + itemId
-        }
-    }
-
-    fun selectAllVisible() {
-        selectedIdsFlow.value = uiState.value.allMediaItems.map { it.id }.toSet()
-    }
-
-    fun enterSelectionMode() {
-        explicitSelectionModeFlow.value = true
-    }
-
-    fun clearSelection() {
-        explicitSelectionModeFlow.value = false
-        selectedIdsFlow.value = emptySet()
-    }
+    fun toggleSelection(itemId: String) { selectedIdsFlow.update { if (itemId in it) it - itemId else it + itemId } }
+    fun selectAllVisible() { selectedIdsFlow.value = uiState.value.allMediaItems.map { it.id }.toSet() }
+    fun enterSelectionMode() { explicitSelectionModeFlow.value = true }
+    fun clearSelection() { explicitSelectionModeFlow.value = false; selectedIdsFlow.value = emptySet() }
 
     fun toggleFavoriteSelectedMedia() {
         val items = selectedItemsSnapshot()
@@ -559,35 +426,23 @@ class GalleryViewModel(
         vmScope.launch {
             preferences.setFavoriteUris(items.map { it.uri.toString() }, !allFavorited)
             statusMessageFlow.value = UiText.PluralResource(
-                if (!allFavorited) {
-                    R.plurals.gallery_status_added_favorites
-                } else {
-                    R.plurals.gallery_status_removed_favorites
-                },
+                if (!allFavorited) R.plurals.gallery_status_added_favorites else R.plurals.gallery_status_removed_favorites,
                 items.size
             )
         }
     }
 
-    // ---- Folder Multi-Select ----
-
     fun toggleFolderSelection(bucketId: String) {
         if (bucketId == MediaStoreRepository.FAVORITES_BUCKET_ID) return
-        selectedFoldersFlow.update { current ->
-            if (bucketId in current) current - bucketId else current + bucketId
-        }
+        selectedFoldersFlow.update { if (bucketId in it) it - bucketId else it + bucketId }
     }
 
     fun selectAllVisibleFolders() {
         selectedFoldersFlow.value = latestVisibleFolders.ifEmpty { uiState.value.visibleFolders }
-            .filterNot { it.isVirtualFavorites }
-            .map { it.bucketId }
-            .toSet()
+            .filterNot { it.isVirtualFavorites }.map { it.bucketId }.toSet()
     }
 
-    fun clearFolderSelection() {
-        selectedFoldersFlow.value = emptySet()
-    }
+    fun clearFolderSelection() { selectedFoldersFlow.value = emptySet() }
 
     fun togglePinSelectedFolders() {
         val folders = selectedFoldersSnapshot()
@@ -598,28 +453,20 @@ class GalleryViewModel(
         vmScope.launch {
             preferences.setPinnedFolders(leafIds, targetPinned)
             statusMessageFlow.value = UiText.PluralResource(
-                if (targetPinned) {
-                    R.plurals.gallery_status_pinned_folders
-                } else {
-                    R.plurals.gallery_status_unpinned_folders
-                },
+                if (targetPinned) R.plurals.gallery_status_pinned_folders else R.plurals.gallery_status_unpinned_folders,
                 folders.size
             )
         }
     }
 
     fun hideExcludeSelectedFolders() {
-        val folders = selectedFoldersSnapshot()
-        val bucketIds = expandToLeafBucketIds(folders.map { it.bucketId }).toSet()
+        val bucketIds = expandToLeafBucketIds(selectedFoldersSnapshot().map { it.bucketId }).toSet()
         if (bucketIds.isEmpty()) return
         clearFolderSelection()
         lastExcludedUndoFlow.value = bucketIds
         vmScope.launch {
             preferences.excludeFoldersBatch(bucketIds)
-            statusMessageFlow.value = UiText.PluralResource(
-                R.plurals.gallery_status_hidden_folders,
-                bucketIds.size
-            )
+            statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_hidden_folders, bucketIds.size)
         }
     }
 
@@ -629,16 +476,11 @@ class GalleryViewModel(
         vmScope.launch {
             preferences.restoreExcludedFolders(bucketIds)
             lastExcludedUndoFlow.value = emptySet()
-            statusMessageFlow.value = UiText.PluralResource(
-                R.plurals.gallery_status_restored_folders,
-                bucketIds.size
-            )
+            statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_restored_folders, bucketIds.size)
         }
     }
 
-    fun clearUndoExcludeState() {
-        lastExcludedUndoFlow.value = emptySet()
-    }
+    fun clearUndoExcludeState() { lastExcludedUndoFlow.value = emptySet() }
 
     fun toggleProtectSelectedFolders() {
         val folders = selectedFoldersSnapshot()
@@ -649,132 +491,40 @@ class GalleryViewModel(
         vmScope.launch {
             preferences.setProtectedFoldersBatch(leafIds, targetProtected)
             statusMessageFlow.value = UiText.PluralResource(
-                if (targetProtected) {
-                    R.plurals.gallery_status_protected_folders
-                } else {
-                    R.plurals.gallery_status_unprotected_folders
-                },
+                if (targetProtected) R.plurals.gallery_status_protected_folders else R.plurals.gallery_status_unprotected_folders,
                 folders.size
             )
         }
     }
 
     fun collectMediaInSelectedFolders(onReady: (photos: List<Uri>, videos: List<Uri>) -> Unit) {
-        val folders = selectedFoldersSnapshot()
-        if (folders.isEmpty()) return
-        val leafIds = expandToLeafBucketIds(folders.map { it.bucketId })
+        val leafIds = expandToLeafBucketIds(selectedFoldersSnapshot().map { it.bucketId })
+        if (leafIds.isEmpty()) return
         clearFolderSelection()
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val collected = mutableListOf<GalleryMediaItem>()
-            leafIds.forEach { leafId ->
-                val items = runCatching {
-                    repository.observeMediaInFolder(leafId).first()
-                }.getOrDefault(emptyList())
-                collected.addAll(items)
-            }
-            isTransferringFlow.value = false
-            val photos = collected.filter { it.isImage }.map { it.uri }
-            val videos = collected.filter { it.isVideo }.map { it.uri }
-            if (photos.isEmpty() && videos.isEmpty()) {
-                statusMessageFlow.value = UiText.StringResource(R.string.gallery_status_no_convertible)
-            } else {
-                onReady(photos, videos)
-            }
-        }
+        vmScope.launch { fileOps.collectMediaInFolders(leafIds, onReady) }
     }
 
     fun deleteSelectedFolders() {
-        val folders = selectedFoldersSnapshot()
-        if (folders.isEmpty()) return
-        val leafIds = expandToLeafBucketIds(folders.map { it.bucketId })
+        val leafIds = expandToLeafBucketIds(selectedFoldersSnapshot().map { it.bucketId })
+        if (leafIds.isEmpty()) return
         clearFolderSelection()
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val itemsToDelete = mutableListOf<GalleryMediaItem>()
-            leafIds.forEach { leafId ->
-                val items = runCatching {
-                    repository.observeMediaInFolder(leafId).first()
-                }.getOrDefault(emptyList())
-                itemsToDelete.addAll(items)
-            }
-            if (itemsToDelete.isEmpty()) {
-                isTransferringFlow.value = false
-                statusMessageFlow.value = UiText.StringResource(R.string.gallery_status_no_removable)
-                return@launch
-            }
-            performDeleteItems(itemsToDelete)
-        }
+        vmScope.launch { fileOps.deleteFolders(leafIds) }
     }
 
-    // ---- Media File Operations (Copy / Move / Delete) ----
-
-    fun copySelectedToDestination(destination: com.danielsapps.suite1337.core.gallery.TransferDestination) {
+    fun copySelectedToDestination(destination: TransferDestination) {
         val items = selectedItemsSnapshot()
         if (items.isEmpty()) return
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_copy, items.size, items.size)
-        val manager = fileTransferManager
-        if (manager == null) {
-            copyItemsToAlbumImmediate(items, destination.displayLabel)
-            return
-        }
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = manager.copyItemsToDestination(items, destination)
-            isTransferringFlow.value = false
-            repository.refresh()
-            val baseMsg = UiText.PluralResource(
-                R.plurals.gallery_status_copied_to_album,
-                result.succeededItems.size,
-                result.succeededItems.size,
-                destination.displayLabel
-            )
-            statusMessageFlow.value = if (result.failures.isEmpty()) {
-                baseMsg
-            } else {
-                UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-            }
-        }
+        vmScope.launch { fileOps.copyToDestination(items, destination) }
     }
 
-    fun moveSelectedToDestination(destination: com.danielsapps.suite1337.core.gallery.TransferDestination) {
+    fun moveSelectedToDestination(destination: TransferDestination) {
         val items = selectedItemsSnapshot()
         if (items.isEmpty()) return
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_move, items.size, items.size)
-        val manager = fileTransferManager
-        if (manager == null) {
-            moveItemsToAlbumImmediate(items, destination.displayLabel)
-            return
-        }
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = manager.moveItemsToDestination(items, destination)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (result.pendingDeleteIntentSender != null) {
-                pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-                statusMessageFlow.value = UiText.PluralResource(
-                    R.plurals.gallery_status_confirm_move_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    destination.displayLabel
-                )
-            } else {
-                val baseMsg = UiText.PluralResource(
-                    R.plurals.gallery_status_moved_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    destination.displayLabel
-                )
-                statusMessageFlow.value = if (result.failures.isEmpty()) {
-                    baseMsg
-                } else {
-                    UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-                }
-            }
-        }
+        vmScope.launch { fileOps.moveToDestination(items, destination) }
     }
 
     fun copySelectedToAlbum(albumName: String) {
@@ -782,28 +532,7 @@ class GalleryViewModel(
         if (items.isEmpty()) return
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_copy, items.size, items.size)
-        copyItemsToAlbumImmediate(items, albumName)
-    }
-
-    private fun copyItemsToAlbumImmediate(items: List<GalleryMediaItem>, albumName: String) {
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = fileTransferManager?.copyItemsToAlbum(items, albumName)
-                ?: fileOperations.copyItemsToAlbum(items, albumName)
-            isTransferringFlow.value = false
-            repository.refresh()
-            val baseMsg = UiText.PluralResource(
-                R.plurals.gallery_status_copied_to_album,
-                result.succeededItems.size,
-                result.succeededItems.size,
-                albumName
-            )
-            statusMessageFlow.value = if (result.failures.isEmpty()) {
-                baseMsg
-            } else {
-                UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-            }
-        }
+        vmScope.launch { fileOps.copyItemsToAlbum(items, albumName) }
     }
 
     fun moveSelectedToAlbum(albumName: String) {
@@ -811,38 +540,7 @@ class GalleryViewModel(
         if (items.isEmpty()) return
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_move, items.size, items.size)
-        moveItemsToAlbumImmediate(items, albumName)
-    }
-
-    private fun moveItemsToAlbumImmediate(items: List<GalleryMediaItem>, albumName: String) {
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = fileTransferManager?.moveItemsToAlbum(items, albumName)
-                ?: fileOperations.moveItemsToAlbum(items, albumName)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (result.pendingDeleteIntentSender != null) {
-                pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-                statusMessageFlow.value = UiText.PluralResource(
-                    R.plurals.gallery_status_confirm_move_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    albumName
-                )
-            } else {
-                val baseMsg = UiText.PluralResource(
-                    R.plurals.gallery_status_moved_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    albumName
-                )
-                statusMessageFlow.value = if (result.failures.isEmpty()) {
-                    baseMsg
-                } else {
-                    UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-                }
-            }
-        }
+        vmScope.launch { fileOps.moveItemsToAlbum(items, albumName) }
     }
 
     fun deleteSelected() {
@@ -851,83 +549,20 @@ class GalleryViewModel(
         clearSelection()
         vmScope.launch {
             isTransferringFlow.value = true
-            performDeleteItems(items)
-        }
-    }
-
-    private var pendingTrashRollbackIds: List<String> = emptyList()
-
-    private suspend fun performDeleteItems(items: List<GalleryMediaItem>) {
-        val settings = settingsPreferences?.settingsState?.value
-        if (recycleBinManager != null && settings != null && settings.isRecycleBinActive) {
-            val result = recycleBinManager.moveToTrash(items, settings.recycleBinRetentionDays)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (result.pendingDeleteIntentSender != null) {
-                pendingTrashRollbackIds = result.pendingRollbackEntryIds
-                pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-                statusMessageFlow.value = UiText.PluralResource(
-                    R.plurals.gallery_status_backed_up_to_bin,
-                    result.backedUpCount
-                )
-            } else {
-                pendingTrashRollbackIds = emptyList()
-                statusMessageFlow.value = UiText.PluralResource(
-                    R.plurals.gallery_status_moved_to_bin,
-                    result.backedUpCount
-                )
-            }
-        } else {
-            pendingTrashRollbackIds = emptyList()
-            val result = fileTransferManager?.deleteItems(items) ?: fileOperations.deleteItems(items)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (result.pendingDeleteIntentSender != null) {
-                pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-            } else {
-                statusMessageFlow.value = if (result.failedHiddenFiles.isNotEmpty()) {
-                    UiText.PluralResource(
-                        R.plurals.gallery_status_deleted_with_failures,
-                        result.deletedDirectlyCount,
-                        result.deletedDirectlyCount,
-                        result.failedHiddenFiles.size
-                    )
-                } else {
-                    UiText.PluralResource(
-                        R.plurals.gallery_status_deleted_items,
-                        result.deletedDirectlyCount
-                    )
-                }
-            }
+            fileOps.performDeleteItems(items)
         }
     }
 
     fun onSystemDeleteCompleted(confirmed: Boolean) {
-        val rollbackIds = pendingTrashRollbackIds
-        pendingTrashRollbackIds = emptyList()
-        pendingDeleteSenderFlow.value = null
-        vmScope.launch {
-            fileTransferManager?.completePendingMoveMigrations(confirmed)
-            if (!confirmed && rollbackIds.isNotEmpty() && recycleBinManager != null) {
-                recycleBinManager.rollbackPendingTrash(rollbackIds)
-            }
-            repository.refresh()
-        }
-        statusMessageFlow.value = UiText.StringResource(
-            if (confirmed) R.string.folder_status_originals_removed else R.string.folder_status_deletion_cancelled
-        )
+        vmScope.launch { fileOps.onSystemDeleteCompleted(confirmed) }
     }
 
-    fun clearStatusMessage() {
-        statusMessageFlow.value = null
-    }
+    fun clearStatusMessage() { statusMessageFlow.value = null }
 
     private fun joinTagLabels(tags: Set<FolderMediaTag>): UiText {
         val parts = tags.map { UiText.StringResource(it.labelRes) }
         var acc = parts.first()
-        for (i in 1 until parts.size) {
-            acc = UiText.StringResource(R.string.folder_tag_join, acc, parts[i])
-        }
+        for (i in 1 until parts.size) acc = UiText.StringResource(R.string.folder_tag_join, acc, parts[i])
         return acc
     }
 
@@ -939,14 +574,14 @@ class GalleryViewModel(
         val selectedFolders: Set<String>,
         val undoBuckets: Set<String>
     )
-
     private data class TransferSlice(
         val transferring: Boolean,
         val msg: UiText?,
         val sender: IntentSender?,
         val explicitSelectionMode: Boolean,
-        val activeSectionFilter: com.danielsapps.suite1337.core.gallery.lan.GallerySectionFilter,
-        val collapsedSections: Set<com.danielsapps.suite1337.core.gallery.lan.GallerySection>
+        val activeSectionFilter: GallerySectionFilter,
+        val collapsedSections: Set<GallerySection>,
+        val isRefreshing: Boolean
     )
 
     companion object {
@@ -958,23 +593,21 @@ class GalleryViewModel(
             recycleBinManager: RecycleBinManager? = null,
             settingsPreferences: AppSettingsPreferences? = null,
             folderVisibilityRepository: FolderVisibilityRepository? = null,
-            lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null,
-            privacyLockManager: com.danielsapps.suite1337.core.settings.PrivacyLockManager? = null
+            lanGalleryRepository: LanGalleryRepository? = null,
+            privacyLockManager: PrivacyLockManager? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return GalleryViewModel(
-                    repository = repository,
-                    preferences = preferences,
-                    fileOperations = fileOperations,
-                    fileTransferManager = fileTransferManager,
-                    recycleBinManager = recycleBinManager,
-                    settingsPreferences = settingsPreferences,
-                    folderVisibilityRepository = folderVisibilityRepository,
-                    lanGalleryRepository = lanGalleryRepository,
-                    privacyLockManager = privacyLockManager
-                ) as T
-            }
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = GalleryViewModel(
+                repository = repository,
+                preferences = preferences,
+                fileOperations = fileOperations,
+                fileTransferManager = fileTransferManager,
+                recycleBinManager = recycleBinManager,
+                settingsPreferences = settingsPreferences,
+                folderVisibilityRepository = folderVisibilityRepository,
+                lanGalleryRepository = lanGalleryRepository,
+                privacyLockManager = privacyLockManager
+            ) as T
         }
     }
 }

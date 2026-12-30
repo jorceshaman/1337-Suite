@@ -2228,6 +2228,7 @@
     <string name="gallery_quick_show_lan_folders_title">Taispeáin Fillteáin Líonra (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Taispeáin fillteáin líonra atá san áireamh nach bhfuil ceangailte le Fillteáin Fholaithe</string>
     <string name="lan_gallery_badge_offline_cached">As Líne (Taisce)</string>
+    <string name="lan_gallery_badge_offline_retry">As líne · Beartaigh chun athiarracht a dhéanamh</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Ceangailte le scorán Taispeáin Fillteáin Fholaithe</string>
     <string name="lan_gallery_card_action_open">Oscail</string>
     <string name="lan_gallery_card_action_reveal_explorer">Nocht i mBrabhsálaí Comhad</string>

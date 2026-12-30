@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">显示网络 (LAN) 文件夹</string>
     <string name="gallery_quick_show_lan_folders_sub">显示未关联至“隐藏文件夹”的已包含网络文件夹</string>
     <string name="lan_gallery_badge_offline_cached">离线（已缓存）</string>
+    <string name="lan_gallery_badge_offline_retry">离线 · 点击重试</string>
     <string name="lan_gallery_badge_tied_hidden_cd">关联至“显示隐藏文件夹”开关</string>
     <string name="lan_gallery_card_action_open">打开</string>
     <string name="lan_gallery_card_action_reveal_explorer">在文件资源管理器中显示</string>

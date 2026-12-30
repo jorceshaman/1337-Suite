@@ -2308,6 +2308,7 @@
     <string name="gallery_quick_show_lan_folders_title">إظهار مجلدات الشبكة (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">إظهار مجلدات الشبكة المضمنة غير المرتبطة بالمجلدات المخفية</string>
     <string name="lan_gallery_badge_offline_cached">غير متصل (مؤقت)</string>
+    <string name="lan_gallery_badge_offline_retry">غير متصل · اضغط لإعادة المحاولة</string>
     <string name="lan_gallery_badge_tied_hidden_cd">مرتبط بتبديل إظهار المجلدات المخفية</string>
     <string name="lan_gallery_card_action_open">فتح</string>
     <string name="lan_gallery_card_action_reveal_explorer">إظهار في مستكشف الملفات</string>

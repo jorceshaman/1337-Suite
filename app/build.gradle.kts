@@ -93,7 +93,7 @@ android {
         minSdk = 31
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0.2"
+        versionName = "1.0.3"
         buildConfigField("String", "BUILD_STAMP_UTC", "\"${utcBuildStamp}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -238,7 +238,7 @@ androidComponents {
         variantBuilder.hostTests[com.android.build.api.variant.HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
     }
     // Release outputs get a monotonic versionCode so Android always treats a freshly built APK
-    // as an upgrade, while versionName stays clean SemVer ("1.0.2") for Obtainium tag matching.
+    // as an upgrade, while versionName stays clean SemVer ("1.0.3") for Obtainium tag matching.
     onVariants(selector().withBuildType("release")) { variant ->
         if (isReleaseBuildRequested) {
             variant.outputs.forEach { output ->

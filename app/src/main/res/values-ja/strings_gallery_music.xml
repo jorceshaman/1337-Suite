@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">ネットワーク (LAN) フォルダーを表示</string>
     <string name="gallery_quick_show_lan_folders_sub">隠しフォルダーと連動していない含まれているネットワークフォルダーを表示</string>
     <string name="lan_gallery_badge_offline_cached">オフライン (キャッシュ済み)</string>
+    <string name="lan_gallery_badge_offline_retry">オフライン · タップして再試行</string>
     <string name="lan_gallery_badge_tied_hidden_cd">「隠しフォルダーを表示」トグルと連動</string>
     <string name="lan_gallery_card_action_open">開く</string>
     <string name="lan_gallery_card_action_reveal_explorer">ファイルエクスプローラーで表示</string>

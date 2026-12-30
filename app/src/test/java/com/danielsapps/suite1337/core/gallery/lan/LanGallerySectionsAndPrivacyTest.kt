@@ -206,7 +206,7 @@ class LanGallerySectionsAndPrivacyTest {
             fileSystem = fs,
             thumbnailsRootFolderPath = "/Media/SuiteThumbs"
         )
-        assertEquals(listOf("Media", "Media / Trips"), discovered.map { it.displayName })
+        assertEquals(listOf("Media", "Trips"), discovered.map { it.displayName })
         assertEquals(1, discovered[0].itemCount)
         assertEquals(2, discovered[1].itemCount)
 

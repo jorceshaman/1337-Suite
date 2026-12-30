@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Montre Dosye Rezo (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Montre dosye rezo enkli ki pa mare ak Dosye Kache</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Kach)</string>
+    <string name="lan_gallery_badge_offline_retry">Hors ligne · Tapez pour réessayer</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Mare ak bouton Montre Dosye Kache</string>
     <string name="lan_gallery_card_action_open">Ouvri</string>
     <string name="lan_gallery_card_action_reveal_explorer">Montre nan Eksploratè Dosye</string>

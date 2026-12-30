@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Rodyti tinklo (LAN) aplankus</string>
     <string name="gallery_quick_show_lan_folders_sub">Rodyti įtrauktus tinklo aplankus, kurie nėra susieti su paslėptais aplankais</string>
     <string name="lan_gallery_badge_offline_cached">Neprisijungęs (talpykloje)</string>
+    <string name="lan_gallery_badge_offline_retry">Neprisijungęs · Palieskite, kad bandytumėte dar kartą</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Susietas su jungikliu „Rodyti paslėptus aplankus“</string>
     <string name="lan_gallery_card_action_open">Atidaryti</string>
     <string name="lan_gallery_card_action_reveal_explorer">Rodyti failų tvarkyklėje</string>

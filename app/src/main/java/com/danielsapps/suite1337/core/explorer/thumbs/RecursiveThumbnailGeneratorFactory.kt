@@ -28,21 +28,28 @@ class RecursiveThumbnailGeneratorFactory(
     ): RecursiveFolderThumbnailGenerator? {
         if (requiresLocalNetwork(spec.mountId) && !isLocalNetworkGranted()) return null
         val coordinator = coordinatorProvider()
-        val fs = localFileSystemResolver(spec.mountId) ?: coordinator.fileSystemForMountId(spec.mountId) ?: return null
+        val canonicalMountId = if (!spec.providerType.isLocal) {
+            coordinator.resolveCanonicalMountId(spec.mountId) ?: spec.mountId
+        } else spec.mountId
+        val fs = localFileSystemResolver(canonicalMountId) ?: coordinator.fileSystemForMountId(canonicalMountId) ?: return null
         val store = coordinator.mirroredThumbDbStore
         val thumbManager = coordinator.thumbPackManager
-        val smbClient = if (spec.providerType == ExplorerProviderType.SMB) coordinator.smbClientForMountId(spec.mountId) else null
+        val smbClient = if (spec.providerType == ExplorerProviderType.SMB) coordinator.smbClientForMountId(canonicalMountId) else null
         if (spec.providerType == ExplorerProviderType.SMB && smbClient == null) return null
         val locationCoordinator = locationQueueCoordinatorProvider?.invoke()
-        val locationKey = locationCoordinator?.resolveQueueKey(spec)
+        val locationKey = locationCoordinator?.resolveQueueKey(spec.copy(mountId = canonicalMountId))
+        val canonicalServerLabel = if (!spec.providerType.isLocal) {
+            coordinator.serverLabelForMountId(canonicalMountId)
+        } else ""
+        val safeShareOrVol = if (spec.providerType == ExplorerProviderType.SAF_TREE) spec.shareOrVolumeLabel else ""
         val backend = ExplorerFsRecursiveThumbBackend(
             fs = fs,
-            mountId = spec.mountId,
+            mountId = canonicalMountId,
             store = store,
             thumbManager = thumbManager,
             smbClient = smbClient,
-            serverLabelOrHost = spec.serverLabelOrHost.ifBlank { coordinator.serverLabelForMountId(spec.mountId) },
-            shareOrVolumeLabel = spec.shareOrVolumeLabel
+            serverLabelOrHost = canonicalServerLabel,
+            shareOrVolumeLabel = safeShareOrVol
         )
         val seeder = PremadeRecursiveFolderSeeder(
             store = store,

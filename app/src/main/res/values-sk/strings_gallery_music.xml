@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Zobraziť sieťové (LAN) priečinky</string>
     <string name="gallery_quick_show_lan_folders_sub">Zobraziť zahrnuté sieťové priečinky, ktoré nie sú viazané na skryté priečinky</string>
     <string name="lan_gallery_badge_offline_cached">Offline (v pamäti)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Klepnite pre opakovanie</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Viazané na prepínač Zobraziť skryté priečinky</string>
     <string name="lan_gallery_card_action_open">Otvoriť</string>
     <string name="lan_gallery_card_action_reveal_explorer">Zobraziť v prieskumníkovi súborov</string>

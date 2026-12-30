@@ -106,6 +106,12 @@ class RemoteStorageCoordinator(
                 settingsPreferences?.let { prefs ->
                     ioCleanupScope.launch { runCatching { prefs.setThumbnailsRootFolderPath(newPath) } }
                 }
+            },
+            canonicalServerSegmentResolver = { mountId, providerType, rawLabel ->
+                com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.resolveCanonicalMirroredServerSegment(
+                    mountId, providerType, rawLabel,
+                    serverConfigRepository.configsFlow.value, serverConfigRepository.extraProfilesFlow.value
+                )
             }
         )
     }
@@ -713,20 +719,13 @@ class RemoteStorageCoordinator(
     }
 
     fun serverLabelForMountId(mountId: String): String {
-        val svc = serviceIdForMountId(mountId)
-        val extraProfileId = extraProfileIdFromMountId(mountId)
-        val cfg = if (extraProfileId != null) {
-            serverConfigRepository.extraProfilesFlow.value.firstOrNull { it.profileId == extraProfileId }?.config
-        } else if (svc != null) {
-            serverConfigRepository.configsFlow.value[svc]
-        } else null
-        val url = cfg?.tier1LocalUrl?.takeIf { it.isNotBlank() } ?: cfg?.effectiveTier2Url.orEmpty()
-        val host = if (svc == RemoteServiceId.SMB && url.isNotBlank()) {
-            com.danielsapps.suite1337.core.remote.smb.SmbUriAndHostResolver.extractCleanHost(url)
-        } else {
-            runCatching { java.net.URI(url).host.orEmpty() }.getOrDefault("")
-        }
-        return cfg?.displayLabel?.takeIf { it.isNotBlank() } ?: host.ifBlank { mountId }
+        val provider = serviceIdForMountId(mountId)?.let {
+            RemoteStorageMountSpecs.SPECS.firstOrNull { spec -> spec.serviceId == it }?.providerType
+        } ?: ExplorerProviderType.SMB
+        return com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.resolveCanonicalMirroredServerSegment(
+            mountId, provider, "",
+            serverConfigRepository.configsFlow.value, serverConfigRepository.extraProfilesFlow.value
+        )
     }
 
     suspend fun openInputStreamForParsedUri(

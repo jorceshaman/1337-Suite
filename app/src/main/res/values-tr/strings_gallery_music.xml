@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Ağ (LAN) Klasörlerini Göster</string>
     <string name="gallery_quick_show_lan_folders_sub">Gizli Klasörlere bağlı olmayan dahil edilmiş ağ klasörlerini göster</string>
     <string name="lan_gallery_badge_offline_cached">Çevrimdışı (Önbelleğe Alınmış)</string>
+    <string name="lan_gallery_badge_offline_retry">Çevrimdışı · Yeniden denemek için dokunun</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Gizli Klasörleri Göster seçeneğine bağlı</string>
     <string name="lan_gallery_card_action_open">Aç</string>
     <string name="lan_gallery_card_action_reveal_explorer">Dosya Gezgini\'nde Göster</string>

@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Vis netværksmapper (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Vis inkluderede netværksmapper, der ikke er tilknyttet skjulte mapper</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Cachet)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Tryk for at prøve igen</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Tilknyttet \"Vis skjulte mapper\"-indstilling</string>
     <string name="lan_gallery_card_action_open">Åbn</string>
     <string name="lan_gallery_card_action_reveal_explorer">Vis i Filstifinder</string>

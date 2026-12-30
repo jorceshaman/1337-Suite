@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Näytä verkko-kansiot (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Näytä sisällytetyt verkkokansiot, joita ei ole sidottu piilotettuihin kansioihin</string>
     <string name="lan_gallery_badge_offline_cached">Offline (välimuistissa)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Napauta yrittääksesi uudelleen</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Sidottu Näytä piilotetut kansiot -valintaan</string>
     <string name="lan_gallery_card_action_open">Avaa</string>
     <string name="lan_gallery_card_action_reveal_explorer">Näytä tiedostonhallinnassa</string>

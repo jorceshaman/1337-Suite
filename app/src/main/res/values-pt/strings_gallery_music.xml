@@ -2068,6 +2068,7 @@
     <string name="gallery_quick_show_lan_folders_title">Mostrar pastas de rede (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Mostrar pastas de rede incluídas que não estão vinculadas a Pastas Ocultas</string>
     <string name="lan_gallery_badge_offline_cached">Offline (em cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Toque para tentar novamente</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Vinculado ao botão Mostrar pastas ocultas</string>
     <string name="lan_gallery_card_action_open">Abrir</string>
     <string name="lan_gallery_card_action_reveal_explorer">Revelar no Gerenciador de Arquivos</string>

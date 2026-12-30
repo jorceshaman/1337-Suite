@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">顯示區域網路 (LAN) 資料夾</string>
     <string name="gallery_quick_show_lan_folders_sub">顯示未綁定至隱藏資料夾的已納入網路資料夾</string>
     <string name="lan_gallery_badge_offline_cached">離線 (已快取)</string>
+    <string name="lan_gallery_badge_offline_retry">離線 · 點一下即可重試</string>
     <string name="lan_gallery_badge_tied_hidden_cd">綁定至顯示隱藏資料夾切換開關</string>
     <string name="lan_gallery_card_action_open">開啟</string>
     <string name="lan_gallery_card_action_reveal_explorer">在檔案瀏覽器中顯示</string>

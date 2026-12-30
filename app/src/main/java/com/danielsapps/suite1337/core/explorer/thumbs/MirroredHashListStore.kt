@@ -675,12 +675,13 @@ class MirroredHashListStore(
 
     private fun formatSourceFolderUri(spec: MirroredThumbFolderSpec): String {
         val norm = ExplorerPathUtils.normalizePath(spec.folderPath)
+        val cleanServer = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(spec.serverLabelOrHost)
         return when {
-            spec.providerType == ExplorerProviderType.SMB && spec.serverLabelOrHost.isNotBlank() ->
-                "smb://${spec.serverLabelOrHost}$norm"
+            spec.providerType == ExplorerProviderType.SMB && cleanServer.isNotBlank() ->
+                "smb://$cleanServer$norm"
             spec.providerType.isLocal -> norm
-            spec.serverLabelOrHost.isNotBlank() ->
-                "${spec.providerType.name.lowercase(Locale.ROOT)}://${spec.serverLabelOrHost}$norm"
+            cleanServer.isNotBlank() ->
+                "${spec.providerType.name.lowercase(Locale.ROOT)}://$cleanServer$norm"
             else -> "${spec.mountId}:$norm"
         }
     }

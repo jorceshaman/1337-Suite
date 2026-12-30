@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Kuva võrgukaustad (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Kuva kaasatud võrgukaustad, mis pole seotud peidetud kaustadega</string>
     <string name="lan_gallery_badge_offline_cached">Võrguühenduseta (vahemällu salvestatud)</string>
+    <string name="lan_gallery_badge_offline_retry">Võrguühenduseta · Puudutage uuesti proovimiseks</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Seotud lülitiga „Kuva peidetud kaustad“</string>
     <string name="lan_gallery_card_action_open">Ava</string>
     <string name="lan_gallery_card_action_reveal_explorer">Kuva failihalduris</string>

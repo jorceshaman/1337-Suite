@@ -2,6 +2,7 @@ package com.danielsapps.suite1337.ui.gallery
 
 import android.content.Context
 import android.content.IntentSender
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -13,7 +14,6 @@ import com.danielsapps.suite1337.core.ai.local.LocalAiModelRepository
 import com.danielsapps.suite1337.core.ai.providers.AiExecutionTarget
 import com.danielsapps.suite1337.core.ai.providers.AiVisionAndCloudCoordinator
 import com.danielsapps.suite1337.core.ai.quota.CloudAiUsageLedgerSummary
-import com.danielsapps.suite1337.core.ai.quota.CloudQuotaPreflightResult
 import com.danielsapps.suite1337.core.gallery.FileTransferManager
 import com.danielsapps.suite1337.core.gallery.FolderLaunchMode
 import com.danielsapps.suite1337.core.gallery.FolderMediaTag
@@ -21,11 +21,20 @@ import com.danielsapps.suite1337.core.gallery.FolderRollupResult
 import com.danielsapps.suite1337.core.gallery.GalleryFileOperations
 import com.danielsapps.suite1337.core.gallery.GalleryFilterPreferences
 import com.danielsapps.suite1337.core.gallery.GalleryFolder
+import com.danielsapps.suite1337.core.gallery.GalleryGridSizing
 import com.danielsapps.suite1337.core.gallery.GalleryMediaFilter
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GalleryPreferencesState
 import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.RecycleBinManager
+import com.danielsapps.suite1337.core.gallery.SafBucketId
+import com.danielsapps.suite1337.core.gallery.ThumbnailFitMode
+import com.danielsapps.suite1337.core.gallery.TransferDestination
+import com.danielsapps.suite1337.core.gallery.lan.LAN_BUCKET_PREFIX
+import com.danielsapps.suite1337.core.gallery.lan.LanGalleryDiscoveryScanner
+import com.danielsapps.suite1337.core.gallery.lan.LanGalleryIds
+import com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository
 import com.danielsapps.suite1337.core.player.FolderAudioSessionController
 import com.danielsapps.suite1337.core.player.FolderAudioSessionState
 import com.danielsapps.suite1337.core.settings.AppFeature
@@ -33,15 +42,19 @@ import com.danielsapps.suite1337.core.settings.AppSettings
 import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
 import com.danielsapps.suite1337.core.ui.UiText
 import com.danielsapps.suite1337.ui.ai.vision.QuotaBlockPromptState
+import java.io.File
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -65,7 +78,7 @@ data class FolderDetailUiState(
     val bucketId: String,
     val folderName: String,
     val currentFolder: GalleryFolder? = null,
-    /** Immediate child folder cards when this folder is a collapsed parent card; shown above direct files. */
+    /** Immediate child folder cards shown above direct files (or full-height when parent has 0 direct items). */
     val childFolders: List<GalleryFolder> = emptyList(),
     /** Drill-down trail from the Folders root to this folder (the last crumb is the current folder). */
     val breadcrumbs: List<FolderBreadcrumb> = emptyList(),
@@ -75,9 +88,9 @@ data class FolderDetailUiState(
     val mediaFilter: GalleryMediaFilter = GalleryMediaFilter.ALL,
     val sortOption: GallerySortOption = GallerySortOption.DATE_DESC,
     val gridColumns: Int = 3,
-    val folderGridColumns: Int = com.danielsapps.suite1337.core.gallery.GalleryGridSizing.DEFAULT_FOLDER_GRID_COLUMNS,
-    val mediaGridColumns: Int = com.danielsapps.suite1337.core.gallery.GalleryGridSizing.DEFAULT_MEDIA_GRID_COLUMNS,
-    val thumbnailFitMode: com.danielsapps.suite1337.core.gallery.ThumbnailFitMode = com.danielsapps.suite1337.core.gallery.ThumbnailFitMode.SQUARED_CROP,
+    val folderGridColumns: Int = GalleryGridSizing.DEFAULT_FOLDER_GRID_COLUMNS,
+    val mediaGridColumns: Int = GalleryGridSizing.DEFAULT_MEDIA_GRID_COLUMNS,
+    val thumbnailFitMode: ThumbnailFitMode = ThumbnailFitMode.SQUARED_CROP,
     val searchQuery: String = "",
     val selectedIds: Set<String> = emptySet(),
     val explicitSelectionMode: Boolean = false,
@@ -92,10 +105,8 @@ data class FolderDetailUiState(
     val pendingDeleteIntentSender: IntentSender? = null
 ) {
     val selectionMode: Boolean get() = explicitSelectionMode || selectedIds.isNotEmpty()
-    val selectedItems: List<GalleryMediaItem>
-        get() = items.filter { it.id in selectedIds }
-    val launchMode: FolderLaunchMode
-        get() = currentFolder?.launchMode ?: FolderLaunchMode.STANDARD
+    val selectedItems: List<GalleryMediaItem> get() = items.filter { it.id in selectedIds }
+    val launchMode: FolderLaunchMode get() = currentFolder?.launchMode ?: FolderLaunchMode.STANDARD
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -113,12 +124,10 @@ class FolderDetailViewModel(
     private val localAiModelRepository: LocalAiModelRepository? = null,
     private val aiCoordinator: AiVisionAndCloudCoordinator? = null,
     private val coroutineScopeOverride: CoroutineScope? = null,
-    private val lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null
+    private val lanGalleryRepository: LanGalleryRepository? = null
 ) : ViewModel() {
 
-    private val isLanBucket: Boolean =
-        bucketId.startsWith(com.danielsapps.suite1337.core.gallery.lan.LAN_BUCKET_PREFIX)
-
+    private val isLanBucket: Boolean = bucketId.startsWith(LAN_BUCKET_PREFIX)
     private val vmScope: CoroutineScope = coroutineScopeOverride ?: viewModelScope
 
     @Volatile private var latestItems: List<GalleryMediaItem> = emptyList()
@@ -135,59 +144,97 @@ class FolderDetailViewModel(
     private val cloudPreFlightFlow = MutableStateFlow<CloudBatchPreFlightState?>(null)
     private val quotaBlockFlow = MutableStateFlow<QuotaBlockPromptState?>(null)
 
-    private val folderItemsFlow = combine(
-        mediaFilterFlow,
-        searchQueryFlow,
-        preferences.preferencesFlow
-    ) { filter, query, prefs -> Triple(filter, query, prefs.sortOption) }
-        .flatMapLatest { (filter, query, sortOpt) ->
-            when {
-                isLanBucket && lanGalleryRepository != null ->
-                    lanGalleryRepository.observeMediaInLanAlbum(
-                        bucketId = bucketId,
-                        filter = filter,
-                        searchQuery = query,
-                        sortOption = sortOpt
-                    )
-                bucketId == MediaStoreRepository.FAVORITES_BUCKET_ID && lanGalleryRepository != null ->
-                    combine(
-                        repository.observeMediaInFolder(bucketId = bucketId, filter = filter, searchQuery = query),
-                        lanGalleryRepository.observeVisibleLanMediaItems(filter = filter, searchQuery = query),
-                        preferences.preferencesFlow
-                    ) { localFavs, visibleLanItems, prefs ->
-                        val filteredLocal = localFavs.filter {
-                            lanGalleryRepository.isRemoteMediaUriPermitted(it.uri.toString())
-                        }
-                        val matchingLanFavs = visibleLanItems.filter { it.uri.toString() in prefs.favoriteUris }
-                        if (matchingLanFavs.isEmpty()) filteredLocal else (filteredLocal + matchingLanFavs).distinctBy { it.id }
-                    }
-                else ->
-                    repository.observeMediaInFolder(
-                        bucketId = bucketId,
-                        filter = filter,
-                        searchQuery = query
-                    )
-            }
+    private val fileAndAiOps = FolderDetailFileAndAiOps(
+        bucketId = bucketId,
+        folderName = folderName,
+        repository = repository,
+        fileOperations = fileOperations,
+        fileTransferManager = fileTransferManager,
+        recycleBinManager = recycleBinManager,
+        settingsPreferences = settingsPreferences,
+        appContext = appContext,
+        aiCoordinator = aiCoordinator,
+        isTransferringFlow = isTransferringFlow,
+        statusMessageFlow = statusMessageFlow,
+        pendingDeleteSenderFlow = pendingDeleteSenderFlow,
+        cloudPreFlightFlow = cloudPreFlightFlow,
+        quotaBlockFlow = quotaBlockFlow,
+        onRefreshLanAlbum = { if (isLanBucket) lanGalleryRepository?.refreshAlbum(bucketId) }
+    )
+
+    private val folderItemsFlow = combine(mediaFilterFlow, searchQueryFlow, preferences.preferencesFlow) { f, q, p ->
+        Triple(f, q, p.sortOption)
+    }.flatMapLatest { (filter, query, sortOpt) ->
+        when {
+            isLanBucket && lanGalleryRepository != null ->
+                lanGalleryRepository.observeMediaInLanAlbum(bucketId, filter, query, sortOpt)
+            bucketId == MediaStoreRepository.FAVORITES_BUCKET_ID && lanGalleryRepository != null ->
+                combine(
+                    repository.observeMediaInFolder(bucketId, filter, query),
+                    lanGalleryRepository.observeVisibleLanMediaItems(filter, query),
+                    preferences.preferencesFlow
+                ) { localFavs, visibleLanItems, prefs ->
+                    val filteredLocal = localFavs.filter { lanGalleryRepository.isRemoteMediaUriPermitted(it.uri.toString()) }
+                    val matchingLanFavs = visibleLanItems.filter { it.uri.toString() in prefs.favoriteUris }
+                    if (matchingLanFavs.isEmpty()) filteredLocal else (filteredLocal + matchingLanFavs).distinctBy { it.id }
+                }
+            else -> repository.observeMediaInFolder(bucketId, filter, query)
         }
-        .onStart { if (latestItems.isNotEmpty()) emit(latestItems) }
+    }.onStart { if (latestItems.isNotEmpty()) emit(latestItems) }
+
+    private val directChildSubfoldersFlow = when {
+        isLanBucket && lanGalleryRepository != null ->
+            lanGalleryRepository.observeChildSubfoldersInLanAlbum(bucketId)
+        bucketId.startsWith(MediaStoreRepository.HIDDEN_BUCKET_PREFIX) && SafBucketId.decode(bucketId) == null ->
+            flow {
+                val rootDir = File(bucketId.removePrefix(MediaStoreRepository.HIDDEN_BUCKET_PREFIX))
+                val children = if (rootDir.isDirectory) {
+                    rootDir.listFiles()?.filter { dir ->
+                        dir.isDirectory && !LanGalleryDiscoveryScanner.shouldSkipSubfolder(
+                            dir.name, dir.absolutePath, showHiddenFolders = true
+                        )
+                    }.orEmpty().sortedBy { it.name.lowercase(Locale.US) }.map { dir ->
+                        val childBucket = "${MediaStoreRepository.HIDDEN_BUCKET_PREFIX}${dir.absolutePath}"
+                        GalleryFolder(
+                            bucketId = childBucket,
+                            displayName = dir.name,
+                            relativePath = rootDir.name,
+                            coverUri = Uri.EMPTY,
+                            coverIsVideo = false,
+                            itemCount = 0,
+                            latestModifiedSec = (dir.lastModified() / 1000L).coerceAtLeast(0L),
+                            isHiddenFolder = true,
+                            hasNomedia = true,
+                            mediaTag = FolderMediaTag.MIXED
+                        )
+                    }
+                } else emptyList()
+                emit(children)
+            }.flowOn(Dispatchers.IO)
+        else -> flowOf(emptyList())
+    }
+
+    private val lanCurrentFolderFlow = if (isLanBucket && lanGalleryRepository != null) {
+        lanGalleryRepository.observeVisibleLanFolders()
+    } else flowOf(emptyList())
 
     private val audioSessionFlow = audioSessionController?.state ?: flowOf(FolderAudioSessionState())
     private val autoTagProgressFlow = if (appContext != null) {
         AutoTagWorkScheduler.observeFolderAutoTagProgress(appContext, bucketId)
-    } else {
-        flowOf(AutoTagBatchProgress())
-    }
+    } else flowOf(AutoTagBatchProgress())
     private val availableAiCapabilitiesFlow = localAiModelRepository?.availableCapabilities ?: flowOf(emptySet())
-    private val availableAiTargetsFlow = aiCoordinator?.observeAvailableTargets()
-        ?: flowOf(listOf(AiExecutionTarget.ON_DEVICE))
+    private val availableAiTargetsFlow = aiCoordinator?.observeAvailableTargets() ?: flowOf(listOf(AiExecutionTarget.ON_DEVICE))
 
     val uiState: StateFlow<FolderDetailUiState> = combine(
         combine(
             folderItemsFlow,
             repository.observeAllDiscoveredFolders(),
             preferences.preferencesFlow,
-            repository.observeFolderRollup()
-        ) { items, folders, prefs, rollup -> PrimarySlice(items, folders, prefs, rollup) },
+            repository.observeFolderRollup(),
+            combine(directChildSubfoldersFlow, lanCurrentFolderFlow) { ch, lf -> ch to lf }
+        ) { items, folders, prefs, rollup, (extraChildren, lanFolders) ->
+            PrimarySlice(items, folders, prefs, rollup, extraChildren, lanFolders)
+        },
         combine(
             mediaFilterFlow,
             searchQueryFlow,
@@ -206,52 +253,46 @@ class FolderDetailViewModel(
                 explicitSelectionMode = args[5] as Boolean
             )
         },
-        combine(
-            pendingDeleteSenderFlow,
-            audioSessionFlow,
-            availableAiCapabilitiesFlow,
-            autoTagProgressFlow
-        ) { sender, audio, aiCaps, autoTag ->
-            ExtraState(sender, audio, LocalAiCapability.AUTO_IMAGE_TAGGER in aiCaps, autoTag)
+        combine(pendingDeleteSenderFlow, audioSessionFlow, availableAiCapabilitiesFlow, autoTagProgressFlow) { s, a, caps, auto ->
+            ExtraState(s, a, LocalAiCapability.AUTO_IMAGE_TAGGER in caps, auto)
         },
-        combine(
-            availableAiTargetsFlow,
-            cloudPreFlightFlow,
-            quotaBlockFlow
-        ) { targets, preFlight, quotaBlock ->
+        combine(availableAiTargetsFlow, cloudPreFlightFlow, quotaBlockFlow) { targets, preFlight, quotaBlock ->
             Triple(targets, preFlight, quotaBlock)
         }
-    ) { (items, folders, prefs, rollup), controls, extras, aiUi ->
-        val matchedFolder = folders.firstOrNull { it.bucketId == bucketId }
-            ?: rollup.findCard(bucketId)
-        val ancestors = rollup.ancestorsOf(bucketId)
+    ) { primary, controls, extras, aiUi ->
+        val matchedFolder = if (isLanBucket) {
+            primary.lanFolders.firstOrNull { it.bucketId == bucketId }
+                ?: primary.folders.firstOrNull { it.bucketId == bucketId }
+        } else {
+            primary.folders.firstOrNull { it.bucketId == bucketId } ?: primary.rollup.findCard(bucketId)
+        }
         val resolvedDisplayName = if (isLanBucket) {
             lanGalleryRepository?.resolveAlbumDisplayName(bucketId) ?: folderName
         } else {
             matchedFolder?.displayName ?: folderName
         }
-        val breadcrumbs = buildList {
-            add(FolderBreadcrumb(bucketId = null, label = UiText.StringResource(R.string.folder_breadcrumbs_root)))
-            ancestors.forEach { id ->
-                add(FolderBreadcrumb(id, UiText.DynamicString(rollup.findCard(id)?.displayName ?: id)))
-            }
-            add(FolderBreadcrumb(bucketId, UiText.DynamicString(resolvedDisplayName)))
+        val resolvedChildren = if (isLanBucket) {
+            primary.extraChildren
+        } else {
+            val rollupChildren = primary.rollup.childrenByParent[bucketId].orEmpty()
+            if (rollupChildren.isNotEmpty()) rollupChildren else primary.extraChildren
         }
+        val breadcrumbs = buildBreadcrumbs(resolvedDisplayName, primary.rollup)
         FolderDetailUiState(
             bucketId = bucketId,
             folderName = resolvedDisplayName,
             currentFolder = matchedFolder,
-            childFolders = rollup.childrenByParent[bucketId].orEmpty(),
+            childFolders = resolvedChildren,
             breadcrumbs = breadcrumbs,
-            items = items,
-            allFolders = folders,
-            favoriteUris = prefs.favoriteUris,
+            items = primary.items,
+            allFolders = primary.folders,
+            favoriteUris = primary.prefs.favoriteUris,
             mediaFilter = controls.filter,
-            sortOption = prefs.sortOption,
-            gridColumns = prefs.mediaGridColumns,
-            folderGridColumns = prefs.folderGridColumns,
-            mediaGridColumns = prefs.mediaGridColumns,
-            thumbnailFitMode = prefs.thumbnailFitMode,
+            sortOption = primary.prefs.sortOption,
+            gridColumns = primary.prefs.mediaGridColumns,
+            folderGridColumns = primary.prefs.folderGridColumns,
+            mediaGridColumns = primary.prefs.mediaGridColumns,
+            thumbnailFitMode = primary.prefs.thumbnailFitMode,
             searchQuery = controls.query,
             selectedIds = controls.selectedIds,
             explicitSelectionMode = controls.explicitSelectionMode,
@@ -275,7 +316,6 @@ class FolderDetailViewModel(
     )
 
     init {
-        // Automatically activate Audiobook Resume Mode or Persistent Music Playlist when folder tag demands it
         audioSessionController?.let { controller ->
             vmScope.launch {
                 combine(
@@ -283,18 +323,16 @@ class FolderDetailViewModel(
                     repository.observeAllDiscoveredFolders(),
                     settingsPreferences?.settingsFlow ?: flowOf(AppSettings())
                 ) { items, folders, settings ->
-                    val folder = folders.firstOrNull { it.bucketId == bucketId }
-                    Triple(folder, items, settings)
+                    Triple(folders.firstOrNull { it.bucketId == bucketId }, items, settings)
                 }.collect { (folder, items, settings) ->
                     if (!settings.isFeatureVisible(AppFeature.TRACKER_MIDI_AUDIOBOOK_PLAYER)) {
                         controller.dismissMiniPlayer()
                         return@collect
                     }
-                    val mode = folder?.launchMode ?: FolderLaunchMode.STANDARD
                     controller.bindFolder(
                         bucketId = bucketId,
                         folderName = folder?.displayName ?: folderName,
-                        launchMode = mode,
+                        launchMode = folder?.launchMode ?: FolderLaunchMode.STANDARD,
                         items = items,
                         folderTags = folder?.effectiveTags ?: emptySet()
                     )
@@ -303,17 +341,35 @@ class FolderDetailViewModel(
         }
     }
 
-    // ---- Folder-level Tagging, Pin, Protect & Custom Cover ----
+    private fun buildBreadcrumbs(resolvedDisplayName: String, rollup: FolderRollupResult): List<FolderBreadcrumb> =
+        buildList {
+            add(FolderBreadcrumb(bucketId = null, label = UiText.StringResource(R.string.folder_breadcrumbs_root)))
+            if (isLanBucket) {
+                val regId = LanGalleryIds.parseRegistrationFolderId(bucketId)
+                val sub = LanGalleryIds.parseSubPath(bucketId)
+                if (regId != null && sub.isNotEmpty()) {
+                    val baseName = lanGalleryRepository?.resolveRegistrationBaseName(bucketId) ?: folderName
+                    add(FolderBreadcrumb(LanGalleryIds.albumBucketId(regId, ""), UiText.DynamicString(baseName)))
+                    val segments = sub.split('/').filter { it.isNotBlank() }
+                    for (i in 0 until segments.size - 1) {
+                        val ancestorSub = segments.take(i + 1).joinToString("/")
+                        add(FolderBreadcrumb(LanGalleryIds.albumBucketId(regId, ancestorSub), UiText.DynamicString(segments[i])))
+                    }
+                }
+            } else {
+                rollup.ancestorsOf(bucketId).forEach { id ->
+                    add(FolderBreadcrumb(id, UiText.DynamicString(rollup.findCard(id)?.displayName ?: id)))
+                }
+            }
+            add(FolderBreadcrumb(bucketId, UiText.DynamicString(resolvedDisplayName)))
+        }
 
     fun setFolderMediaTags(tags: Set<FolderMediaTag>) {
         if (bucketId == MediaStoreRepository.FAVORITES_BUCKET_ID) return
         vmScope.launch {
             preferences.setManualFolderTags(bucketId, tags)
-            statusMessageFlow.value = if (tags.isEmpty()) {
-                UiText.StringResource(R.string.folder_status_reset_tags)
-            } else {
-                UiText.StringResource(R.string.folder_status_updated_tags, joinTagLabels(tags))
-            }
+            statusMessageFlow.value = if (tags.isEmpty()) UiText.StringResource(R.string.folder_status_reset_tags)
+            else UiText.StringResource(R.string.folder_status_updated_tags, joinTagLabels(tags))
         }
     }
 
@@ -322,9 +378,7 @@ class FolderDetailViewModel(
         val wasPinned = uiState.value.currentFolder?.isPinned == true
         vmScope.launch {
             preferences.togglePinnedFolder(bucketId)
-            statusMessageFlow.value = UiText.StringResource(
-                if (wasPinned) R.string.folder_status_unpinned else R.string.folder_status_pinned
-            )
+            statusMessageFlow.value = UiText.StringResource(if (wasPinned) R.string.folder_status_unpinned else R.string.folder_status_pinned)
         }
     }
 
@@ -333,9 +387,7 @@ class FolderDetailViewModel(
         val wasProtected = uiState.value.currentFolder?.isProtected == true
         vmScope.launch {
             preferences.setProtectedFoldersBatch(listOf(bucketId), !wasProtected)
-            statusMessageFlow.value = UiText.StringResource(
-                if (wasProtected) R.string.folder_status_unprotected else R.string.folder_status_protected
-            )
+            statusMessageFlow.value = UiText.StringResource(if (wasProtected) R.string.folder_status_unprotected else R.string.folder_status_protected)
         }
     }
 
@@ -346,144 +398,46 @@ class FolderDetailViewModel(
         }
     }
 
-    // ---- Audiobook Resume & Persistent Playlist Controls ----
-
     fun playAudioTrack(item: GalleryMediaItem) {
         val state = uiState.value
-        val audioSiblings = state.items.filter { it.isAudio }
         audioSessionController?.playTrack(
             track = item,
-            folderTracks = audioSiblings.ifEmpty { null },
+            folderTracks = state.items.filter { it.isAudio }.ifEmpty { null },
             folderNameOverride = state.folderName
         )
     }
 
-    fun playOrResumeAudioSession() {
-        audioSessionController?.playOrResumeFolder()
-    }
+    fun playOrResumeAudioSession() { audioSessionController?.playOrResumeFolder() }
+    fun toggleAudioPlayPause() { audioSessionController?.togglePlayPause() }
+    fun seekAudioBy(deltaMs: Long) { audioSessionController?.seekBy(deltaMs) }
+    fun skipBackAudiobook() { audioSessionController?.skipBackAudiobook() }
+    fun skipForwardAudiobook() { audioSessionController?.skipForwardAudiobook() }
+    fun setAudioPlaybackSpeed(speed: Float) { audioSessionController?.setPlaybackSpeed(speed) }
+    fun skipNextTrack() { audioSessionController?.skipNext() }
+    fun skipPreviousTrack() { audioSessionController?.skipPrevious() }
+    fun toggleShuffle() { audioSessionController?.toggleShuffle() }
+    fun reshuffle() { audioSessionController?.reshuffle() }
+    fun cycleRepeatMode() { audioSessionController?.cycleRepeatMode() }
 
-    fun toggleAudioPlayPause() {
-        audioSessionController?.togglePlayPause()
-    }
+    fun setMediaFilter(filter: GalleryMediaFilter) { mediaFilterFlow.value = filter }
+    fun setSearchQuery(query: String) { searchQueryFlow.value = query }
+    fun setSortOption(option: GallerySortOption) { vmScope.launch { preferences.setSortOption(option) } }
+    fun setGridColumns(columns: Int) = setMediaGridColumns(columns)
+    fun setMediaGridColumns(columns: Int) { vmScope.launch { preferences.setMediaGridColumns(GalleryGridSizing.clampMediaColumns(columns)) } }
+    fun setFolderGridColumns(columns: Int) { vmScope.launch { preferences.setFolderGridColumns(GalleryGridSizing.clampFolderColumns(columns)) } }
+    fun cycleGridColumns() = setMediaGridColumns(GalleryGridSizing.cycleMediaColumns(uiState.value.mediaGridColumns))
+    fun toggleThumbnailFitMode() { vmScope.launch { preferences.toggleThumbnailFitMode() } }
+    fun setThumbnailFitMode(mode: ThumbnailFitMode) { vmScope.launch { preferences.setThumbnailFitMode(mode) } }
+    fun setShowHiddenFolders(show: Boolean) { vmScope.launch { preferences.setShowHiddenFolders(show) } }
 
-    fun seekAudioBy(deltaMs: Long) {
-        audioSessionController?.seekBy(deltaMs)
-    }
-
-    fun skipBackAudiobook() {
-        audioSessionController?.skipBackAudiobook()
-    }
-
-    fun skipForwardAudiobook() {
-        audioSessionController?.skipForwardAudiobook()
-    }
-
-    fun setAudioPlaybackSpeed(speed: Float) {
-        audioSessionController?.setPlaybackSpeed(speed)
-    }
-
-    fun skipNextTrack() {
-        audioSessionController?.skipNext()
-    }
-
-    fun skipPreviousTrack() {
-        audioSessionController?.skipPrevious()
-    }
-
-    fun toggleShuffle() {
-        audioSessionController?.toggleShuffle()
-    }
-
-    fun reshuffle() {
-        audioSessionController?.reshuffle()
-    }
-
-    fun cycleRepeatMode() {
-        audioSessionController?.cycleRepeatMode()
-    }
-
-    // ---- Filter / Sort / Grid / Selection ----
-
-    fun setMediaFilter(filter: GalleryMediaFilter) {
-        mediaFilterFlow.value = filter
-    }
-
-    fun setSearchQuery(query: String) {
-        searchQueryFlow.value = query
-    }
-
-    fun setSortOption(option: GallerySortOption) {
-        vmScope.launch { preferences.setSortOption(option) }
-    }
-
-    fun setGridColumns(columns: Int) {
-        setMediaGridColumns(columns)
-    }
-
-    fun setMediaGridColumns(columns: Int) {
-        vmScope.launch {
-            preferences.setMediaGridColumns(
-                com.danielsapps.suite1337.core.gallery.GalleryGridSizing.clampMediaColumns(columns)
-            )
-        }
-    }
-
-    fun setFolderGridColumns(columns: Int) {
-        vmScope.launch {
-            preferences.setFolderGridColumns(
-                com.danielsapps.suite1337.core.gallery.GalleryGridSizing.clampFolderColumns(columns)
-            )
-        }
-    }
-
-    fun cycleGridColumns() {
-        val next = com.danielsapps.suite1337.core.gallery.GalleryGridSizing.cycleMediaColumns(
-            uiState.value.mediaGridColumns
-        )
-        setMediaGridColumns(next)
-    }
-
-    fun toggleThumbnailFitMode() {
-        vmScope.launch {
-            preferences.toggleThumbnailFitMode()
-        }
-    }
-
-    fun setThumbnailFitMode(mode: com.danielsapps.suite1337.core.gallery.ThumbnailFitMode) {
-        vmScope.launch {
-            preferences.setThumbnailFitMode(mode)
-        }
-    }
-
-    fun setShowHiddenFolders(show: Boolean) {
-        vmScope.launch {
-            preferences.setShowHiddenFolders(show)
-        }
-    }
-
-    fun enterSelectionMode() {
-        explicitSelectionModeFlow.value = true
-    }
-
-    fun toggleSelection(itemId: String) {
-        selectedIdsFlow.update { current ->
-            if (itemId in current) current - itemId else current + itemId
-        }
-    }
+    fun enterSelectionMode() { explicitSelectionModeFlow.value = true }
+    fun toggleSelection(itemId: String) { selectedIdsFlow.update { if (itemId in it) it - itemId else it + itemId } }
+    fun selectAll() { selectedIdsFlow.value = latestItems.ifEmpty { uiState.value.items }.map { it.id }.toSet() }
+    fun clearSelection() { explicitSelectionModeFlow.value = false; selectedIdsFlow.value = emptySet() }
 
     private fun selectedItemsSnapshot(): List<GalleryMediaItem> {
         val ids = selectedIdsFlow.value
-        if (ids.isEmpty()) return emptyList()
-        return latestItems.ifEmpty { uiState.value.items }.filter { it.id in ids }
-    }
-
-    fun selectAll() {
-        selectedIdsFlow.value = latestItems.ifEmpty { uiState.value.items }.map { it.id }.toSet()
-    }
-
-    fun clearSelection() {
-        explicitSelectionModeFlow.value = false
-        selectedIdsFlow.value = emptySet()
+        return if (ids.isEmpty()) emptyList() else latestItems.ifEmpty { uiState.value.items }.filter { it.id in ids }
     }
 
     fun toggleFavoriteSelected() {
@@ -495,358 +449,75 @@ class FolderDetailViewModel(
         vmScope.launch {
             preferences.setFavoriteUris(items.map { it.uri.toString() }, !allFavorited)
             statusMessageFlow.value = UiText.PluralResource(
-                if (!allFavorited) {
-                    R.plurals.gallery_status_added_favorites
-                } else {
-                    R.plurals.gallery_status_removed_favorites
-                },
+                if (!allFavorited) R.plurals.gallery_status_added_favorites else R.plurals.gallery_status_removed_favorites,
                 items.size
             )
         }
     }
 
-    fun copySelectedToDestination(destination: com.danielsapps.suite1337.core.gallery.TransferDestination) {
-        val items = selectedItemsSnapshot()
-        if (items.isEmpty()) return
+    fun copySelectedToDestination(destination: TransferDestination) {
+        val items = selectedItemsSnapshot().ifEmpty { return }
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_copy, items.size, items.size)
-        val manager = fileTransferManager
-        if (manager == null) {
-            copyItemsToAlbumImmediate(items, destination.displayLabel)
-            return
-        }
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = manager.copyItemsToDestination(items, destination)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (isLanBucket && lanGalleryRepository != null) lanGalleryRepository.refreshAlbum(bucketId)
-            val baseMsg = UiText.PluralResource(
-                R.plurals.gallery_status_copied_to_album,
-                result.succeededItems.size,
-                result.succeededItems.size,
-                destination.displayLabel
-            )
-            statusMessageFlow.value = if (result.failures.isEmpty()) {
-                baseMsg
-            } else {
-                UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-            }
-        }
+        vmScope.launch { fileAndAiOps.copyToDestination(items, destination) }
     }
 
-    fun moveSelectedToDestination(destination: com.danielsapps.suite1337.core.gallery.TransferDestination) {
-        val items = selectedItemsSnapshot()
-        if (items.isEmpty()) return
+    fun moveSelectedToDestination(destination: TransferDestination) {
+        val items = selectedItemsSnapshot().ifEmpty { return }
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_move, items.size, items.size)
-        val manager = fileTransferManager
-        if (manager == null) {
-            moveItemsToAlbumImmediate(items, destination.displayLabel)
-            return
-        }
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = manager.moveItemsToDestination(items, destination)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (isLanBucket && lanGalleryRepository != null) lanGalleryRepository.refreshAlbum(bucketId)
-            if (result.pendingDeleteIntentSender != null) {
-                pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-                statusMessageFlow.value = UiText.PluralResource(
-                    R.plurals.gallery_status_confirm_move_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    destination.displayLabel
-                )
-            } else {
-                val baseMsg = UiText.PluralResource(
-                    R.plurals.gallery_status_moved_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    destination.displayLabel
-                )
-                statusMessageFlow.value = if (result.failures.isEmpty()) {
-                    baseMsg
-                } else {
-                    UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-                }
-            }
-        }
+        vmScope.launch { fileAndAiOps.moveToDestination(items, destination) }
     }
 
     fun copySelectedToAlbum(albumName: String) {
-        val items = selectedItemsSnapshot()
-        if (items.isEmpty()) return
+        val items = selectedItemsSnapshot().ifEmpty { return }
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_copy, items.size, items.size)
-        copyItemsToAlbumImmediate(items, albumName)
-    }
-
-    private fun copyItemsToAlbumImmediate(items: List<GalleryMediaItem>, albumName: String) {
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = fileTransferManager?.copyItemsToAlbum(items, albumName)
-                ?: fileOperations.copyItemsToAlbum(items, albumName)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (isLanBucket && lanGalleryRepository != null) lanGalleryRepository.refreshAlbum(bucketId)
-            val baseMsg = UiText.PluralResource(
-                R.plurals.gallery_status_copied_to_album,
-                result.succeededItems.size,
-                result.succeededItems.size,
-                albumName
-            )
-            statusMessageFlow.value = if (result.failures.isEmpty()) {
-                baseMsg
-            } else {
-                UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-            }
-        }
+        vmScope.launch { fileAndAiOps.copyItemsToAlbum(items, albumName) }
     }
 
     fun moveSelectedToAlbum(albumName: String) {
-        val items = selectedItemsSnapshot()
-        if (items.isEmpty()) return
+        val items = selectedItemsSnapshot().ifEmpty { return }
         clearSelection()
         statusMessageFlow.value = UiText.PluralResource(R.plurals.gallery_status_preparing_move, items.size, items.size)
-        moveItemsToAlbumImmediate(items, albumName)
+        vmScope.launch { fileAndAiOps.moveItemsToAlbum(items, albumName) }
     }
-
-    private fun moveItemsToAlbumImmediate(items: List<GalleryMediaItem>, albumName: String) {
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val result = fileTransferManager?.moveItemsToAlbum(items, albumName)
-                ?: fileOperations.moveItemsToAlbum(items, albumName)
-            isTransferringFlow.value = false
-            repository.refresh()
-            if (isLanBucket && lanGalleryRepository != null) lanGalleryRepository.refreshAlbum(bucketId)
-            if (result.pendingDeleteIntentSender != null) {
-                pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-                statusMessageFlow.value = UiText.PluralResource(
-                    R.plurals.gallery_status_confirm_move_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    albumName
-                )
-            } else {
-                val baseMsg = UiText.PluralResource(
-                    R.plurals.gallery_status_moved_to_album,
-                    result.copiedCount,
-                    result.copiedCount,
-                    albumName
-                )
-                statusMessageFlow.value = if (result.failures.isEmpty()) {
-                    baseMsg
-                } else {
-                    UiText.StringResource(R.string.folder_status_copy_partial, baseMsg, result.failures.size)
-                }
-            }
-        }
-    }
-
-    private var pendingTrashRollbackIds: List<String> = emptyList()
 
     fun deleteSelected() {
-        val items = selectedItemsSnapshot()
-        if (items.isEmpty()) return
+        val items = selectedItemsSnapshot().ifEmpty { return }
         clearSelection()
-        vmScope.launch {
-            isTransferringFlow.value = true
-            val settings = settingsPreferences?.settingsState?.value
-            if (recycleBinManager != null && settings != null && settings.isRecycleBinActive) {
-                val result = recycleBinManager.moveToTrash(items, settings.recycleBinRetentionDays)
-                isTransferringFlow.value = false
-                repository.refresh()
-                if (isLanBucket && lanGalleryRepository != null) lanGalleryRepository.refreshAlbum(bucketId)
-                if (result.pendingDeleteIntentSender != null) {
-                    pendingTrashRollbackIds = result.pendingRollbackEntryIds
-                    pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-                    statusMessageFlow.value = UiText.PluralResource(
-                        R.plurals.gallery_status_backed_up_to_bin,
-                        result.backedUpCount
-                    )
-                } else {
-                    pendingTrashRollbackIds = emptyList()
-                    statusMessageFlow.value = UiText.PluralResource(
-                        R.plurals.gallery_status_moved_to_bin,
-                        result.backedUpCount
-                    )
-                }
-            } else {
-                pendingTrashRollbackIds = emptyList()
-                val result = fileTransferManager?.deleteItems(items) ?: fileOperations.deleteItems(items)
-                isTransferringFlow.value = false
-                repository.refresh()
-                if (isLanBucket && lanGalleryRepository != null) lanGalleryRepository.refreshAlbum(bucketId)
-                if (result.pendingDeleteIntentSender != null) {
-                    pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
-                } else {
-                    statusMessageFlow.value = if (result.failedHiddenFiles.isNotEmpty()) {
-                        UiText.PluralResource(
-                            R.plurals.gallery_status_deleted_with_failures,
-                            result.deletedDirectlyCount,
-                            result.deletedDirectlyCount,
-                            result.failedHiddenFiles.size
-                        )
-                    } else {
-                        UiText.PluralResource(
-                            R.plurals.gallery_status_deleted_items,
-                            result.deletedDirectlyCount
-                        )
-                    }
-                }
-            }
-        }
+        vmScope.launch { fileAndAiOps.deleteItems(items) }
     }
 
     fun onSystemDeleteCompleted(confirmed: Boolean) {
-        val rollbackIds = pendingTrashRollbackIds
-        pendingTrashRollbackIds = emptyList()
-        pendingDeleteSenderFlow.value = null
-        vmScope.launch {
-            fileTransferManager?.completePendingMoveMigrations(confirmed)
-            if (!confirmed && rollbackIds.isNotEmpty() && recycleBinManager != null) {
-                recycleBinManager.rollbackPendingTrash(rollbackIds)
-            }
-            repository.refresh()
-            if (isLanBucket && lanGalleryRepository != null) lanGalleryRepository.refreshAlbum(bucketId)
-        }
-        statusMessageFlow.value = UiText.StringResource(
-            if (confirmed) R.string.folder_status_originals_removed else R.string.folder_status_deletion_cancelled
-        )
+        vmScope.launch { fileAndAiOps.onSystemDeleteCompleted(confirmed) }
     }
 
-    fun enqueueAutoTagFolder() {
-        val ctx = appContext ?: return
-        if (!uiState.value.isAutoTaggerInstalled) {
-            statusMessageFlow.value = UiText.StringResource(R.string.folder_status_tagger_model_required)
-            return
-        }
-        AutoTagWorkScheduler.enqueueFolderAutoTag(
-            context = ctx,
-            bucketId = bucketId,
-            bucketName = folderName
-        )
-        statusMessageFlow.value = UiText.StringResource(R.string.folder_status_auto_tag_started, folderName)
-    }
+    fun enqueueAutoTagFolder() = fileAndAiOps.enqueueAutoTagFolder(uiState.value.isAutoTaggerInstalled)
 
     fun requestAutoTagWithAiTarget(target: AiExecutionTarget) {
-        val ctx = appContext ?: return
-        if (target == AiExecutionTarget.ON_DEVICE) {
-            enqueueAutoTagFolder()
-            return
-        }
-        val coord = aiCoordinator ?: return
-        if (!target.isExternalCloud) {
-            AutoTagWorkScheduler.enqueueFolderAutoTag(
-                context = ctx,
-                bucketId = bucketId,
-                bucketName = folderName,
-                executionTargetId = target.id
-            )
-            statusMessageFlow.value = UiText.StringResource(R.string.folder_status_vision_running, target.label)
-            return
-        }
-
-        vmScope.launch {
-            val photos = uiState.value.items.filter { !it.isVideo && !it.isAudio }
-            val protectedIds = settingsPreferences?.settingsFlow?.first()?.protectedBucketIds.orEmpty()
-            val skipped = photos.count { item ->
-                coord.privacyGuard.isProtectedMediaLocation(
-                    localPathOrUri = item.uri.toString(),
-                    bucketId = item.bucketId,
-                    protectedBucketIds = protectedIds
-                )
-            }
-            val eligibleCount = (photos.size - skipped).coerceAtLeast(0)
-            if (eligibleCount == 0) {
-                statusMessageFlow.value = UiText.StringResource(
-                    R.string.folder_status_vision_blocked_nomedia,
-                    folderName
-                )
-                return@launch
-            }
-            when (
-                val check = coord.preflightTarget(
-                    target = target,
-                    plannedRequests = eligibleCount,
-                    strictBatchCheck = true
-                )
-            ) {
-                is CloudQuotaPreflightResult.Blocked -> {
-                    quotaBlockFlow.value = QuotaBlockPromptState(
-                        serviceId = check.serviceId,
-                        reason = check.reason,
-                        capMetric = check.metric.label,
-                        usedValue = check.used,
-                        capValue = check.cap
-                    )
-                }
-                is CloudQuotaPreflightResult.Allowed -> {
-                    cloudPreFlightFlow.value = CloudBatchPreFlightState(
-                        target = target,
-                        plannedCount = eligibleCount,
-                        skippedProtectedCount = skipped,
-                        ledgerSummary = check.summary
-                    )
-                }
-                null -> Unit
-            }
-        }
+        vmScope.launch { fileAndAiOps.requestAutoTagWithAiTarget(target, uiState.value.isAutoTaggerInstalled, uiState.value.items) }
     }
 
-    fun confirmCloudBatchPreFlight() {
-        val ctx = appContext ?: return
-        val pending = cloudPreFlightFlow.value ?: return
-        cloudPreFlightFlow.value = null
-        AutoTagWorkScheduler.enqueueFolderAutoTag(
-            context = ctx,
-            bucketId = bucketId,
-            bucketName = folderName,
-            executionTargetId = pending.target.id
-        )
-        statusMessageFlow.value = UiText.PluralResource(
-            R.plurals.folder_status_cloud_queued,
-            pending.plannedCount,
-            pending.plannedCount,
-            pending.target.label
-        )
-    }
-
-    fun dismissCloudBatchPreFlight() {
-        cloudPreFlightFlow.value = null
-    }
-
-    fun dismissQuotaBlockPrompt() {
-        quotaBlockFlow.value = null
-    }
-
-    fun clearStatusMessage() {
-        statusMessageFlow.value = null
-    }
+    fun confirmCloudBatchPreFlight() = fileAndAiOps.confirmCloudBatchPreFlight()
+    fun dismissCloudBatchPreFlight() { cloudPreFlightFlow.value = null }
+    fun dismissQuotaBlockPrompt() { quotaBlockFlow.value = null }
+    fun clearStatusMessage() { statusMessageFlow.value = null }
 
     private fun joinTagLabels(tags: Set<FolderMediaTag>): UiText {
         val parts = tags.map { UiText.StringResource(it.labelRes) }
         var acc = parts.first()
-        for (i in 1 until parts.size) {
-            acc = UiText.StringResource(R.string.folder_tag_join, acc, parts[i])
-        }
+        for (i in 1 until parts.size) acc = UiText.StringResource(R.string.folder_tag_join, acc, parts[i])
         return acc
-    }
-
-    private fun refreshAfterMutation() {
-        repository.refresh()
-        if (isLanBucket && lanGalleryRepository != null) {
-            vmScope.launch { lanGalleryRepository.refreshAlbum(bucketId) }
-        }
     }
 
     private data class PrimarySlice(
         val items: List<GalleryMediaItem>,
         val folders: List<GalleryFolder>,
-        val prefs: com.danielsapps.suite1337.core.gallery.GalleryPreferencesState,
-        val rollup: FolderRollupResult
+        val prefs: GalleryPreferencesState,
+        val rollup: FolderRollupResult,
+        val extraChildren: List<GalleryFolder>,
+        val lanFolders: List<GalleryFolder>
     )
 
     private data class ControlState(
@@ -879,26 +550,24 @@ class FolderDetailViewModel(
             appContext: Context? = null,
             localAiModelRepository: LocalAiModelRepository? = null,
             aiCoordinator: AiVisionAndCloudCoordinator? = null,
-            lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null
+            lanGalleryRepository: LanGalleryRepository? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return FolderDetailViewModel(
-                    bucketId = bucketId,
-                    folderName = folderName,
-                    repository = repository,
-                    preferences = preferences,
-                    fileOperations = fileOperations,
-                    fileTransferManager = fileTransferManager,
-                    audioSessionController = audioSessionController,
-                    recycleBinManager = recycleBinManager,
-                    settingsPreferences = settingsPreferences,
-                    appContext = appContext?.applicationContext,
-                    localAiModelRepository = localAiModelRepository,
-                    aiCoordinator = aiCoordinator,
-                    lanGalleryRepository = lanGalleryRepository
-                ) as T
-            }
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = FolderDetailViewModel(
+                bucketId = bucketId,
+                folderName = folderName,
+                repository = repository,
+                preferences = preferences,
+                fileOperations = fileOperations,
+                fileTransferManager = fileTransferManager,
+                audioSessionController = audioSessionController,
+                recycleBinManager = recycleBinManager,
+                settingsPreferences = settingsPreferences,
+                appContext = appContext?.applicationContext,
+                localAiModelRepository = localAiModelRepository,
+                aiCoordinator = aiCoordinator,
+                lanGalleryRepository = lanGalleryRepository
+            ) as T
         }
     }
 }

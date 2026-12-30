@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Toon netwerkmappen (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Toon toegevoegde netwerkmappen die niet zijn gekoppeld aan Verborgen mappen</string>
     <string name="lan_gallery_badge_offline_cached">Offline (In cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Tik om opnieuw te proberen</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Gekoppeld aan schakelaar Verborgen mappen tonen</string>
     <string name="lan_gallery_card_action_open">Openen</string>
     <string name="lan_gallery_card_action_reveal_explorer">Weergeven in bestandsverkenner</string>

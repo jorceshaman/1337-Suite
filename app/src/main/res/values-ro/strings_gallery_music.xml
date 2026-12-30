@@ -2068,6 +2068,7 @@
     <string name="gallery_quick_show_lan_folders_title">Afișează folderele de rețea (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Afișează folderele de rețea incluse care nu sunt legate de Folderele ascunse</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Stocat în cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Atingeți pentru a reîncerca</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Legat de comutatorul Afișează foldere ascunse</string>
     <string name="lan_gallery_card_action_open">Deschide</string>
     <string name="lan_gallery_card_action_reveal_explorer">Afișează în managerul de fișiere</string>

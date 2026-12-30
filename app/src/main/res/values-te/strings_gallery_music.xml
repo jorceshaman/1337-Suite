@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">నెట్‌వర్క్ (LAN) ఫోల్డర్‌లను చూపు</string>
     <string name="gallery_quick_show_lan_folders_sub">దాచిన ఫోల్డర్‌లకు అనుసంధానించబడని చేర్చబడిన నెట్‌వర్క్ ఫోల్డర్‌లను చూపు</string>
     <string name="lan_gallery_badge_offline_cached">ఆఫ్‌లైన్ (కాష్ చేయబడింది)</string>
+    <string name="lan_gallery_badge_offline_retry">ఆఫ్‌లైన్‌లో ఉంది · మళ్లీ ప్రయత్నించడానికి నొక్కండి</string>
     <string name="lan_gallery_badge_tied_hidden_cd">దాచిన ఫోల్డర్‌లను చూపు టోగుల్‌కు అనుసంధానించబడింది</string>
     <string name="lan_gallery_card_action_open">ఓపెన్ చేయి</string>
     <string name="lan_gallery_card_action_reveal_explorer">ఫైల్ ఎక్స్‌ప్లోరర్‌లో చూపు</string>

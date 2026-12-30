@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">네트워크(LAN) 폴더 표시</string>
     <string name="gallery_quick_show_lan_folders_sub">숨겨진 폴더와 연결되지 않은 포함된 네트워크 폴더 표시</string>
     <string name="lan_gallery_badge_offline_cached">오프라인(캐시됨)</string>
+    <string name="lan_gallery_badge_offline_retry">오프라인 · 탭하여 다시 시도</string>
     <string name="lan_gallery_badge_tied_hidden_cd">숨겨진 폴더 표시 토글에 연결됨</string>
     <string name="lan_gallery_card_action_open">열기</string>
     <string name="lan_gallery_card_action_reveal_explorer">파일 탐색기에서 보기</string>

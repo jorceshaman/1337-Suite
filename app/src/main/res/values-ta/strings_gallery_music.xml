@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">நெட்வொர்க் (LAN) கோப்புறைகளைக் காட்டு</string>
     <string name="gallery_quick_show_lan_folders_sub">மறைக்கப்பட்ட கோப்புறைகளுடன் இணைக்கப்படாத, சேர்க்கப்பட்ட நெட்வொர்க் கோப்புறைகளைக் காட்டு</string>
     <string name="lan_gallery_badge_offline_cached">ஆஃப்லைன் (கேச் செய்யப்பட்டது)</string>
+    <string name="lan_gallery_badge_offline_retry">ஆஃப்லைனில் உள்ளது · மீண்டும் முயல தட்டவும்</string>
     <string name="lan_gallery_badge_tied_hidden_cd">மறைக்கப்பட்ட கோப்புறைகளைக் காட்டு மாற்றத்துடன் இணைக்கப்பட்டுள்ளது</string>
     <string name="lan_gallery_card_action_open">திற</string>
     <string name="lan_gallery_card_action_reveal_explorer">கோப்பு எக்ஸ்ப்ளோரரில் காட்டவும்</string>

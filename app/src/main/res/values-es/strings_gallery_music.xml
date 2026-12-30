@@ -2068,6 +2068,7 @@
     <string name="gallery_quick_show_lan_folders_title">Mostrar carpetas de red (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Mostrar carpetas de red incluidas que no están vinculadas a carpetas ocultas</string>
     <string name="lan_gallery_badge_offline_cached">Sin conexión (caché)</string>
+    <string name="lan_gallery_badge_offline_retry">Sin conexión · Toca para reintentar</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Vinculado al interruptor Mostrar carpetas ocultas</string>
     <string name="lan_gallery_card_action_open">Abrir</string>
     <string name="lan_gallery_card_action_reveal_explorer">Mostrar en el explorador de archivos</string>

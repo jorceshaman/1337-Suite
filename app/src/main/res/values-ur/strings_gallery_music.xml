@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">نیٹ ورک (LAN) فولڈرز دکھائیں</string>
     <string name="gallery_quick_show_lan_folders_sub">وہ شامل نیٹ ورک فولڈرز دکھائیں جو پوشیدہ فولڈرز سے منسلک نہیں ہیں</string>
     <string name="lan_gallery_badge_offline_cached">آف لائن (کیش شدہ)</string>
+    <string name="lan_gallery_badge_offline_retry">آف لائن · دوبارہ کوشش کرنے کے لیے تھپتھپائیں</string>
     <string name="lan_gallery_badge_tied_hidden_cd">پوشیدہ فولڈرز دکھائیں ٹوگل سے منسلک</string>
     <string name="lan_gallery_card_action_open">کھولیں</string>
     <string name="lan_gallery_card_action_reveal_explorer">فائل ایکسپلورر میں ظاہر کریں</string>

@@ -68,9 +68,9 @@ internal fun GallerySectionSelectorBar(
     FlowRow(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 4.dp),
+            .padding(horizontal = 12.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         FilterChip(
             selected = partition.effectiveFilter == GallerySectionFilter.ALL,
@@ -227,6 +227,21 @@ internal fun LanFolderTopOverlayBadges(
 internal fun LanOfflineCachedBadge(modifier: Modifier = Modifier) {
     StatusBadgeChip(
         text = stringResource(R.string.lan_gallery_badge_offline_cached),
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Rounded.CloudOff,
+                contentDescription = null,
+                modifier = Modifier.size(13.dp)
+            )
+        },
+        modifier = modifier
+    )
+}
+
+@Composable
+internal fun LanOfflineRetryBadge(modifier: Modifier = Modifier) {
+    StatusBadgeChip(
+        text = stringResource(R.string.lan_gallery_badge_offline_retry),
         leadingIcon = {
             Icon(
                 imageVector = Icons.Rounded.CloudOff,

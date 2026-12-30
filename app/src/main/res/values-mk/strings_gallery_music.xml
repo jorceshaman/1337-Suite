@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Прикажи мрежни (LAN) папки</string>
     <string name="gallery_quick_show_lan_folders_sub">Прикажи вклучени мрежни папки кои не се поврзани со Скриени папки</string>
     <string name="lan_gallery_badge_offline_cached">Офлајн (кеширано)</string>
+    <string name="lan_gallery_badge_offline_retry">Офлајн · Допрете за повторен обид</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Поврзано со прекинувачот Прикажи скриени папки</string>
     <string name="lan_gallery_card_action_open">Отвори</string>
     <string name="lan_gallery_card_action_reveal_explorer">Прикажи во истражувач на датотеки</string>

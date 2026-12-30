@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Montri Retajn (LAN) Dosierujojn</string>
     <string name="gallery_quick_show_lan_folders_sub">Montri inkluditajn retajn dosierujojn, kiuj ne estas ligitaj al Kaŝitaj Dosierujoj</string>
     <string name="lan_gallery_badge_offline_cached">Konektmankanta (Kaŝmemorita)</string>
+    <string name="lan_gallery_badge_offline_retry">Eksterrete · Frapu por reprovi</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Ligita al ŝaltilo Montri Kaŝitajn Dosierujojn</string>
     <string name="lan_gallery_card_action_open">Malfermi</string>
     <string name="lan_gallery_card_action_reveal_explorer">Montri en dosieradministrilo</string>

@@ -2308,6 +2308,7 @@
     <string name="gallery_quick_show_lan_folders_title">Dangos Plygelloedd Rhwydwaith (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Dangos plygelloedd rhwydwaith sydd wedi\'u cynnwys nad ydynt wedi\'u cysylltu â Phlygelloedd Cudd</string>
     <string name="lan_gallery_badge_offline_cached">All-lein (Wedi\'i storio)</string>
+    <string name="lan_gallery_badge_offline_retry">All-lein · Tapiwch i roi cynnig arall arni</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Wedi\'i gysylltu â\'r toggle Dangos Plygelloedd Cudd</string>
     <string name="lan_gallery_card_action_open">Agor</string>
     <string name="lan_gallery_card_action_reveal_explorer">Datgelu yn y Archwiliwr Ffeiliau</string>

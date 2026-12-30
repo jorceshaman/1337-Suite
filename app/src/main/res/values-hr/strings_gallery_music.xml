@@ -2068,6 +2068,7 @@
     <string name="gallery_quick_show_lan_folders_title">Prikaži mrežne (LAN) mape</string>
     <string name="gallery_quick_show_lan_folders_sub">Prikaži uključene mrežne mape koje nisu vezane uz skrivene mape</string>
     <string name="lan_gallery_badge_offline_cached">Izvan mreže (predmemorirano)</string>
+    <string name="lan_gallery_badge_offline_retry">Izvan mreže · Dodirnite za ponovni pokušaj</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Vezano uz prekidač Prikaži skrivene mape</string>
     <string name="lan_gallery_card_action_open">Otvori</string>
     <string name="lan_gallery_card_action_reveal_explorer">Prikaži u istraživaču datoteka</string>

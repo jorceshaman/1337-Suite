@@ -181,59 +181,7 @@ internal class AppContainerMediaWiring(
     }
 
     val lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository by lazy {
-        com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository(
-            dao = host.appDatabase.includedNetworkGalleryFolderDao(),
-            snapshotCache = com.danielsapps.suite1337.core.gallery.lan.LanGallerySnapshotCache(
-                java.io.File(
-                    appContext.filesDir,
-                    com.danielsapps.suite1337.core.gallery.lan.LAN_GALLERY_SNAPSHOT_FILE_NAME
-                )
-            ),
-            settingsFlow = host.appSettingsPreferences.settingsFlow,
-            privacyUnlockedFlow = host.privacyLockManager.isUnlocked,
-            isLocalNetworkPermissionGranted = {
-                com.danielsapps.suite1337.core.remote.network.LocalNetworkPermissionCoordinator.isGranted(appContext)
-            },
-            resolveFileSystemAndMount = { mountId ->
-                val mount = host.mountRegistry.getMount(mountId)
-                val fs = host.mountRegistry.getFileSystem(mountId)
-                mount to fs
-            },
-            isMountCurrentlyReachable = { mount ->
-                if (mount == null) {
-                    false
-                } else if (!host.isRemoteStorageCoordinatorInitialized) {
-                    true
-                } else {
-                    val snap = host.remoteStorageCoordinator.endpointStateForMountId(mount.mountId)
-                    snap == null || snap.state != com.danielsapps.suite1337.core.remote.network.TwoTierConnectionState.UNREACHABLE
-                }
-            },
-            enqueueThumbnailsJob = { mountId, providerType, remotePath, displayLabel, serverLabel ->
-                val jobId = "lan_thumb_${java.util.UUID.randomUUID()}"
-                val spec = com.danielsapps.suite1337.core.explorer.thumbs.RecursiveThumbJobSpec(
-                    jobId = jobId,
-                    mountId = mountId,
-                    providerTypeName = providerType.name,
-                    rootLabel = displayLabel,
-                    roots = listOf(
-                        com.danielsapps.suite1337.core.explorer.thumbs.RecursiveThumbRoot(
-                            path = remotePath,
-                            name = displayLabel
-                        )
-                    ),
-                    options = com.danielsapps.suite1337.core.explorer.thumbs.RecursiveThumbOptions(
-                        skipExisting = true,
-                        includeVideos = true,
-                        includeHiddenSubfolders = false
-                    ),
-                    serverLabelOrHost = serverLabel,
-                    shareOrVolumeLabel = mountId
-                )
-                host.recursiveThumbnailJobManager.enqueue(spec)
-            },
-            scope = maintenanceScope
-        )
+        AppContainerLanGalleryWiring.createLanGalleryRepository(appContext, host, maintenanceScope)
     }
 
     val incomingShareRouter: IncomingShareRouter by lazy {

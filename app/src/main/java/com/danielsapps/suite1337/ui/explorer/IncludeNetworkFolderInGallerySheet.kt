@@ -292,14 +292,20 @@ internal fun buildIncludeNetworkFolderDraft(
 ): IncludeNetworkFolderDraft {
     val normPath = com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils.normalizePath(remotePath)
     val protoLabel = com.danielsapps.suite1337.core.gallery.lan.LanGalleryDiscoveryScanner.protocolLabelFor(mount.providerType)
-    val serverName = serverEntryLabel?.takeIf { it.isNotBlank() } ?: mount.displayName.ifBlank { protoLabel }
+    val rawServerName = serverEntryLabel?.takeIf { it.isNotBlank() } ?: mount.displayName.ifBlank { protoLabel }
+    val serverName = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(rawServerName)
+        .ifBlank { protoLabel }
     return IncludeNetworkFolderDraft(
         existingFolderId = existing?.folderId,
         mountId = mount.mountId,
         remotePath = normPath,
-        serverId = existing?.serverId ?: mount.mountId,
+        serverId = existing?.serverId?.let {
+            com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(it)
+        }?.ifBlank { mount.mountId } ?: mount.mountId,
         protocolLabel = existing?.protocolLabel ?: protoLabel,
-        serverDisplayName = existing?.serverDisplayName ?: serverName,
+        serverDisplayName = existing?.serverDisplayName?.let {
+            com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(it)
+        }?.ifBlank { serverName } ?: serverName,
         initialDisplayName = existing?.customDisplayName?.ifBlank { fallbackName }
             ?: com.danielsapps.suite1337.core.gallery.lan.LanGalleryDiscoveryScanner.defaultDisplayNameFor(normPath, serverName),
         includeSubfolders = existing?.includeSubfolders ?: true,

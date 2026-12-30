@@ -2068,6 +2068,7 @@
     <string name="gallery_quick_show_lan_folders_title">Mostra cartelle di rete (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Mostra le cartelle di rete incluse che non sono collegate alle cartelle nascoste</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Memorizzato nella cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Tocca per riprovare</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Collegate all\'interruttore Mostra cartelle nascoste</string>
     <string name="lan_gallery_card_action_open">Apri</string>
     <string name="lan_gallery_card_action_reveal_explorer">Mostra in Esplora file</string>

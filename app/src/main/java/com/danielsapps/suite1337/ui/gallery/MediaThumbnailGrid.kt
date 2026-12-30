@@ -189,7 +189,8 @@ fun MediaThumbnailGrid(
     onItemLongClick: (GalleryMediaItem) -> Unit,
     modifier: Modifier = Modifier,
     scrollScopeKey: String? = null,
-    explorerThumbnailImageLoader: coil3.ImageLoader? = null
+    explorerThumbnailImageLoader: coil3.ImageLoader? = null,
+    bottomContentPadding: Dp = 0.dp
 ) {
     val initialScroll = remember(scrollScopeKey) {
         if (scrollScopeKey != null) ViewerReturnScrollCoordinator.Default.peekInitialScroll(scrollScopeKey)
@@ -411,7 +412,7 @@ fun MediaThumbnailGrid(
                 modifier = Modifier
                     .fillMaxSize()
                     .then(pinchModifier),
-                contentPadding = PaddingValues(start = 6.dp, top = 6.dp, end = 12.dp, bottom = 12.dp),
+                contentPadding = PaddingValues(start = 6.dp, top = 8.dp, end = 12.dp, bottom = bottomContentPadding + 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalItemSpacing = 3.dp
             ) {
@@ -468,7 +469,7 @@ fun MediaThumbnailGrid(
                 modifier = Modifier
                     .fillMaxSize()
                     .then(pinchModifier),
-                contentPadding = PaddingValues(start = 6.dp, top = 6.dp, end = 12.dp, bottom = 12.dp),
+                contentPadding = PaddingValues(start = 6.dp, top = 8.dp, end = 12.dp, bottom = bottomContentPadding + 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {

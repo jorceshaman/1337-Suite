@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Hálózati (LAN) mappák megjelenítése</string>
     <string name="gallery_quick_show_lan_folders_sub">Olyan felvett hálózati mappák megjelenítése, amelyek nincsenek a Rejtett mappákhoz kötve</string>
     <string name="lan_gallery_badge_offline_cached">Offline (gyorsítótárazott)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Érintse meg az újbóli próbálkozáshoz</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Összekapcsolva a Rejtett mappák megjelenítése kapcsolóval</string>
     <string name="lan_gallery_card_action_open">Megnyitás</string>
     <string name="lan_gallery_card_action_reveal_explorer">Megjelenítés a Fájlkezelőben</string>

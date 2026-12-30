@@ -1,23 +1,37 @@
 package com.danielsapps.suite1337.core.gallery.lan
 
+import com.danielsapps.suite1337.core.explorer.VirtualProtocolRoots
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerFileSystem
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerMount
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerNode
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils
-import com.danielsapps.suite1337.core.explorer.VirtualProtocolRoots
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerProviderType
+import com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore
+import com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbFolderSpec
+import com.danielsapps.suite1337.core.explorer.thumbs.ThumbCanonicalKeys
+import com.danielsapps.suite1337.core.gallery.FolderMediaClassifier
+import com.danielsapps.suite1337.core.gallery.FolderMediaTag
 import com.danielsapps.suite1337.core.media.MediaFamily
 import com.danielsapps.suite1337.core.media.MediaFormatRegistry
+import com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity
 import com.danielsapps.suite1337.core.remote.streaming.RemoteStreamUri
 import com.danielsapps.suite1337.data.local.IncludedNetworkGalleryFolderEntity
-import java.util.ArrayDeque
 import java.util.Locale
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 
 object LanGalleryDiscoveryScanner {
-    const val DEFAULT_MAX_DEPTH = 5
-    const val DEFAULT_MAX_DIRECTORIES = 250
+    const val DEFAULT_MAX_DEPTH = 8
+    const val DEFAULT_MAX_DIRECTORIES = 500
+    const val DEFAULT_BFS_CONCURRENCY = 4
 
     private val EXCLUDED_DIR_NAMES_LOWER = setOf(
         ".",
@@ -74,12 +88,14 @@ object LanGalleryDiscoveryScanner {
     fun shouldSkipSubfolder(
         folderName: String,
         fullRemotePath: String,
-        thumbnailsRootFolderPath: String = ""
+        thumbnailsRootFolderPath: String = "",
+        showHiddenFolders: Boolean = false
     ): Boolean {
         val cleanName = folderName.trim()
         if (cleanName.isEmpty()) return true
         val lower = cleanName.lowercase(Locale.US)
         if (lower in EXCLUDED_DIR_NAMES_LOWER) return true
+        if (!showHiddenFolders && cleanName.startsWith(".")) return true
         val normPath = ExplorerPathUtils.normalizePath(fullRemotePath).lowercase(Locale.US)
         val normThumbRoot = thumbnailsRootFolderPath.trim()
             .replace('\\', '/')
@@ -88,20 +104,35 @@ object LanGalleryDiscoveryScanner {
         if (normThumbRoot.isNotEmpty()) {
             val thumbLeaf = normThumbRoot.substringAfterLast('/').takeIf { it.isNotBlank() }
             if (normPath == normThumbRoot || normPath.startsWith("$normThumbRoot/")) return true
-            if (thumbLeaf != null && (lower == thumbLeaf && thumbLeaf.contains("1337"))) return true
+            if (thumbLeaf != null && lower == thumbLeaf && thumbLeaf.contains("1337")) return true
         }
         return false
     }
 
-    fun isSupportedGalleryMediaNode(node: ExplorerNode): Boolean {
-        if (node.isDirectory) return false
-        if (node.isVisualMedia) return true
-        val ext = node.extension.ifBlank {
-            node.name.substringAfterLast('.', "").lowercase(Locale.US)
+    /**
+     * Classifies media strictly via case-insensitive filename extension in [MediaFormatRegistry]
+     * first (because raw SMB `FileIdBothDirectoryInformation` entries have `mimeType == null`),
+     * falling back to [ExplorerNode.isVisualMedia] / MIME type only if extension is unrecognized.
+     */
+    fun resolveMediaFamily(node: ExplorerNode): MediaFamily? {
+        if (node.isDirectory) return null
+        val extFromName = node.name.substringAfterLast('.', "")
+            .takeIf { it.isNotBlank() && '.' in node.name }
+            ?.lowercase(Locale.US)
+            .orEmpty()
+        val ext = extFromName.ifBlank { node.extension.lowercase(Locale.US) }
+        if (ext.isNotEmpty()) {
+            MediaFormatRegistry.fromExtension(ext)?.family?.let { return it }
         }
-        val family = MediaFormatRegistry.fromExtension(ext)?.family
-            ?: MediaFormatRegistry.fromMimeType(node.mimeType)?.family
-            ?: return false
+        if (node.isVisualMedia) {
+            return if (node.isVideo) MediaFamily.VIDEO else MediaFamily.IMAGE
+        }
+        return node.mimeType.takeIf { it.isNotBlank() }
+            ?.let { MediaFormatRegistry.fromMimeType(it)?.family }
+    }
+
+    fun isSupportedGalleryMediaNode(node: ExplorerNode): Boolean {
+        val family = resolveMediaFamily(node) ?: return false
         return family == MediaFamily.IMAGE ||
             family == MediaFamily.VIDEO ||
             family == MediaFamily.AUDIO ||
@@ -112,64 +143,150 @@ object LanGalleryDiscoveryScanner {
     fun defaultDisplayNameFor(remotePath: String, serverDisplayName: String): String {
         val norm = ExplorerPathUtils.normalizePath(remotePath)
         val leaf = norm.trimEnd('/').substringAfterLast('/')
-        return leaf.ifBlank { serverDisplayName.ifBlank { "Network Folder" } }
+        return leaf.ifBlank {
+            RemoteCanonicalIdentity.stripProtocolBadgePrefix(serverDisplayName).ifBlank { "Network Folder" }
+        }
     }
 
     suspend fun discoverAlbums(
         registration: IncludedNetworkGalleryFolderEntity,
         fileSystem: ExplorerFileSystem,
         thumbnailsRootFolderPath: String = "",
+        showHiddenFolders: Boolean = false,
+        mirroredThumbDbStore: MirroredThumbDbStore? = null,
+        canonicalServerLabel: String = "",
         maxDepth: Int = DEFAULT_MAX_DEPTH,
-        maxDirectories: Int = DEFAULT_MAX_DIRECTORIES
-    ): List<LanGalleryAlbumSummary> {
-        val rootPath = ExplorerPathUtils.normalizePath(registration.remotePath)
+        maxDirectories: Int = DEFAULT_MAX_DIRECTORIES,
+        concurrency: Int = DEFAULT_BFS_CONCURRENCY,
+        onProgressAlbums: (suspend (List<LanGalleryAlbumSummary>) -> Unit)? = null,
+        ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+    ): List<LanGalleryAlbumSummary> = withContext(ioDispatcher) {
+        val rootPath = ExplorerPathUtils.normalizePath(registration.remotePath).let {
+            if (it.length > 1) it.trimEnd('/') else it
+        }
+        val cleanServer = canonicalServerLabel.ifBlank {
+            RemoteCanonicalIdentity.stripProtocolBadgePrefix(registration.serverDisplayName)
+        }
+        val baseTitle = registration.customDisplayName.ifBlank {
+            defaultDisplayNameFor(rootPath, cleanServer)
+        }
+        val provider = fileSystem.providerType
         val discovered = ArrayList<LanGalleryAlbumSummary>()
 
         if (!registration.includeSubfolders) {
-            val entries = fileSystem.listDirectory(rootPath, includeHidden = false)
-            discovered.add(
-                summarizeDirectory(
-                    registration = registration,
-                    dirPath = rootPath,
-                    relativeSubPath = "",
-                    entries = entries
-                )
+            val entries = fileSystem.listDirectory(rootPath, includeHidden = showHiddenFolders)
+            val directChildDirs = entries.filter {
+                it.isDirectory && !shouldSkipSubfolder(it.name, it.path, thumbnailsRootFolderPath, showHiddenFolders)
+            }
+            val directSummary = summarizeDirectory(
+                registration = registration,
+                cleanServer = cleanServer,
+                baseTitle = baseTitle,
+                provider = provider,
+                dirPath = rootPath,
+                relativeSubPath = "",
+                entries = entries,
+                mirroredThumbDbStore = mirroredThumbDbStore,
+                childSubfolderCount = directChildDirs.size
             )
-            return discovered
+            // If root has 0 direct loose media files but has child subfolders, borrow a cached cover from child 1.
+            val enriched = if (directSummary.itemCount == 0 && directChildDirs.isNotEmpty() && mirroredThumbDbStore != null) {
+                val firstChildPath = ExplorerPathUtils.normalizePath(directChildDirs.first().path)
+                val firstChildSpec = MirroredThumbFolderSpec(
+                    mountId = registration.mountId,
+                    providerType = provider,
+                    folderPath = firstChildPath,
+                    serverLabelOrHost = cleanServer,
+                    shareOrVolumeLabel = ""
+                )
+                val cachedEntry = runCatching {
+                    mirroredThumbDbStore.loadExistingIndexMapSync(firstChildSpec).values.firstOrNull()
+                }.getOrNull()
+                if (cachedEntry != null) {
+                    directSummary.copy(
+                        coverRelativePath = "$firstChildPath/${cachedEntry.fileName}",
+                        coverName = cachedEntry.fileName,
+                        coverSizeBytes = cachedEntry.sourceSizeBytes,
+                        coverModifiedMs = cachedEntry.sourceModifiedMs
+                    )
+                } else directSummary
+            } else directSummary
+            discovered.add(enriched)
+            return@withContext discovered
         }
 
-        val queue = ArrayDeque<Pair<String, Int>>()
+        // Level-by-level parallel BFS bounded by Semaphore(4).
+        val semaphore = Semaphore(concurrency.coerceAtLeast(1))
         val visited = HashSet<String>()
-        queue.addLast(rootPath to 0)
-        visited.add(rootPath)
+        var currentLevel: List<Pair<String, Int>> = listOf(rootPath to 0)
+        visited.add(rootPath.lowercase(Locale.US))
+        var rootDirectSubfolderCount = 0
 
-        while (queue.isNotEmpty() && visited.size <= maxDirectories) {
+        while (currentLevel.isNotEmpty() && visited.size <= maxDirectories) {
             currentCoroutineContext().ensureActive()
-            val (currentPath, depth) = queue.removeFirst()
-            val entries = fileSystem.listDirectory(currentPath, includeHidden = false)
-            val relativeSub = relativeSubPath(rootPath, currentPath)
-            val mediaCount = entries.count(::isSupportedGalleryMediaNode)
-            if (mediaCount > 0) {
-                discovered.add(
-                    summarizeDirectory(
-                        registration = registration,
-                        dirPath = currentPath,
-                        relativeSubPath = relativeSub,
-                        entries = entries
-                    )
-                )
+            val levelResults = coroutineScope {
+                currentLevel.map { (currentPath, depth) ->
+                    async(Dispatchers.IO) {
+                        semaphore.withPermit {
+                            currentCoroutineContext().ensureActive()
+                            val entries = if (depth == 0) {
+                                // Root failure bubbles up so caller keeps snapshot or shows Offline · Tap to Retry.
+                                fileSystem.listDirectory(currentPath, includeHidden = showHiddenFolders)
+                            } else {
+                                runCatching {
+                                    fileSystem.listDirectory(currentPath, includeHidden = showHiddenFolders)
+                                }.getOrElse { return@withPermit null }
+                            }
+                            Triple(currentPath, depth, entries)
+                        }
+                    }
+                }.awaitAll().filterNotNull()
             }
-            if (depth < maxDepth) {
-                for (entry in entries) {
-                    if (!entry.isDirectory) continue
-                    val childPath = ExplorerPathUtils.normalizePath(entry.path)
-                    if (childPath in visited) continue
-                    if (shouldSkipSubfolder(entry.name, childPath, thumbnailsRootFolderPath)) continue
-                    if (visited.size >= maxDirectories) break
-                    visited.add(childPath)
-                    queue.addLast(childPath to (depth + 1))
+
+            val nextLevel = ArrayList<Pair<String, Int>>()
+            var addedThisLevel = false
+            for ((currentPath, depth, entries) in levelResults) {
+                val relSub = relativeSubPath(rootPath, currentPath)
+                val childDirs = entries.filter {
+                    it.isDirectory && !shouldSkipSubfolder(it.name, it.path, thumbnailsRootFolderPath, showHiddenFolders)
+                }
+                if (depth == 0) {
+                    rootDirectSubfolderCount = childDirs.size
+                }
+                val directMediaCount = entries.count(::isSupportedGalleryMediaNode)
+                if (directMediaCount > 0) {
+                    discovered.add(
+                        summarizeDirectory(
+                            registration = registration,
+                            cleanServer = cleanServer,
+                            baseTitle = baseTitle,
+                            provider = provider,
+                            dirPath = currentPath,
+                            relativeSubPath = relSub,
+                            entries = entries,
+                            mirroredThumbDbStore = mirroredThumbDbStore,
+                            childSubfolderCount = childDirs.size
+                        )
+                    )
+                    addedThisLevel = true
+                }
+                if (depth < maxDepth) {
+                    for (dir in childDirs) {
+                        val childPath = ExplorerPathUtils.normalizePath(dir.path).let {
+                            if (it.length > 1) it.trimEnd('/') else it
+                        }
+                        val key = childPath.lowercase(Locale.US)
+                        if (visited.size >= maxDirectories) break
+                        if (visited.add(key)) {
+                            nextLevel.add(childPath to (depth + 1))
+                        }
+                    }
                 }
             }
+            if (addedThisLevel && onProgressAlbums != null) {
+                onProgressAlbums(discovered.toList())
+            }
+            currentLevel = nextLevel
         }
 
         if (discovered.isEmpty()) {
@@ -182,10 +299,8 @@ object LanGalleryDiscoveryScanner {
                     albumRemotePath = rootPath,
                     serverId = registration.serverId,
                     protocolLabel = registration.protocolLabel,
-                    serverDisplayName = registration.serverDisplayName,
-                    displayName = registration.customDisplayName.ifBlank {
-                        defaultDisplayNameFor(rootPath, registration.serverDisplayName)
-                    },
+                    serverDisplayName = cleanServer,
+                    displayName = baseTitle,
                     itemCount = 0,
                     latestModifiedSec = 0L,
                     coverRelativePath = "",
@@ -195,29 +310,64 @@ object LanGalleryDiscoveryScanner {
                     coverModifiedMs = 0L,
                     includeSubfolders = true,
                     tieToHiddenToggle = registration.tieToHiddenToggle,
-                    isOfflineCached = false
+                    isOfflineCached = false,
+                    parentRelativePath = "",
+                    mediaTagName = FolderMediaTag.MIXED.name,
+                    childSubfolderCount = rootDirectSubfolderCount
                 )
             )
         }
-        return discovered
+        discovered
     }
 
     private fun summarizeDirectory(
         registration: IncludedNetworkGalleryFolderEntity,
+        cleanServer: String,
+        baseTitle: String,
+        provider: ExplorerProviderType,
         dirPath: String,
         relativeSubPath: String,
-        entries: List<ExplorerNode>
+        entries: List<ExplorerNode>,
+        mirroredThumbDbStore: MirroredThumbDbStore?,
+        childSubfolderCount: Int
     ): LanGalleryAlbumSummary {
         var count = 0
         var latestMs = 0L
+        val mediaExtensions = ArrayList<String>()
+        var firstCachedVisualCover: ExplorerNode? = null
         var bestVisualCover: ExplorerNode? = null
         var bestAnyCover: ExplorerNode? = null
 
+        val normDirPath = ExplorerPathUtils.normalizePath(dirPath).let {
+            if (it.length > 1) it.trimEnd('/') else it
+        }
+        val cachedThumbNames: Set<String> = if (mirroredThumbDbStore != null) {
+            runCatching {
+                val spec = MirroredThumbFolderSpec(
+                    mountId = registration.mountId,
+                    providerType = provider,
+                    folderPath = normDirPath,
+                    serverLabelOrHost = cleanServer,
+                    shareOrVolumeLabel = ""
+                )
+                mirroredThumbDbStore.loadExistingIndexMapSync(spec).keys
+            }.getOrDefault(emptySet())
+        } else emptySet()
+
         for (node in entries) {
-            if (!isSupportedGalleryMediaNode(node)) continue
+            val family = resolveMediaFamily(node) ?: continue
             count++
+            val ext = node.name.substringAfterLast('.', "").lowercase(Locale.US)
+                .ifBlank { node.extension.lowercase(Locale.US) }
+            if (ext.isNotEmpty()) mediaExtensions.add(ext)
             if (node.modifiedMs > latestMs) latestMs = node.modifiedMs
-            if (node.isVisualMedia) {
+            val isVisual = family == MediaFamily.IMAGE || family == MediaFamily.VIDEO
+            if (isVisual) {
+                if (firstCachedVisualCover == null && cachedThumbNames.isNotEmpty() &&
+                    ThumbCanonicalKeys.entryName(node.name) in cachedThumbNames
+                ) {
+                    firstCachedVisualCover = node
+                }
                 if (bestVisualCover == null || node.modifiedMs > bestVisualCover.modifiedMs) {
                     bestVisualCover = node
                 }
@@ -227,36 +377,47 @@ object LanGalleryDiscoveryScanner {
             }
         }
 
-        val cover = bestVisualCover ?: bestAnyCover
-        val baseTitle = registration.customDisplayName.ifBlank {
-            defaultDisplayNameFor(registration.remotePath, registration.serverDisplayName)
-        }
+        val cover = firstCachedVisualCover ?: bestVisualCover ?: bestAnyCover
+        val coverFamily = cover?.let(::resolveMediaFamily)
         val albumTitle = if (relativeSubPath.isBlank()) {
             baseTitle
         } else {
-            val subLeaf = relativeSubPath.substringAfterLast('/')
-            if (subLeaf.isBlank()) baseTitle else "$baseTitle / $subLeaf"
+            relativeSubPath.substringAfterLast('/').ifBlank { baseTitle }
         }
+        val parentRel = if (relativeSubPath.isBlank()) {
+            ""
+        } else {
+            val parentPart = relativeSubPath.substringBeforeLast('/', "").takeIf { '/' in relativeSubPath }.orEmpty()
+            if (parentPart.isEmpty()) baseTitle else "$baseTitle/$parentPart"
+        }
+        val classifiedTag = FolderMediaClassifier.classifyExtensions(mediaExtensions)
+        val coverFullPath = if (cover != null) {
+            if (normDirPath == "/") "/${cover.name}" else "$normDirPath/${cover.name}"
+        } else ""
+
         return LanGalleryAlbumSummary(
             bucketId = LanGalleryIds.albumBucketId(registration.folderId, relativeSubPath),
             registrationFolderId = registration.folderId,
             rootUri = registration.rootUri,
             mountId = registration.mountId,
-            albumRemotePath = ExplorerPathUtils.normalizePath(dirPath),
+            albumRemotePath = normDirPath,
             serverId = registration.serverId,
             protocolLabel = registration.protocolLabel,
-            serverDisplayName = registration.serverDisplayName,
+            serverDisplayName = cleanServer,
             displayName = albumTitle,
             itemCount = count,
             latestModifiedSec = (latestMs / 1000L).coerceAtLeast(0L),
-            coverRelativePath = cover?.path.orEmpty(),
+            coverRelativePath = coverFullPath,
             coverName = cover?.name.orEmpty(),
-            coverIsVideo = cover?.isVideo == true,
+            coverIsVideo = coverFamily == MediaFamily.VIDEO,
             coverSizeBytes = cover?.sizeBytes?.coerceAtLeast(0L) ?: 0L,
             coverModifiedMs = cover?.modifiedMs?.coerceAtLeast(0L) ?: 0L,
             includeSubfolders = registration.includeSubfolders,
             tieToHiddenToggle = registration.tieToHiddenToggle,
-            isOfflineCached = false
+            isOfflineCached = false,
+            parentRelativePath = parentRel,
+            mediaTagName = classifiedTag.name,
+            childSubfolderCount = childSubfolderCount
         )
     }
 

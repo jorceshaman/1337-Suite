@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Amosar cartafoles de rede (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Amosar cartafoles de rede incluídos que non están vinculados aos cartafoles ocultos</string>
     <string name="lan_gallery_badge_offline_cached">Fóra de liña (en caché)</string>
+    <string name="lan_gallery_badge_offline_retry">Sen conexión · Toca para reintentar</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Vinculado ao interruptor de amosar cartafoles ocultos</string>
     <string name="lan_gallery_card_action_open">Abrir</string>
     <string name="lan_gallery_card_action_reveal_explorer">Amosar no xestor de ficheiros</string>

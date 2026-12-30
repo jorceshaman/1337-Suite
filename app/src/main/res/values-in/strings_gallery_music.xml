@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">Tampilkan Folder Jaringan (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Tampilkan folder jaringan yang disertakan yang tidak dikaitkan dengan Folder Tersembunyi</string>
     <string name="lan_gallery_badge_offline_cached">Luring (Di-cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Luring · Ketuk untuk Mencoba Lagi</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Dikaitkan dengan toggle Tampilkan Folder Tersembunyi</string>
     <string name="lan_gallery_card_action_open">Buka</string>
     <string name="lan_gallery_card_action_reveal_explorer">Tampilkan di Penjelajah File</string>

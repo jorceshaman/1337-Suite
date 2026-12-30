@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Netzwerkordner (LAN) anzeigen</string>
     <string name="gallery_quick_show_lan_folders_sub">Eingebundene Netzwerkordner anzeigen, die nicht an versteckte Ordner gebunden sind</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Zwischengespeichert)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Zum erneuten Versuch tippen</string>
     <string name="lan_gallery_badge_tied_hidden_cd">An Schalter „Versteckte Ordner anzeigen“ gebunden</string>
     <string name="lan_gallery_card_action_open">Öffnen</string>
     <string name="lan_gallery_card_action_reveal_explorer">Im Dateimanager anzeigen</string>

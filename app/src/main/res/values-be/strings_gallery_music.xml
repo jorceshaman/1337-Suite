@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Паказваць сеткавыя (LAN) тэчкі</string>
     <string name="gallery_quick_show_lan_folders_sub">Паказваць дададзеныя сеткавыя тэчкі, якія не прывязаныя да Схаваных тэчак</string>
     <string name="lan_gallery_badge_offline_cached">Афлайн (Кэшавана)</string>
+    <string name="lan_gallery_badge_offline_retry">Афлайн · Націсніце, каб паўтарыць</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Прывязана да пераключальніка Паказваць схаваныя тэчкі</string>
     <string name="lan_gallery_card_action_open">Адкрыць</string>
     <string name="lan_gallery_card_action_reveal_explorer">Паказаць у правадыру файлаў</string>

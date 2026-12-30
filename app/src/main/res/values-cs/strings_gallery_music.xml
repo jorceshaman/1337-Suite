@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Zobrazit síťové (LAN) složky</string>
     <string name="gallery_quick_show_lan_folders_sub">Zobrazit zahrnuté síťové složky, které nejsou vázány na skryté složky</string>
     <string name="lan_gallery_badge_offline_cached">Offline (v mezipaměti)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Klepnutím opakujte</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Vázáno na přepínač Zobrazit skryté složky</string>
     <string name="lan_gallery_card_action_open">Otevřít</string>
     <string name="lan_gallery_card_action_reveal_explorer">Zobrazit v průzkumníku souborů</string>

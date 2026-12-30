@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Wys netwerk(LAN)-gidse</string>
     <string name="gallery_quick_show_lan_folders_sub">Wys ingesluit netwerkgidse wat nie aan Versteekte gidse gekoppel is nie</string>
     <string name="lan_gallery_badge_offline_cached">Vanlyn (Gekas)</string>
+    <string name="lan_gallery_badge_offline_retry">Vanlyn · Tik om weer te probeer</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Gekoppel aan Wys versteekte gidse-skakelaar</string>
     <string name="lan_gallery_card_action_open">Maak oop</string>
     <string name="lan_gallery_card_action_reveal_explorer">Wys in Lêerverkenner</string>

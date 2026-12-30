@@ -53,7 +53,7 @@ data class ExplorerThumbnailRequest(
 class ExplorerThumbnailKeyer : Keyer<ExplorerThumbnailRequest> {
     override fun key(data: ExplorerThumbnailRequest, options: Options): String {
         val n = data.node
-        val normPath = ExplorerPathUtils.normalizePath(n.path)
+        val normPath = ExplorerPathUtils.normalizePath(n.path).trimEnd('/').ifEmpty { "/" }
         return "explorer_thumb:${n.mountId}:$normPath:${n.sizeBytes}:${n.lastModifiedMs}"
     }
 }
@@ -96,13 +96,23 @@ class ExplorerThumbnailCoilFetcher(
         val lane = SmbThumbnailPackManager.classifyThumbnailLane(node)
             ?: throw IOException("Unsupported thumbnail type: ${node.name}")
 
-        val serverLabel = request.serverLabelOrHost.ifBlank {
-            remoteStorageCoordinator.serverLabelForMountId(node.mountId)
-        }
-        val spec = mirroredStore.specForNode(
-            node = node,
+        val canonicalMountId = if (!node.providerType.isLocal) {
+            remoteStorageCoordinator.resolveCanonicalMountId(node.mountId) ?: node.mountId
+        } else node.mountId
+        val coordLabel = if (!node.providerType.isLocal) {
+            remoteStorageCoordinator.serverLabelForMountId(canonicalMountId)
+        } else ""
+        val strippedCallerLabel = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(request.serverLabelOrHost)
+        val serverLabel = coordLabel.takeIf { it.isNotBlank() && !it.equals(canonicalMountId, ignoreCase = true) }
+            ?: strippedCallerLabel.ifBlank { coordLabel }
+        val shareOrVol = if (node.providerType == ExplorerProviderType.SAF_TREE) request.shareOrVolumeLabel else ""
+        val parentPath = ExplorerPathUtils.parentPath(node.path, "/") ?: "/"
+        val spec = MirroredThumbFolderSpec(
+            mountId = canonicalMountId,
+            providerType = node.providerType,
+            folderPath = parentPath,
             serverLabelOrHost = serverLabel,
-            shareOrVolumeLabel = request.shareOrVolumeLabel
+            shareOrVolumeLabel = shareOrVol
         )
 
         // 0. Always serve 0 ms RAM hits even while flinging or paginating.

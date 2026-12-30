@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Показване на мрежови (LAN) папки</string>
     <string name="gallery_quick_show_lan_folders_sub">Показване на включените мрежови папки, които не са свързани със скрити папки</string>
     <string name="lan_gallery_badge_offline_cached">Офлайн (Кеширано)</string>
+    <string name="lan_gallery_badge_offline_retry">Офлайн · Докоснете, за да опитате отново</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Свързано с превключвателя „Показване на скрити папки“</string>
     <string name="lan_gallery_card_action_open">Отвори</string>
     <string name="lan_gallery_card_action_reveal_explorer">Показване във файловия мениджър</string>

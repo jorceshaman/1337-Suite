@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Εμφάνιση φακέλων δικτύου (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Εμφάνιση συμπεριλαμβανομένων φακέλων δικτύου που δεν συνδέονται με κρυφούς φακέλους</string>
     <string name="lan_gallery_badge_offline_cached">Εκτός σύνδεσης (Προσωρινή μνήμη)</string>
+    <string name="lan_gallery_badge_offline_retry">Εκτός σύνδεσης · Πατήστε για επανάληψη</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Συνδεδεμένο με τον διακόπτη Εμφάνιση κρυφών φακέλων</string>
     <string name="lan_gallery_card_action_open">Άνοιγμα</string>
     <string name="lan_gallery_card_action_reveal_explorer">Εμφάνιση στην Εξερεύνηση αρχείων</string>

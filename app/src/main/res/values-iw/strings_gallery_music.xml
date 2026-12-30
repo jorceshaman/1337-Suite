@@ -2068,6 +2068,7 @@
     <string name="gallery_quick_show_lan_folders_title">הצג תיקיות רשת (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">הצג תיקיות רשת כלולות שאינן קשורות לתיקיות מוסתרות</string>
     <string name="lan_gallery_badge_offline_cached">לא מקוון (במטמון)</string>
+    <string name="lan_gallery_badge_offline_retry">לא מקוון · הקש כדי לנסות שנית</string>
     <string name="lan_gallery_badge_tied_hidden_cd">קשור למתג הצג תיקיות מוסתרות</string>
     <string name="lan_gallery_card_action_open">פתח</string>
     <string name="lan_gallery_card_action_reveal_explorer">הצג בסייר הקבצים</string>

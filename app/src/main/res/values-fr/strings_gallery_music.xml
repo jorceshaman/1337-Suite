@@ -2068,6 +2068,7 @@
     <string name="gallery_quick_show_lan_folders_title">Afficher les dossiers réseau (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Afficher les dossiers réseau inclus qui ne sont pas liés aux dossiers masqués</string>
     <string name="lan_gallery_badge_offline_cached">Hors ligne (en cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Hors ligne · Appuyez pour réessayer</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Lié au bascule Afficher les dossiers masqués</string>
     <string name="lan_gallery_card_action_open">Ouvrir</string>
     <string name="lan_gallery_card_action_reveal_explorer">Afficher dans l\'explorateur de fichiers</string>

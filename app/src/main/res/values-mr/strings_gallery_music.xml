@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">नेटवर्क (LAN) फोल्डर दाखवा</string>
     <string name="gallery_quick_show_lan_folders_sub">लपविलेल्या फोल्डरशी न जोडलेले समाविष्ट केलेले नेटवर्क फोल्डर दाखवा</string>
     <string name="lan_gallery_badge_offline_cached">ऑफलाइन (कॅश केलेले)</string>
+    <string name="lan_gallery_badge_offline_retry">ऑफलाइन · पुन्हा प्रयत्न करण्यासाठी टॅप करा</string>
     <string name="lan_gallery_badge_tied_hidden_cd">लपविलेले फोल्डर दाखवा टॉगलशी जोडलेले</string>
     <string name="lan_gallery_card_action_open">उघडा</string>
     <string name="lan_gallery_card_action_reveal_explorer">फाइल एक्सप्लोररमध्ये उघडा</string>

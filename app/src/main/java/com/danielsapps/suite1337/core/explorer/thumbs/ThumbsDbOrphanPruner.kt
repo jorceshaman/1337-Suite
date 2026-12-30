@@ -148,7 +148,8 @@ class ThumbsDbOrphanPruner(
     private val isNetworkAvailable: () -> Boolean = { true },
     private val requiresLocalNetwork: (mountId: String) -> Boolean = { false },
     private val isLocalNetworkGranted: () -> Boolean = { true },
-    private val isPrivacyLocked: () -> Boolean = { false }
+    private val isPrivacyLocked: () -> Boolean = { false },
+    private val serverConfigRepositoryProvider: (() -> com.danielsapps.suite1337.core.remote.auth.ServerConfigRepository?)? = null
 ) {
     suspend fun pruneAndCompactSingleDatabase(
         dbFile: File,
@@ -167,6 +168,18 @@ class ThumbsDbOrphanPruner(
         val registry = editConversionRegistryProvider()
         val locCoord = locationQueueCoordinatorProvider()
         val root = mirroredStore.resolveEffectiveRootDir()
+
+        // Heal legacy duplicate `<Protocol> • <Server>` / IP-alias / stray mountId trees first.
+        serverConfigRepositoryProvider?.invoke()?.let { cfgRepo ->
+            runCatching {
+                cfgRepo.awaitInitialSnapshot()
+                MirroredThumbDuplicateTreeMerger.mergeDuplicateServerTrees(
+                    store = mirroredStore,
+                    primaryConfigs = cfgRepo.configsFlow.value,
+                    extraProfiles = cfgRepo.extraProfilesFlow.value
+                )
+            }
+        }
 
         // Clean stray thumbs.1337db.tmp and hashes.1337hash.tmp left by interrupted writes.
         var reclaimed = 0L

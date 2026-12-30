@@ -37959,6 +37959,15 @@
       "type": "string",
       "value": "Offline (Cached)"
     },
+    "string:lan_gallery_badge_offline_retry": {
+      "file": "strings_gallery_music.xml",
+      "id": "string:lan_gallery_badge_offline_retry",
+      "name": "lan_gallery_badge_offline_retry",
+      "preserve_quotes": false,
+      "sha256": "c2faab3c4a8092381c919484156a5474dcffc2406a46385253e571a317e72a9e",
+      "type": "string",
+      "value": "Offline · Tap to Retry"
+    },
     "string:lan_gallery_badge_tied_hidden_cd": {
       "file": "strings_gallery_music.xml",
       "id": "string:lan_gallery_badge_tied_hidden_cd",
@@ -84092,7 +84101,7 @@
     "strings_common.xml": "1a9a97cec4ab38892e67a775ca26963b1d085fc4677401075de3b1fda3c4d0b8",
     "strings_conversion.xml": "54c7842a989ec8dfde4cf5cd421790163156143ba1fd263f33fff8476bb68ff9",
     "strings_explorer_remote.xml": "b2a7039dc05dd2402e5469ddf288d25bbcf641682d2db9c36fe345136dd1fce7",
-    "strings_gallery_music.xml": "4938cf68f56b3158b98fbad9752a0db5e0dbec55012d65b3e9bd0f9fcc11a214",
+    "strings_gallery_music.xml": "417f360947612ccd82b94e1dea9b702f2220c8339ed9a25967e0b2aca976abd1",
     "strings_nav_settings.xml": "830d2b2b7b21609c0f87430a94c769efd06ea5bb80b61050a9b8c8c92a8d132f",
     "strings_studio_docs.xml": "c7b853cad45a25abdcf65f2035ee8098d0afeab19834ecc7d1a894e3f3f3ea1d"
   }

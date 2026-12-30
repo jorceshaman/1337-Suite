@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Prikaži omrežne (LAN) mape</string>
     <string name="gallery_quick_show_lan_folders_sub">Prikaži vključene omrežne mape, ki niso povezane s skritimi mapami</string>
     <string name="lan_gallery_badge_offline_cached">Brez povezave (predpomnjeno)</string>
+    <string name="lan_gallery_badge_offline_retry">Brez povezave · Tapnite za ponovni poskus</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Povezano s stikalom za prikaz skritih map</string>
     <string name="lan_gallery_card_action_open">Odpri</string>
     <string name="lan_gallery_card_action_reveal_explorer">Prikaži v raziskovalcu datotek</string>

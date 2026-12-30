@@ -336,6 +336,47 @@ class FolderMediaClassifier(
         }
 
         /**
+         * Pure-JVM extension-only classifier (safe for raw SMB `FileIdBothDirectoryInformation`
+         * entries where `mimeType == null`).
+         */
+        fun classifyExtensions(extensions: Collection<String>): FolderMediaTag {
+            if (extensions.isEmpty()) return FolderMediaTag.MIXED
+            var imageCount = 0
+            var videoCount = 0
+            var trackerOrMidiCount = 0
+            var m4bCount = 0
+            var standardAudioCount = 0
+            for (rawExt in extensions) {
+                val ext = MediaFormatRegistry.normalizeExtension(rawExt)
+                val family = MediaFormatRegistry.fromExtension(ext)?.family ?: continue
+                when (family) {
+                    MediaFamily.IMAGE -> imageCount++
+                    MediaFamily.VIDEO -> videoCount++
+                    MediaFamily.TRACKER, MediaFamily.MIDI -> trackerOrMidiCount++
+                    MediaFamily.AUDIO -> {
+                        if (ext == "m4b") m4bCount++ else standardAudioCount++
+                    }
+                }
+            }
+            val counted = imageCount + videoCount + trackerOrMidiCount + m4bCount + standardAudioCount
+            if (counted == 0) return FolderMediaTag.MIXED
+            val total = counted.toDouble()
+            val audioTotal = trackerOrMidiCount + m4bCount + standardAudioCount
+            return when {
+                videoCount / total > DOMINANT_RATIO_THRESHOLD -> FolderMediaTag.VIDEOS
+                imageCount / total > DOMINANT_RATIO_THRESHOLD -> FolderMediaTag.PHOTOS
+                audioTotal / total > DOMINANT_RATIO_THRESHOLD -> when {
+                    trackerOrMidiCount > 0 && trackerOrMidiCount >= (standardAudioCount + m4bCount) -> FolderMediaTag.KEYGEN_TRACKERS
+                    m4bCount > 0 -> FolderMediaTag.AUDIOBOOKS
+                    else -> FolderMediaTag.MUSIC
+                }
+                trackerOrMidiCount > 0 && trackerOrMidiCount / total >= 0.50 -> FolderMediaTag.KEYGEN_TRACKERS
+                m4bCount > 0 && audioTotal / total >= 0.50 -> FolderMediaTag.AUDIOBOOKS
+                else -> FolderMediaTag.MIXED
+            }
+        }
+
+        /**
          * Classifies a folder into [FolderCategoryType] from file extensions and optional audio
          * duration probes, distinguishing `BOOKS_DOCS` and non-media `OTHER` folders.
          */

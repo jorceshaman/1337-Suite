@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">নেটওয়ার্ক (LAN) ফোল্ডার দেখান</string>
     <string name="gallery_quick_show_lan_folders_sub">লুকানো ফোল্ডারের সাথে যুক্ত নয় এমন অন্তর্ভুক্ত নেটওয়ার্ক ফোল্ডারগুলো দেখান</string>
     <string name="lan_gallery_badge_offline_cached">অফলাইন (ক্যাশেড)</string>
+    <string name="lan_gallery_badge_offline_retry">অফলাইন · পুনরায় চেষ্টা করতে ট্যাপ করুন</string>
     <string name="lan_gallery_badge_tied_hidden_cd">লুকানো ফোল্ডার দেখান টগলের সাথে যুক্ত</string>
     <string name="lan_gallery_card_action_open">খুলুন</string>
     <string name="lan_gallery_card_action_reveal_explorer">ফাইল এক্সপ্লোরারে প্রকাশ করুন</string>

@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Sýna nettengdar möppur (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Sýna nettengdar möppur sem ekki eru tengdar við faldar möppur</string>
     <string name="lan_gallery_badge_offline_cached">Ótengt (í skyndiminni)</string>
+    <string name="lan_gallery_badge_offline_retry">Ótengdur · Pikkaðu til að reyna aftur</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Tengt við „Sýna faldar möppur“ rofann</string>
     <string name="lan_gallery_card_action_open">Opna</string>
     <string name="lan_gallery_card_action_reveal_explorer">Sýna í skráastjóra</string>

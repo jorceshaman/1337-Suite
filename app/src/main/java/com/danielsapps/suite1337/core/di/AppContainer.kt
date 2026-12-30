@@ -361,6 +361,7 @@ class AppContainer(context: Context) {
                 scopedMediaStorage.cleanupStaleImmichWorkingCacheFiles(); apkPackageInstallerCoordinator.pruneExpiredStagingOnStartup()
             }
             launch { runCatching { runLegacyThumbCacheMigration() } }
+            launch { runCatching { AppContainerLanGalleryWiring.runStartupLanAndThumbRepair(this@AppContainer) } }
             if (File(appContext.filesDir, "recycle_bin").exists()) runCatching { recycleBinManager.purgeExpired(initialSettings.recycleBinRetentionDays) }
             val dbExists = appContext.getDatabasePath(AppDatabase.DB_NAME).exists()
             if (dbExists) {

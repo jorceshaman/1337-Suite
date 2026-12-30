@@ -81,7 +81,8 @@ internal class AppContainerRecursiveThumbWiring(
             isPrivacyLocked = {
                 val settings = host.appSettingsPreferences.settingsState.value
                 !host.privacyLockManager.isAccessGranted(settings)
-            }
+            },
+            serverConfigRepositoryProvider = { host.serverConfigRepository }
         )
     }
 

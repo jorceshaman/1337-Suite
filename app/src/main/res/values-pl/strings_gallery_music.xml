@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Pokaż foldery sieciowe (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Pokaż dodane foldery sieciowe, które nie są powiązane z ukrytymi folderami</string>
     <string name="lan_gallery_badge_offline_cached">Offline (w pamięci podręcznej)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Dotknij, aby ponowić</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Powiązane z przełącznikiem Pokaż ukryte foldery</string>
     <string name="lan_gallery_card_action_open">Otwórz</string>
     <string name="lan_gallery_card_action_reveal_explorer">Pokaż w menedżerze plików</string>

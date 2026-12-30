@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">ქსელური (LAN) საქაღალდეების ჩვენება</string>
     <string name="gallery_quick_show_lan_folders_sub">დამატებული ქსელური საქაღალდეების ჩვენება, რომლებიც არ არის დაკავშირებული დაფარულ საქაღალდეებთან</string>
     <string name="lan_gallery_badge_offline_cached">ხაზგარეშე (ქეშირებული)</string>
+    <string name="lan_gallery_badge_offline_retry">ხაზგარეშეა · შეეხეთ ხელახლა ცდისთვის</string>
     <string name="lan_gallery_badge_tied_hidden_cd">დაკავშირებულია „დაფარული საქაღალდეების ჩვენების“ გადამრთველთან</string>
     <string name="lan_gallery_card_action_open">გახსნა</string>
     <string name="lan_gallery_card_action_reveal_explorer">ფაილების მმართველში ჩვენება</string>

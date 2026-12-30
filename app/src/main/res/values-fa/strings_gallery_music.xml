@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">نمایش پوشه‌های شبکه (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">نمایش پوشه‌های شبکه گنجانده شده که به پوشه‌های مخفی متصل نیستند</string>
     <string name="lan_gallery_badge_offline_cached">آفلاین (حافظه پنهان شده)</string>
+    <string name="lan_gallery_badge_offline_retry">آفلاین · برای تلاش مجدد ضربه بزنید</string>
     <string name="lan_gallery_badge_tied_hidden_cd">متصل به کلید نمایش پوشه‌های مخفی</string>
     <string name="lan_gallery_card_action_open">باز کردن</string>
     <string name="lan_gallery_card_action_reveal_explorer">نمایش در مدیریت فایل</string>

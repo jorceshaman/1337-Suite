@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">แสดงโฟลเดอร์เครือข่าย (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">แสดงโฟลเดอร์เครือข่ายที่รวมไว้ซึ่งไม่ได้ผูกกับโฟลเดอร์ที่ซ่อนอยู่</string>
     <string name="lan_gallery_badge_offline_cached">ออฟไลน์ (แคชแล้ว)</string>
+    <string name="lan_gallery_badge_offline_retry">ออฟไลน์ · แตะเพื่อลองใหม่</string>
     <string name="lan_gallery_badge_tied_hidden_cd">ผูกกับปุ่มสลับแสดงโฟลเดอร์ที่ซ่อนอยู่</string>
     <string name="lan_gallery_card_action_open">เปิด</string>
     <string name="lan_gallery_card_action_reveal_explorer">แสดงในตัวจัดการไฟล์</string>

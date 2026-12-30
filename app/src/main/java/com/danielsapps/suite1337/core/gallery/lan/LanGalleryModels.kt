@@ -37,15 +37,18 @@ data class LanGalleryFolderMeta(
     val serverDisplayName: String,
     val includeSubfolders: Boolean,
     val tieToHiddenToggle: Boolean,
-    val isOfflineCached: Boolean
+    val isOfflineCached: Boolean,
+    val childSubfolderCount: Int = 0,
+    val hasSyncError: Boolean = false
 ) {
     val serverBadgeText: String
         get() = formatLanServerBadge(protocolLabel, serverDisplayName)
 }
 
 fun formatLanServerBadge(protocolLabel: String, serverDisplayName: String): String {
-    val proto = protocolLabel.trim().ifBlank { "LAN" }
-    val host = serverDisplayName.trim()
+    val proto = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(protocolLabel)
+        .ifBlank { protocolLabel.trim().ifBlank { "LAN" } }
+    val host = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(serverDisplayName)
     return if (host.isEmpty()) proto else "$proto • $host"
 }
 
@@ -68,7 +71,11 @@ data class LanGalleryAlbumSummary(
     val coverModifiedMs: Long,
     val includeSubfolders: Boolean,
     val tieToHiddenToggle: Boolean,
-    val isOfflineCached: Boolean = false
+    val isOfflineCached: Boolean = false,
+    val parentRelativePath: String = "",
+    val mediaTagName: String = com.danielsapps.suite1337.core.gallery.FolderMediaTag.MIXED.name,
+    val childSubfolderCount: Int = 0,
+    val hasSyncError: Boolean = false
 )
 
 data class GallerySectionPartition(
@@ -249,7 +256,10 @@ object LanGalleryAlbumsJsonCodec {
                         "coverSizeBytes" to a.coverSizeBytes,
                         "coverModifiedMs" to a.coverModifiedMs,
                         "includeSubfolders" to a.includeSubfolders,
-                        "tieToHiddenToggle" to a.tieToHiddenToggle
+                        "tieToHiddenToggle" to a.tieToHiddenToggle,
+                        "parentRelativePath" to a.parentRelativePath,
+                        "mediaTagName" to a.mediaTagName,
+                        "childSubfolderCount" to a.childSubfolderCount
                     )
                 }
             )
@@ -280,7 +290,11 @@ object LanGalleryAlbumsJsonCodec {
                 coverSizeBytes = (o.long("coverSizeBytes") ?: 0L).coerceAtLeast(0L),
                 coverModifiedMs = (o.long("coverModifiedMs") ?: 0L).coerceAtLeast(0L),
                 includeSubfolders = o.boolean("includeSubfolders") ?: true,
-                tieToHiddenToggle = o.boolean("tieToHiddenToggle") ?: true
+                tieToHiddenToggle = o.boolean("tieToHiddenToggle") ?: true,
+                parentRelativePath = o.string("parentRelativePath").orEmpty(),
+                mediaTagName = o.string("mediaTagName").orEmpty()
+                    .ifBlank { com.danielsapps.suite1337.core.gallery.FolderMediaTag.MIXED.name },
+                childSubfolderCount = (o.int("childSubfolderCount") ?: 0).coerceAtLeast(0)
             )
         }
     }
@@ -291,6 +305,7 @@ object LanGalleryAlbumsJsonCodec {
  * `tieToHiddenToggle == true` albums so locked cold starts leave zero trace on disk or in RAM.
  */
 class LanGallerySnapshotCache(private val file: File) {
+    @Synchronized
     fun readUnlockedSnapshot(): List<LanGalleryAlbumSummary> {
         if (!file.exists()) return emptyList()
         val raw = runCatching { file.readText(Charsets.UTF_8) }.getOrNull().orEmpty()
@@ -299,6 +314,7 @@ class LanGallerySnapshotCache(private val file: File) {
             .filterNot { it.tieToHiddenToggle }
     }
 
+    @Synchronized
     fun writeUnlockedSnapshot(albums: List<LanGalleryAlbumSummary>) {
         val unlockedOnly = albums.filterNot { it.tieToHiddenToggle }
         runCatching {

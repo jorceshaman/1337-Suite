@@ -90,7 +90,9 @@ internal object StorageLocationQueueKeyResolver {
         if (schemeSep > 0) {
             val scheme = raw.substring(0, schemeSep).lowercase(Locale.ROOT)
             val parsed = SmbUriAndHostResolver.parseLooseSmbUrl(raw)
-            val authority = parsed?.host?.trim().orEmpty()
+            val authority = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(
+                parsed?.host?.trim().orEmpty()
+            )
             val path = if (parsed == null || parsed.decodedSegments.isEmpty()) {
                 "/"
             } else {
@@ -247,7 +249,13 @@ internal object StorageLocationQueueKeyResolver {
     ): StorageLocationQueueKey {
         val canonicalScheme = canonicalSchemeFor(providerType, explicitScheme)
         val defaultBadge = badgeFor(providerType, canonicalScheme)
-        val cleanMountOrAuthority = stripSchemePrefix(rawMountId.trim(), canonicalScheme)
+        val cleanMountOrAuthority = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(
+            stripSchemePrefix(rawMountId.trim(), canonicalScheme)
+        )
+        val cleanExplicitHost = explicitHost?.let {
+            com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(it)
+        }
+        val cleanServerLabel = com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(serverLabelOrHost)
         val extraProfileHint = RemoteStorageCoordinator.extraProfileIdFromMountId(cleanMountOrAuthority)
 
         val candidates = collectCandidates(serverConfigRepository)
@@ -256,9 +264,10 @@ internal object StorageLocationQueueKeyResolver {
         val needleList = buildList {
             if (cleanMountOrAuthority.isNotBlank()) add(cleanMountOrAuthority)
             if (!extraProfileHint.isNullOrBlank()) add(extraProfileHint)
-            if (!explicitHost.isNullOrBlank()) add(explicitHost)
+            if (!cleanExplicitHost.isNullOrBlank()) add(cleanExplicitHost)
+            if (cleanServerLabel.isNotBlank()) add(cleanServerLabel)
             SmbNetBiosHostResolver.lookupCachedAlias(cleanMountOrAuthority)?.let(::add)
-            if (!explicitHost.isNullOrBlank()) SmbNetBiosHostResolver.lookupCachedAlias(explicitHost)?.let(::add)
+            if (!cleanExplicitHost.isNullOrBlank()) SmbNetBiosHostResolver.lookupCachedAlias(cleanExplicitHost)?.let(::add)
         }.map { it.trim() }.filter { it.isNotBlank() }.distinct()
 
         val matched = matchCandidate(sameSchemeCandidates, needleList, explicitPort, canonicalScheme)

@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Показувати папки локальної мережі (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Показувати додані мережеві папки, які не прив\'язані до прихованих папок</string>
     <string name="lan_gallery_badge_offline_cached">Офлайн (Кешовано)</string>
+    <string name="lan_gallery_badge_offline_retry">Офлайн · Натисніть, щоб повторити</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Прив\'язано до перемикача \"Показувати приховані папки\"</string>
     <string name="lan_gallery_card_action_open">Відкрити</string>
     <string name="lan_gallery_card_action_reveal_explorer">Показати у файловому менеджері</string>

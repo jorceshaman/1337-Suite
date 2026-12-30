@@ -2228,6 +2228,7 @@
     <string name="gallery_quick_show_lan_folders_title">Uri Folders tan-Netwerk (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Uri folders tan-netwerk inklużi li mhumiex marbuta mal-Folders Moħbija</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Cached)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Tektek biex terġa\' tipprova</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Marbut mal-iswiċċ Uri Folders Moħbija</string>
     <string name="lan_gallery_card_action_open">Iftaħ</string>
     <string name="lan_gallery_card_action_reveal_explorer">Uri fil-File Explorer</string>

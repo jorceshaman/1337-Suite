@@ -1908,6 +1908,7 @@
     <string name="gallery_quick_show_lan_folders_title">Tunjukkan Folder Rangkaian (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Tunjukkan folder rangkaian yang disertakan yang tidak terikat pada Folder Tersembunyi</string>
     <string name="lan_gallery_badge_offline_cached">Luar Talian (Disimpan dalam cache)</string>
+    <string name="lan_gallery_badge_offline_retry">Luar talian · Ketik untuk Cuba Semula</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Terikat pada togol Tunjukkan Folder Tersembunyi</string>
     <string name="lan_gallery_card_action_open">Buka</string>
     <string name="lan_gallery_card_action_reveal_explorer">Dedahkan dalam Penjelajah Fail</string>

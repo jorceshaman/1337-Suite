@@ -2148,6 +2148,7 @@
     <string name="gallery_quick_show_lan_folders_title">Показывать сетевые папки (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Показывать добавленные сетевые папки, не привязанные к скрытым папкам</string>
     <string name="lan_gallery_badge_offline_cached">Офлайн (Кэшировано)</string>
+    <string name="lan_gallery_badge_offline_retry">Офлайн · Нажмите для повтора</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Привязано к переключателю «Показывать скрытые папки»</string>
     <string name="lan_gallery_card_action_open">Открыть</string>
     <string name="lan_gallery_card_action_reveal_explorer">Показать в файловом менеджере</string>

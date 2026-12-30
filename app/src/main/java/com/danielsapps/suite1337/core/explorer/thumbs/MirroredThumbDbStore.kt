@@ -30,23 +30,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/**
- * Local-only mirrored thumbnail database store writing **one packed binary v2 `thumbs.1337db`**
- * (`"1337PK02"` footer + compact index + `256×256` WebP slices) per browsed folder beneath the
- * user-chosen Thumbnails Root Folder.
- *
- * Guarantees:
- * - Zero loose viewable `.webp`/`.jpg`/`.png` files under the Thumbnails Root Folder.
- * - Zero `.1337thumbs.pack` writes onto remote servers or inside local media folders.
- * - Cryptomator vault thumbnails stay strictly RAM-only in [webpMemory].
- * - Automatically detects external or in-app deletion of any `thumbs.1337db` file or subtree and
- *   evicts cached index & RAM entries immediately.
- */
+/** Local-only mirrored `thumbs.1337db` v2 (`"1337PK02"` footer + `256×256` WebP slices) store. */
 class MirroredThumbDbStore(
     val webpMemory: ThumbWebpMemoryCache = ThumbWebpMemoryCache(),
     private val configuredRootProvider: () -> String = { AppSettings.DEFAULT_THUMBNAILS_ROOT_FOLDER_PATH },
     private val fallbackRootProvider: () -> File? = { null },
-    private val onRootChanged: (String) -> Unit = {}
+    private val onRootChanged: (String) -> Unit = {},
+    private val canonicalServerSegmentResolver: ((mountId: String, providerType: ExplorerProviderType, rawServerLabelOrHost: String) -> String)? = null
 ) {
     internal data class CachedDbIndex(
         val dbFilePath: String,
@@ -184,7 +174,7 @@ class MirroredThumbDbStore(
     }
 
     fun computeMirroredRelativeDir(spec: MirroredThumbFolderSpec): String? =
-        MirroredThumbDbHelpers.computeMirroredRelativeDir(spec)
+        MirroredThumbDbHelpers.computeMirroredRelativeDir(spec, canonicalServerSegmentResolver)
 
     /** Zero-I/O RAM-only lookup safe during high-velocity flings and active directory pagination. */
     fun readRamOnlyWebpSync(
@@ -748,8 +738,11 @@ class MirroredThumbDbStore(
 
     internal fun recordSourceMapping(root: File, dbFile: File, spec: MirroredThumbFolderSpec) {
         val rel = relativeFromRoot(root, dbFile) ?: return
-        val display = if (spec.providerType == ExplorerProviderType.SMB && spec.serverLabelOrHost.isNotBlank()) {
-            "smb://${spec.serverLabelOrHost}${spec.folderPath}"
+        val cleanServer = canonicalServerSegmentResolver?.invoke(spec.mountId, spec.providerType, spec.serverLabelOrHost)
+            ?.takeIf { it.isNotBlank() }
+            ?: com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity.stripProtocolBadgePrefix(spec.serverLabelOrHost)
+        val display = if (spec.providerType == ExplorerProviderType.SMB && cleanServer.isNotBlank()) {
+            "smb://$cleanServer${spec.folderPath}"
         } else {
             spec.folderPath
         }

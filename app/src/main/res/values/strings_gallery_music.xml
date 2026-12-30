@@ -2156,6 +2156,7 @@
     <string name="gallery_quick_show_lan_folders_title">Show Network (LAN) Folders</string>
     <string name="gallery_quick_show_lan_folders_sub">Show included network folders that are not tied to Hidden Folders</string>
     <string name="lan_gallery_badge_offline_cached">Offline (Cached)</string>
+    <string name="lan_gallery_badge_offline_retry">Offline · Tap to Retry</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Tied to Show Hidden Folders toggle</string>
     <string name="lan_gallery_card_action_open">Open</string>
     <string name="lan_gallery_card_action_reveal_explorer">Reveal in File Explorer</string>

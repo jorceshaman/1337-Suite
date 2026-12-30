@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Onyesha Folda za Mtandao (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Onyesha folda za mtandao zilizojumuishwa ambazo hazijaunganishwa na Folda Zilizofichwa</string>
     <string name="lan_gallery_badge_offline_cached">Nje ya Mtandao (Iliyohifadhiwa kwenye Akiba)</string>
+    <string name="lan_gallery_badge_offline_retry">Nje ya mtandao · Gonga ili ujaribu tena</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Imeunganishwa na swichi ya Onyesha Folda Zilizofichwa</string>
     <string name="lan_gallery_card_action_open">Fungua</string>
     <string name="lan_gallery_card_action_reveal_explorer">Fichua katika Kichunguzi cha Faili</string>

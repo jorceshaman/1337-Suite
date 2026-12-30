@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Shfaq Dosjet e Rrjetit (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Shfaq dosjet e rrjetit të përfshira që nuk janë të lidhura me Dosjet e Fshehura</string>
     <string name="lan_gallery_badge_offline_cached">Jashtë linje (E memorizuar)</string>
+    <string name="lan_gallery_badge_offline_retry">Jashtë linje · Prek për të provuar përsëri</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Lidhur me çelësin Shfaq Dosjet e Fshehura</string>
     <string name="lan_gallery_card_action_open">Hap</string>
     <string name="lan_gallery_card_action_reveal_explorer">Shfaq në File Explorer</string>

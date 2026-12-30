@@ -1988,6 +1988,7 @@
     <string name="gallery_quick_show_lan_folders_title">Vis nettverksmapper (LAN)</string>
     <string name="gallery_quick_show_lan_folders_sub">Vis inkluderte nettverksmapper som ikke er koblet til skjulte mapper</string>
     <string name="lan_gallery_badge_offline_cached">Frakoblet (bufret)</string>
+    <string name="lan_gallery_badge_offline_retry">Frakoblet · Trykk for å prøve igjen</string>
     <string name="lan_gallery_badge_tied_hidden_cd">Koblet til bryteren for Vis skjulte mapper</string>
     <string name="lan_gallery_card_action_open">Åpne</string>
     <string name="lan_gallery_card_action_reveal_explorer">Vis i Filutforsker</string>
