@@ -46,6 +46,11 @@
 
     <!-- Opt-in APK & split-bundle installer launch permission (never prompts until user taps Install) -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- App Manager package inventory, uninstall prompts, and update/removal event tracking -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Strictly on-demand Usage Access for System Maid AppCleaner cache size inspection -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
 
     <!-- Heads-up / full-screen "1337 Suite updated - Tap to reopen" banner after an in-app self-update -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
@@ -55,6 +60,16 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Strictly on-demand SMS/MMS/Call Log Backup & Restore permissions (never requested at startup) -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <!-- Package visibility for version & signing-cert comparison plus full share-target listing without QUERY_ALL_PACKAGES -->
     <queries>
@@ -269,7 +284,19 @@
                 <data android:pathSuffix=".XAPK" />
                 <data android:pathSuffix=".apkm" />
                 <data android:pathSuffix=".APKM" />
+                <data android:pathSuffix=".kdbx" />
+                <data android:pathSuffix=".KDBX" />
+                <data android:pathSuffix=".1337enc" />
                 <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="application/xml" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
@@ -433,6 +460,18 @@
             </intent-filter>
         </receiver>
 
+        <!-- Zero-service package add/replace/remove receiver for Auto-Backup on Update -->
+        <receiver
+            android:name="com.danielsapps.suite1337.core.system.appbackup.PackageUpdateEventReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
         <!-- Optional Android Quick Settings Tile for On-Device LAN File Server -->
         <service
             android:name="com.danielsapps.suite1337.core.explorer.host.LocalFileServerTileService"
@@ -584,6 +623,300 @@
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             android:foregroundServiceType="mediaProcessing|dataSync"
             tools:node="merge" />
+
+        <!-- Lightweight translucent Smart Open With chooser (never boots MainActivity's heavy UI graph) -->
+        <activity
+            android:name="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/Theme._1337SmartOpenTranslucent" />
+
+        <!-- 11 disabled-by-default Smart Open With <activity-alias> handlers -->
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenBrowserAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_browser"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/xhtml+xml" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenPdfAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_pdf"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenImageAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_image"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenVideoAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_video"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenAudioAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_audio"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/ogg" />
+                <data android:mimeType="application/flac" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenTextCodeAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_text_code"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.EDIT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/xml" />
+                <data android:mimeType="application/xml" />
+                <data android:mimeType="application/json" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenEbookComicAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_ebook_comic"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/epub+zip" />
+                <data android:mimeType="application/vnd.comicbook+zip" />
+                <data android:mimeType="application/vnd.comicbook-rar" />
+                <data android:mimeType="application/x-cbz" />
+                <data android:mimeType="application/x-cbr" />
+                <data android:mimeType="application/x-mobipocket-ebook" />
+                <data android:mimeType="application/x-fictionbook+xml" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenArchiveAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_archive"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-7z-compressed" />
+                <data android:mimeType="application/vnd.rar" />
+                <data android:mimeType="application/x-rar-compressed" />
+                <data android:mimeType="application/x-tar" />
+                <data android:mimeType="application/gzip" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenCalendarVcardAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_calendar_vcard"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="text/calendar" />
+                <data android:mimeType="text/x-vcalendar" />
+                <data android:mimeType="text/x-vcard" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenMailGeoTelAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_mail_geo_tel"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mailto" />
+                <data android:scheme="geo" />
+                <data android:scheme="tel" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.danielsapps.suite1337.openwith.SmartOpenApkAlias"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/smart_open_alias_apk"
+            android:targetActivity="com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/vnd.android.package-archive" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- 4 disabled-by-default ROLE_SMS eligibility components (enabled strictly during temporary restore/backup/delete windows) -->
+        <receiver
+            android:name="com.danielsapps.suite1337.core.backup.telephony.role.SmsDeliverReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_DELIVER" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name="com.danielsapps.suite1337.core.backup.telephony.role.WapPushMmsReceiver"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_WAP_PUSH">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.WAP_PUSH_DELIVER" />
+                <data android:mimeType="application/vnd.wap.mms-message" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="com.danielsapps.suite1337.core.backup.telephony.role.HeadlessSmsSendService"
+            android:enabled="false"
+            android:exported="true"
+            android:permission="android.permission.SEND_RESPOND_VIA_MESSAGE">
+            <intent-filter>
+                <action android:name="android.intent.action.RESPOND_VIA_MESSAGE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name="com.danielsapps.suite1337.core.backup.telephony.role.TemporarySmsRoleActivity"
+            android:enabled="false"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SENDTO" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="sms" />
+                <data android:scheme="smsto" />
+                <data android:scheme="mms" />
+                <data android:scheme="mmsto" />
+            </intent-filter>
+        </activity>
+        <!-- Disabled-by-default opt-in KeePass AutofillService & unlock trampoline -->
+        <service
+            android:name="com.danielsapps.suite1337.core.security.keepass.autofill.SuiteKeePassAutofillService"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/keepass_autofill_service_label"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/suite_keepass_autofill_service" />
+        </service>
+
+        <activity
+            android:name="com.danielsapps.suite1337.core.security.keepass.autofill.KeePassAutofillAuthActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/Theme._1337SmartOpenTranslucent" />
     </application>
 
 </manifest>

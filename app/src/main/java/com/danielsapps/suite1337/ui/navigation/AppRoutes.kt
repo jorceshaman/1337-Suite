@@ -19,6 +19,18 @@ object AppRoutes {
     const val EXPLORER = "explorer?mountId={mountId}&path={path}"
     const val CRYPTOMATOR_VAULTS = "cryptomator_vaults?mountId={mountId}&path={path}"
     const val STORAGE_TREEMAP = "storage_treemap?mountId={mountId}&path={path}"
+    const val APP_MANAGER = "app_manager?tab={tab}&pkg={pkg}"
+    const val PERMISSION_PILOT = "permission_pilot?tab={tab}&pkg={pkg}"
+    const val SMART_OPEN_WITH = "smart_open_with?tab={tab}"
+    const val SYSTEM_MAID = "system_maid?tab={tab}"
+    const val SMS_CALL_BACKUP = "sms_call_backup?tab={tab}"
+    const val KEEPASS_VAULT = "keepass_vault?mountId={mountId}&path={path}&name={name}"
+    const val WATCH_FOLDER_RULES = "watch_folder_rules"
+    const val FOLDER_VISUAL_DIFF = "folder_visual_diff?leftMount={leftMount}&leftPath={leftPath}&rightMount={rightMount}&rightPath={rightPath}"
+    const val SSH_TERMINAL = "ssh_terminal?profileId={profileId}&mode={mode}"
+    const val TELEPHONY_BACKUP_VIEWER = "telephony_backup_viewer?mountId={mountId}&path={path}&uri={uri}&name={name}"
+    const val STORAGE_SWIPER = "storage_swiper?mountId={mountId}&path={path}&preset={preset}"
+    const val QUICK_CROP = "quick_crop?uri={uri}&name={name}"
     const val EXPLORER_BATCH_RENAME = "explorer_batch_rename?mountId={mountId}&path={path}&selected={selected}"
     const val TEXT_CODE_EDITOR = "text_code_editor?mountId={mountId}&path={path}&uri={uri}&name={name}"
     const val TEXT_CODE_COMPARE = "text_code_compare?mountId={mountId}&path={path}&compareMountId={compareMountId}&comparePath={comparePath}"
@@ -301,6 +313,45 @@ object AppRoutes {
         return "storage_treemap?mountId=$m&path=$p"
     }
 
+    fun appManagerRoute(tab: String? = null, pkg: String? = null): String {
+        val t = tab?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val p = pkg?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        return if (p.isEmpty()) "app_manager?tab=$t" else "app_manager?tab=$t&pkg=$p"
+    }
+
+    fun permissionPilotRoute(tab: String? = null, pkg: String? = null): String {
+        val t = tab?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val p = pkg?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        return "permission_pilot?tab=$t&pkg=$p"
+    }
+
+    fun smartOpenWithRoute(tab: String? = null): String {
+        val t = tab?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        return "smart_open_with?tab=$t"
+    }
+
+    fun systemMaidRoute(tab: String? = null): String {
+        val t = tab?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        return "system_maid?tab=$t"
+    }
+
+    fun storageSwiperRoute(
+        mountId: String? = null,
+        path: String? = null,
+        preset: String? = null
+    ): String {
+        val m = mountId?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val p = path?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        val pr = preset?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        return "storage_swiper?mountId=$m&path=$p&preset=$pr"
+    }
+
+    fun quickCropRoute(uri: Uri? = null, name: String? = null): String {
+        val u = uri?.toString()?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        val n = name?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        return "quick_crop?uri=$u&name=$n"
+    }
+
     fun explorerBatchRenameRoute(
         mountId: String,
         path: String,
@@ -404,5 +455,56 @@ object AppRoutes {
         val u = uri?.toString()?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
         val n = name?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
         return "epub_reader?mountId=$m&path=$p&uri=$u&name=$n"
+    }
+
+    fun smsCallBackupRoute(tab: String? = null): String {
+        val t = tab?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        return "sms_call_backup?tab=$t"
+    }
+
+    fun telephonyBackupViewerRoute(
+        mountId: String? = null,
+        path: String? = null,
+        uri: Uri? = null,
+        name: String? = null
+    ): String {
+        val m = mountId?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val p = path?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        val u = uri?.toString()?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        val n = name?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        return "telephony_backup_viewer?mountId=$m&path=$p&uri=$u&name=$n"
+    }
+
+    fun keepassVaultRoute(
+        mountId: String? = null,
+        path: String? = null,
+        name: String? = null
+    ): String {
+        val m = mountId?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val p = path?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        val n = name?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        return "keepass_vault?mountId=$m&path=$p&name=$n"
+    }
+
+    fun sshTerminalRoute(
+        profileId: String? = null,
+        mode: String? = null
+    ): String {
+        val p = profileId?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val m = mode?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        return "ssh_terminal?profileId=$p&mode=$m"
+    }
+
+    fun folderVisualDiffRoute(
+        leftMount: String? = null,
+        leftPath: String? = null,
+        rightMount: String? = null,
+        rightPath: String? = null
+    ): String {
+        val lm = leftMount?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val lp = leftPath?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        val rm = rightMount?.takeIf { it.isNotBlank() }?.let(Uri::encode).orEmpty()
+        val rp = rightPath?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode).orEmpty()
+        return "folder_visual_diff?leftMount=$lm&leftPath=$lp&rightMount=$rm&rightPath=$rp"
     }
 }

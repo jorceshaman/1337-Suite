@@ -21,7 +21,7 @@ class MediaStudioBasicAdvancedStateTest {
 
     @Test
     fun `versionName is bumped to 1_0_2`() {
-        assertEquals("1.1.0", BuildConfig.VERSION_NAME)
+        assertEquals("1.2.0", BuildConfig.VERSION_NAME)
     }
 
     @Test

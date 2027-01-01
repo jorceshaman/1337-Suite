@@ -425,6 +425,17 @@ internal fun buildAiRemoteAndStandaloneDrawerItems(): List<DrawerItemSpec> = lis
         featureId = AppFeature.OPDS_BOOKS_COMICS.id,
         requiredAnyConfiguredServices = setOf(RemoteServiceId.OPDS)
     ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_SSH_TERMINAL,
+        route = "ssh_terminal?profileId=&mode=",
+        titleRes = R.string.drawer_item_ssh_terminal,
+        subtitleRes = R.string.drawer_sub_ssh_terminal,
+        icon = Icons.Rounded.Terminal,
+        parentGroupId = DrawerDestinationRegistry.GROUP_REMOTE_SERVERS,
+        defaultOrder = 15,
+        featureId = AppFeature.SSH_TERMINAL.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_SSH_TERMINAL
+    ),
 
     // ---- Standalone Top-Level Destinations ----
     DrawerItemSpec(

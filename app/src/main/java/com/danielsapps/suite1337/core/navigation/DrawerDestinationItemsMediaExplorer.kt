@@ -5,11 +5,15 @@ import androidx.compose.material.icons.automirrored.rounded.BrandingWatermark
 import androidx.compose.material.icons.automirrored.rounded.CallSplit
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.MergeType
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
+import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesomeMosaic
 import androidx.compose.material.icons.rounded.AutoGraph
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.BurstMode
+import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.DocumentScanner
@@ -23,6 +27,7 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Healing
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.VpnKey
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Memory
@@ -39,6 +44,7 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.RawOn
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Slideshow
+import androidx.compose.material.icons.rounded.Sms
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.SyncAlt
 import androidx.compose.material.icons.rounded.ViewCarousel
@@ -147,7 +153,7 @@ internal fun buildMediaAndExplorerDrawerItems(): List<DrawerItemSpec> = listOf(
         navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_EXPLORER
     ),
     DrawerItemSpec(
-        id = "text_code_editor",
+        id = DrawerDestinationRegistry.ITEM_TEXT_CODE_EDITOR,
         route = "text_code_editor?mountId=&path=&uri=&name=",
         titleRes = R.string.drawer_item_text_code_editor,
         subtitleRes = R.string.drawer_sub_text_code_editor,
@@ -231,6 +237,83 @@ internal fun buildMediaAndExplorerDrawerItems(): List<DrawerItemSpec> = listOf(
         defaultOrder = 7,
         featureId = AppFeature.STORAGE_TREEMAP.id,
         navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_STORAGE_TREEMAP
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_APP_MANAGER,
+        route = "app_manager?tab=",
+        titleRes = R.string.drawer_item_app_manager,
+        subtitleRes = R.string.drawer_sub_app_manager,
+        icon = Icons.Rounded.Apps,
+        parentGroupId = DrawerDestinationRegistry.GROUP_FILE_EXPLORER,
+        defaultOrder = 8,
+        featureId = AppFeature.APP_MANAGER.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_APP_MANAGER
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_PERMISSION_PILOT,
+        route = "permission_pilot?tab=&pkg=",
+        titleRes = R.string.drawer_item_permission_pilot,
+        subtitleRes = R.string.drawer_sub_permission_pilot,
+        icon = Icons.Rounded.AdminPanelSettings,
+        parentGroupId = DrawerDestinationRegistry.GROUP_FILE_EXPLORER,
+        defaultOrder = 9,
+        featureId = AppFeature.PERMISSION_PILOT.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_PERMISSION_PILOT
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_SMART_OPEN_WITH,
+        route = "smart_open_with?tab=",
+        titleRes = R.string.drawer_item_smart_open_with,
+        subtitleRes = R.string.drawer_sub_smart_open_with,
+        icon = Icons.AutoMirrored.Rounded.OpenInNew,
+        parentGroupId = DrawerDestinationRegistry.GROUP_FILE_EXPLORER,
+        defaultOrder = 10,
+        featureId = AppFeature.SMART_OPEN_WITH.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_SMART_OPEN_WITH
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_SYSTEM_MAID,
+        route = "system_maid?tab=",
+        titleRes = R.string.drawer_item_system_maid,
+        subtitleRes = R.string.drawer_sub_system_maid,
+        icon = Icons.Rounded.CleaningServices,
+        parentGroupId = DrawerDestinationRegistry.GROUP_FILE_EXPLORER,
+        defaultOrder = 11,
+        featureId = AppFeature.SYSTEM_MAID.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_SYSTEM_MAID
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_SMS_CALL_BACKUP,
+        route = "sms_call_backup?tab=",
+        titleRes = R.string.drawer_item_sms_call_backup,
+        subtitleRes = R.string.drawer_sub_sms_call_backup,
+        icon = Icons.Rounded.Sms,
+        parentGroupId = DrawerDestinationRegistry.GROUP_FILE_EXPLORER,
+        defaultOrder = 12,
+        featureId = AppFeature.SMS_CALL_BACKUP.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_SMS_CALL_BACKUP
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_KEEPASS_VAULT,
+        route = "keepass_vault?mountId=&path=&name=",
+        titleRes = R.string.drawer_item_keepass_vault,
+        subtitleRes = R.string.drawer_sub_keepass_vault,
+        icon = Icons.Rounded.VpnKey,
+        parentGroupId = DrawerDestinationRegistry.GROUP_FILE_EXPLORER,
+        defaultOrder = 13,
+        featureId = AppFeature.KEEPASS_VAULT.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_KEEPASS_VAULT
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_WATCH_FOLDER_RULES,
+        route = "watch_folder_rules",
+        titleRes = R.string.drawer_item_watch_folder_rules,
+        subtitleRes = R.string.drawer_sub_watch_folder_rules,
+        icon = Icons.Rounded.SyncAlt,
+        parentGroupId = DrawerDestinationRegistry.GROUP_FILE_EXPLORER,
+        defaultOrder = 14,
+        featureId = AppFeature.WATCH_FOLDER_RULES.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_WATCH_FOLDER_RULES
     ),
 
     // ---- Media Studio ----

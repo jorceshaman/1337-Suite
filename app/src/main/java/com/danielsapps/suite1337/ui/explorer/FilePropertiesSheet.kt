@@ -120,6 +120,7 @@ fun FilePropertiesSheet(
     onDismiss: () -> Unit,
     onComputeChecksumsNow: (() -> Unit)? = null,
     onUpgradeFullSha256: (() -> Unit)? = null,
+    onOpenVerifySignature: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val sheetState = rememberSuiteModalBottomSheetState(skipPartiallyExpanded = true)
@@ -381,6 +382,9 @@ fun FilePropertiesSheet(
                         }
                     }
                 }
+            }
+            if (!node.isDirectory && onOpenVerifySignature != null) {
+                FilePropertiesSignatureSection(node = node, onOpenVerifySignature = onOpenVerifySignature)
             }
             if (!node.isDirectory && node.providerType == ExplorerProviderType.LOCAL_DIRECT) {
                 com.danielsapps.suite1337.ui.viewer.MediaForensicsCard(

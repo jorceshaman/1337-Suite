@@ -113,6 +113,15 @@ class RemoteAiClient(
         if (forceRefresh || !snap.state.isReachable || snap.activeBaseUrl.isNullOrBlank()) {
             snap = endpointResolver.resolve(serviceId, configOverride = effectiveResolveConfig)
         }
+        if ((!snap.state.isReachable || snap.activeBaseUrl.isNullOrBlank()) &&
+            config.wolAutoWakeBeforeJobs &&
+            config.hasWolMacAddress
+        ) {
+            val woke = endpointResolver.ensureAwakeIfConfigured(serviceId, effectiveResolveConfig)
+            if (woke) {
+                snap = endpointResolver.getSnapshot(serviceId)
+            }
+        }
         val baseUrl = snap.activeBaseUrl?.takeIf { it.isNotBlank() && snap.state.isReachable }
             ?: run {
                 if (tier2Policy is CloudPrivacyDecision.Blocked) {

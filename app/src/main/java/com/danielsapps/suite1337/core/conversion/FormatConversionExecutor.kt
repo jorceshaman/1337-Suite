@@ -377,6 +377,21 @@ class FormatConversionExecutor(
                     primaryOut.writeText(converted, StandardCharsets.UTF_8)
                 }
 
+                // ---- SMS, MMS, RCS & Call Log SyncTech Backup Exports ----
+                FormatConversionRegistry.TELEPHONY_PDF,
+                FormatConversionRegistry.TELEPHONY_HTML,
+                FormatConversionRegistry.TELEPHONY_CSV,
+                FormatConversionRegistry.TELEPHONY_JSON -> {
+                    com.danielsapps.suite1337.core.backup.telephony.TelephonyConversationExporter.convertStagedBackup(
+                        context = context,
+                        stagedFile = stagedInput,
+                        targetId = target.id,
+                        passphrase = pwdCopy,
+                        archiveManager = archiveManager,
+                        outFile = primaryOut
+                    )
+                }
+
                 // ---- Structured Data, Pure-ZIP XLSX & SQLite ----
                 FormatConversionRegistry.DATA_CSV,
                 FormatConversionRegistry.DATA_TSV,

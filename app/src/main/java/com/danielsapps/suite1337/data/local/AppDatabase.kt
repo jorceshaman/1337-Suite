@@ -61,9 +61,12 @@ import androidx.room.migration.Migration
         ReadAlongChapterCheckpointEntity::class,
         PdfOcrPageCacheEntity::class,
         MediaClipEmbeddingEntity::class,
-        VideoTranscriptIndexEntity::class
+        VideoTranscriptIndexEntity::class,
+        PackagePermissionSnapshotEntity::class,
+        PermissionWatcherEventEntity::class,
+        StorageFreeSnapshotEntity::class
     ],
-    version = 25,
+    version = 27,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -96,6 +99,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun pdfOcrPageCacheDao(): PdfOcrPageCacheDao
     abstract fun mediaClipEmbeddingDao(): MediaClipEmbeddingDao
     abstract fun videoTranscriptIndexDao(): VideoTranscriptIndexDao
+    abstract fun permissionWatcherDao(): PermissionWatcherDao
+    abstract fun storageSnapshotDao(): StorageSnapshotDao
 
     companion object {
         const val DB_NAME = "video_editor_offline_gallery.db"
@@ -124,6 +129,8 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_22_23: Migration = AppDatabaseMigrationsV22ToV23.MIGRATION_22_23
         val MIGRATION_23_24: Migration = AppDatabaseMigrationsV23ToV24.MIGRATION_23_24
         val MIGRATION_24_25: Migration = AppDatabaseMigrationsV24ToV25.MIGRATION_24_25
+        val MIGRATION_25_26: Migration = AppDatabaseMigrationsV25ToV26.MIGRATION_25_26
+        val MIGRATION_26_27: Migration = AppDatabaseMigrationsV26ToV27.MIGRATION_26_27
 
         fun create(context: Context): AppDatabase {
             return Room.databaseBuilder(
@@ -156,7 +163,9 @@ abstract class AppDatabase : RoomDatabase() {
                     MIGRATION_21_22,
                     MIGRATION_22_23,
                     MIGRATION_23_24,
-                    MIGRATION_24_25
+                    MIGRATION_24_25,
+                    MIGRATION_25_26,
+                    MIGRATION_26_27
                 )
                 .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
                 .build()

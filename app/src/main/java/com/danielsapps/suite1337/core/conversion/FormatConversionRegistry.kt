@@ -122,6 +122,11 @@ object FormatConversionRegistry {
     const val PIM_VCF = "pim_vcf"
     const val PIM_ICS = "pim_ics"
 
+    const val TELEPHONY_PDF = "telephony_pdf"
+    const val TELEPHONY_HTML = "telephony_html"
+    const val TELEPHONY_CSV = "telephony_csv"
+    const val TELEPHONY_JSON = "telephony_json"
+
     // Source extension sets
     val IMAGE_EXTS = setOf("heic", "heif", "avif", "webp", "jxl", "psd", "tif", "tiff", "bmp", "qoi", "png", "jpg", "jpeg", "gif")
     val LAYER_PROJECT_EXTS = setOf("1337layers")
@@ -182,7 +187,8 @@ object FormatConversionRegistry {
         LUT,
         PKI,
         VCF,
-        ICS
+        ICS,
+        TELEPHONY_BACKUP
     }
 
     val ALL_TARGETS: Map<String, ConversionTargetDescriptor> = listOf(
@@ -307,7 +313,13 @@ object FormatConversionRegistry {
         ConversionTargetDescriptor(PIM_CSV, ConversionDomain.CONTACT_CALENDAR, "csv", "text/csv", R.string.conversion_target_csv, R.string.conversion_target_csv_sub),
         ConversionTargetDescriptor(PIM_JSON, ConversionDomain.CONTACT_CALENDAR, "json", "application/json", R.string.conversion_target_json, R.string.conversion_target_json_sub),
         ConversionTargetDescriptor(PIM_VCF, ConversionDomain.CONTACT_CALENDAR, "vcf", "text/vcard", R.string.conversion_target_vcf, R.string.conversion_target_vcf_sub),
-        ConversionTargetDescriptor(PIM_ICS, ConversionDomain.CONTACT_CALENDAR, "ics", "text/calendar", R.string.conversion_target_ics, R.string.conversion_target_ics_sub)
+        ConversionTargetDescriptor(PIM_ICS, ConversionDomain.CONTACT_CALENDAR, "ics", "text/calendar", R.string.conversion_target_ics, R.string.conversion_target_ics_sub),
+
+        // SMS, MMS, RCS & Call Log SyncTech Backups
+        ConversionTargetDescriptor(TELEPHONY_PDF, ConversionDomain.TELEPHONY_BACKUP, "pdf", "application/pdf", R.string.conversion_target_telephony_pdf, R.string.conversion_target_telephony_pdf_sub, supportedOptions = setOf(ConversionOptionKind.ARCHIVE_ENCRYPTION)),
+        ConversionTargetDescriptor(TELEPHONY_HTML, ConversionDomain.TELEPHONY_BACKUP, "html", "text/html", R.string.conversion_target_telephony_html, R.string.conversion_target_telephony_html_sub, supportedOptions = setOf(ConversionOptionKind.ARCHIVE_ENCRYPTION)),
+        ConversionTargetDescriptor(TELEPHONY_CSV, ConversionDomain.TELEPHONY_BACKUP, "csv", "text/csv", R.string.conversion_target_telephony_csv, R.string.conversion_target_telephony_csv_sub, supportedOptions = setOf(ConversionOptionKind.ARCHIVE_ENCRYPTION)),
+        ConversionTargetDescriptor(TELEPHONY_JSON, ConversionDomain.TELEPHONY_BACKUP, "json", "application/json", R.string.conversion_target_telephony_json, R.string.conversion_target_telephony_json_sub, supportedOptions = setOf(ConversionOptionKind.ARCHIVE_ENCRYPTION))
     ).associateBy { it.id }
 
     fun targetById(targetId: String): ConversionTargetDescriptor? = ALL_TARGETS[targetId]
@@ -425,6 +437,9 @@ object FormatConversionRegistry {
             SourceFamily.VCF, SourceFamily.ICS -> {
                 candidateIds += listOf(PIM_CSV, PIM_JSON)
             }
+            SourceFamily.TELEPHONY_BACKUP -> {
+                candidateIds += listOf(TELEPHONY_PDF, TELEPHONY_HTML, TELEPHONY_CSV, TELEPHONY_JSON)
+            }
         }
 
         // Remove redundant same-extension target for single files (except remux/repack/LUT/CBZ)
@@ -454,6 +469,9 @@ object FormatConversionRegistry {
     private fun classifyFamily(source: ConversionSourceRef): SourceFamily? {
         if (source.isDirectory) return SourceFamily.COMIC_FOLDER
         val ext = source.compoundExtension
+        if (com.danielsapps.suite1337.core.backup.telephony.TelephonyBackupRules.isTelephonyBackupFileName(source.displayName)) {
+            return SourceFamily.TELEPHONY_BACKUP
+        }
         return when {
             ext in RAW_EXTS -> SourceFamily.RAW_PHOTO
             ext in LAYER_PROJECT_EXTS -> SourceFamily.LAYER_PROJECT

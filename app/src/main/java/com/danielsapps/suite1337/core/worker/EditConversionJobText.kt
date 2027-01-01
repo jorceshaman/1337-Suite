@@ -46,6 +46,11 @@ object EditConversionJobText {
         EditConversionKind.AUDIOBOOK_READ_ALONG_SYNC -> res.getString(R.string.read_along_sync_job_title, item.rootLabel)
         EditConversionKind.PDF_OCR_AND_SYNC -> res.getString(R.string.pdf_ocr_sync_job_title, item.rootLabel)
         EditConversionKind.DOCUMENT_TOOLKIT_EXPORT -> res.getString(R.string.doc_toolkit_job_title, item.rootLabel)
+        EditConversionKind.APP_BACKUP_RESTORE -> res.getString(R.string.app_backup_job_title, item.rootLabel)
+        EditConversionKind.SYSTEM_MAID -> res.getString(R.string.system_maid_job_title, item.rootLabel)
+        EditConversionKind.TELEPHONY_BACKUP_RESTORE -> res.getString(R.string.telephony_backup_job_title, item.rootLabel)
+        EditConversionKind.FIND_IN_FILES -> res.getString(R.string.notepad_find_in_files_job_title, item.rootLabel)
+        EditConversionKind.WATCH_FOLDER_AUTOMATION -> res.getString(R.string.watch_folder_job_title, item.rootLabel)
         EditConversionKind.FILE_EDIT_OR_CONVERSION -> item.rootLabel
     }
 
@@ -79,6 +84,26 @@ object EditConversionJobText {
         }
         if (item.kind == EditConversionKind.DOCUMENT_TOOLKIT_EXPORT) {
             return if (item.activePath.isNotBlank()) item.activePath else res.getString(R.string.doc_toolkit_job_detail, item.unitsDone, item.unitsTotal.coerceAtLeast(1))
+        }
+        if (item.kind == EditConversionKind.APP_BACKUP_RESTORE) {
+            return if (item.activePath.isNotBlank()) item.activePath
+            else res.getString(R.string.app_backup_job_progress, item.unitsDone, item.unitsTotal.coerceAtLeast(1))
+        }
+        if (item.kind == EditConversionKind.SYSTEM_MAID) {
+            return if (item.activePath.isNotBlank()) item.activePath
+            else res.getString(R.string.system_maid_job_progress, item.unitsDone, item.unitsTotal.coerceAtLeast(1))
+        }
+        if (item.kind == EditConversionKind.TELEPHONY_BACKUP_RESTORE) {
+            return if (item.activePath.isNotBlank()) item.activePath
+            else res.getString(R.string.telephony_backup_job_default_title)
+        }
+        if (item.kind == EditConversionKind.FIND_IN_FILES) {
+            return if (item.activePath.isNotBlank()) item.activePath
+            else res.getString(R.string.notepad_find_in_files_job_progress, item.unitsDone, item.unitsTotal.coerceAtLeast(1), item.itemsDone)
+        }
+        if (item.kind == EditConversionKind.WATCH_FOLDER_AUTOMATION) {
+            return if (item.activePath.isNotBlank()) item.activePath
+            else res.getString(R.string.watch_folder_job_progress, item.unitsDone, item.unitsTotal.coerceAtLeast(1))
         }
         if (item.kind == EditConversionKind.FILE_EDIT_OR_CONVERSION) {
             return item.activePath

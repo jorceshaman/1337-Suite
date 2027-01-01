@@ -186,6 +186,8 @@ class MainActivity : AppCompatActivity() {
         )
         if (savedInstanceState == null) {
             if (!handleOAuthRedirectIfPresent(intent, appContainer) &&
+                intent?.action != ACTION_SMART_OPEN_INTERNAL &&
+                intent?.action != Intent.ACTION_EDIT &&
                 IncomingShareRouter.isActionableShareOrViewIntent(intent, packageName)
             ) {
                 appContainer.incomingShareRouter.handleIntent(intent)
@@ -265,6 +267,8 @@ class MainActivity : AppCompatActivity() {
         setIntent(intent)
         val appContainer = (application as VideoEditorApplication).container
         if (!handleOAuthRedirectIfPresent(intent, appContainer) &&
+            intent.action != ACTION_SMART_OPEN_INTERNAL &&
+            intent.action != Intent.ACTION_EDIT &&
             IncomingShareRouter.isActionableShareOrViewIntent(intent, packageName)
         ) {
             appContainer.incomingShareRouter.handleIntent(intent)
@@ -287,6 +291,23 @@ class MainActivity : AppCompatActivity() {
         appContainer: com.danielsapps.suite1337.core.di.AppContainer
     ) {
         if (intent == null) return
+        if (handleSmartOpenInternalIntent(intent, appContainer)) {
+            return
+        }
+        if (intent.action == Intent.ACTION_EDIT && intent.data != null) {
+            val editSettings = appContainer.appSettingsPreferences.settingsState.value
+            if (editSettings.isFeatureVisible(AppFeature.TEXT_CODE_EDITOR)) {
+                val editUri = intent.data!!
+                val displayName = editUri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
+                appContainer.gallerySelectionHolder.postPendingRoute(
+                    com.danielsapps.suite1337.ui.navigation.AppRoutes.textCodeEditorRoute(
+                        uri = editUri,
+                        name = displayName
+                    )
+                )
+            }
+            return
+        }
         if (appContainer.notificationDeepLinkCoordinator.ingestIntent(intent)) {
             return
         }
@@ -498,10 +519,92 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_OPEN_ROUTE = "com.danielsapps.suite1337.extra.OPEN_ROUTE"
+        const val ACTION_SMART_OPEN_INTERNAL = "com.danielsapps.suite1337.action.SMART_OPEN_INTERNAL"
+        const val EXTRA_SMART_OPEN_INTERNAL_TARGET = "com.danielsapps.suite1337.extra.SMART_OPEN_INTERNAL_TARGET"
+        const val EXTRA_SMART_OPEN_DISPLAY_NAME = "com.danielsapps.suite1337.extra.SMART_OPEN_DISPLAY_NAME"
         const val ACTION_PIP_CONTROL = "com.danielsapps.suite1337.action.PIP_CONTROL"
         const val EXTRA_PIP_COMMAND = "extra_pip_command"
         const val CMD_PIP_REWIND_10 = "rewind_10"
         const val CMD_PIP_TOGGLE_PLAY = "toggle_play"
         const val CMD_PIP_FORWARD_10 = "forward_10"
+    }
+
+    private fun handleSmartOpenInternalIntent(
+        intent: Intent,
+        appContainer: com.danielsapps.suite1337.core.di.AppContainer
+    ): Boolean {
+        if (intent.action != ACTION_SMART_OPEN_INTERNAL) return false
+        val targetId = com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.fromId(
+            intent.getStringExtra(EXTRA_SMART_OPEN_INTERNAL_TARGET)
+        ) ?: return false
+        val targetUri = intent.data ?: return false
+        val displayName = intent.getStringExtra(EXTRA_SMART_OPEN_DISPLAY_NAME)
+            ?.takeIf { it.isNotBlank() }
+            ?: targetUri.lastPathSegment?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
+        val mime = intent.type?.takeIf { it.isNotBlank() && it != "*/*" }
+        val settings = appContainer.appSettingsPreferences.settingsState.value
+        val localFile = if (targetUri.scheme.equals("file", ignoreCase = true) && !targetUri.path.isNullOrBlank()) {
+            java.io.File(targetUri.path!!)
+        } else {
+            null
+        }
+        val appRoutes = com.danielsapps.suite1337.ui.navigation.AppRoutes
+        val isComic = (mime != null && (mime.contains("comicbook", ignoreCase = true) || mime.endsWith("cbz", ignoreCase = true) || mime.endsWith("cbr", ignoreCase = true))) ||
+            listOf("cbz", "cbr", "cb7", "cbt").any { ext -> displayName?.endsWith(".$ext", ignoreCase = true) == true }
+        val directRoute = when (targetId) {
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.PDF_VIEWER ->
+                appRoutes.pdfViewerRoute(uri = targetUri, name = displayName)
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.MEDIA_VIEWER ->
+                appRoutes.mediaViewerStandaloneRoute(uri = targetUri, mimeType = mime)
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.QUICK_CROP ->
+                appRoutes.quickCropRoute(uri = targetUri, name = displayName)
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.MUSIC_PLAYER ->
+                appRoutes.mediaPlayerRoute(uri = targetUri)
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.TEXT_CODE_EDITOR ->
+                appRoutes.textCodeEditorRoute(uri = targetUri, name = displayName)
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.EBOOK_COMIC_READER ->
+                if (isComic) appRoutes.comicReaderRoute(uri = targetUri, name = displayName)
+                else appRoutes.epubReaderRoute(uri = targetUri, name = displayName)
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.ARCHIVE_BROWSER -> {
+                if (localFile != null && localFile.exists()) {
+                    appRoutes.explorerRoute(path = localFile.parentFile?.absolutePath ?: localFile.absolutePath)
+                } else {
+                    lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                        val stagedParent = runCatching {
+                            val ext = displayName?.substringAfterLast('.', "zip")?.takeIf { it.isNotBlank() } ?: "zip"
+                            val stem = displayName?.substringBeforeLast('.')?.takeIf { it.isNotBlank() } ?: "archive"
+                            val dst = appContainer.scopedMediaStorage.createIncomingShareFile(ext, stem)
+                            contentResolver.openInputStream(targetUri)?.use { inp ->
+                                dst.outputStream().use { out -> inp.copyTo(out) }
+                            }
+                            dst.parentFile?.absolutePath
+                        }.getOrNull()
+                        if (!stagedParent.isNullOrBlank()) {
+                            appContainer.gallerySelectionHolder.postPendingRoute(
+                                appRoutes.explorerRoute(path = stagedParent)
+                            )
+                        }
+                    }
+                    return true
+                }
+            }
+            com.danielsapps.suite1337.core.system.openwith.SmartOpenInternalTargetId.APK_INSPECTOR -> {
+                appContainer.apkPackageInstallerCoordinator.openForIncomingFileOrUri(
+                    uri = targetUri,
+                    displayName = displayName ?: "package.apk",
+                    stagedFile = localFile
+                )
+                return true
+            }
+        }
+        val accessible = com.danielsapps.suite1337.core.navigation.DrawerDestinationRegistry.isRouteAccessible(
+            routePatternOrRaw = directRoute,
+            settings = settings,
+            configuredRemoteServices = appContainer.configuredRemoteServicesFlow.value
+        )
+        if (accessible) {
+            appContainer.gallerySelectionHolder.postPendingRoute(directRoute)
+        }
+        return true
     }
 }

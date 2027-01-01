@@ -121,6 +121,7 @@ internal fun NavGraphBuilder.remoteServerRoutes(
                     launchSingleTop = true
                 }
             },
+            p2pSyncController = container.p2pSyncController,
             onBack = { navController.popBackStack() }
         )
     }

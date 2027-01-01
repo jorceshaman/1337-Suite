@@ -89,7 +89,13 @@ data class LanServerState(
     val fgsUsedLast24hMs: Long = 0L,
     val fgsDailyBudgetMs: Long = SIX_HOURS_MS,
     val rootPortForwardingActive: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val webDropActive: Boolean = false,
+    val webDropUrl: String? = null,
+    val webDropPin: String? = null,
+    val webDropExpiresAtMs: Long? = null,
+    val webDropReceivedCount: Int = 0,
+    val webDropClipboardText: String = ""
 ) {
     val isRunning: Boolean get() = status == LanServerStatus.RUNNING || status == LanServerStatus.STARTING
 

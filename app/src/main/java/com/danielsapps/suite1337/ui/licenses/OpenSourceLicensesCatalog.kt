@@ -451,6 +451,25 @@ internal val bundledLicenses = listOf(
             Self-hosted AI REST APIs: IOPaint, ComfyUI / SD WebUI Forge, Ollama (OpenAI-compatible), and faster-whisper — opt-in LAN/self-hosted integrations with zero telemetry.
             No connections are made unless explicitly configured and enabled by the user.
         """.trimIndent()
+    ),
+    LibraryLicenseEntry(
+        name = "KeePass KDBX v3.1/v4, OpenPGP & SyncTech XML Formats",
+        licenseBadge = "Open Format Specifications (GPLv3 / RFC 4880)",
+        summary = UiText.StringResource(R.string.licenses_lib_keepass_summary),
+        noticeText = """
+            KeePass KDBX v3.1/v4 binary container format — clean-room Kotlin implementation using Argon2id, AES-256-CBC, ChaCha20, and HMAC-SHA256 via Bouncy Castle.
+            OpenPGP / RFC 4880 & detached signature verification concepts for portable `.1337enc`/`.sig` file crypto (hybrid X25519 + ML-KEM-768).
+            SyncTech SMS Backup & Restore XML schema compatibility — opt-in on-device backup/restore via temporary ROLE_SMS handoff.
+        """.trimIndent()
+    ),
+    LibraryLicenseEntry(
+        name = "ECMA-48 / VT100 / xterm-256color & AMD Magic Packet WoL",
+        licenseBadge = "Open Protocol Specifications",
+        summary = UiText.StringResource(R.string.licenses_lib_vt100_wol_summary),
+        noticeText = """
+            ECMA-48 / ISO/IEC 6429, DEC VT100, and xterm-256color ANSI escape sequence specifications for the interactive SSH & local terminal emulator.
+            AMD Magic Packet Wake-on-LAN (102-byte 6x0xFF + 16xMAC UDP frame) and mutual-TLS X.509 certificate pinning over standard Java/Android TLS APIs.
+        """.trimIndent()
     )
 )
 

@@ -45,6 +45,7 @@ data class DeviceHostServerUiState(
     val selectedQrProtocol: LanProtocol = LanProtocol.WEBDAV,
     val qrBitmap: Bitmap? = null,
     val qrUrl: String? = null,
+    val webDropQrBitmap: Bitmap? = null,
     val statusMessage: UiText? = null
 )
 
@@ -57,6 +58,7 @@ class DeviceHostServerViewModel(
 
     private val selectedQrProtocolFlow = MutableStateFlow(LanProtocol.WEBDAV)
     private val qrBitmapFlow = MutableStateFlow<Pair<String?, Bitmap?>>(null to null)
+    private val webDropQrBitmapFlow = MutableStateFlow<Pair<String?, Bitmap?>>(null to null)
     private val statusMessageFlow = MutableStateFlow<UiText?>(null)
 
     private val rootPresets: List<SafeRootPreset> by lazy { buildSafeRootPresets() }
@@ -65,8 +67,8 @@ class DeviceHostServerViewModel(
         combine(controller.state, controller.credentials, settingsPreferences.settingsFlow) { srv, creds, settings ->
             Triple(srv, creds ?: LanCredentials("suite1337", ""), settings)
         },
-        combine(rootPrivilegeManager.status, selectedQrProtocolFlow, qrBitmapFlow, statusMessageFlow) { rootStat, qrProto, qrPair, msg ->
-            Quad(rootStat, qrProto, qrPair, msg)
+        combine(rootPrivilegeManager.status, selectedQrProtocolFlow, qrBitmapFlow, webDropQrBitmapFlow, statusMessageFlow) { rootStat, qrProto, qrPair, dropQrPair, msg ->
+            Quint(rootStat, qrProto, qrPair, dropQrPair, msg)
         }
     ) { left, right ->
         val srv = left.first
@@ -82,6 +84,7 @@ class DeviceHostServerViewModel(
             LanProtocol.SMB -> srv.smbUrl
         }
         val bmp = if (url != null && right.c.first == url) right.c.second else null
+        val dropBmp = if (srv.webDropUrl != null && right.d.first == srv.webDropUrl) right.d.second else null
 
         DeviceHostServerUiState(
             serverState = srv,
@@ -93,7 +96,8 @@ class DeviceHostServerViewModel(
             selectedQrProtocol = activeProto,
             qrBitmap = bmp,
             qrUrl = url,
-            statusMessage = right.d
+            webDropQrBitmap = dropBmp,
+            statusMessage = right.e
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DeviceHostServerUiState())
 
@@ -122,6 +126,37 @@ class DeviceHostServerViewModel(
                 }
             }
         }
+        viewModelScope.launch {
+            controller.state.collect { srv ->
+                val dropUrl = srv.webDropUrl.takeIf { srv.webDropActive }
+                if (dropUrl.isNullOrBlank()) {
+                    webDropQrBitmapFlow.value = null to null
+                } else if (webDropQrBitmapFlow.value.first != dropUrl) {
+                    val bmp = withContext(Dispatchers.Default) {
+                        runCatching { ColorPaletteAndQrEngine.generateQrBitmap(dropUrl, sizePx = 512) }.getOrNull()
+                    }
+                    webDropQrBitmapFlow.value = dropUrl to bmp
+                }
+            }
+        }
+    }
+
+    fun toggleWebDrop(enable: Boolean, requirePin: Boolean) {
+        if (enable) {
+            controller.startWebDropPortal(requirePin = requirePin).onFailure { err ->
+                statusMessageFlow.value = UserFriendlyErrorMapper.map(err)
+            }
+        } else {
+            controller.stopWebDropPortal()
+        }
+    }
+
+    fun regenerateWebDropToken(requirePin: Boolean) {
+        controller.regenerateWebDropToken(requirePin)
+    }
+
+    fun pushWebDropClipboard(text: String) {
+        controller.setWebDropClipboardText(text)
     }
 
     fun toggleServer(enable: Boolean) {
@@ -315,7 +350,7 @@ class DeviceHostServerViewModel(
         return null
     }
 
-    private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
+    private data class Quint<A, B, C, D, E>(val a: A, val b: B, val c: C, val d: D, val e: E)
 
     companion object {
         fun factory(

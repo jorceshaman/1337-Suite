@@ -174,7 +174,11 @@ fun ExplorerNodeActionSheet(
     isIncludedInGallery: Boolean = false,
     onOpenSpectrogram: (() -> Unit)? = null,
     onSetRingtone: (() -> Unit)? = null,
-    onOpenChapterEditor: (() -> Unit)? = null
+    onOpenChapterEditor: (() -> Unit)? = null,
+    onOpenKeePassVault: (() -> Unit)? = null,
+    onEncryptFile: (() -> Unit)? = null,
+    onDecryptFile: (() -> Unit)? = null,
+    onVerifySignature: (() -> Unit)? = null
 ) {
     val sheetState = rememberSuiteModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
@@ -668,6 +672,43 @@ fun ExplorerNodeActionSheet(
                         Icons.Rounded.FolderZip,
                         stringResource(R.string.explorer_dlg_compress_file),
                         onClick = { onDismiss(); onCompressSelection() }
+                    )
+                }
+                if (!node.isDirectory && onOpenKeePassVault != null &&
+                    com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier.isKeepassFileName(node.name) &&
+                    settings.isFeatureVisible(AppFeature.KEEPASS_VAULT)
+                ) {
+                    SheetActionRow(
+                        Icons.Rounded.Security,
+                        stringResource(R.string.keepass_open_in_vault_action),
+                        onClick = { onDismiss(); onOpenKeePassVault() }
+                    )
+                }
+                if (!node.isDirectory && onEncryptFile != null) {
+                    SheetActionRow(
+                        Icons.Rounded.Security,
+                        stringResource(R.string.filecrypto_action_encrypt),
+                        onClick = { onDismiss(); onEncryptFile() }
+                    )
+                }
+                if (!node.isDirectory && onDecryptFile != null &&
+                    com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier.isEncryptedFileName(node.name)
+                ) {
+                    SheetActionRow(
+                        Icons.Rounded.Security,
+                        stringResource(R.string.filecrypto_action_decrypt),
+                        onClick = { onDismiss(); onDecryptFile() }
+                    )
+                }
+                if (!node.isDirectory && onVerifySignature != null) {
+                    SheetActionRow(
+                        Icons.Rounded.CheckCircle,
+                        stringResource(
+                            if (com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier.isSignatureFileName(node.name)) {
+                                R.string.filecrypto_action_verify_sig
+                            } else R.string.filecrypto_action_sign_detached
+                        ),
+                        onClick = { onDismiss(); onVerifySignature() }
                     )
                 }
                 SheetActionRow(Icons.Rounded.DriveFileRenameOutline, stringResource(R.string.explorer_dlg_rename), onClick = { onDismiss(); onRename() })

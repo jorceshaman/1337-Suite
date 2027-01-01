@@ -23,6 +23,16 @@ enum class EditConversionKind {
     PDF_OCR_AND_SYNC,
     /** Editable OpenXML `.pptx`, Vertical Long Image, Watermark/Bates, or Overlay Translation export. */
     DOCUMENT_TOOLKIT_EXPORT,
+    /** App Manager APK/APKS/XAPK backup, auto-archive, retention pruning, and batch restore jobs. */
+    APP_BACKUP_RESTORE,
+    /** System Maid & Cleaner scans, safe cleans, SQLite VACUUM, and scheduled maintenance runs. */
+    SYSTEM_MAID,
+    /** SMS, MMS, RCS & Call Log streaming backup, archive merge, restore, and media extraction jobs. */
+    TELEPHONY_BACKUP_RESTORE,
+    /** Async Find & Replace in Files directory scans and confirmed batch `.1337part` writes. */
+    FIND_IN_FILES,
+    /** Debounced local Watch-Folder automation rules (convert, strip EXIF/GPS, compress, sort). */
+    WATCH_FOLDER_AUTOMATION,
     /** General media/archive/AI/workflow/format-conversion batch jobs mirrored from WorkManager FGS sessions. */
     FILE_EDIT_OR_CONVERSION
 }

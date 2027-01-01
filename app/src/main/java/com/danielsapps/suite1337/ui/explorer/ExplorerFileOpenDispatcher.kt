@@ -34,6 +34,10 @@ internal object ExplorerFileOpenDispatcher {
         onOpenInSqliteViewer: (ExplorerNode) -> Unit,
         onOpenInTextEditor: (ExplorerNode) -> Unit,
         onOpenInLayerStudio: ((ExplorerNode) -> Unit)?,
+        onOpenTelephonyBackup: ((ExplorerNode) -> Unit)? = null,
+        onOpenKeePassVault: ((ExplorerNode) -> Unit)? = null,
+        onDecryptFileCrypto: ((ExplorerNode) -> Unit)? = null,
+        onVerifySignature: ((ExplorerNode) -> Unit)? = null,
         onFallbackActionSheet: (ExplorerNode) -> Unit
     ) {
         if (state.isSelectionMode) { viewModel.toggleSelect(node); return }
@@ -44,6 +48,34 @@ internal object ExplorerFileOpenDispatcher {
         if (node.isAndroidInstallablePackage) {
             if (apkInstallerCoordinator != null) apkInstallerCoordinator.openForExplorerNode(node)
             else viewModel.inspectApk(node)
+            return
+        }
+        if (onOpenTelephonyBackup != null &&
+            com.danielsapps.suite1337.core.backup.telephony.TelephonyBackupRules.isTelephonyBackupFileName(node.name) &&
+            settings.isFeatureVisible(AppFeature.SMS_CALL_BACKUP)
+        ) {
+            viewModel.recordViewerOpenFromTab(tab.tabId, node.name)
+            onOpenTelephonyBackup(node)
+            return
+        }
+        if (onOpenKeePassVault != null &&
+            com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier.isKeepassFileName(node.name) &&
+            settings.isFeatureVisible(AppFeature.KEEPASS_VAULT)
+        ) {
+            viewModel.recordViewerOpenFromTab(tab.tabId, node.name)
+            onOpenKeePassVault(node)
+            return
+        }
+        if (onDecryptFileCrypto != null &&
+            com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier.isEncryptedFileName(node.name)
+        ) {
+            onDecryptFileCrypto(node)
+            return
+        }
+        if (onVerifySignature != null &&
+            com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier.isSignatureFileName(node.name)
+        ) {
+            onVerifySignature(node)
             return
         }
         if ((MirroredThumbDbStore.isThumbsDbFileName(node.name) || MirroredHashListStore.isHashListFileName(node.name)) &&

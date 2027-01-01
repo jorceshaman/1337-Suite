@@ -529,7 +529,7 @@ class LanGalleryCanonicalIdentityAndSubfoldersTest {
 
     @Test
     fun versionName_is_1_0_3_and_galleryScaffoldInsets_applyTopPaddingOnce() {
-        assertEquals("1.1.0", BuildConfig.VERSION_NAME)
+        assertEquals("1.2.0", BuildConfig.VERSION_NAME)
 
         val insets = GalleryScaffoldInsetPolicy.compute(scaffoldTopDp = 96f, scaffoldBottomDp = 48f)
         assertEquals(96f, insets.outerTopPaddingDp, 0.001f)

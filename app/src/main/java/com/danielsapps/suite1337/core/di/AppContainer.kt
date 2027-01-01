@@ -186,47 +186,6 @@ import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/**
- * In-memory handoff buffer for launching editors pre-populated with single or multiple URIs
- * selected from the Gallery, Full-Screen Media Viewer, or incoming Android Share Intents.
- */
-class GallerySelectionHolder {
-    private val pendingUrisRef = AtomicReference<List<Uri>>(emptyList())
-    private val pendingScannerUrisRef = AtomicReference<List<Uri>>(emptyList())
-
-    fun setPendingScannerUris(uris: List<Uri>) { pendingScannerUrisRef.set(uris) }
-    fun consumePendingScannerUris(): List<Uri> = pendingScannerUrisRef.getAndSet(emptyList())
-
-    private var pendingLayerOverlayUri: Uri? = null
-    private var pendingIOPaintPrompts: Pair<String, String>? = null
-
-    fun setPendingIOPaintPrompts(positive: String, negative: String) { pendingIOPaintPrompts = positive to negative }
-    fun consumePendingIOPaintPrompts(): Pair<String, String>? = pendingIOPaintPrompts.also { pendingIOPaintPrompts = null }
-
-    private val _incomingShareUris = MutableStateFlow<List<Uri>>(emptyList())
-    val incomingShareUris: StateFlow<List<Uri>> = _incomingShareUris.asStateFlow()
-
-    private val _pendingRoute = MutableStateFlow<String?>(null)
-    val pendingRoute: StateFlow<String?> = _pendingRoute.asStateFlow()
-
-    fun setPendingUris(uris: List<Uri>) { pendingUrisRef.set(uris) }
-    fun consumePendingUris(): List<Uri> = pendingUrisRef.getAndSet(emptyList())
-
-    fun setPendingLayerOverlayUri(uri: Uri?) { pendingLayerOverlayUri = uri }
-    fun consumePendingLayerOverlayUri(): Uri? = pendingLayerOverlayUri.also { pendingLayerOverlayUri = null }
-
-    fun postIncomingShare(uris: List<Uri>) { if (uris.isNotEmpty()) _incomingShareUris.value = uris }
-    fun clearIncomingShare() { _incomingShareUris.value = emptyList() }
-    fun postPendingRoute(route: String?) { if (!route.isNullOrBlank()) _pendingRoute.value = route }
-    fun clearPendingRoute() { _pendingRoute.value = null }
-}
-
-data class QueueBadgeSummary(
-    val runningCount: Int = 0,
-    val queuedCount: Int = 0,
-    val activeCount: Int = 0
-)
-
 class AppContainer(context: Context) {
     private val appContext: Context = context.applicationContext
     private val maintenanceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -364,6 +323,7 @@ class AppContainer(context: Context) {
             launch { runCatching { runLegacyThumbCacheMigration() } }
             launch { runCatching { AppContainerLanGalleryWiring.runStartupLanAndThumbRepair(this@AppContainer) } }
             if (File(appContext.filesDir, "recycle_bin").exists()) runCatching { recycleBinManager.purgeExpired(initialSettings.recycleBinRetentionDays) }
+            runCatching { temporarySmsRoleController.releaseAndDisableComponents(forceDisable = false) }
             val dbExists = appContext.getDatabasePath(AppDatabase.DB_NAME).exists()
             if (dbExists) {
                 runCatching { databaseRetentionPruner.pruneAll() }; runCatching { foregroundServiceQuotaTracker.closeDanglingSessionsAsync() }
@@ -455,6 +415,38 @@ class AppContainer(context: Context) {
                     if (!settings.isFeatureVisible(AppFeature.PODCASTS)) PodcastWorkScheduler.cancel(appContext)
                     if (!settings.isFeatureVisible(AppFeature.INTERNET_RADIO)) radioAndCast.cancelDisabledRadioFeatures(); radioAndCast.syncVolumeBoosterFeatureVisibility(settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER))
                     if (!settings.isFeatureVisible(AppFeature.LOCALSEND_LAN_DROP) && isLocalSendControllerInitialized) localSendController.stopAll()
+                    val appManagerEnabled = settings.isFeatureVisible(AppFeature.APP_MANAGER)
+                    val permPilotEnabled = settings.isFeatureVisible(AppFeature.PERMISSION_PILOT)
+                    val smartOpenEnabled = settings.isFeatureVisible(AppFeature.SMART_OPEN_WITH)
+                    if (!smartOpenEnabled) {
+                        runCatching { smartOpenAliasController.disableAllAliases() }
+                    } else if (smartOpenRulesRepository.hasPersistedConfigFile() || appManagerWiring.isSmartOpenRulesRepositoryInitialized) {
+                        runCatching {
+                            val enabledCats = smartOpenRulesRepository.awaitLoadedConfig().enabledCategories()
+                            smartOpenAliasController.reconcileAliases(enabledCats, isFeatureVisible = true)
+                        }
+                    }
+                    com.danielsapps.suite1337.core.system.appbackup.PackageUpdateEventReceiver.syncEnabledState(appContext, appManagerEnabled || permPilotEnabled)
+                    if (!appManagerEnabled) com.danielsapps.suite1337.core.system.appbackup.AppBackupWorkScheduler.cancelAllAutoBackups(appContext)
+                    if (!settings.isFeatureVisible(AppFeature.FILE_EXPLORER) || !settings.isFeatureVisible(AppFeature.SYSTEM_MAID)) {
+                        com.danielsapps.suite1337.core.system.maid.SystemMaidWorkScheduler.cancel(appContext)
+                    }
+                    if (!settings.isFeatureVisible(AppFeature.FILE_EXPLORER) || !settings.isFeatureVisible(AppFeature.SMS_CALL_BACKUP)) {
+                        runCatching { temporarySmsRoleController.releaseAndDisableComponents(forceDisable = true) }
+                        com.danielsapps.suite1337.core.backup.telephony.TelephonyBackupWorkScheduler.cancel(appContext)
+                    }
+                    if (!settings.isFeatureVisible(AppFeature.FILE_EXPLORER) || !settings.isFeatureVisible(AppFeature.WATCH_FOLDER_RULES) || networkAutomationWiring.hasWatchFolderRulesFile() || networkAutomationWiring.isWatchFolderCoordinatorInitialized) {
+                        runCatching { watchFolderCoordinator.reconcileVisibility(settings) }
+                    }
+                    if (networkAutomationWiring.isP2pSyncControllerInitialized) {
+                        runCatching { p2pSyncController.onFolderSyncVisibilityChanged(settings.isFeatureVisible(AppFeature.FOLDER_SYNC)) }
+                    }
+                    runCatching { keePassAutofillComponentController.syncComponentState(settings) }
+                    if ((!settings.isFeatureVisible(AppFeature.FILE_EXPLORER) || !settings.isFeatureVisible(AppFeature.KEEPASS_VAULT)) &&
+                        securityWiring.isKeePassRepositoryInitialized
+                    ) {
+                        keePassVaultRepository.lockAllVaults()
+                    }
                     runCatching {
                         SuiteMusicWidgetUpdater.syncWidgetReceiverVisibility(
                             appContext, settings.isFeatureVisible(AppFeature.MUSIC_SURFACE_LIBRARY) || settings.isFeatureVisible(AppFeature.UNIVERSAL_PLAYER)
@@ -490,42 +482,8 @@ class AppContainer(context: Context) {
         }
     }
 
-    private suspend fun warmRemoteService(cfg: RemoteServiceConfig) {
-        val snap = runCatching { twoTierEndpointResolver.resolve(cfg.serviceId, cfg) }.getOrNull(); val reachable = snap?.state?.isReachable == true
-        when {
-            cfg.serviceId == RemoteServiceId.IMMICH && cfg.hasSavedCredentials && reachable -> runCatching { immichApiClient.fetchAndPublishQuota() }
-            cfg.serviceId == RemoteServiceId.NAVIDROME && cfg.hasSavedCredentials && reachable && !navidromeAuthCircuitBreaker.isTripped -> {
-                runCatching { navidromeApiClient.getOpenSubsonicExtensions(cfg) }; runCatching { navidromeOfflineCacheManager.publishQuotaToMonitor() }; runCatching { navidromeInteractionSyncManager.flushPendingQueue() }
-            }
-            cfg.serviceId == RemoteServiceId.JELLYFIN && cfg.hasSavedCredentials && reachable -> { runCatching { jellyfinOfflineDownloadManager.publishQuotaToMonitor() }; runCatching { jellyfinProgressSyncManager.flushPendingQueue() } }
-            cfg.serviceId == RemoteServiceId.AUDIOBOOKSHELF && cfg.hasSavedCredentials && reachable -> { runCatching { audiobookshelfOfflineCacheManager.publishQuotaToMonitor() }; runCatching { audiobookshelfSessionSyncManager.flushPendingQueue() } }
-            cfg.serviceId == RemoteServiceId.LISTENBRAINZ && cfg.hasSavedCredentials && reachable -> runCatching { listenBrainzScrobbleManager.flushPendingQueue() }
-            cfg.serviceId == RemoteServiceId.GPODDER && cfg.hasSavedCredentials && reachable -> runCatching { gpodderSyncEngine.syncNow() }
-            cfg.serviceId == RemoteServiceId.IOPAINT && cfg.hasSavedCredentials && reachable -> runCatching { iopaintApiClient.fetchServerCapabilities() }
-            cfg.serviceId == RemoteServiceId.SNAPOTTER && cfg.hasSavedCredentials && reachable -> runCatching { snapOtterApiClient.fetchCapabilities() }
-            cfg.serviceId == RemoteServiceId.COMFYUI && cfg.hasSavedCredentials && reachable -> runCatching { comfyUiApiClient.fetchSystemStats() }
-            cfg.serviceId == RemoteServiceId.SD_WEBUI_FORGE && cfg.hasSavedCredentials && reachable -> runCatching { sdWebUiForgeApiClient.fetchMemoryStats() }
-            cfg.serviceId.supportsExplorerMount && cfg.hasSavedCredentials && (reachable || cfg.serviceId.isOAuthConsumerCloud) ->
-                runCatching { remoteStorageCoordinator.refreshQuotaForService(cfg.serviceId) }
-        }
-    }
-
-    private suspend fun runLegacyThumbCacheMigration() =
-        com.danielsapps.suite1337.core.explorer.thumbs.LegacyAppCacheThumbnailMigrator.runAndroidStartupMigration(
-            appContext, remoteStorageCoordinator.universalThumbPackStore,
-            { appSettingsPreferences.awaitLoadedSettings().hasCompletedAppCacheThumbPurgeV1 },
-            { appSettingsPreferences.setHasCompletedAppCacheThumbPurgeV1(true) },
-            { if (isWideFormatImageLoaderInitialized) runCatching { wideFormatImageLoader.diskCache?.clear() }; if (isRemoteImageLoaderInitialized) runCatching { remoteImageLoader.diskCache?.clear() } },
-            { appSettingsPreferences.awaitLoadedSettings().allowMobileDataTransfers },
-            { networkChangeMonitor.topologyFlow.value.let { !it.isUnmetered && !it.hasLanOrVpn } },
-            { uri ->
-                val p = com.danielsapps.suite1337.core.remote.streaming.RemoteStreamUri.parse(uri) ?: return@runAndroidStartupMigration null
-                val b = remoteStorageCoordinator.smbClientForMountId(p.mountId)?.let { com.danielsapps.suite1337.core.explorer.thumbs.SmbFolderThumbPackBackend(it, p.virtualPath) }
-                    ?: remoteStorageCoordinator.fileSystemForMountId(p.mountId)?.let { com.danielsapps.suite1337.core.explorer.thumbs.ExplorerFsThumbPackBackend(it, p.virtualPath) }
-                    ?: return@runAndroidStartupMigration null
-                "${p.mountId}::${p.virtualPath}" to b
-            }
-        ).let { }
+    private suspend fun warmRemoteService(cfg: RemoteServiceConfig) = securityWiring.warmRemoteService(cfg)
+    private suspend fun runLegacyThumbCacheMigration() = securityWiring.runLegacyThumbCacheMigration()
 
     fun registerSurfaceLodTrimCallback(callback: (Int) -> Unit) { if (callback !in surfaceLodTrimCallbacks) surfaceLodTrimCallbacks += callback }
     fun unregisterSurfaceLodTrimCallback(callback: (Int) -> Unit) { surfaceLodTrimCallbacks.remove(callback) }
@@ -560,6 +518,8 @@ class AppContainer(context: Context) {
         if (aiAndSync.isReadAlongSyncControllerInitialized) readAlongSyncController.onAppStopped()
         radioAndCast.onAppStopped(isCryptomatorVaultManagerInitialized && cryptomatorVaultManager.unlockedVaultIds.value.isNotEmpty())
         if (isCryptomatorVaultManagerInitialized) cryptomatorVaultManager.lockAllVaults()
+        if (securityWiring.isKeePassRepositoryInitialized) keePassVaultRepository.lockAllVaults()
+        if (appManagerWiring.isNotepadSessionManagerInitialized) notepadSessionManager.evictPrivateTabsFromRam()
         if (aiAndSync.archiveManagerLazy.isInitialized()) archiveManager.passwordStore.clear()
         runCatching { SuiteDocumentsProvider.notifyRootsChanged(appContext) }
         if (isRemoteStorageCoordinatorInitialized) {
@@ -580,6 +540,8 @@ class AppContainer(context: Context) {
             onLockPrivacy = {
                 privacyLockManager.lock()
                 if (isCryptomatorVaultManagerInitialized) cryptomatorVaultManager.lockAllVaults()
+                if (securityWiring.isKeePassRepositoryInitialized) keePassVaultRepository.lockAllVaults()
+                if (appManagerWiring.isNotepadSessionManagerInitialized) notepadSessionManager.evictPrivateTabsFromRam()
                 if (aiAndSync.archiveManagerLazy.isInitialized()) archiveManager.passwordStore.clear()
                 runCatching { SuiteDocumentsProvider.notifyRootsChanged(appContext) }
             },
@@ -684,10 +646,8 @@ class AppContainer(context: Context) {
     val studioDraftManager: StudioDraftManager get() = media.studioDraftManager
     val folderVisibilityRepository: FolderVisibilityRepository get() = media.folderVisibilityRepository
 
-    val remoteStorageCoordinator: RemoteStorageCoordinator get() = remote.remoteStorageCoordinator
-    val mirroredThumbDbStore: com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore get() = remote.remoteStorageCoordinator.mirroredThumbDbStore
-    val isRemoteStorageCoordinatorInitialized: Boolean get() = remote.isRemoteStorageCoordinatorInitialized
-    val serverConfigRepository: ServerConfigRepository get() = remote.serverConfigRepository
+    val remoteStorageCoordinator: RemoteStorageCoordinator get() = remote.remoteStorageCoordinator; val mirroredThumbDbStore: com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore get() = remote.remoteStorageCoordinator.mirroredThumbDbStore
+    val isRemoteStorageCoordinatorInitialized: Boolean get() = remote.isRemoteStorageCoordinatorInitialized; val serverConfigRepository: ServerConfigRepository get() = remote.serverConfigRepository
     val isServerConfigRepositoryInitialized: Boolean get() = remote.isServerConfigRepositoryInitialized
     val oauth2PkceCoordinator: OAuth2PkceCoordinator get() = remote.oauth2PkceCoordinator
     val twoTierEndpointResolver: TwoTierEndpointResolver get() = remote.twoTierEndpointResolver
@@ -812,4 +772,24 @@ class AppContainer(context: Context) {
     val radioScheduleCoordinator: com.danielsapps.suite1337.core.radio.schedule.RadioScheduleCoordinator get() = radioAndCast.radioScheduleCoordinator; val isRadioScheduleCoordinatorInitialized: Boolean get() = radioAndCast.isRadioScheduleCoordinatorInitialized
     val radioAlarmCoordinator: com.danielsapps.suite1337.core.radio.alarm.RadioAlarmCoordinator get() = radioAndCast.radioAlarmCoordinator; val isRadioAlarmCoordinatorInitialized: Boolean get() = radioAndCast.isRadioAlarmCoordinatorInitialized; val volumeBoosterEngine: com.danielsapps.suite1337.core.media.booster.VolumeBoosterEngine get() = radioAndCast.volumeBoosterEngine; val isVolumeBoosterEngineInitialized: Boolean get() = radioAndCast.isVolumeBoosterEngineInitialized
     val unifiedCastSessionController: com.danielsapps.suite1337.core.cast.UnifiedCastSessionController get() = radioAndCast.unifiedCastSessionController; val isUnifiedCastSessionControllerInitialized: Boolean get() = radioAndCast.isUnifiedCastSessionControllerInitialized
+    private val appManagerWiring by lazy { AppContainerAppManagerWiring(appContext, this) }
+    val installedAppInventoryRepository get() = appManagerWiring.installedAppInventoryRepository; val appPrivilegedActionsController get() = appManagerWiring.appPrivilegedActionsController
+    val appBackupDestinationWriter get() = appManagerWiring.appBackupDestinationWriter; val apkBackupCatalogScanner get() = appManagerWiring.apkBackupCatalogScanner
+    val appBackupCoordinator get() = appManagerWiring.appBackupCoordinator; val apkBatchRestoreInstaller get() = appManagerWiring.apkBatchRestoreInstaller
+    val permissionPilotScanner get() = appManagerWiring.permissionPilotScanner; val permissionPrivilegedController get() = appManagerWiring.permissionPrivilegedController
+    val permissionWatcherRepository get() = appManagerWiring.permissionWatcherRepository; val permissionAuditExporter get() = appManagerWiring.permissionAuditExporter
+    val smartOpenRulesRepository get() = appManagerWiring.smartOpenRulesRepository; val smartOpenAliasController get() = appManagerWiring.smartOpenAliasController; val verifiedAppLinksController get() = appManagerWiring.verifiedAppLinksController
+    val systemMaidConfigRepository get() = appManagerWiring.systemMaidConfigRepository; val corpseFinderScanner get() = appManagerWiring.corpseFinderScanner
+    val appCacheCleanerEngine get() = appManagerWiring.appCacheCleanerEngine; val systemFilterCleanerEngine get() = appManagerWiring.systemFilterCleanerEngine; val sqliteVacuumOptimizer get() = appManagerWiring.sqliteVacuumOptimizer
+    private val telephonyWiring by lazy { AppContainerTelephonyWiring(appContext, this) }
+    val telephonyBackupConfigRepository get() = telephonyWiring.telephonyBackupConfigRepository; val temporarySmsRoleController get() = telephonyWiring.temporarySmsRoleController
+    val telephonyStoreGateway get() = telephonyWiring.telephonyStoreGateway; val telephonyBackupCoordinator get() = telephonyWiring.telephonyBackupCoordinator
+    private val securityWiring by lazy { AppContainerSecurityWiring(appContext, this) }
+    val keePassVaultRepository get() = securityWiring.keePassVaultRepository; val keePassAutofillComponentController get() = securityWiring.keePassAutofillComponentController
+    val fileCryptoKeyManager get() = securityWiring.fileCryptoKeyManager; val fileCryptoBatchCoordinator get() = securityWiring.fileCryptoBatchCoordinator; val detachedSignatureVerifier get() = securityWiring.detachedSignatureVerifier; val notepadSessionManager get() = appManagerWiring.notepadSessionManager
+    private val networkAutomationWiring by lazy { AppContainerNetworkAndAutomationWiring(appContext, this) }
+    val sshKeygenAndVaultManager get() = networkAutomationWiring.sshKeygenAndVaultManager; val sshCommandMacroRepository get() = networkAutomationWiring.sshCommandMacroRepository
+    val p2pPeerRepository get() = networkAutomationWiring.p2pPeerRepository; val p2pSyncController get() = networkAutomationWiring.p2pSyncController
+    val folderVisualDiffEngine get() = networkAutomationWiring.folderVisualDiffEngine; val watchFolderLoopGuard get() = networkAutomationWiring.watchFolderLoopGuard
+    val watchFolderRuleRepository get() = networkAutomationWiring.watchFolderRuleRepository; val watchFolderActionExecutor get() = networkAutomationWiring.watchFolderActionExecutor; val watchFolderCoordinator get() = networkAutomationWiring.watchFolderCoordinator
 }

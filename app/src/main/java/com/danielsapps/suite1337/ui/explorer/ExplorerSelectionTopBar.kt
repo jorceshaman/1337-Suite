@@ -79,9 +79,12 @@ internal fun ContextualSelectionTopBar(
     onProperties: ((ExplorerNode) -> Unit)?,
     onShare: ((List<ExplorerNode>) -> Unit)?,
     onCompareTwo: ((ExplorerNode, ExplorerNode) -> Unit)?,
+    onCompareFoldersOrArchives: ((ExplorerNode, ExplorerNode) -> Unit)? = null,
     onMoreSingle: ((ExplorerNode) -> Unit)?,
     onGenerateRecursiveThumbnails: ((List<ExplorerNode>) -> Unit)? = null,
-    onOpenInNewTabSingle: ((ExplorerNode) -> Unit)? = null
+    onOpenInNewTabSingle: ((ExplorerNode) -> Unit)? = null,
+    onEncryptSelection: ((List<ExplorerNode>) -> Unit)? = null,
+    onDecryptSelection: ((List<ExplorerNode>) -> Unit)? = null
 ) {
     var showSelectionMenu by remember { mutableStateOf(false) }
     val single = selectedNodes.singleOrNull()
@@ -216,6 +219,16 @@ internal fun ContextualSelectionTopBar(
                         onClick = { showSelectionMenu = false; onCompareTwo(selectedNodes[1], selectedNodes[0]) }
                     )
                 }
+                if (selectedNodes.size == 2 && onCompareFoldersOrArchives != null && selectedNodes.all {
+                        it.isDirectory || com.danielsapps.suite1337.core.explorer.archive.ArchiveFormatDetector.detectFormat(it.name) != null
+                    }
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.diff_menu_compare_two_items)) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Rounded.CompareArrows, contentDescription = null) },
+                        onClick = { showSelectionMenu = false; onCompareFoldersOrArchives(selectedNodes[0], selectedNodes[1]) }
+                    )
+                }
                 if (single != null && canPosix && onPermissions != null) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.explorer_dlg_permissions)) },
@@ -259,6 +272,24 @@ internal fun ContextualSelectionTopBar(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.explorer_menu_more_actions)) },
                         onClick = { showSelectionMenu = false; onMoreSingle(single) }
+                    )
+                }
+                val fileTargets = selectedNodes.filter { !it.isDirectory }
+                if (fileTargets.isNotEmpty() && onEncryptSelection != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.filecrypto_action_encrypt)) },
+                        leadingIcon = { Icon(Icons.Rounded.Security, contentDescription = null) },
+                        onClick = { showSelectionMenu = false; onClearSelection(); onEncryptSelection(fileTargets) }
+                    )
+                }
+                if (fileTargets.isNotEmpty() && fileTargets.all {
+                        com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier.isEncryptedFileName(it.name)
+                    } && onDecryptSelection != null
+                ) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.filecrypto_action_decrypt)) },
+                        leadingIcon = { Icon(Icons.Rounded.Security, contentDescription = null) },
+                        onClick = { showSelectionMenu = false; onClearSelection(); onDecryptSelection(fileTargets) }
                     )
                 }
             }

@@ -58,6 +58,7 @@ import com.danielsapps.suite1337.ui.navigation.routes.homeRoute
 import com.danielsapps.suite1337.ui.navigation.routes.mediaStudioRoutes
 import com.danielsapps.suite1337.ui.navigation.routes.musicAndAudioRoutes
 import com.danielsapps.suite1337.ui.navigation.routes.remoteServerRoutes
+import com.danielsapps.suite1337.ui.navigation.routes.terminalAndWatchRoutes
 import com.danielsapps.suite1337.ui.player.MiniPlayerBar
 import com.danielsapps.suite1337.ui.transfer.LocalTransfersQueueShortcut
 import com.danielsapps.suite1337.ui.transfer.TransfersQueueShortcutHook
@@ -157,7 +158,7 @@ fun AppNavHost(container: AppContainer) {
         AppRoutes.TRACKS_AUDIO_SYNC, AppRoutes.LOCAL_AI_STUDIO, AppRoutes.IOPAINT_STUDIO, AppRoutes.SNAPOTTER_STUDIO,
         AppRoutes.VISION_AI_STUDIO, AppRoutes.AI_ENHANCER_STUDIO, AppRoutes.LAYER_PHOTO_STUDIO, AppRoutes.COLLAGE_MAKER,
         AppRoutes.IMAGE_STITCH_SPLIT, AppRoutes.COLOR_QR_TOOLS, AppRoutes.PDF_VIEWER, AppRoutes.DOCUMENT_SCANNER,
-        AppRoutes.COMIC_READER, AppRoutes.EPUB_READER, AppRoutes.PRO_RAW_CAMERA, AppRoutes.PHOTO_SCAN, AppRoutes.PHOTO_EDIT_STACK, AppRoutes.PORTRAIT_STUDIO, AppRoutes.BEST_TAKE_STUDIO
+        AppRoutes.COMIC_READER, AppRoutes.EPUB_READER, AppRoutes.PRO_RAW_CAMERA, AppRoutes.PHOTO_SCAN, AppRoutes.PHOTO_EDIT_STACK, AppRoutes.PORTRAIT_STUDIO, AppRoutes.BEST_TAKE_STUDIO, AppRoutes.STORAGE_SWIPER
     )
     val hideMiniPlayer = currentRoute in setOf(
         AppRoutes.MEDIA_VIEWER, AppRoutes.MEDIA_VIEWER_STANDALONE, AppRoutes.MEDIA_PLAYER, AppRoutes.SETUP_WIZARD,
@@ -760,10 +761,8 @@ fun AppNavHost(container: AppContainer) {
                             ::openClassifiedUri, activePaperlessUploadState
                         )
                         remoteServerRoutes(container, navController, settings, context, ::requestPrivacyUnlock, ::launchWithSelection, activePaperlessUploadState)
-                        aiAndWorkflowRoutes(
-                            container, navController, settings, context, resources, startupItem,
-                            activeConfiguredRemoteServices, availableAiCapabilities, ::requestPrivacyUnlock, ::openLocalSend
-                        )
+                        terminalAndWatchRoutes(container, navController, settings, context, ::requestPrivacyUnlock)
+                        aiAndWorkflowRoutes(container, navController, settings, context, resources, startupItem, activeConfiguredRemoteServices, availableAiCapabilities, ::requestPrivacyUnlock, ::openLocalSend)
                         photoToolRoutes(container, navController, settings, ::openSmartShare)
                     }
                 }

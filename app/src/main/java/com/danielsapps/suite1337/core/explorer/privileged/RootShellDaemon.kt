@@ -248,6 +248,49 @@ class SuShellDaemon : RootShellBridge {
             }
         }
 
+    suspend fun openStreamingCommand(command: String): InputStream = withContext(Dispatchers.IO) {
+        activeOps.incrementAndGet()
+        lastUsedAtMs = System.currentTimeMillis()
+        val proc = try {
+            spawnSuProcess()
+        } catch (t: Throwable) {
+            activeOps.decrementAndGet().coerceAtLeast(0)
+            throw t
+        }
+        try {
+            proc.outputStream.use { stdin ->
+                stdin.write("$command\n".toByteArray(StandardCharsets.UTF_8))
+                stdin.flush()
+            }
+        } catch (t: Throwable) {
+            runCatching { proc.destroyForcibly() }
+            activeOps.decrementAndGet().coerceAtLeast(0)
+            throw IOException("Failed to open root stream: ${t.message}", t)
+        }
+        val errReader = thread(name = "RootStreamStderr", isDaemon = true) {
+            val drain = ByteArray(4096)
+            runCatching { proc.errorStream.use { inp -> while (inp.read(drain) >= 0) Unit } }
+        }
+        val rawStream = proc.inputStream
+        object : FilterInputStream(rawStream) {
+            @Volatile
+            private var closed = false
+
+            override fun close() {
+                if (closed) return
+                closed = true
+                runCatching { super.close() }
+                runCatching { proc.destroy() }
+                if (runCatching { proc.isAlive }.getOrDefault(false)) {
+                    runCatching { proc.destroyForcibly() }
+                }
+                runCatching { errReader.join(200) }
+                lastUsedAtMs = System.currentTimeMillis()
+                activeOps.decrementAndGet().coerceAtLeast(0)
+            }
+        }
+    }
+
     override suspend fun readBytesAt(path: String, offset: Long, length: Int): ByteArray =
         withContext(Dispatchers.IO) {
             if (offset < 0L || length <= 0) return@withContext ByteArray(0)

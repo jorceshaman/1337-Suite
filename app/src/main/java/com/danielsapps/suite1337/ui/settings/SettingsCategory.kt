@@ -424,6 +424,20 @@ object SettingsSearchCatalog {
             keywords = listOf("cryptomator", "documentsprovider", "saf", "tasker", "macrodroid", "automation")
         ),
         SettingsSearchEntry(
+            id = "keepass_vault_autofill",
+            category = SettingsCategory.SYSTEM_BACKUP_ABOUT,
+            title = resolve(R.string.settings_item_keepass_vault_title),
+            subtitle = resolve(R.string.settings_item_keepass_vault_sub),
+            keywords = listOf("keepass", "kdbx", "password", "vault", "totp", "otpauth", "2fa", "autofill", "clipboard", "argon2", "chacha20")
+        ),
+        SettingsSearchEntry(
+            id = "file_crypto_signatures",
+            category = SettingsCategory.SYSTEM_BACKUP_ABOUT,
+            title = resolve(R.string.settings_item_file_crypto_title),
+            subtitle = resolve(R.string.settings_item_file_crypto_sub),
+            keywords = listOf("1337enc", "encrypt", "decrypt", "post-quantum", "ml-kem", "x25519", "argon2id", "signature", "sig", "asc", "openpgp", "ed25519", "minisig")
+        ),
+        SettingsSearchEntry(
             id = "all_files_shizuku_root",
             category = SettingsCategory.SYSTEM_BACKUP_ABOUT,
             title = resolve(R.string.settings_item_privileges_title),

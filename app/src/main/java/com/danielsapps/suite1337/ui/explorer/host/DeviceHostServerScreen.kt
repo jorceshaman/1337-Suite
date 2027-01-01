@@ -1,12 +1,8 @@
 package com.danielsapps.suite1337.ui.explorer.host
 
-import android.app.StatusBarManager
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.ComponentName
 import android.content.Context
-import android.graphics.drawable.Icon
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -29,21 +25,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AddBox
-import androidx.compose.material.icons.rounded.Casino
 import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Warning
-import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material.icons.rounded.WifiTethering
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -57,12 +44,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
-import com.danielsapps.suite1337.ui.components.SuiteSwitch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -81,23 +66,18 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.explorer.host.LanProtocol
 import com.danielsapps.suite1337.core.explorer.host.LanServerStatus
-import com.danielsapps.suite1337.core.explorer.host.LocalFileServerTileService
 import com.danielsapps.suite1337.core.remote.network.rememberLocalNetworkPermissionGate
 import com.danielsapps.suite1337.core.remote.policy.ForegroundServiceQuotaTracker
 import com.danielsapps.suite1337.core.ui.UiText
 import com.danielsapps.suite1337.ui.components.AppTopBar
-import com.danielsapps.suite1337.ui.explorer.labelRes
+import com.danielsapps.suite1337.ui.components.SuiteSwitch
 import java.text.DateFormat
-import java.util.Date
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -109,17 +89,9 @@ fun DeviceHostServerScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val lanPermissionGate = rememberLocalNetworkPermissionGate { viewModel.toggleServer(true) }
+    val webDropPermissionGate = rememberLocalNetworkPermissionGate { viewModel.toggleWebDrop(true, true) }
     val snackbarHostState = remember { SnackbarHostState() }
-
     var showAnonymousWarningDialog by remember { mutableStateOf(false) }
-    var usernameDraft by remember(state.credentials.username) { mutableStateOf(state.credentials.username) }
-    var passwordDraft by remember(state.credentials.password) { mutableStateOf(state.credentials.password) }
-    var showPassword by remember { mutableStateOf(false) }
-
-    var ftpPortDraft by remember(state.settings.lanServerFtpPort) { mutableStateOf(state.settings.lanServerFtpPort.toString()) }
-    var davPortDraft by remember(state.settings.lanServerWebDavPort) { mutableStateOf(state.settings.lanServerWebDavPort.toString()) }
-    var smbPortDraft by remember(state.settings.lanServerSmbPort) { mutableStateOf(state.settings.lanServerSmbPort.toString()) }
-    var smbShareDraft by remember(state.settings.lanServerSmbShareName) { mutableStateOf(state.settings.lanServerSmbShareName) }
 
     val folderPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree()
@@ -135,10 +107,10 @@ fun DeviceHostServerScreen(
         viewModel.clearMessage()
     }
 
-    fun copyToClipboard(label: String, value: String) {
+    fun copyToClipboard(label: String, value: String, toastText: UiText? = null) {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
         cm?.setPrimaryClip(ClipData.newPlainText(label, value))
-        viewModel.showMessage(UiText.StringResource(R.string.lan_host_copied_clipboard, label))
+        viewModel.showMessage(toastText ?: UiText.StringResource(R.string.lan_host_copied_clipboard, label))
     }
 
     val srv = state.serverState
@@ -195,11 +167,7 @@ fun DeviceHostServerScreen(
                         MaterialTheme.colorScheme.surfaceVariant
                     }
                 ),
-                border = if (srv.isRunning) {
-                    BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
-                } else {
-                    null
-                },
+                border = if (srv.isRunning) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -318,6 +286,29 @@ fun DeviceHostServerScreen(
                 }
             }
 
+            // 1b. QR Browser LAN Web-Drop Portal
+            val webDropLabel = stringResource(R.string.webdrop_card_title)
+            val webDropClipLabel = stringResource(R.string.webdrop_clipboard_label)
+            WebDropPortalCard(
+                serverState = srv,
+                qrBitmap = state.webDropQrBitmap,
+                onToggle = { enable, requirePin ->
+                    if (enable) {
+                        webDropPermissionGate.runOrRequest { viewModel.toggleWebDrop(true, requirePin) }
+                    } else {
+                        viewModel.toggleWebDrop(false, requirePin)
+                    }
+                },
+                onRegenerateToken = viewModel::regenerateWebDropToken,
+                onPushClipboard = viewModel::pushWebDropClipboard,
+                onCopyUrl = { url ->
+                    copyToClipboard(webDropLabel, url, UiText.StringResource(R.string.webdrop_url_copied))
+                },
+                onCopyClipboard = { clip ->
+                    copyToClipboard(webDropClipLabel, clip, UiText.StringResource(R.string.webdrop_clipboard_copied))
+                }
+            )
+
             // 2. Live Connection URLs, Offline QR Code & FTPS Certificate Fingerprint
             Card(
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -363,35 +354,27 @@ fun DeviceHostServerScreen(
 
                         val webDavClipLabel = stringResource(R.string.lan_host_label_webdav)
                         srv.webDavUrl?.let { url ->
-                            EndpointCopyRow(
-                                label = stringResource(R.string.lan_host_url_webdav),
-                                url = url,
-                                onCopy = { copyToClipboard(webDavClipLabel, url) }
-                            )
+                            EndpointCopyRow(stringResource(R.string.lan_host_url_webdav), url) {
+                                copyToClipboard(webDavClipLabel, url)
+                            }
                         }
                         val ftpClipLabel = stringResource(R.string.lan_host_label_ftp)
                         srv.ftpUrl?.let { url ->
-                            EndpointCopyRow(
-                                label = stringResource(R.string.lan_host_url_ftp),
-                                url = url,
-                                onCopy = { copyToClipboard(ftpClipLabel, url) }
-                            )
+                            EndpointCopyRow(stringResource(R.string.lan_host_url_ftp), url) {
+                                copyToClipboard(ftpClipLabel, url)
+                            }
                         }
                         val ftpsClipLabel = stringResource(R.string.lan_host_label_ftps)
                         srv.ftpsUrl?.let { url ->
-                            EndpointCopyRow(
-                                label = stringResource(R.string.lan_host_url_ftps),
-                                url = url,
-                                onCopy = { copyToClipboard(ftpsClipLabel, url) }
-                            )
+                            EndpointCopyRow(stringResource(R.string.lan_host_url_ftps), url) {
+                                copyToClipboard(ftpsClipLabel, url)
+                            }
                         }
                         val smbClipLabel = stringResource(R.string.lan_host_label_smb)
                         srv.smbUrl?.let { url ->
-                            EndpointCopyRow(
-                                label = stringResource(R.string.lan_host_url_smb),
-                                url = url,
-                                onCopy = { copyToClipboard(smbClipLabel, url) }
-                            )
+                            EndpointCopyRow(stringResource(R.string.lan_host_url_smb), url) {
+                                copyToClipboard(smbClipLabel, url)
+                            }
                         }
 
                         state.qrBitmap?.let { bmp ->
@@ -483,490 +466,33 @@ fun DeviceHostServerScreen(
             }
 
             // 3. Scoped Shared Folder & Read-Only Mode
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.lan_host_root_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Surface(
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = stringResource(R.string.lan_host_root_active_label),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Text(
-                                text = state.effectiveSharedRootPath,
-                                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
-                                fontWeight = FontWeight.Medium
-                            )
-                        }
-                    }
-
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        state.rootPresets.forEach { preset ->
-                            FilterChip(
-                                selected = state.effectiveSharedRootPath == preset.path,
-                                onClick = { viewModel.setScopedRootPath(preset.path) },
-                                label = { Text(preset.label.asString()) }
-                            )
-                        }
-                    }
-
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = { folderPicker.launch(null) },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        ) {
-                            Icon(Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.lan_host_choose_folder))
-                        }
-                        if (onOpenHostedFolderInExplorer != null && state.effectiveSharedRootPath.isNotBlank()) {
-                            OutlinedButton(
-                                onClick = { onOpenHostedFolderInExplorer(state.effectiveSharedRootPath) },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            ) {
-                                Icon(Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(stringResource(R.string.lan_host_open_explorer))
-                            }
-                        }
-                    }
-
-                    Text(
-                        text = stringResource(R.string.lan_host_privacy_guard_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-
-                    HorizontalDivider()
-
-                    HostSwitchRow(
-                        title = stringResource(R.string.lan_host_readonly_title),
-                        subtitle = if (state.settings.lanServerReadOnly) {
-                            stringResource(R.string.lan_host_readonly_on)
-                        } else {
-                            stringResource(R.string.lan_host_readonly_off)
-                        },
-                        checked = state.settings.lanServerReadOnly,
-                        onCheckedChange = viewModel::setReadOnly
-                    )
-                }
-            }
+            HostScopedFolderCard(
+                state = state,
+                onPickFolder = { folderPicker.launch(null) },
+                onSelectPreset = viewModel::setScopedRootPath,
+                onOpenHostedFolderInExplorer = onOpenHostedFolderInExplorer,
+                onSetReadOnly = viewModel::setReadOnly
+            )
 
             // 4. Mandatory Authentication & Anonymous Warning
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(Icons.Rounded.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                        Text(
-                            text = stringResource(R.string.lan_host_creds_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-
-                    OutlinedTextField(
-                        value = usernameDraft,
-                        onValueChange = { usernameDraft = it },
-                        label = { Text(stringResource(R.string.lan_host_username_label)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    val passwordClipLabel = stringResource(R.string.lan_host_password_clip_label)
-                    OutlinedTextField(
-                        value = passwordDraft,
-                        onValueChange = { passwordDraft = it },
-                        label = { Text(stringResource(R.string.lan_host_password_label)) },
-                        singleLine = true,
-                        visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-                        trailingIcon = {
-                            Row {
-                                IconButton(onClick = { showPassword = !showPassword }) {
-                                    Icon(
-                                        imageVector = if (showPassword) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                        contentDescription = stringResource(R.string.common_toggle_password_visibility)
-                                    )
-                                }
-                                IconButton(onClick = { copyToClipboard(passwordClipLabel, passwordDraft) }) {
-                                    Icon(
-                                        Icons.Rounded.ContentCopy,
-                                        contentDescription = stringResource(R.string.lan_host_cd_copy_password)
-                                    )
-                                }
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        Button(
-                            onClick = { viewModel.saveCredentials(usernameDraft, passwordDraft) },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        ) {
-                            Text(stringResource(R.string.lan_host_btn_save_creds))
-                        }
-                        OutlinedButton(
-                            onClick = viewModel::randomizePassword,
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        ) {
-                            Icon(Icons.Rounded.Casino, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.lan_host_btn_random_pass))
-                        }
-                    }
-
-                    HorizontalDivider()
-
-                    HostSwitchRow(
-                        title = stringResource(R.string.lan_host_anon_title),
-                        subtitle = stringResource(R.string.lan_host_anon_sub),
-                        checked = state.settings.lanServerAllowAnonymousRead,
-                        onCheckedChange = { wantEnable ->
-                            if (wantEnable) {
-                                showAnonymousWarningDialog = true
-                            } else {
-                                viewModel.setAllowAnonymousRead(false)
-                            }
-                        }
-                    )
-
-                    if (state.settings.lanServerAllowAnonymousRead) {
-                        Surface(
-                            color = MaterialTheme.colorScheme.errorContainer,
-                            shape = RoundedCornerShape(10.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(10.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.Top
-                            ) {
-                                Icon(
-                                    Icons.Rounded.Warning,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onErrorContainer,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Text(
-                                    text = stringResource(
-                                        R.string.lan_host_anon_warning_banner,
-                                        state.effectiveSharedRootPath
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onErrorContainer
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            HostCredentialsCard(
+                state = state,
+                onSaveCredentials = viewModel::saveCredentials,
+                onRandomizePassword = viewModel::randomizePassword,
+                onCopyToClipboard = { label, value -> copyToClipboard(label, value) },
+                onRequestAnonymousEnable = { showAnonymousWarningDialog = true },
+                onDisableAnonymous = { viewModel.setAllowAnonymousRead(false) }
+            )
 
             // 5. Protocols, Ports, Idle Auto-Shutoff & Quick Settings Tile
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.lan_host_protocols_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    // WebDAV
-                    HostSwitchRow(
-                        title = stringResource(R.string.lan_host_enable_webdav_title),
-                        subtitle = stringResource(R.string.lan_host_enable_webdav_sub),
-                        checked = state.settings.lanServerEnableWebDav,
-                        onCheckedChange = viewModel::setEnableWebDav
-                    )
-                    if (state.settings.lanServerEnableWebDav) {
-                        PortEditorRow(
-                            label = stringResource(R.string.lan_host_port_webdav),
-                            value = davPortDraft,
-                            onValueChange = { davPortDraft = it },
-                            onApply = { viewModel.setWebDavPort(davPortDraft) }
-                        )
-                    }
-
-                    HorizontalDivider()
-
-                    // FTP / FTPS
-                    HostSwitchRow(
-                        title = stringResource(R.string.lan_host_enable_ftp_title),
-                        subtitle = stringResource(R.string.lan_host_enable_ftp_sub),
-                        checked = state.settings.lanServerEnableFtp,
-                        onCheckedChange = viewModel::setEnableFtp
-                    )
-                    if (state.settings.lanServerEnableFtp) {
-                        PortEditorRow(
-                            label = stringResource(R.string.lan_host_port_ftp),
-                            value = ftpPortDraft,
-                            onValueChange = { ftpPortDraft = it },
-                            onApply = { viewModel.setFtpPort(ftpPortDraft) }
-                        )
-                        HostSwitchRow(
-                            title = stringResource(R.string.lan_host_require_ftps_title),
-                            subtitle = stringResource(R.string.lan_host_require_ftps_sub),
-                            checked = state.settings.lanServerRequireFtpsTls,
-                            onCheckedChange = viewModel::setRequireFtpsTls
-                        )
-                    }
-
-                    HorizontalDivider()
-
-                    // SMB2 / SMB3
-                    HostSwitchRow(
-                        title = stringResource(R.string.lan_host_enable_smb_title),
-                        subtitle = stringResource(R.string.lan_host_enable_smb_sub),
-                        checked = state.settings.lanServerEnableSmb,
-                        onCheckedChange = viewModel::setEnableSmb
-                    )
-                    if (state.settings.lanServerEnableSmb) {
-                        PortEditorRow(
-                            label = stringResource(R.string.lan_host_port_smb),
-                            value = smbPortDraft,
-                            onValueChange = { smbPortDraft = it },
-                            onApply = { viewModel.setSmbPort(smbPortDraft) }
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            OutlinedTextField(
-                                value = smbShareDraft,
-                                onValueChange = { smbShareDraft = it },
-                                label = { Text(stringResource(R.string.lan_host_smb_share_label)) },
-                                singleLine = true,
-                                modifier = Modifier.weight(1f)
-                            )
-                            OutlinedButton(
-                                onClick = { viewModel.setSmbShareName(smbShareDraft) },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            ) {
-                                Text(stringResource(R.string.lan_host_btn_set))
-                            }
-                        }
-                    }
-
-                    if (state.isRootBackendGranted) {
-                        HorizontalDivider()
-                        HostSwitchRow(
-                            title = stringResource(R.string.lan_host_root_forward_title),
-                            subtitle = stringResource(R.string.lan_host_root_forward_sub),
-                            checked = state.settings.lanServerRootPortForwarding,
-                            onCheckedChange = viewModel::setRootPortForwarding
-                        )
-                    }
-
-                    HorizontalDivider()
-
-                    Text(
-                        text = stringResource(R.string.lan_host_idle_timer_title),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        listOf(0, 5, 15, 30, 60).forEach { mins ->
-                            val chipLabel = if (mins == 0) {
-                                stringResource(R.string.lan_host_idle_off)
-                            } else {
-                                stringResource(R.string.lan_host_idle_minutes, mins)
-                            }
-                            FilterChip(
-                                selected = state.settings.lanServerIdleTimeoutMinutes == mins,
-                                onClick = { viewModel.setIdleTimeoutMinutes(mins) },
-                                label = { Text(chipLabel) }
-                            )
-                        }
-                    }
-
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        val tileLabel = stringResource(R.string.lan_server_tile_label)
-                        HorizontalDivider()
-                        OutlinedButton(
-                            onClick = {
-                                val sbm = context.getSystemService(StatusBarManager::class.java)
-                                sbm?.requestAddTileService(
-                                    ComponentName(context, LocalFileServerTileService::class.java),
-                                    tileLabel,
-                                    Icon.createWithResource(context, R.drawable.ic_qs_lan_server),
-                                    context.mainExecutor
-                                ) { resultCode ->
-                                    if (resultCode == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED) {
-                                        viewModel.showMessage(UiText.StringResource(R.string.lan_host_qs_added))
-                                    } else if (resultCode == StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED) {
-                                        viewModel.showMessage(UiText.StringResource(R.string.lan_host_qs_already_added))
-                                    }
-                                }
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                        ) {
-                            Icon(Icons.Rounded.AddBox, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.lan_host_add_qs_tile))
-                        }
-                    }
-                }
-            }
+            HostProtocolsAndPortsCard(state = state, viewModel = viewModel)
 
             // 6. Live Connected Clients & Event Log
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = stringResource(R.string.lan_host_clients_header, srv.connectedClients.size),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(end = 8.dp)
-                        )
-                        if (srv.eventLog.isNotEmpty()) {
-                            TextButton(onClick = viewModel::clearLog) {
-                                Icon(Icons.Rounded.DeleteSweep, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(stringResource(R.string.lan_host_btn_clear_log))
-                            }
-                        }
-                    }
-
-                    if (srv.connectedClients.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.lan_host_clients_empty),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    } else {
-                        srv.connectedClients.forEach { client ->
-                            Surface(
-                                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                shape = RoundedCornerShape(8.dp),
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
-                                Row(
-                                    modifier = Modifier.padding(10.dp),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = stringResource(
-                                                R.string.lan_host_client_title,
-                                                stringResource(client.protocol.labelRes),
-                                                client.remoteAddress
-                                            ),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = FontWeight.SemiBold
-                                        )
-                                        Text(
-                                            text = stringResource(
-                                                R.string.lan_host_client_sub,
-                                                client.username,
-                                                android.text.format.Formatter.formatShortFileSize(context, client.bytesTransferred)
-                                            ),
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                    Icon(
-                                        Icons.Rounded.Wifi,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(18.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    HorizontalDivider()
-                    Text(
-                        text = stringResource(R.string.lan_host_log_title),
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
-
-                    if (srv.eventLog.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.lan_host_log_empty),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            srv.eventLog.take(40).forEach { entry ->
-                                val ts = timeFormatter.format(Date(entry.timestampMs))
-                                val protoTag = entry.protocol?.name ?: stringResource(R.string.lan_host_log_core)
-                                Text(
-                                    text = stringResource(R.string.lan_host_log_line, ts, protoTag, entry.message),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
-                                    color = if (entry.level == "ERROR" || entry.level == "WARN") {
-                                        MaterialTheme.colorScheme.error
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    }
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            HostClientsAndLogCard(
+                srv = srv,
+                timeFormatter = timeFormatter,
+                onClearLog = viewModel::clearLog
+            )
         }
     }
 
@@ -975,9 +501,7 @@ fun DeviceHostServerScreen(
             onDismissRequest = { showAnonymousWarningDialog = false },
             icon = { Icon(Icons.Rounded.Warning, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
             title = { Text(stringResource(R.string.lan_host_anon_dialog_title)) },
-            text = {
-                Text(stringResource(R.string.lan_host_anon_dialog_body, state.effectiveSharedRootPath))
-            },
+            text = { Text(stringResource(R.string.lan_host_anon_dialog_body, state.effectiveSharedRootPath)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -1051,65 +575,6 @@ private fun EndpointCopyRow(
                     contentDescription = stringResource(R.string.lan_host_cd_copy_url, label)
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun HostSwitchRow(
-    title: String,
-    subtitle: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 8.dp)
-        ) {
-            Text(text = title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        SuiteSwitch(checked = checked, onCheckedChange = onCheckedChange)
-    }
-}
-
-@Composable
-private fun PortEditorRow(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    onApply: () -> Unit
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        OutlinedTextField(
-            value = value,
-            onValueChange = { raw -> onValueChange(raw.filter { it.isDigit() }.take(5)) },
-            label = { Text(label) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            modifier = Modifier.weight(1f)
-        )
-        OutlinedButton(
-            onClick = onApply,
-            modifier = Modifier.heightIn(min = 48.dp)
-        ) {
-            Text(stringResource(R.string.lan_host_btn_apply))
         }
     }
 }

@@ -229,6 +229,24 @@ internal object SuiteBackupSettingsCodec {
         "eligibleFoldersOnlyScopes" to ImmichJson.arr(s.eligibleFoldersOnlyScopes.map { it.name }),
         "proCameraPresetsJson" to s.proCameraPresetsJson,
         "photoScanStickyDateIso" to s.photoScanStickyDateIso,
+        "apkBackupMountId" to s.apkBackupMountId,
+        "apkBackupFolderPath" to s.apkBackupFolderPath,
+        "apkBackupFolderLabel" to s.apkBackupFolderLabel,
+        "apkBackupFolderLayout" to s.apkBackupFolderLayout.name,
+        "apkAutoBackupMode" to s.apkAutoBackupMode.name,
+        "apkBackupVersionsToKeep" to s.apkBackupVersionsToKeep.name,
+        "apkBackupIncludeObb" to s.apkBackupIncludeObb,
+        "apkBackupIncludeExternalData" to s.apkBackupIncludeExternalData,
+        "apkBackupIncludeRootData" to s.apkBackupIncludeRootData,
+        "apkBackupRequireWifiForRemote" to s.apkBackupRequireWifiForRemote,
+        "apkBackupStarredPackages" to ImmichJson.arr(s.apkBackupStarredPackages.sorted()),
+        "permissionWatcherSilentAlertsEnabled" to s.permissionWatcherSilentAlertsEnabled,
+        "keepassClipboardClearSeconds" to s.keepassClipboardClearSeconds,
+        "keepassAutofillEnabled" to s.keepassAutofillEnabled,
+        "keepassVaultBookmarksJson" to s.keepassVaultBookmarksJson,
+        "notepadSavedMacrosJson" to s.notepadSavedMacrosJson,
+        "notepadAutoTrimTrailingWhitespaceOnSave" to s.notepadAutoTrimTrailingWhitespaceOnSave,
+        "notepadTabWidth" to s.notepadTabWidth,
     )
 
     fun decodeAppSettings(obj: ImmichJsonObject): AppSettings {
@@ -505,6 +523,37 @@ internal object SuiteBackupSettingsCodec {
                 .orEmpty(),
             proCameraPresetsJson = obj.nonBlankString("proCameraPresetsJson") ?: "{}",
             photoScanStickyDateIso = obj.string("photoScanStickyDateIso").orEmpty().trim(),
+            apkBackupMountId = obj.nonBlankString("apkBackupMountId")
+                ?: com.danielsapps.suite1337.core.system.appbackup.AppBackupOptions.DEFAULT_BACKUP_MOUNT_ID,
+            apkBackupFolderPath = obj.nonBlankString("apkBackupFolderPath")
+                ?: com.danielsapps.suite1337.core.system.appbackup.AppBackupOptions.DEFAULT_BACKUP_FOLDER_PATH,
+            apkBackupFolderLabel = obj.string("apkBackupFolderLabel").orEmpty().trim(),
+            apkBackupFolderLayout = com.danielsapps.suite1337.core.system.appbackup.ApkBackupFolderLayout.fromStored(
+                obj.string("apkBackupFolderLayout")
+            ),
+            apkAutoBackupMode = com.danielsapps.suite1337.core.system.appbackup.ApkAutoBackupMode.fromStored(
+                obj.string("apkAutoBackupMode")
+            ),
+            apkBackupVersionsToKeep = com.danielsapps.suite1337.core.system.appbackup.ApkBackupVersionsToKeep.fromStored(
+                obj.string("apkBackupVersionsToKeep")
+            ),
+            apkBackupIncludeObb = obj.boolean("apkBackupIncludeObb") ?: false,
+            apkBackupIncludeExternalData = obj.boolean("apkBackupIncludeExternalData") ?: false,
+            apkBackupIncludeRootData = obj.boolean("apkBackupIncludeRootData") ?: false,
+            apkBackupRequireWifiForRemote = obj.boolean("apkBackupRequireWifiForRemote") ?: true,
+            apkBackupStarredPackages = obj.array("apkBackupStarredPackages")?.strings()
+                ?.mapNotNull { it.trim().lowercase(java.util.Locale.US).takeIf { p -> p.isNotEmpty() } }
+                ?.toSet()
+                .orEmpty(),
+            permissionWatcherSilentAlertsEnabled = obj.boolean("permissionWatcherSilentAlertsEnabled") ?: false,
+            keepassClipboardClearSeconds = com.danielsapps.suite1337.core.settings.AppSettingsSecurityCodec
+                .normalizeClipboardClearSeconds(obj.int("keepassClipboardClearSeconds")),
+            keepassAutofillEnabled = obj.boolean("keepassAutofillEnabled") ?: false,
+            keepassVaultBookmarksJson = obj.nonBlankString("keepassVaultBookmarksJson") ?: "[]",
+            notepadSavedMacrosJson = obj.nonBlankString("notepadSavedMacrosJson") ?: "[]",
+            notepadAutoTrimTrailingWhitespaceOnSave = obj.boolean("notepadAutoTrimTrailingWhitespaceOnSave") ?: false,
+            notepadTabWidth = com.danielsapps.suite1337.core.settings.AppSettingsNotepadCodec
+                .normalizeTabWidth(obj.int("notepadTabWidth")),
         )
     }
 

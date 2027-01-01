@@ -389,6 +389,19 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
             if (!mergeCollections || current.photoScanStickyDateIso.isBlank()) {
                 prefs[AppSettingsKeys.keyPhotoScanStickyDateIso] = restored.photoScanStickyDateIso.trim()
             }
+            AppSettingsAppBackupCodec.writeToPrefs(
+                prefs = prefs,
+                restored = restored,
+                existingStarred = current.apkBackupStarredPackages,
+                mergeCollections = mergeCollections
+            )
+            AppSettingsSecurityCodec.writeToPrefs(prefs = prefs, restored = restored)
+            AppSettingsNotepadCodec.writeToPrefs(
+                prefs = prefs,
+                restored = restored,
+                existingMacrosJson = current.notepadSavedMacrosJson,
+                mergeCollections = mergeCollections
+            )
         }
 
         resolveFavoriteMediaDao()?.let { favDao ->

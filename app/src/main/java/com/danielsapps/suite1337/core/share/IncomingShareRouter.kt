@@ -106,7 +106,8 @@ class IncomingShareRouter(
         val action = intent.action ?: return false
         if (action != Intent.ACTION_SEND &&
             action != Intent.ACTION_SEND_MULTIPLE &&
-            action != Intent.ACTION_VIEW
+            action != Intent.ACTION_VIEW &&
+            action != Intent.ACTION_EDIT
         ) {
             return false
         }
@@ -203,7 +204,7 @@ class IncomingShareRouter(
     private fun extractIncomingUris(intent: Intent): List<Uri> {
         val seen = LinkedHashSet<Uri>()
         when (intent.action) {
-            Intent.ACTION_VIEW -> {
+            Intent.ACTION_VIEW, Intent.ACTION_EDIT -> {
                 intent.data?.let { seen.add(it) }
             }
             Intent.ACTION_SEND -> {
@@ -518,7 +519,8 @@ class IncomingShareRouter(
             val action = intent?.action ?: return false
             if (action != Intent.ACTION_SEND &&
                 action != Intent.ACTION_SEND_MULTIPLE &&
-                action != Intent.ACTION_VIEW
+                action != Intent.ACTION_VIEW &&
+                action != Intent.ACTION_EDIT
             ) {
                 return false
             }
@@ -530,7 +532,7 @@ class IncomingShareRouter(
                 return false
             }
             return when (action) {
-                Intent.ACTION_VIEW -> intent.data != null || (intent.clipData?.itemCount ?: 0) > 0
+                Intent.ACTION_VIEW, Intent.ACTION_EDIT -> intent.data != null || (intent.clipData?.itemCount ?: 0) > 0
                 Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java) != null ||
                     intent.data != null || (intent.clipData?.itemCount ?: 0) > 0 ||
                     !intent.getCharSequenceExtra(Intent.EXTRA_TEXT).isNullOrBlank()

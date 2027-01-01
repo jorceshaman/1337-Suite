@@ -273,6 +273,12 @@ class FolderSyncWorker(
                 }
             }
             try {
+                if (profile.remoteProviderId.startsWith("p2p:")) {
+                    runCatching { container.p2pSyncController.refreshRegisteredProviders() }
+                }
+                if (svc != null && cfg != null && cfg.wolAutoWakeBeforeJobs && cfg.hasWolMacAddress) {
+                    runCatching { container.twoTierEndpointResolver.ensureAwakeIfConfigured(svc, cfg) }
+                }
                 container.folderSyncEngine.executeSync(
                     profile = profile,
                     vaultContext = vaultContext,

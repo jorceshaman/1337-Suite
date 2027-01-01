@@ -34,7 +34,9 @@ data class GuidedServerDraft(
     val tier2RemoteUrl: String = "",
     val optionalSubPath: String = "",
     val ftpsImplicitTls: Boolean = false,
-    val s3BucketName: String = ""
+    val s3BucketName: String = "",
+    val wolMacAddress: String = "",
+    val wolBroadcastAddress: String = ""
 ) {
     fun buildNormalizedConfig(base: RemoteServiceConfig? = null): RemoteServiceConfig {
         val portOverride = customPortText.trim().toIntOrNull()?.takeIf { it in 1..65535 }
@@ -109,7 +111,9 @@ data class GuidedServerDraft(
             allowKeylessLocalAuth = guestAnonymous || serviceId.isSelfHostedAi || serviceId == RemoteServiceId.OPDS,
             remoteRootPath = resolvedRootPath,
             ftpsImplicitTls = ftpsImplicitTls,
-            s3BucketName = if (serviceId == RemoteServiceId.S3) s3BucketName.trim() else base?.s3BucketName.orEmpty()
+            s3BucketName = if (serviceId == RemoteServiceId.S3) s3BucketName.trim() else base?.s3BucketName.orEmpty(),
+            wolMacAddress = wolMacAddress.trim(),
+            wolBroadcastAddress = wolBroadcastAddress.trim()
         )
     }
 
@@ -148,7 +152,9 @@ data class GuidedServerDraft(
                 tier2RemoteUrl = if (config.tier1LocalUrl.isNotBlank()) config.tier2HostedUrl else "",
                 optionalSubPath = config.remoteRootPath,
                 ftpsImplicitTls = config.ftpsImplicitTls,
-                s3BucketName = config.s3BucketName
+                s3BucketName = config.s3BucketName,
+                wolMacAddress = config.wolMacAddress,
+                wolBroadcastAddress = config.wolBroadcastAddress
             )
         }
     }

@@ -75,6 +75,7 @@ import com.danielsapps.suite1337.ui.explorer.shortBadgeRes
 import com.danielsapps.suite1337.ui.settings.labelRes
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -87,6 +88,7 @@ fun FolderSyncScreen(
     onOpenSettings: () -> Unit = {},
     onOpenCloudAccounts: () -> Unit = {},
     onOpenActivityHub: () -> Unit = {},
+    p2pSyncController: com.danielsapps.suite1337.core.sync.p2p.P2pSyncController? = null,
     onBack: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -96,6 +98,7 @@ fun FolderSyncScreen(
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     var focusedProfileId by remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
     var focusedNonce by remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    var showP2pPairingSheet by remember { androidx.compose.runtime.mutableStateOf(false) }
 
     LaunchedEffect(focusRequest, openConflictsForProfileId, state.profiles) {
         val req = focusRequest ?: return@LaunchedEffect
@@ -201,6 +204,14 @@ fun FolderSyncScreen(
                                 ) {
                                     Icon(Icons.Rounded.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Text("  " + stringResource(R.string.sync_btn_sync_all))
+                                }
+                            }
+                            if (p2pSyncController != null) {
+                                OutlinedButton(
+                                    onClick = { showP2pPairingSheet = true },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                ) {
+                                    Text(stringResource(R.string.p2p_sync_btn))
                                 }
                             }
                         }
@@ -335,6 +346,20 @@ fun FolderSyncScreen(
             conflicts = prompt.candidates,
             onConfirmChoices = viewModel::confirmHashConflictChoices,
             onDismiss = viewModel::dismissHashConflictSheet
+        )
+    }
+
+    if (showP2pPairingSheet && p2pSyncController != null) {
+        val snackbarScope = androidx.compose.runtime.rememberCoroutineScope()
+        P2pSyncPairingSheet(
+            controller = p2pSyncController,
+            onCreateSyncPairForPeer = { peer ->
+                viewModel.openCreateWizardForPeer(peer.providerId, peer.deviceName)
+            },
+            onStatusMessage = { msg ->
+                snackbarScope.launch { snackbarHostState.showSnackbar(msg) }
+            },
+            onDismiss = { showP2pPairingSheet = false }
         )
     }
 }

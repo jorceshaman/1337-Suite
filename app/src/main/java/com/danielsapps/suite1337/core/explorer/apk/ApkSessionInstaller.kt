@@ -6,8 +6,9 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Environment
+import com.danielsapps.suite1337.core.explorer.privileged.RootPrivilegeManager
+import com.danielsapps.suite1337.core.explorer.privileged.ShizukuPrivilegeManager
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -21,7 +22,11 @@ import kotlinx.coroutines.ensureActive
  * split BEFORE `commit(...)`, so Android's system server owns the complete package in `/data/app/`
  * independently of this process' lifecycle (required for self-updates where the process is killed).
  */
-internal class ApkSessionInstaller(context: Context) {
+class ApkSessionInstaller(
+    context: Context,
+    private val shizukuProvider: () -> ShizukuPrivilegeManager? = { null },
+    private val rootProvider: () -> RootPrivilegeManager? = { null }
+) {
     private val appContext = context.applicationContext
 
     private class Payload(val name: String, val sizeBytes: Long, val open: () -> InputStream)
@@ -48,7 +53,17 @@ internal class ApkSessionInstaller(context: Context) {
                 val zipFile = ZipFile(request.localFile).also { zip = it }
                 val plan = request.summary.splitPlan ?: throw IOException("No split APK plan available.")
                 if (plan.selectedApkEntries.isEmpty()) throw IOException("Bundle contains no installable APK entries.")
-                stageXapkObbsIfPresent(zipFile, plan.obbEntryNames)
+                val extRoot = runCatching { Environment.getExternalStorageDirectory() }.getOrNull()
+                if (plan.obbEntryNames.isNotEmpty()) {
+                    ObbExpansionStager.stageObbsFromZip(
+                        zip = zipFile,
+                        obbEntryNames = plan.obbEntryNames,
+                        packageNameHint = request.summary.packageName,
+                        externalStorageRoot = extRoot,
+                        shizukuProvider = shizukuProvider,
+                        rootProvider = rootProvider
+                    )
+                }
                 payloads = plan.selectedApkEntries.mapIndexedNotNull { idx, entryName ->
                     val entry = zipFile.getEntry(entryName) ?: return@mapIndexedNotNull null
                     val splitName = entryName.substringAfterLast('/')
@@ -127,21 +142,6 @@ internal class ApkSessionInstaller(context: Context) {
             if (totalBytes > 0L) onPercent(((written * 100L) / totalBytes).toInt().coerceIn(0, 100))
         }
         return written
-    }
-
-    private fun stageXapkObbsIfPresent(zip: ZipFile, obbEntryNames: List<String>) {
-        if (obbEntryNames.isEmpty()) return
-        val extRoot = runCatching { Environment.getExternalStorageDirectory() }.getOrNull() ?: return
-        for (entryName in obbEntryNames) {
-            if (!ApkSplitBundlePlanner.isSafeZipEntryPath(entryName)) continue
-            val dest = File(extRoot, entryName)
-            runCatching {
-                dest.parentFile?.mkdirs()
-                zip.getEntry(entryName)?.let { e ->
-                    zip.getInputStream(e).use { inp -> FileOutputStream(dest).use { out -> inp.copyTo(out, COPY_BUFFER_BYTES) } }
-                }
-            }
-        }
     }
 
     private companion object {

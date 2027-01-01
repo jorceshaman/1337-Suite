@@ -156,23 +156,11 @@ fun ExplorerBookmarksAndStorageSheet(
                 fontWeight = FontWeight.Bold
             )
 
-            if (activeMountId != null && !VirtualProtocolRoots.isVirtualMountId(activeMountId)) {
-                OutlinedButton(
-                    onClick = { onToggleCurrentBookmark() },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Icon(
-                        imageVector = if (isCurrentBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkAdd,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp)
-                    )
+        if (activeMountId != null && !VirtualProtocolRoots.isVirtualMountId(activeMountId)) {
+                OutlinedButton(onClick = { onToggleCurrentBookmark() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Icon(if (isCurrentBookmarked) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkAdd, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text(
-                        stringResource(
-                            if (isCurrentBookmarked) R.string.explorer_dlg_bookmark_remove
-                            else R.string.explorer_dlg_bookmark_add
-                        )
-                    )
+                    Text(stringResource(if (isCurrentBookmarked) R.string.explorer_dlg_bookmark_remove else R.string.explorer_dlg_bookmark_add))
                 }
             }
 
@@ -447,7 +435,12 @@ internal fun ExplorerModalOverlaysHost(
     onIncludeFolderInGallery: ((ExplorerNode) -> Unit)? = null,
     onOpenSpectrogramForNode: ((ExplorerNode) -> Unit)? = null,
     onSetRingtoneForNode: ((ExplorerNode) -> Unit)? = null,
-    onOpenChapterEditorForNode: ((ExplorerNode) -> Unit)? = null
+    onOpenChapterEditorForNode: ((ExplorerNode) -> Unit)? = null,
+    onOpenKeePassVault: ((ExplorerNode) -> Unit)? = null,
+    onEncryptNode: ((ExplorerNode) -> Unit)? = null,
+    onDecryptNode: ((ExplorerNode) -> Unit)? = null,
+    onVerifySignatureNode: ((ExplorerNode) -> Unit)? = null,
+    onOpenVerifySignatureFromProps: ((ExplorerNode) -> Unit)? = null
 ) {
     state.pendingConflict?.let { ExplorerConflictDialog(it, viewModel::resolveConflict) }
 
@@ -645,12 +638,11 @@ internal fun ExplorerModalOverlaysHost(
                             coroutineScope.launch {
                                 val f = withContext(Dispatchers.IO) {
                                     if (stagedUri.scheme == "file" && !stagedUri.path.isNullOrBlank()) File(stagedUri.path!!).takeIf { it.isFile }
-                                    else runCatching {
-                                        val dir = File(context.cacheDir, "paperless_upload_staging").apply { mkdirs() }
-                                        val dst = File(dir, "exp_${System.currentTimeMillis()}_${node.name.replace(Regex("[^a-zA-Z0-9._-]"), "_")}")
-                                        context.contentResolver.openInputStream(stagedUri)?.use { inp -> FileOutputStream(dst).use { out -> inp.copyTo(out) } }
-                                        dst.takeIf { it.isFile && it.length() > 0L }
-                                    }.getOrNull()
+                    runCatching {
+                        val dst = File(File(context.cacheDir, "paperless_upload_staging").apply { mkdirs() }, "exp_${System.currentTimeMillis()}_${node.name.replace(Regex("[^a-zA-Z0-9._-]"), "_")}")
+                        context.contentResolver.openInputStream(stagedUri)?.use { inp -> FileOutputStream(dst).use { out -> inp.copyTo(out) } }
+                        dst.takeIf { it.isFile && it.length() > 0L }
+                    }.getOrNull()
                                 }
                                 if (f != null) archiveCb(f, node.name, mime)
                             }
@@ -678,19 +670,21 @@ internal fun ExplorerModalOverlaysHost(
             isIncludedInGallery = "${node.mountId}|${com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils.normalizePath(node.path)}" in includedLanMountPaths,
             onOpenSpectrogram = onOpenSpectrogramForNode?.let { cb -> { cb(node) } },
             onSetRingtone = onSetRingtoneForNode?.let { cb -> { cb(node) } },
-            onOpenChapterEditor = onOpenChapterEditorForNode?.let { cb -> { cb(node) } }
+            onOpenChapterEditor = onOpenChapterEditorForNode?.let { cb -> { cb(node) } },
+            onOpenKeePassVault = onOpenKeePassVault?.let { cb -> { cb(node) } },
+            onEncryptFile = onEncryptNode?.let { cb -> { cb(node) } },
+            onDecryptFile = onDecryptNode?.let { cb -> { cb(node) } },
+            onVerifySignature = onVerifySignatureNode?.let { cb -> { cb(node) } }
         )
     }
 
     state.propertiesState?.let { props ->
         FilePropertiesSheet(
-            state = props,
-            onComparisonInputChange = viewModel::updateHashComparisonInput,
-            onCopyNotice = viewModel::showStatusMessage,
-            onOpenPermissions = { viewModel.openPosixPermissionsDialog(props.node) },
-            onDismiss = viewModel::dismissPropertiesSheet,
-            onComputeChecksumsNow = viewModel::computeFullChecksumsNow,
+            state = props, onComparisonInputChange = viewModel::updateHashComparisonInput,
+            onCopyNotice = viewModel::showStatusMessage, onOpenPermissions = { viewModel.openPosixPermissionsDialog(props.node) },
+            onDismiss = viewModel::dismissPropertiesSheet, onComputeChecksumsNow = viewModel::computeFullChecksumsNow,
             onUpgradeFullSha256 = viewModel::upgradeCachedFullSha256,
+            onOpenVerifySignature = onOpenVerifySignatureFromProps?.let { cb -> { viewModel.dismissPropertiesSheet(); cb(props.node) } }
         )
     }
     state.posixDialogState?.let { ExplorerPosixPermissionsDialog(it, viewModel::applyPosixPermissions, viewModel::dismissPosixPermissionsDialog) }

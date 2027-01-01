@@ -59,6 +59,7 @@ import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.explorer.VirtualProtocolRoots
 import com.danielsapps.suite1337.core.explorer.VirtualServerAccountEntry
 import com.danielsapps.suite1337.core.remote.auth.RemoteServiceId
+import kotlinx.coroutines.launch
 
 /**
  * Root Explorer-style two-line server listing rendered inside virtual protocol roots
@@ -118,6 +119,10 @@ fun ExplorerVirtualServerListPane(
     }
 
     val guestText = stringResource(R.string.explorer_virtual_server_guest)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val lanGate = com.danielsapps.suite1337.core.remote.network.rememberLocalNetworkPermissionGate()
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 4.dp, bottom = 88.dp)
@@ -198,6 +203,28 @@ fun ExplorerVirtualServerListPane(
                                 onTestServer(entry)
                             }
                         )
+                        if (entry.config.hasWolMacAddress) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.wol_action_wake_server)) },
+                                onClick = {
+                                    menuExpanded = false
+                                    lanGate.runOrRequest {
+                                        scope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                                            val res = com.danielsapps.suite1337.core.remote.network.WakeOnLanEngine.sendMagicPacket(
+                                                macAddress = entry.config.wolMacAddress,
+                                                broadcastAddress = entry.config.wolBroadcastAddress,
+                                                tier1LocalUrl = entry.config.tier1LocalUrl
+                                            )
+                                            val msg = res.fold(
+                                                onSuccess = { out -> resources.getString(R.string.wol_status_packet_sent, out.macNormalized, out.broadcastAddress) },
+                                                onFailure = { err -> resources.getString(R.string.wol_error_send_failed, err.message.orEmpty()) }
+                                            )
+                                            android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
+                                }
+                            )
+                        }
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.explorer_virtual_server_remove)) },
                             onClick = {

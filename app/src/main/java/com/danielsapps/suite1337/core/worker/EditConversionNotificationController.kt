@@ -251,6 +251,9 @@ class EditConversionNotificationController(
 
     companion object {
         const val DEFAULT_THROTTLE_MS = 500L
+        const val APP_BACKUP_NOTIFICATION_ID = 0x15499
+        const val SYSTEM_MAID_NOTIFICATION_ID = 0x1549A
+        const val TELEPHONY_BACKUP_NOTIFICATION_ID = 0x1549B
         private const val BASE_NOTIFICATION_ID = 0x15400
 
         val defaultElapsedClockMs: () -> Long = {

@@ -461,13 +461,18 @@ class TransferConversionHistoryManager(
                 if (job.jobId in seenActivityIds) continue
                 val cat = when (job.kind) {
                     EditConversionKind.FILE_EDIT_OR_CONVERSION,
-                    EditConversionKind.DOCUMENT_TOOLKIT_EXPORT -> UnifiedHistoryCategory.EDITS_ARCHIVES
+                    EditConversionKind.DOCUMENT_TOOLKIT_EXPORT,
+                    EditConversionKind.FIND_IN_FILES -> UnifiedHistoryCategory.EDITS_ARCHIVES
                     EditConversionKind.PDF_OCR_AND_SYNC,
                     EditConversionKind.NEURAL_AUDIOBOOK_M4B,
                     EditConversionKind.AUDIOBOOK_READ_ALONG_SYNC -> UnifiedHistoryCategory.AI_PASSES
                     EditConversionKind.RECURSIVE_THUMBNAILS,
                     EditConversionKind.THUMB_DB_PRUNE_COMPACT,
-                    EditConversionKind.LIVE_STREAM_DVR -> UnifiedHistoryCategory.CONVERSIONS_SYSTEM
+                    EditConversionKind.LIVE_STREAM_DVR,
+                    EditConversionKind.APP_BACKUP_RESTORE,
+                    EditConversionKind.SYSTEM_MAID,
+                    EditConversionKind.TELEPHONY_BACKUP_RESTORE,
+                    EditConversionKind.WATCH_FOLDER_AUTOMATION -> UnifiedHistoryCategory.CONVERSIONS_SYSTEM
                 }
                 val isPrivate = isPrivateOrHiddenPathOrMeta(
                     paths = listOf(job.activePath, job.locationKeyId, job.rootLabel),

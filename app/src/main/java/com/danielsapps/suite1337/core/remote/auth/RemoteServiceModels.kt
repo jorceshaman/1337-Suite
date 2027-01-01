@@ -340,8 +340,14 @@ data class RemoteServiceConfig(
     val gpodderDeviceId: String = "suite1337-android",
     val listenBrainzBackend: String = "LISTENBRAINZ",
     val useClassicalTlsFallback: Boolean = false,
-    val useLegacySshKex: Boolean = false
+    val useLegacySshKex: Boolean = false,
+    val wolMacAddress: String = "",
+    val wolBroadcastAddress: String = "",
+    val wolAutoWakeBeforeJobs: Boolean = false,
+    val wolBootWaitSeconds: Int = 45
 ) {
+    val hasWolMacAddress: Boolean
+        get() = com.danielsapps.suite1337.core.remote.network.WakeOnLanEngine.isValidMacAddress(wolMacAddress)
     val effectiveS3Bucket: String
         get() = s3BucketName.trim().ifBlank { domainOrShare.trim() }
 
@@ -581,7 +587,11 @@ object RemoteServiceConfigCodec {
             "gpoDevId" to config.gpodderDeviceId,
             "lbBackend" to config.listenBrainzBackend,
             "classicTls" to config.useClassicalTlsFallback.toString(),
-            "legacySshKex" to config.useLegacySshKex.toString()
+            "legacySshKex" to config.useLegacySshKex.toString(),
+            "wolMac" to config.wolMacAddress,
+            "wolBcast" to config.wolBroadcastAddress,
+            "wolAuto" to config.wolAutoWakeBeforeJobs.toString(),
+            "wolWait" to config.wolBootWaitSeconds.toString()
         )
         return entries.joinToString(RECORD_SEP) { (k, v) -> "$k$KV_SEP${escape(v)}" }
     }
@@ -650,7 +660,11 @@ object RemoteServiceConfigCodec {
             gpodderDeviceId = map["gpoDevId"]?.takeIf { it.isNotBlank() } ?: "suite1337-android",
             listenBrainzBackend = map["lbBackend"]?.takeIf { it.isNotBlank() } ?: "LISTENBRAINZ",
             useClassicalTlsFallback = map["classicTls"]?.toBooleanStrictOrNull() ?: false,
-            useLegacySshKex = map["legacySshKex"]?.toBooleanStrictOrNull() ?: false
+            useLegacySshKex = map["legacySshKex"]?.toBooleanStrictOrNull() ?: false,
+            wolMacAddress = map["wolMac"].orEmpty(),
+            wolBroadcastAddress = map["wolBcast"].orEmpty(),
+            wolAutoWakeBeforeJobs = map["wolAuto"]?.toBooleanStrictOrNull() ?: false,
+            wolBootWaitSeconds = (map["wolWait"]?.toIntOrNull() ?: 45).coerceIn(10, 180)
         )
     }
 }

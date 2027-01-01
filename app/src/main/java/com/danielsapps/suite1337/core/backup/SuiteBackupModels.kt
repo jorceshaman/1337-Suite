@@ -92,6 +92,12 @@ data class SuiteRestoreSummary(
     val includedNetworkGalleryFoldersRestoredCount: Int = 0,
     val pdfVectorSignaturesRestoredCount: Int = 0,
     val photoLooksRestoredCount: Int = 0,
+    val smartOpenWithRestoredCount: Int = 0,
+    val systemMaidRestoredCount: Int = 0,
+    val telephonyBackupRestoredCount: Int = 0,
+    val sshCommandMacrosRestoredCount: Int = 0,
+    val watchFolderRulesRestoredCount: Int = 0,
+    val p2pSyncPeersRestoredCount: Int = 0,
 )
 
 data class SuiteBackupArchivePayload(
@@ -120,6 +126,12 @@ data class SuiteBackupArchivePayload(
     val includedNetworkGalleryFolders: List<IncludedNetworkGalleryFolderEntity> = emptyList(),
     val pdfVectorSignaturesJson: String = "",
     val photoLooksJson: String = "",
+    val smartOpenWithJson: String = "",
+    val systemMaidJson: String = "",
+    val telephonyBackupJson: String = "",
+    val sshCommandMacrosJson: String = "",
+    val watchFolderRulesJson: String = "",
+    val p2pSyncPeersJson: String = "",
 ) {
     companion object {
         const val CURRENT_SCHEMA_VERSION = 2
@@ -170,6 +182,12 @@ object SuiteBackupJsonCodec {
             "includedNetworkGalleryFolders" to SuiteBackupLanGalleryCodec.encode(payload.includedNetworkGalleryFolders),
             "pdfVectorSignaturesJson" to payload.pdfVectorSignaturesJson,
             "photoLooksJson" to payload.photoLooksJson,
+            "smartOpenWithJson" to payload.smartOpenWithJson,
+            "systemMaidJson" to payload.systemMaidJson,
+            "telephonyBackupJson" to payload.telephonyBackupJson,
+            "sshCommandMacrosJson" to payload.sshCommandMacrosJson,
+            "watchFolderRulesJson" to payload.watchFolderRulesJson,
+            "p2pSyncPeersJson" to payload.p2pSyncPeersJson,
         )
         return ImmichJson.stringify(root)
     }
@@ -224,6 +242,12 @@ object SuiteBackupJsonCodec {
             includedNetworkGalleryFolders = SuiteBackupLanGalleryCodec.decode(root.array("includedNetworkGalleryFolders")),
             pdfVectorSignaturesJson = root.string("pdfVectorSignaturesJson").orEmpty(),
             photoLooksJson = root.string("photoLooksJson").orEmpty(),
+            smartOpenWithJson = root.string("smartOpenWithJson").orEmpty(),
+            systemMaidJson = root.string("systemMaidJson").orEmpty(),
+            telephonyBackupJson = root.string("telephonyBackupJson").orEmpty(),
+            sshCommandMacrosJson = root.string("sshCommandMacrosJson").orEmpty(),
+            watchFolderRulesJson = root.string("watchFolderRulesJson").orEmpty(),
+            p2pSyncPeersJson = root.string("p2pSyncPeersJson").orEmpty(),
         )
     }
 
@@ -385,6 +409,10 @@ object SuiteBackupJsonCodec {
         "listenBrainzBackend" to c.listenBrainzBackend,
         "useClassicalTlsFallback" to c.useClassicalTlsFallback,
         "useLegacySshKex" to c.useLegacySshKex,
+        "wolMacAddress" to c.wolMacAddress,
+        "wolBroadcastAddress" to c.wolBroadcastAddress,
+        "wolAutoWakeBeforeJobs" to c.wolAutoWakeBeforeJobs,
+        "wolBootWaitSeconds" to c.wolBootWaitSeconds,
     )
 
     fun decodeRemoteServiceConfig(obj: ImmichJsonObject): RemoteServiceConfig? {
@@ -442,6 +470,10 @@ object SuiteBackupJsonCodec {
             listenBrainzBackend = obj.nonBlankString("listenBrainzBackend") ?: "LISTENBRAINZ",
             useClassicalTlsFallback = obj.boolean("useClassicalTlsFallback") ?: false,
             useLegacySshKex = obj.boolean("useLegacySshKex") ?: false,
+            wolMacAddress = obj.string("wolMacAddress").orEmpty(),
+            wolBroadcastAddress = obj.string("wolBroadcastAddress").orEmpty(),
+            wolAutoWakeBeforeJobs = obj.boolean("wolAutoWakeBeforeJobs") ?: false,
+            wolBootWaitSeconds = (obj.int("wolBootWaitSeconds") ?: 45).coerceIn(10, 180),
         )
     }
 

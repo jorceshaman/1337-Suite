@@ -142,6 +142,7 @@ fun RootExplorerTopBar(
     onOpenCryptomatorVaults: (() -> Unit)?,
     onOpenStorageTreemap: (() -> Unit)?,
     onOpenHostLan: (() -> Unit)?,
+    onOpenFolderVisualDiff: (() -> Unit)? = null,
     onCycleRemoteThumbMode: (() -> Unit)?,
     onOpenThumbnailDatabases: (() -> Unit)? = null,
     /** Opens the recursive launch sheet for the folder currently open in the active tab. */
@@ -165,10 +166,13 @@ fun RootExplorerTopBar(
     onPropertiesSelection: ((ExplorerNode) -> Unit)?,
     onShareSelection: ((List<ExplorerNode>) -> Unit)?,
     onCompareTwoFiles: ((ExplorerNode, ExplorerNode) -> Unit)?,
+    onCompareFoldersOrArchives: ((ExplorerNode, ExplorerNode) -> Unit)? = null,
     onMoreActionsForSingle: ((ExplorerNode) -> Unit)?,
     /** Non-null when thumbnails are on; invoked with the selected directories. */
     onGenerateRecursiveThumbnailsSelection: ((List<ExplorerNode>) -> Unit)? = null,
     onOpenInNewTabSingle: ((ExplorerNode) -> Unit)? = null,
+    onEncryptSelection: ((List<ExplorerNode>) -> Unit)? = null,
+    onDecryptSelection: ((List<ExplorerNode>) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val chromeBg = rootExplorerChromeBackground()
@@ -199,9 +203,12 @@ fun RootExplorerTopBar(
                 onProperties = onPropertiesSelection,
                 onShare = onShareSelection,
                 onCompareTwo = onCompareTwoFiles,
+                onCompareFoldersOrArchives = onCompareFoldersOrArchives,
                 onMoreSingle = onMoreActionsForSingle,
                 onGenerateRecursiveThumbnails = onGenerateRecursiveThumbnailsSelection,
-                onOpenInNewTabSingle = onOpenInNewTabSingle
+                onOpenInNewTabSingle = onOpenInNewTabSingle,
+                onEncryptSelection = onEncryptSelection,
+                onDecryptSelection = onDecryptSelection
             )
         } else {
             NormalBrowsingTopBar(
@@ -229,6 +236,7 @@ fun RootExplorerTopBar(
                 onOpenCryptomatorVaults = onOpenCryptomatorVaults,
                 onOpenStorageTreemap = onOpenStorageTreemap,
                 onOpenHostLan = onOpenHostLan,
+                onOpenFolderVisualDiff = onOpenFolderVisualDiff,
                 onCycleRemoteThumbMode = onCycleRemoteThumbMode,
                 onOpenThumbnailDatabases = onOpenThumbnailDatabases,
                 onGenerateRecursiveThumbnailsCurrentFolder = onGenerateRecursiveThumbnailsCurrentFolder,
@@ -266,6 +274,7 @@ private fun NormalBrowsingTopBar(
     onOpenCryptomatorVaults: (() -> Unit)?,
     onOpenStorageTreemap: (() -> Unit)?,
     onOpenHostLan: (() -> Unit)?,
+    onOpenFolderVisualDiff: (() -> Unit)? = null,
     onCycleRemoteThumbMode: (() -> Unit)?,
     onOpenThumbnailDatabases: (() -> Unit)? = null,
     onGenerateRecursiveThumbnailsCurrentFolder: (() -> Unit)? = null,
@@ -512,6 +521,13 @@ private fun NormalBrowsingTopBar(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.treemap_menu_open)) },
                         leadingIcon = { Icon(Icons.Rounded.PieChart, contentDescription = null) },
+                        onClick = { showOverflowMenu = false; open() }
+                    )
+                }
+                onOpenFolderVisualDiff?.let { open ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.diff_menu_compare_folders)) },
+                        leadingIcon = { Icon(Icons.Rounded.CompareArrows, contentDescription = null) },
                         onClick = { showOverflowMenu = false; open() }
                     )
                 }

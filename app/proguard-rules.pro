@@ -229,3 +229,38 @@
 -dontwarn com.google.android.gms.common.**
 -dontwarn com.google.android.gms.tasks.**
 -dontwarn androidx.mediarouter.**
+
+# 18. Smart Open With Translucent Activity, Aliases & Models
+-keep class com.danielsapps.suite1337.ui.system.openwith.SmartOpenWithActivity { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.system.openwith.** { <init>(...); *; }
+
+# 19. KeePass .kdbx Vault, Opt-In AutofillService & .1337enc Post-Quantum File Crypto
+-keep class com.danielsapps.suite1337.core.security.keepass.autofill.SuiteKeePassAutofillService { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.security.keepass.autofill.KeePassAutofillAuthActivity { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.security.keepass.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.security.filecrypto.** { <init>(...); *; }
+
+# 20. Notepad++ Text & Code Editor Workspace, Hot Exit & Saved Macro Models
+-keep @com.danielsapps.suite1337.core.explorer.texteditor.Serializable class * { *; }
+-keep class com.danielsapps.suite1337.core.explorer.texteditor.** { <init>(...); *; }
+
+# 21. Milestone v1.2.0 Telephony ROLE_SMS, App Manager, Permission Pilot, System Maid,
+#     VT100 SSH/Macros, Mutual-TLS P2P Sync, LAN Web-Drop, Visual Diff & Watch-Folders
+-keep class com.danielsapps.suite1337.core.backup.telephony.role.TemporarySmsRoleActivity { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.backup.telephony.role.SmsDeliverReceiver { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.backup.telephony.role.WapPushMmsReceiver { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.backup.telephony.role.HeadlessSmsSendService { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.system.appbackup.PackageUpdateEventReceiver { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.explorer.apk.SelfUpdateReplacedReceiver { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.explorer.apk.ApkInstallStatusReceiver { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.explorer.FileTransferCancelReceiver { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.backup.telephony.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.system.appmanager.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.system.appbackup.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.system.permissions.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.system.maid.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.remote.ssh.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.sync.p2p.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.explorer.host.webdrop.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.explorer.diff.** { <init>(...); *; }
+-keep class com.danielsapps.suite1337.core.explorer.watch.** { <init>(...); *; }

@@ -257,79 +257,16 @@ class FolderSyncViewModel(
         endpoints: Map<RemoteServiceId, EndpointResolutionSnapshot>,
         settings: AppSettings,
         mounts: List<ExplorerMount>
-    ): List<RemoteSyncTargetOption> {
-        val unlockedVaultMountIds = mounts
-            .filter { it.providerType == ExplorerProviderType.CRYPTOMATOR && it.isGrantValid }
-            .mapTo(HashSet()) { it.mountId }
-        return providerRegistry.allProviders()
-            .mapNotNull { provider ->
-                if (provider.providerId in unlockedVaultMountIds) {
-                    if (!settings.isFeatureVisible(com.danielsapps.suite1337.core.settings.AppFeature.CRYPTOMATOR_VAULTS)) {
-                        return@mapNotNull null
-                    }
-                    val svc = provider.remoteServiceId
-                    return@mapNotNull RemoteSyncTargetOption(
-                        providerId = provider.providerId,
-                        serviceId = svc,
-                        displayName = "${provider.displayName} (Cryptomator)",
-                        isConfigured = true,
-                        connectionState = svc?.let { endpoints[it]?.state },
-                        supportsTier1 = svc?.supportsTwoTier == true
-                    )
-                }
-                val svc = provider.remoteServiceId ?: return@mapNotNull null
-                val cfg = configs[svc] ?: return@mapNotNull null
-                if (!cfg.isActivelyConfigured(settings)) return@mapNotNull null
-                RemoteSyncTargetOption(
-                    providerId = provider.providerId,
-                    serviceId = svc,
-                    displayName = cfg.displayLabel.takeIf { it.isNotBlank() } ?: svc.displayName,
-                    isConfigured = true,
-                    connectionState = endpoints[svc]?.state,
-                    supportsTier1 = svc.supportsTwoTier
-                )
-            }
-            .sortedBy { it.displayName }
-    }
+    ): List<RemoteSyncTargetOption> = FolderSyncViewModelBrowserOps.buildRemoteTargetOptions(
+        providerRegistry, configs, endpoints, settings, mounts
+    )
 
     fun openCreateWizard() {
-        val mounts = uiState.value.localMounts
-        val defaultMount = mounts.firstOrNull { it.mountId == MountRegistry.PRIMARY_LOCAL_MOUNT_ID }
-            ?: mounts.firstOrNull()
-        val defaultLocalPath = if (defaultMount != null) {
-            if (defaultMount.providerType == ExplorerProviderType.LOCAL_DIRECT) {
-                val camera = File(defaultMount.rootPath, "DCIM/Camera")
-                if (camera.exists()) camera.absolutePath else defaultMount.rootPath
-            } else {
-                defaultMount.rootPath
-            }
-        } else {
-            Environment.getExternalStorageDirectory().absolutePath
-        }
-        val defaultProvider = uiState.value.remoteTargets.firstOrNull()
-        val defaultSettings = settingsPreferences.settingsState.value
-        val defaultConflictPolicy = SyncConflictPolicy.entries.firstOrNull {
-            it.name.equals(defaultSettings.defaultSyncConflictPolicy, ignoreCase = true)
-        } ?: SyncConflictPolicy.KEEP_BOTH
-        val defaultHashPolicy = com.danielsapps.suite1337.core.remote.sync.SameNameDifferentHashPolicy
-            .fromStored(defaultSettings.defaultSameNameDifferentHashPolicy)
-        val draft = SyncProfileWizardDraft(
-            isEditing = false,
-            localMountId = defaultMount?.mountId ?: MountRegistry.PRIMARY_LOCAL_MOUNT_ID,
-            localPath = defaultLocalPath,
-            sourceFolderUris = if (defaultLocalPath.isNotBlank()) listOf(defaultLocalPath) else emptyList(),
-            excludedSubfolders = emptyList(),
-            multiFolderLayoutMode = MultiFolderLayoutMode.SUBFOLDER_PER_SOURCE,
-            remoteProviderId = defaultProvider?.providerId.orEmpty(),
-            conflictPolicy = defaultConflictPolicy,
-            useHashVerification = defaultSettings.defaultSyncUseHashVerification,
-            ignoreDuplicateHashFiles = defaultSettings.defaultSyncIgnoreDuplicateHashFiles,
-            sameNameDifferentHashPolicy = defaultHashPolicy,
-            remotePath = if (defaultProvider?.serviceId == RemoteServiceId.IMMICH) {
-                "${ImmichSyncStorageProvider.ALBUMS_ROOT_PATH}/Camera"
-            } else {
-                "/"
-            }
+        val draft = FolderSyncViewModelBrowserOps.buildCreateWizardDraft(
+            mounts = uiState.value.localMounts,
+            remoteTargets = uiState.value.remoteTargets,
+            defaultSettings = settingsPreferences.settingsState.value,
+            fallbackDirPath = Environment.getExternalStorageDirectory().absolutePath
         )
         wizardDraftFlow.value = draft
         localBrowserFlow.value = FolderPickerBrowserState(currentPath = draft.localPath)
@@ -515,19 +452,21 @@ class FolderSyncViewModel(
         _events.tryEmit(UiText.StringResource(R.string.sync_vm_saved_profile, profile.name))
     }
 
+    fun openCreateWizardForPeer(providerId: String, displayName: String) {
+        openCreateWizard()
+        updateWizardDraft {
+            it.copy(
+                name = it.name.ifBlank { displayName },
+                remoteProviderId = providerId,
+                remotePath = "/"
+            )
+        }
+    }
+
     fun browseLocalFolder(mountId: String, path: String) = viewModelScope.launch {
         localBrowserFlow.value = localBrowserFlow.value.copy(isLoading = true, errorMessage = null)
         runCatching {
-            withContext(Dispatchers.IO) {
-                val fs = mountRegistry.getFileSystem(mountId)
-                    ?: throw IllegalStateException("Storage mount '$mountId' is unavailable.")
-                val normPath = ExplorerPathUtils.normalizePath(path.ifBlank { fs.rootPath })
-                val children = fs.listDirectory(normPath, includeHidden = true)
-                    .filter { it.isDirectory }
-                    .sortedBy { it.name.lowercase(Locale.US) }
-                    .map { FolderBrowserEntry(name = it.name, fullPath = it.path) }
-                normPath to children
-            }
+            FolderSyncViewModelBrowserOps.listLocalFolders(mountRegistry, mountId, path)
         }.onSuccess { (resolvedPath, children) ->
             localBrowserFlow.value = FolderPickerBrowserState(
                 isLoading = false,
@@ -563,24 +502,7 @@ class FolderSyncViewModel(
     fun browseRemoteFolder(providerId: String, path: String) = viewModelScope.launch {
         remoteBrowserFlow.value = remoteBrowserFlow.value.copy(isLoading = true, errorMessage = null)
         runCatching {
-            withContext(Dispatchers.IO) {
-                val provider = providerRegistry.getById(providerId)
-                    ?: throw IllegalStateException("Provider '$providerId' unavailable.")
-                val normPath = ExplorerPathUtils.normalizeVirtualPath(path.ifBlank { "/" })
-                val page = provider.listChangesOrChildren(
-                    SyncListingRequest(
-                        parentPathOrId = normPath,
-                        pageSize = 200,
-                        includeHidden = false,
-                        recursive = false
-                    )
-                )
-                val folders = page.items
-                    .filter { it.isFolder }
-                    .sortedBy { it.name.lowercase(Locale.US) }
-                    .map { FolderBrowserEntry(name = it.name, fullPath = it.path) }
-                normPath to folders
-            }
+            FolderSyncViewModelBrowserOps.listRemoteFolders(providerRegistry, providerId, path)
         }.onSuccess { (resolvedPath, folders) ->
             remoteBrowserFlow.value = FolderPickerBrowserState(
                 isLoading = false,
@@ -629,38 +551,8 @@ class FolderSyncViewModel(
         mountId: String,
         folderPath: String,
         includeHidden: Boolean
-    ): List<FolderBrowserEntry> = withContext(Dispatchers.IO) {
-        val normPath = SyncFolderSelectionAlgebra.normalizeFolderPath(folderPath)
-        val fs = mountRegistry.getFileSystem(mountId)
-        val useDirect = LocalSyncDirectFileOps.shouldUseDirectFileAccess(
-            providerType = fs?.providerType ?: ExplorerProviderType.LOCAL_DIRECT,
-            normalizedRoot = normPath
-        )
-        if (useDirect) {
-            val dir = File(normPath)
-            val children = runCatching { dir.listFiles() }.getOrNull() ?: return@withContext emptyList()
-            return@withContext children
-                .filter { child ->
-                    child.isDirectory &&
-                        (includeHidden || !child.name.startsWith(".")) &&
-                        child.canRead()
-                }
-                .sortedBy { it.name.lowercase(Locale.US) }
-                .map { child ->
-                    FolderBrowserEntry(
-                        name = child.name,
-                        fullPath = SyncFolderSelectionAlgebra.normalizeFolderPath(child.absolutePath)
-                    )
-                }
-        }
-        val activeFs = fs ?: return@withContext emptyList()
-        runCatching {
-            activeFs.listDirectory(normPath, includeHidden = includeHidden)
-                .filter { it.isDirectory }
-                .sortedBy { it.name.lowercase(Locale.US) }
-                .map { FolderBrowserEntry(name = it.name, fullPath = it.path) }
-        }.getOrDefault(emptyList())
-    }
+    ): List<FolderBrowserEntry> =
+        FolderSyncViewModelBrowserOps.loadChildFoldersForTree(mountRegistry, mountId, folderPath, includeHidden)
 
     fun removeProfileExcludedSubfolder(profile: SyncProfile, excludedPath: String) = viewModelScope.launch {
         val updatedSelection = SyncFolderSelectionAlgebra.removeExclusion(

@@ -12,11 +12,14 @@ import com.danielsapps.suite1337.core.explorer.host.protocols.HostServerEventSin
 import com.danielsapps.suite1337.core.explorer.host.protocols.LanProtocolServer
 import com.danielsapps.suite1337.core.explorer.host.protocols.Smb2ProtocolServer
 import com.danielsapps.suite1337.core.explorer.host.protocols.WebDavProtocolServer
+import com.danielsapps.suite1337.core.explorer.host.webdrop.WebDropPortalManager
+import com.danielsapps.suite1337.core.explorer.host.webdrop.WebDropPortalServer
 import com.danielsapps.suite1337.core.explorer.privileged.RootPrivilegeManager
 import com.danielsapps.suite1337.core.explorer.privileged.RootStatus
 import com.danielsapps.suite1337.core.remote.dlna.DlnaHttpRangeServer
 import com.danielsapps.suite1337.core.remote.network.LocalNetworkPermissionCoordinator
 import com.danielsapps.suite1337.core.remote.policy.ForegroundServiceQuotaTracker
+import com.danielsapps.suite1337.core.remote.transfer.UnifiedTransferRegistry
 import com.danielsapps.suite1337.core.security.SecretVault
 import com.danielsapps.suite1337.core.settings.AppFeature
 import com.danielsapps.suite1337.core.settings.AppSettings
@@ -31,6 +34,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -56,7 +60,8 @@ class LocalFileServerController(
     private val settingsPreferences: AppSettingsPreferences,
     private val secretVault: SecretVault,
     private val rootPrivilegeManager: RootPrivilegeManager,
-    private val foregroundServiceQuotaTracker: ForegroundServiceQuotaTracker? = null
+    private val foregroundServiceQuotaTracker: ForegroundServiceQuotaTracker? = null,
+    private val unifiedTransferRegistryProvider: () -> UnifiedTransferRegistry? = { null }
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val lifecycleMutex = Mutex()
@@ -69,6 +74,28 @@ class LocalFileServerController(
     fun stopDlnaCastRangeServer() {
         dlnaHttpRangeServer.stop()
     }
+
+    private val webDropManager by lazy {
+        WebDropPortalManager(
+            context = context,
+            scope = scope,
+            settingsPreferences = settingsPreferences,
+            unifiedTransferRegistryProvider = unifiedTransferRegistryProvider,
+            updateState = { transform -> _state.update(transform) },
+            onLog = { level, msg -> appendLog(LanProtocol.WEBDAV, level, msg) }
+        )
+    }
+
+    fun startWebDropPortal(
+        requirePin: Boolean = true,
+        port: Int = WebDropPortalServer.DEFAULT_WEBDROP_PORT
+    ): Result<String> = webDropManager.start(requirePin, port)
+
+    fun stopWebDropPortal() = webDropManager.stop()
+
+    fun regenerateWebDropToken(requirePin: Boolean) = webDropManager.regenerateToken(requirePin)
+
+    fun setWebDropClipboardText(text: String) = webDropManager.setClipboardText(text)
 
     private val _state = MutableStateFlow(
         LanServerState(
@@ -136,6 +163,7 @@ class LocalFileServerController(
                 .collect { settings ->
                     val enabledFeature = settings.isFeatureVisible(AppFeature.LAN_FILE_SERVER)
                     if (!enabledFeature) {
+                        stopWebDropPortal()
                         if (_state.value.isRunning || _state.value.status == LanServerStatus.STARTING) {
                             stopServersInternal(reason = context.getString(R.string.lan_host_ctrl_stopped_disabled))
                             LocalFileServerService.stop(context)
@@ -503,6 +531,7 @@ class LocalFileServerController(
         idleMonitorJob?.cancel()
         idleMonitorJob = null
         stopNetworkMonitor()
+        stopWebDropPortal()
 
         activeServers.forEach { runCatching { it.stop() } }
         activeServers.clear()

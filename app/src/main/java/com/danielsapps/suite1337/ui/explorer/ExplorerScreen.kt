@@ -120,6 +120,11 @@ fun ExplorerScreen(
     onOpenInComicReader: (ExplorerNode) -> Unit = {},
     onOpenInEpubReader: (ExplorerNode) -> Unit = {},
     onOpenInLayerStudio: ((ExplorerNode) -> Unit)? = null,
+    onOpenTelephonyBackup: ((ExplorerNode) -> Unit)? = null,
+    onOpenKeePassVault: ((ExplorerNode) -> Unit)? = null,
+    fileCryptoBatchCoordinator: com.danielsapps.suite1337.core.security.filecrypto.FileCryptoBatchCoordinator? = null,
+    fileCryptoKeyManager: com.danielsapps.suite1337.core.security.filecrypto.FileCryptoKeyManager? = null,
+    detachedSignatureVerifier: com.danielsapps.suite1337.core.security.filecrypto.DetachedSignatureVerifier? = null,
     onImagesToPdf: (List<Uri>) -> Unit = {},
     onArchiveToPaperless: ((File, String, String) -> Unit)? = null,
     onOpenJobQueue: (() -> Unit)? = null,
@@ -133,6 +138,7 @@ fun ExplorerScreen(
     onOpenStorageTreemap: ((mountId: String?, path: String?) -> Unit)? = null,
     onOpenExplorerBatchRename: ((mountId: String, parentPath: String, selectedPaths: List<String>) -> Unit)? = null,
     onCompareTwoFiles: ((rightNode: ExplorerNode, leftNode: ExplorerNode) -> Unit)? = null,
+    onOpenFolderVisualDiff: ((leftMountId: String, leftPath: String, rightMountId: String, rightPath: String) -> Unit)? = null,
     guidedAddServerController: GuidedAddServerController? = null,
     mountRegistry: MountRegistry? = null,
     apkInstallerCoordinator: ApkPackageInstallerCoordinator? = null,
@@ -178,6 +184,9 @@ fun ExplorerScreen(
     var spectrogramTarget by remember { mutableStateOf<Pair<Uri, String>?>(null) }
     var ringtoneTarget by remember { mutableStateOf<Pair<Uri, String>?>(null) }
     var chapterTarget by remember { mutableStateOf<Pair<Uri, String>?>(null) }
+    var encryptTargets by remember { mutableStateOf<List<ExplorerNode>?>(null) }
+    var decryptTargets by remember { mutableStateOf<List<ExplorerNode>?>(null) }
+    var verifySigNode by remember { mutableStateOf<ExplorerNode?>(null) }
     var activeLocationQuota by remember { mutableStateOf<ExplorerStorageQuota?>(null) }
     var inspectThumbsDbFile by remember { mutableStateOf<File?>(null) }
     var showThumbsDbManager by remember { mutableStateOf(false) }
@@ -193,14 +202,9 @@ fun ExplorerScreen(
     }
     fun openIncludeInGalleryDraft(mount: com.danielsapps.suite1337.core.explorer.fs.ExplorerMount, remotePath: String, fallbackName: String) {
         if (lanGalleryRepository == null) return
-        val normPath = com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils.normalizePath(remotePath)
-        val existing = includedLanFolders.firstOrNull {
-            it.mountId == mount.mountId &&
-                com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils.normalizePath(it.remotePath) == normPath
-        }
         val entry = viewModel.resolveVirtualServerEntryForMount(mount.mountId)
-        includeGalleryDraft = buildIncludeNetworkFolderDraft(
-            mount, remotePath, fallbackName, existing, entry?.displayName?.ifBlank { entry.hostLabel }
+        includeGalleryDraft = ExplorerScreenSupport.buildIncludeDraft(
+            mount, remotePath, fallbackName, includedLanFolders, entry?.displayName?.ifBlank { entry.hostLabel }
         )
     }
     val recursiveViews by (recursiveThumbnailJobManager?.activeViews ?: remember { MutableStateFlow(emptyList()) })
@@ -300,31 +304,10 @@ fun ExplorerScreen(
     val recursiveThumbsAvailable = recursiveThumbnailJobManager != null && mirroredThumbDbStore != null
     fun startRecursiveThumbnails(roots: List<ExplorerNode>, options: RecursiveThumbOptions) {
         val manager = recursiveThumbnailJobManager ?: return
-        val first = roots.firstOrNull() ?: return
-        val specs = roots.mapNotNull { root ->
-            val serverLabel = viewModel.resolveVirtualServerEntryForMount(root.mountId)
-                ?.let { it.displayName.ifBlank { it.hostLabel } }.orEmpty()
-            buildRecursiveThumbJobSpec(listOf(root), options, state.mounts, serverLabel, resources)
-        }
-        if (specs.isEmpty()) return
-        runGatedIfLanMount(first.mountId) {
-            val results = viewModel.enqueueRecursiveThumbnailsSelection(manager, specs)
-            val paired = specs.zip(results)
-            recursiveThumbRoots = null
-            coroutineScope.launch {
-                val showQueueAction = onOpenEditsConversionsQueue != null && state.settings.isFeatureVisible(AppFeature.TRANSFERS_QUEUE)
-                val message = formatRecursiveThumbEnqueueSnackbar(
-                    results = paired.map { it.second },
-                    specLabels = paired.map { it.first.rootLabel },
-                    resources = resources
-                )
-                val result = snackbarHostState.showSnackbar(
-                    message = message,
-                    actionLabel = if (showQueueAction) resources.getString(R.string.thumb_queue_action_view_queue) else null
-                )
-                if (result == SnackbarResult.ActionPerformed) onOpenEditsConversionsQueue?.invoke()
-            }
-        }
+        ExplorerScreenSupport.launchRecursiveThumbnails(
+            roots, options, state, viewModel, manager, resources, coroutineScope,
+            snackbarHostState, ::runGatedIfLanMount, onOpenEditsConversionsQueue
+        ) { recursiveThumbRoots = null }
     }
     val currentFolderRoot = currentFolderRecursiveRoot(activeTab, activeMount)
     val shareKey = remember(activeTab?.mountId, activeTab?.currentPath, activeMount?.providerType) {
@@ -375,7 +358,10 @@ fun ExplorerScreen(
             onOpenInEpubReader = onOpenInEpubReader,
             onOpenInSqliteViewer = onOpenInSqliteViewer,
             onOpenInTextEditor = onOpenInTextEditor,
-            onOpenInLayerStudio = onOpenInLayerStudio,
+            onOpenInLayerStudio = onOpenInLayerStudio, onOpenTelephonyBackup = onOpenTelephonyBackup,
+            onOpenKeePassVault = onOpenKeePassVault,
+            onDecryptFileCrypto = if (fileCryptoBatchCoordinator != null) { { decryptTargets = listOf(it) } } else null,
+            onVerifySignature = if (detachedSignatureVerifier != null) { { verifySigNode = it } } else null,
             onFallbackActionSheet = { actionSheetNode = it }
         )
     }
@@ -539,8 +525,20 @@ fun ExplorerScreen(
                         viewModel.stageNodesForHandoff(nodes) { uris -> if (uris.isNotEmpty()) onSmartShare(uris) }
                     },
                     onCompareTwoFiles = onCompareTwoFiles?.let { cb -> { r, l -> viewModel.clearSelection(); cb(r, l) } },
+                    onCompareFoldersOrArchives = onOpenFolderVisualDiff?.let { cb ->
+                        { l, r -> viewModel.clearSelection(); cb(l.mountId, l.path, r.mountId, r.path) }
+                    },
+                    onOpenFolderVisualDiff = onOpenFolderVisualDiff?.let { cb ->
+                        {
+                            val left = activeTab
+                            val right = state.tabs.firstOrNull { it.tabId != left?.tabId } ?: left
+                            if (left != null && right != null) cb(left.mountId, left.currentPath, right.mountId, right.currentPath)
+                        }
+                    },
                     onMoreActionsForSingle = { node -> actionSheetNode = node },
-                    onOpenInNewTabSingle = { node -> viewModel.openFolderInNewTab(node, state.focusedPane) }
+                    onOpenInNewTabSingle = { node -> viewModel.openFolderInNewTab(node, state.focusedPane) },
+                    onEncryptSelection = if (fileCryptoBatchCoordinator != null) { { encryptTargets = it } } else null,
+                    onDecryptSelection = if (fileCryptoBatchCoordinator != null) { { decryptTargets = it } } else null
                 )
             }
         ) { padding ->
@@ -642,10 +640,7 @@ fun ExplorerScreen(
                                 onSearchQueryChange = { viewModel.setSearchQuery(tab.tabId, it) },
                                 onCloseSearch = { viewModel.toggleSearch(tab.tabId) },
                                 onNodeClick = { handlePrimaryNodeTap(tab, it) },
-                                onNodeLongClick = { node ->
-                                    if (!state.isSelectionMode && node.isDirectory) actionSheetNode = node
-                                    else viewModel.toggleSelect(node)
-                                },
+                                onNodeLongClick = { node -> if (!state.isSelectionMode && node.isDirectory) actionSheetNode = node else viewModel.toggleSelect(node) },
                                 onNodeSecondaryClick = { node -> actionSheetNode = node },
                                 onMountSafClick = ::launchSafTreePicker,
                                 onRetryClick = { runGatedIfLanMount(tab.mountId) { viewModel.retryTabLoad(tab.tabId) } },
@@ -661,21 +656,16 @@ fun ExplorerScreen(
                                     { viewModel.openExtractActiveArchiveDialog(tab.mountId, state.selectedNodes.values.filter { it.mountId == tab.mountId }) }
                                 } else null,
                                 onCloseArchive = { viewModel.closeArchiveMount(tab.mountId) },
-                                hasShizukuMount = hasShizukuMount,
-                                hasRootMount = hasRootMount,
+                                hasShizukuMount = hasShizukuMount, hasRootMount = hasRootMount,
                                 onOpenViaShizuku = { viewModel.openRestrictedPathViaPrivilegedMount(tab.tabId, MountRegistry.SHIZUKU_PRIMARY_MOUNT_ID, tab.currentPath) },
                                 onOpenViaRoot = { viewModel.openRestrictedPathViaPrivilegedMount(tab.tabId, MountRegistry.ROOT_FS_MOUNT_ID, tab.currentPath) },
                                 serverLabelOrHost = remember(tab.mountId) { viewModel.resolveVirtualServerEntryForMount(tab.mountId)?.let { it.displayName.ifBlank { it.hostLabel } }.orEmpty() },
                                 showThumbnails = state.settings.explorerShowThumbnails,
-                                thumbnailProgress = recursiveAwareThumbnailProgress(
-                                    single = thumbnailProgressByTab[tab.tabId],
-                                    recursive = recursiveViews.firstOrNull { it.covers(tab.mountId, tab.currentPath) }
-                                ),
+                                thumbnailProgress = recursiveAwareThumbnailProgress(thumbnailProgressByTab[tab.tabId], recursiveViews.firstOrNull { it.covers(tab.mountId, tab.currentPath) }),
                                 onStopThumbnailProgress = {
                                     val job = recursiveViews.firstOrNull { it.covers(tab.mountId, tab.currentPath) }
-                                    if (job != null && thumbnailProgressByTab[tab.tabId]?.isVisible != true) {
-                                        recursiveThumbnailJobManager?.cancel(job.jobId)
-                                    } else viewModel.stopThumbnailGeneration(tab.tabId)
+                                    if (job != null && thumbnailProgressByTab[tab.tabId]?.isVisible != true) recursiveThumbnailJobManager?.cancel(job.jobId)
+                                    else viewModel.stopThumbnailGeneration(tab.tabId)
                                 },
                                 modifier = mod
                             )
@@ -690,13 +680,10 @@ fun ExplorerScreen(
                         }
                     } else {
                         ExplorerTabsHorizontalPager(
-                            tabs = state.tabs,
-                            activeTabIndex = state.leftTabIndex,
+                            tabs = state.tabs, activeTabIndex = state.leftTabIndex,
                             onSelectTab = { viewModel.selectTab(it, ExplorerPane.LEFT) },
                             modifier = Modifier.weight(1f).fillMaxWidth()
-                        ) { tab, onSelect ->
-                            renderPane(ExplorerPane.LEFT, tab, false, true, Modifier.fillMaxSize(), onSelect)
-                        }
+                        ) { tab, onSelect -> renderPane(ExplorerPane.LEFT, tab, false, true, Modifier.fillMaxSize(), onSelect) }
                     }
                 }
             }
@@ -704,18 +691,13 @@ fun ExplorerScreen(
 
         if (showBookmarksSheet) {
             ExplorerBookmarksAndStorageSheet(
-                mounts = state.mounts,
-                quotas = state.quotas,
-                bookmarks = state.bookmarks,
-                activeMountId = activeTab?.mountId,
-                activePath = activeTab?.currentPath,
+                mounts = state.mounts, quotas = state.quotas, bookmarks = state.bookmarks,
+                activeMountId = activeTab?.mountId, activePath = activeTab?.currentPath,
                 isCurrentBookmarked = activeTab != null && viewModel.isBookmarked(activeTab.mountId, activeTab.currentPath),
                 onToggleCurrentBookmark = { activeTab?.let { viewModel.toggleBookmark(it.mountId, it.currentPath, it.effectiveTitle) } },
                 onSelectMount = { m -> if (!m.isGrantValid) launchSafTreePicker() else runGatedIfLanMount(m.mountId) { activeTab?.let { viewModel.navigateTo(it.tabId, m.mountId, m.rootPath, true) } } },
-                onUnmountSaf = viewModel::unmountSafTree,
-                onCloseArchive = viewModel::closeArchiveMount,
-                onLockCryptomator = { onLockCryptomatorMount?.invoke(it) },
-                onAddSdUsb = ::launchSafTreePicker,
+                onUnmountSaf = viewModel::unmountSafTree, onCloseArchive = viewModel::closeArchiveMount,
+                onLockCryptomator = { onLockCryptomatorMount?.invoke(it) }, onAddSdUsb = ::launchSafTreePicker,
                 onSelectBookmark = { bm -> runGatedIfLanMount(bm.mountId) { activeTab?.let { viewModel.navigateTo(it.tabId, bm.mountId, bm.path, true) } } },
                 onOpenVirtualRoot = { vId -> runGatedIfLanMount(vId) { activeTab?.let { viewModel.navigateTo(it.tabId, vId, "/", true) } } },
                 onAddServerAccount = { editingVirtualEntry = null; guidedServerDialogInitial = null; showGuidedAddServerDialog = true },
@@ -753,95 +735,36 @@ fun ExplorerScreen(
             onImagesToPdf = onImagesToPdf, onArchiveToPaperless = onArchiveToPaperless,
             apkInstallerCoordinator = apkInstallerCoordinator, apkSheetState = apkSheetState,
             nextcloudShareState = nextcloudShareState, nextcloudTrashState = nextcloudTrashState,
-            nextcloudVersionsState = nextcloudVersionsState,
-            mirroredThumbDbStore = mirroredThumbDbStore,
-            thumbsDbOrphanPruner = thumbsDbOrphanPruner,
-            onOpenEditsConversionsQueue = onOpenEditsConversionsQueue,
-            inspectThumbsDbFile = inspectThumbsDbFile,
-            onDismissInspectThumbsDb = { inspectThumbsDbFile = null },
-            showThumbsDbManager = showThumbsDbManager,
-            onDismissThumbsDbManager = { showThumbsDbManager = false },
+            nextcloudVersionsState = nextcloudVersionsState, mirroredThumbDbStore = mirroredThumbDbStore,
+            thumbsDbOrphanPruner = thumbsDbOrphanPruner, onOpenEditsConversionsQueue = onOpenEditsConversionsQueue,
+            inspectThumbsDbFile = inspectThumbsDbFile, onDismissInspectThumbsDb = { inspectThumbsDbFile = null },
+            showThumbsDbManager = showThumbsDbManager, onDismissThumbsDbManager = { showThumbsDbManager = false },
             activeTabLiveThumbProgress = activeTab?.let { thumbnailProgressByTab[it.tabId] },
             recursiveThumbRoots = recursiveThumbRoots,
-            onGenerateRecursiveThumbnails = if (recursiveThumbsAvailable) {
-                { node -> recursiveThumbRoots = listOf(node) }
-            } else null,
+            onGenerateRecursiveThumbnails = if (recursiveThumbsAvailable) { { node -> recursiveThumbRoots = listOf(node) } } else null,
             onStartRecursiveThumbnails = ::startRecursiveThumbnails,
             onDismissRecursiveThumbnails = { recursiveThumbRoots = null },
-            onOpenMoveCopyPicker = { nodes, action ->
-                if (nodes.isNotEmpty()) moveOrCopyPickerState = nodes to action
-            },
+            onOpenMoveCopyPicker = { nodes, action -> if (nodes.isNotEmpty()) moveOrCopyPickerState = nodes to action },
             includedLanMountPaths = includedLanMountPaths,
-            onIncludeFolderInGallery = if (lanGalleryRepository != null) {
+            onIncludeFolderInGallery = lanGalleryRepository?.let {
                 { node ->
-                    val targetMount = state.mounts.firstOrNull { it.mountId == node.mountId }
-                    if (targetMount != null && com.danielsapps.suite1337.core.gallery.lan.LanGalleryDiscoveryScanner.isEligibleNetworkMount(targetMount)) {
-                        openIncludeInGalleryDraft(targetMount, node.path, node.name)
-                    }
-                }
-            } else null,
-            onOpenSpectrogramForNode = audioSpectrogramAnalyzer?.let {
-                { node ->
-                    viewModel.stageNodesForHandoff(listOf(node)) { uris ->
-                        uris.firstOrNull()?.let { spectrogramTarget = it to node.name }
-                    }
+                    state.mounts.firstOrNull { it.mountId == node.mountId }
+                        ?.takeIf { com.danielsapps.suite1337.core.gallery.lan.LanGalleryDiscoveryScanner.isEligibleNetworkMount(it) }
+                        ?.let { openIncludeInGalleryDraft(it, node.path, node.name) }
                 }
             },
-            onSetRingtoneForNode = audioRingtoneSetter?.let {
-                { node ->
-                    viewModel.stageNodesForHandoff(listOf(node)) { uris ->
-                        uris.firstOrNull()?.let { ringtoneTarget = it to node.name }
-                    }
-                }
-            },
-            onOpenChapterEditorForNode = mediaChapterEditorService?.let {
-                { node ->
-                    viewModel.stageNodesForHandoff(listOf(node)) { uris ->
-                        uris.firstOrNull()?.let { chapterTarget = it to node.name }
-                    }
-                }
-            }
+            onOpenSpectrogramForNode = audioSpectrogramAnalyzer?.let { { n -> viewModel.stageNodesForHandoff(listOf(n)) { u -> u.firstOrNull()?.let { spectrogramTarget = it to n.name } } } },
+            onSetRingtoneForNode = audioRingtoneSetter?.let { { n -> viewModel.stageNodesForHandoff(listOf(n)) { u -> u.firstOrNull()?.let { ringtoneTarget = it to n.name } } } },
+            onOpenChapterEditorForNode = mediaChapterEditorService?.let { { n -> viewModel.stageNodesForHandoff(listOf(n)) { u -> u.firstOrNull()?.let { chapterTarget = it to n.name } } } },
+            onOpenKeePassVault = onOpenKeePassVault,
+            onEncryptNode = if (fileCryptoBatchCoordinator != null) { { encryptTargets = listOf(it) } } else null,
+            onDecryptNode = if (fileCryptoBatchCoordinator != null) { { decryptTargets = listOf(it) } } else null,
+            onVerifySignatureNode = if (detachedSignatureVerifier != null) { { verifySigNode = it } } else null,
+            onOpenVerifySignatureFromProps = if (detachedSignatureVerifier != null) { { verifySigNode = it } } else null
         )
-
-        spectrogramTarget?.let { (uri, name) ->
-            if (audioSpectrogramAnalyzer != null) {
-                com.danielsapps.suite1337.ui.music.AudioSpectrogramSheet(
-                    uri = uri,
-                    displayName = name,
-                    analyzer = audioSpectrogramAnalyzer,
-                    onDismiss = { spectrogramTarget = null }
-                )
-            }
-        }
-        ringtoneTarget?.let { (uri, name) ->
-            if (audioRingtoneSetter != null) {
-                com.danielsapps.suite1337.ui.music.SetRingtoneDialog(
-                    uri = uri,
-                    displayName = name,
-                    ringtoneSetter = audioRingtoneSetter,
-                    onResultMessage = { msg -> viewModel.showStatusMessage(UiText.DynamicString(msg)) },
-                    onDismiss = { ringtoneTarget = null }
-                )
-            }
-        }
-        chapterTarget?.let { (uri, name) ->
-            if (mediaChapterEditorService != null) {
-                com.danielsapps.suite1337.ui.studio.ChapterEditorSheet(
-                    sourceUri = uri,
-                    displayName = name,
-                    durationMs = 0L,
-                    currentPlayheadMs = 0L,
-                    service = mediaChapterEditorService,
-                    onDismiss = { chapterTarget = null }
-                )
-            }
-        }
-
-        IncludeNetworkFolderSheetHost(
-            draft = includeGalleryDraft, repo = lanGalleryRepository, coroutineScope = coroutineScope,
-            onDismiss = { includeGalleryDraft = null }, onStatusMessage = viewModel::showStatusMessage
-        )
-
+        ExplorerSecuritySheetsHost(encryptTargets, decryptTargets, verifySigNode, mountRegistry, fileCryptoKeyManager, fileCryptoBatchCoordinator, detachedSignatureVerifier, { encryptTargets = null }, { decryptTargets = null }, { verifySigNode = null }, viewModel::showStatusMessage)
+        ExplorerAuxiliaryTargetSheetsHost(spectrogramTarget, audioSpectrogramAnalyzer, { spectrogramTarget = null }, ringtoneTarget, audioRingtoneSetter, { ringtoneTarget = null }, chapterTarget, mediaChapterEditorService, { chapterTarget = null }, viewModel::showStatusMessage)
+        IncludeNetworkFolderSheetHost(includeGalleryDraft, lanGalleryRepository, coroutineScope, { includeGalleryDraft = null }, viewModel::showStatusMessage)
         moveOrCopyPickerState?.let { (nodes, action) ->
             UniversalStorageFolderPickerSheet(action, nodes.size, mountRegistry, state.effectiveShowHidden,
                 onSelectDestination = { destination ->

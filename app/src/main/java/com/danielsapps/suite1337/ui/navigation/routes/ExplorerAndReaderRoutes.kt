@@ -241,7 +241,7 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                         uri = node.uriString.takeIf { it.isNotBlank() }?.let(Uri::parse),
                         name = node.name
                     )
-                )
+                ) { launchSingleTop = true }
             },
             onOpenInHexViewer = { node ->
                 navController.navigate(
@@ -300,6 +300,32 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                     launchWithSelection(listOf(uri), AppRoutes.LAYER_PHOTO_STUDIO)
                 }
             } else null,
+            onOpenTelephonyBackup = if (settings.isFeatureVisible(AppFeature.SMS_CALL_BACKUP)) {
+                { node ->
+                    navController.navigate(
+                        AppRoutes.telephonyBackupViewerRoute(
+                            mountId = node.mountId,
+                            path = node.path,
+                            uri = node.uriString.takeIf { it.isNotBlank() }?.let(Uri::parse),
+                            name = node.name
+                        )
+                    ) { launchSingleTop = true }
+                }
+            } else null,
+            onOpenKeePassVault = if (settings.isFeatureVisible(AppFeature.KEEPASS_VAULT)) {
+                { node ->
+                    navController.navigate(
+                        AppRoutes.keepassVaultRoute(
+                            mountId = node.mountId,
+                            path = node.path,
+                            name = node.name
+                        )
+                    ) { launchSingleTop = true }
+                }
+            } else null,
+            fileCryptoBatchCoordinator = container.fileCryptoBatchCoordinator,
+            fileCryptoKeyManager = container.fileCryptoKeyManager,
+            detachedSignatureVerifier = container.detachedSignatureVerifier,
             onImagesToPdf = { uris ->
                 launchWithSelection(uris, AppRoutes.pdfViewerRoute(mode = "IMAGES_TO_PDF"))
             },
@@ -357,6 +383,11 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                     )
                 }
             } else null,
+            onOpenFolderVisualDiff = { lm, lp, rm, rp ->
+                navController.navigate(AppRoutes.folderVisualDiffRoute(lm, lp, rm, rp)) {
+                    launchSingleTop = true
+                }
+            },
             guidedAddServerController = explorerGuidedController,
             mountRegistry = container.mountRegistry,
             apkInstallerCoordinator = container.apkPackageInstallerCoordinator,
@@ -395,7 +426,17 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                 context = context,
                 mountRegistry = container.mountRegistry,
                 nextcloudNotesRepository = container.nextcloudNotesRepository,
-                remoteStorageCoordinator = container.remoteStorageCoordinator
+                remoteStorageCoordinator = container.remoteStorageCoordinator,
+                liveLogcatEngine = com.danielsapps.suite1337.core.system.appmanager.LiveLogcatStreamEngine(
+                    shizukuProvider = { if (container.isShizukuPrivilegeManagerInitialized) container.shizukuPrivilegeManager else null },
+                    isShizukuInitialized = { container.isShizukuPrivilegeManagerInitialized },
+                    rootProvider = { if (container.isRootPrivilegeManagerInitialized) container.rootPrivilegeManager else null },
+                    isRootInitialized = { container.isRootPrivilegeManagerInitialized }
+                ),
+                sessionManager = container.notepadSessionManager,
+                settingsPreferences = container.appSettingsPreferences,
+                editConversionRegistry = container.unifiedEditConversionRegistry,
+                privacyLockManager = container.privacyLockManager
             )
         )
         val ncNotesConfigs by container.serverConfigRepository.configsFlow.collectAsStateWithLifecycle()
@@ -438,7 +479,17 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                 context = context,
                 mountRegistry = container.mountRegistry,
                 nextcloudNotesRepository = container.nextcloudNotesRepository,
-                remoteStorageCoordinator = container.remoteStorageCoordinator
+                remoteStorageCoordinator = container.remoteStorageCoordinator,
+                liveLogcatEngine = com.danielsapps.suite1337.core.system.appmanager.LiveLogcatStreamEngine(
+                    shizukuProvider = { if (container.isShizukuPrivilegeManagerInitialized) container.shizukuPrivilegeManager else null },
+                    isShizukuInitialized = { container.isShizukuPrivilegeManagerInitialized },
+                    rootProvider = { if (container.isRootPrivilegeManagerInitialized) container.rootPrivilegeManager else null },
+                    isRootInitialized = { container.isRootPrivilegeManagerInitialized }
+                ),
+                sessionManager = container.notepadSessionManager,
+                settingsPreferences = container.appSettingsPreferences,
+                editConversionRegistry = container.unifiedEditConversionRegistry,
+                privacyLockManager = container.privacyLockManager
             )
         )
         val ncNotesConfigs by container.serverConfigRepository.configsFlow.collectAsStateWithLifecycle()
@@ -506,7 +557,8 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                 settingsPreferences = container.appSettingsPreferences,
                 mediaStoreRepository = container.mediaStoreRepository,
                 initialMountId = mountIdArg,
-                initialPath = pathArg
+                initialPath = pathArg,
+                storageSnapshotDao = container.appDatabase.storageSnapshotDao()
             )
         )
         StorageTreemapScreen(
@@ -612,62 +664,91 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
         )
     }
 
-    // App Recycle Bin
-    composable(AppRoutes.RECYCLE_BIN) {
-        val vm: RecycleBinViewModel = viewModel(
-            factory = RecycleBinViewModel.factory(
-                recycleBinManager = container.recycleBinManager,
-                mediaStoreRepository = container.mediaStoreRepository,
-                appSettingsPreferences = container.appSettingsPreferences
-            )
+    // App Manager & Full Installed-App APK/APKS/XAPK Backup & Rollback Suite
+    composable(
+        route = AppRoutes.APP_MANAGER,
+        arguments = listOf(
+            navArgument("tab") { type = NavType.StringType; defaultValue = ""; nullable = true },
+            navArgument("pkg") { type = NavType.StringType; defaultValue = ""; nullable = true }
         )
-        RecycleBinScreen(
-            viewModel = vm,
-            imageLoader = container.wideFormatImageLoader,
-            onNavigateBack = { navController.popBackStack() },
-            onOpenSettings = { navController.navigate(AppRoutes.SETTINGS) }
-        )
-    }
-
-    // Duplicate, Similar-Photo & Corrupted Media Scanner
-    composable(AppRoutes.HEALTH_SCANNER) {
-        val vm: MediaHealthScannerViewModel = viewModel(
-            factory = MediaHealthScannerViewModel.factory(
-                scanner = container.mediaHealthScanner,
-                repository = container.mediaStoreRepository,
-                recycleBinManager = container.recycleBinManager,
-                fileOps = container.galleryFileOperations,
+    ) { entry ->
+        val tabArg = entry.arguments?.getString("tab")
+        val pkgArg = entry.arguments?.getString("pkg")?.takeIf { it.isNotBlank() }
+        val initialTab = com.danielsapps.suite1337.ui.system.appmanager.AppManagerTab.fromRouteArg(tabArg)
+        val vm: com.danielsapps.suite1337.ui.system.appmanager.AppManagerViewModel = viewModel(
+            factory = com.danielsapps.suite1337.ui.system.appmanager.AppManagerViewModel.factory(
+                context = context,
+                inventoryRepository = container.installedAppInventoryRepository,
+                actionsController = container.appPrivilegedActionsController,
+                destinationWriter = container.appBackupDestinationWriter,
+                catalogScanner = container.apkBackupCatalogScanner,
+                backupCoordinator = container.appBackupCoordinator,
+                restoreInstaller = container.apkBatchRestoreInstaller,
+                apkInstallerCoordinator = container.apkPackageInstallerCoordinator,
+                mountRegistry = container.mountRegistry,
                 settingsPreferences = container.appSettingsPreferences,
-                privacyLockManager = container.privacyLockManager
+                initialTab = initialTab,
+                initialPackage = pkgArg
             )
         )
-        MediaHealthScannerScreen(
+        com.danielsapps.suite1337.ui.system.appmanager.AppManagerScreen(
             viewModel = vm,
-            imageLoader = container.wideFormatImageLoader,
-            onNavigateBack = { navController.popBackStack() },
-            onOpenSettings = { navController.navigate(AppRoutes.SETTINGS) },
-            onRepairMediaUri = openRepair
+            onSmartShare = openSmartShare,
+            onLocalSend = if (settings.isFeatureVisible(AppFeature.LOCALSEND_LAN_DROP)) openLocalSend else null,
+            onOpenLogcat = { pkg ->
+                navController.navigate(
+                    AppRoutes.textCodeEditorRoute(
+                        mountId = com.danielsapps.suite1337.core.system.appmanager.LiveLogcatStreamEngine.LOGCAT_MOUNT_ID,
+                        path = pkg,
+                        name = "Logcat"
+                    )
+                )
+            },
+            onOpenPermissionPilot = if (settings.isFeatureVisible(AppFeature.PERMISSION_PILOT)) {
+                { pkg ->
+                    navController.navigate(AppRoutes.permissionPilotRoute(tab = "apps", pkg = pkg))
+                }
+            } else null,
+            onRequestPrivacyUnlock = requestPrivacyUnlock,
+            onBack = { navController.popBackStack() }
         )
     }
 
-    // Batch Rename & EXIF Date Fixer
-    composable(AppRoutes.BATCH_RENAME) {
-        val initialUris = remember { container.gallerySelectionHolder.consumePendingUris() }
-        val vm: BatchRenameViewModel = viewModel(
-            factory = BatchRenameViewModel.factory(
-                fixer = container.batchRenameDateFixer,
-                repository = container.mediaStoreRepository,
-                inspector = container.mediaInspector,
-                aiCoordinator = container.aiVisionAndCloudCoordinator
-            )
-        )
-        BatchRenameScreen(
-            viewModel = vm,
-            initialUris = initialUris,
-            onOpenQuotaSettings = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.QUOTAS_LIMITS)) { launchSingleTop = true } },
-            onNavigateBack = { navController.popBackStack() }
-        )
-    }
+    addPermissionPilotRoute(
+        context = context,
+        container = container,
+        navController = navController,
+        settings = settings,
+        openSmartShare = openSmartShare
+    )
+
+    addSmartOpenWithRoutes(
+        context = context,
+        container = container,
+        navController = navController
+    )
+
+    addSystemMaidRoutes(
+        context = context,
+        container = container,
+        navController = navController,
+        settings = settings
+    )
+
+    addTelephonyBackupRoutes(
+        context = context,
+        container = container,
+        navController = navController,
+        settings = settings,
+        openLocalSend = if (settings.isFeatureVisible(AppFeature.LOCALSEND_LAN_DROP)) openLocalSend else null
+    )
+
+    addKeePassVaultAndExplorerUtilityRoutes(
+        context = context,
+        container = container,
+        navController = navController,
+        openRepair = openRepair
+    )
     documentAndBookReaderRoutes(
         container = container,
         navController = navController,

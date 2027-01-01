@@ -294,7 +294,12 @@ class ServerConfigRepository(
             absDefaultLibraryId = config.absDefaultLibraryId.trim(),
             podcastSyncProvider = config.podcastSyncProvider.trim().ifBlank { "GPODDER_V2" },
             gpodderDeviceId = config.gpodderDeviceId.trim().ifBlank { "suite1337-android" },
-            listenBrainzBackend = config.listenBrainzBackend.trim().ifBlank { "LISTENBRAINZ" }
+            listenBrainzBackend = config.listenBrainzBackend.trim().ifBlank { "LISTENBRAINZ" },
+            wolMacAddress = com.danielsapps.suite1337.core.remote.network.WakeOnLanEngine
+                .normalizeMacOrEmpty(config.wolMacAddress)
+                .ifBlank { config.wolMacAddress.trim() },
+            wolBroadcastAddress = config.wolBroadcastAddress.trim(),
+            wolBootWaitSeconds = config.wolBootWaitSeconds.coerceIn(10, 180)
         )
 
     suspend fun setServiceEnabled(serviceId: RemoteServiceId, enabled: Boolean) {

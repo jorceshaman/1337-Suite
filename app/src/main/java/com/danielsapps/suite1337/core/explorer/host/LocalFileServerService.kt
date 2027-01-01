@@ -209,6 +209,7 @@ class LocalFileServerService : Service() {
         fgsSessionId = null
         dlnaCastActive = false
         controller.stopDlnaCastRangeServer()
+        controller.stopWebDropPortal()
         startJob?.cancel()
         stateCollectorJob?.cancel()
         stopForegroundCompat()
@@ -228,6 +229,7 @@ class LocalFileServerService : Service() {
         fgsSessionId = null
         dlnaCastActive = false
         controller.stopDlnaCastRangeServer()
+        controller.stopWebDropPortal()
         startJob?.cancel()
         stateCollectorJob?.cancel()
         if (!activeSession.isNullOrBlank()) {

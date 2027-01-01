@@ -66,7 +66,7 @@ class MilestoneV110GalleryAndUnifiedHubTest {
 
     @Test
     fun versionNameIs110AndBuildStampIsNonBlank() {
-        assertEquals("1.1.0", BuildConfig.VERSION_NAME)
+        assertEquals("1.2.0", BuildConfig.VERSION_NAME)
         assertTrue("BUILD_STAMP_UTC must be non-blank", BuildConfig.BUILD_STAMP_UTC.isNotBlank())
     }
 

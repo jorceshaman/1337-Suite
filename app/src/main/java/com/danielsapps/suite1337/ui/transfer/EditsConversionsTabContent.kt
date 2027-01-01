@@ -275,6 +275,16 @@ internal fun EditConversionJobCard(
                                 R.string.pdf_ocr_sync_kind_badge
                             com.danielsapps.suite1337.core.worker.EditConversionKind.DOCUMENT_TOOLKIT_EXPORT ->
                                 R.string.doc_toolkit_kind_badge
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.APP_BACKUP_RESTORE ->
+                                R.string.app_backup_kind_badge
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.SYSTEM_MAID ->
+                                R.string.system_maid_kind_badge
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.TELEPHONY_BACKUP_RESTORE ->
+                                R.string.telephony_backup_kind_badge
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.FIND_IN_FILES ->
+                                R.string.notepad_find_in_files_kind_badge
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.WATCH_FOLDER_AUTOMATION ->
+                                R.string.watch_folder_kind_badge
                             com.danielsapps.suite1337.core.worker.EditConversionKind.FILE_EDIT_OR_CONVERSION ->
                                 R.string.edit_conv_kind_file_edit_conversion
                         }
@@ -300,6 +310,11 @@ internal fun EditConversionJobCard(
                         job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.AUDIOBOOK_READ_ALONG_SYNC ||
                         job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.PDF_OCR_AND_SYNC ||
                         job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.DOCUMENT_TOOLKIT_EXPORT ||
+                        job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.APP_BACKUP_RESTORE ||
+                        job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.SYSTEM_MAID ||
+                        job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.TELEPHONY_BACKUP_RESTORE ||
+                        job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.FIND_IN_FILES ||
+                        job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.WATCH_FOLDER_AUTOMATION ||
                         job.kind == com.danielsapps.suite1337.core.worker.EditConversionKind.FILE_EDIT_OR_CONVERSION
                     Text(
                         text = when (job.kind) {
@@ -309,6 +324,11 @@ internal fun EditConversionJobCard(
                             com.danielsapps.suite1337.core.worker.EditConversionKind.AUDIOBOOK_READ_ALONG_SYNC,
                             com.danielsapps.suite1337.core.worker.EditConversionKind.PDF_OCR_AND_SYNC,
                             com.danielsapps.suite1337.core.worker.EditConversionKind.DOCUMENT_TOOLKIT_EXPORT,
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.APP_BACKUP_RESTORE,
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.SYSTEM_MAID,
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.TELEPHONY_BACKUP_RESTORE,
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.FIND_IN_FILES,
+                            com.danielsapps.suite1337.core.worker.EditConversionKind.WATCH_FOLDER_AUTOMATION,
                             com.danielsapps.suite1337.core.worker.EditConversionKind.FILE_EDIT_OR_CONVERSION ->
                                 job.activePath
                             else ->

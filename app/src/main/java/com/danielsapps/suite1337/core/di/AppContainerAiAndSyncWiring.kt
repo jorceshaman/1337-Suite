@@ -230,7 +230,16 @@ internal class AppContainerAiAndSyncWiring(
         )
     }
     val localFileServerController: LocalFileServerController by lazy {
-        LocalFileServerController(appContext, host.appSettingsPreferences, secretVault, rootPrivilegeManager, host.foregroundServiceQuotaTracker)
+        LocalFileServerController(
+            context = appContext,
+            settingsPreferences = host.appSettingsPreferences,
+            secretVault = secretVault,
+            rootPrivilegeManager = rootPrivilegeManager,
+            foregroundServiceQuotaTracker = host.foregroundServiceQuotaTracker,
+            unifiedTransferRegistryProvider = {
+                if (host.isUnifiedTransferRegistryInitialized) host.unifiedTransferRegistry else null
+            }
+        )
     }
     val archiveManagerLazy = lazy { ArchiveManager(appContext, mountRegistry) }
     val archiveManager: ArchiveManager get() = archiveManagerLazy.value
@@ -475,7 +484,48 @@ internal class AppContainerAiAndSyncWiring(
                 includedNetworkGalleryFolderDao = host.appDatabase.includedNetworkGalleryFolderDao(),
                 readAlongDao = host.appDatabase.readAlongDao(),
                 pdfSignatureStampVault = com.danielsapps.suite1337.core.pdf.security.PdfSignatureStampVault(secretVault),
-                photoLookRepository = photoLookRepository
+                photoLookRepository = photoLookRepository,
+                smartOpenRulesRepository = host.smartOpenRulesRepository,
+                onSmartOpenWithRestoredCallback = {
+                    val s = host.appSettingsPreferences.awaitLoadedSettings()
+                    val enabledCats = host.smartOpenRulesRepository.awaitLoadedConfig().enabledCategories()
+                    host.smartOpenAliasController.reconcileAliases(
+                        enabledCategories = enabledCats,
+                        isFeatureVisible = s.isFeatureVisible(com.danielsapps.suite1337.core.settings.AppFeature.SMART_OPEN_WITH)
+                    )
+                },
+                systemMaidConfigRepository = host.systemMaidConfigRepository,
+                onSystemMaidRestoredCallback = {
+                    val s = host.appSettingsPreferences.awaitLoadedSettings()
+                    val cfg = host.systemMaidConfigRepository.awaitLoadedConfig()
+                    com.danielsapps.suite1337.core.system.maid.SystemMaidWorkScheduler.syncSchedule(
+                        context = appContext,
+                        schedule = cfg.schedule,
+                        isFeatureVisible = s.isFeatureVisible(com.danielsapps.suite1337.core.settings.AppFeature.FILE_EXPLORER) &&
+                            s.isFeatureVisible(com.danielsapps.suite1337.core.settings.AppFeature.SYSTEM_MAID)
+                    )
+                },
+                telephonyBackupConfigRepository = host.telephonyBackupConfigRepository,
+                onTelephonyBackupRestoredCallback = {
+                    val s = host.appSettingsPreferences.awaitLoadedSettings()
+                    val cfg = host.telephonyBackupConfigRepository.awaitLoadedConfig()
+                    com.danielsapps.suite1337.core.backup.telephony.TelephonyBackupWorkScheduler.syncSchedule(
+                        context = appContext,
+                        config = cfg,
+                        isFeatureVisible = s.isFeatureVisible(com.danielsapps.suite1337.core.settings.AppFeature.FILE_EXPLORER) &&
+                            s.isFeatureVisible(com.danielsapps.suite1337.core.settings.AppFeature.SMS_CALL_BACKUP)
+                    )
+                },
+                sshCommandMacroRepository = host.sshCommandMacroRepository,
+                watchFolderRuleRepository = host.watchFolderRuleRepository,
+                onWatchFolderRulesRestoredCallback = {
+                    val s = host.appSettingsPreferences.awaitLoadedSettings()
+                    host.watchFolderCoordinator.reconcileVisibility(s)
+                },
+                p2pPeerRepository = host.p2pPeerRepository,
+                onP2pPeersRestoredCallback = {
+                    runCatching { host.p2pSyncController.refreshRegisteredProviders() }
+                }
             )
         )
     }
@@ -580,163 +630,12 @@ internal class AppContainerAiAndSyncWiring(
 
     suspend fun loadReadAlongDocumentAdapter(
         companion: com.danielsapps.suite1337.core.audiobook.readalong.CompanionDescriptor
-    ): com.danielsapps.suite1337.core.audiobook.readalong.ReadAlongDocumentAdapter? {
-        val ext = companion.formatExtension.lowercase().trimStart('.')
-        val uriObj = runCatching {
-            if (companion.uriOrPath.contains("://")) android.net.Uri.parse(companion.uriOrPath) else null
-        }.getOrNull()
-        val mountId = companion.mountId.takeIf { it.isNotBlank() }
-        val path = companion.path.takeIf { it.isNotBlank() }
-            ?: companion.uriOrPath.takeIf { it.startsWith("/") }
-
-        suspend fun readUtf8(): String? {
-            if (!mountId.isNullOrBlank() && !path.isNullOrBlank()) {
-                val fs = mountRegistry.getFileSystem(mountId) ?: return null
-                return fs.openInputStream(path).use { it.bufferedReader(Charsets.UTF_8).readText() }
-            }
-            if (uriObj != null) {
-                return appContext.contentResolver.openInputStream(uriObj)?.use {
-                    it.bufferedReader(Charsets.UTF_8).readText()
-                }
-            }
-            val file = File(companion.uriOrPath)
-            return if (file.isFile) file.readText(Charsets.UTF_8) else null
-        }
-
-        if (ext == "smil") {
-            val xml = readUtf8() ?: return null
-            val entries = com.danielsapps.suite1337.core.audiobook.readalong.SmilMediaOverlayParser.parse(xml)
-            return com.danielsapps.suite1337.core.audiobook.readalong.SmilMediaOverlayReadAlongAdapter(
-                companionId = companion.companionId,
-                displayTitle = companion.displayName.substringBeforeLast('.'),
-                entries = entries
-            )
-        }
-        if (com.danielsapps.suite1337.core.audiobook.readalong.ReadAlongFormats.isTranscriptExtension(ext)) {
-            val raw = readUtf8() ?: return null
-            return com.danielsapps.suite1337.core.audiobook.readalong.PreTimedTranscriptReadAlongAdapter.fromRawText(
-                companionId = companion.companionId,
-                displayTitle = companion.displayName.substringBeforeLast('.'),
-                formatExtension = ext,
-                rawText = raw
-            )
-        }
-        if (ext == "pdf") {
-            val pdfBytes = when {
-                !mountId.isNullOrBlank() && !path.isNullOrBlank() ->
-                    mountRegistry.getFileSystem(mountId)?.openInputStream(path)?.use { it.readBytes() }
-                uriObj != null -> appContext.contentResolver.openInputStream(uriObj)?.use { it.readBytes() }
-                else -> File(companion.uriOrPath).takeIf { it.isFile }?.readBytes()
-            } ?: return null
-            val docHash = com.danielsapps.suite1337.data.local.PdfContentHasher.hashBytesFast(pdfBytes)
-            val pageCount = runCatching {
-                com.danielsapps.suite1337.core.documents.pdf.PdfBoxProEngine.withLoadedDocument(appContext, pdfBytes) { it.numberOfPages }
-            }.getOrDefault(0)
-            if (pageCount <= 0) return null
-            val adapter = com.danielsapps.suite1337.core.audiobook.readalong.pdf.PdfReadAlongDocumentAdapter(
-                companionId = companion.companionId,
-                displayTitle = companion.displayName.substringBeforeLast('.').ifBlank { companion.displayName },
-                docContentHash = docHash,
-                pageCount = pageCount
-            )
-            for (pageIdx in 0 until pageCount) {
-                val digital = runCatching {
-                    com.danielsapps.suite1337.core.documents.pdf.PdfBoxProEngine.extractPageTextAndBoxes(appContext, pdfBytes, pageIdx)
-                }.getOrDefault(emptyList())
-                if (digital.isNotEmpty()) {
-                    val lines = digital.mapNotNull { span ->
-                        val r = span.boundsNorm.firstOrNull() ?: return@mapNotNull null
-                        com.danielsapps.suite1337.core.audiobook.readalong.pdf.PdfRawTextLine(
-                            span.text,
-                            com.danielsapps.suite1337.core.audiobook.readalong.normRectF(r.left, r.top, r.right, r.bottom)
-                        )
-                    }
-                    adapter.setPageLines(pageIdx, lines, isScannedOcr = false)
-                } else {
-                    val cached = pdfOcrPageCacheStore.getLinesForPage(docHash, pageIdx)
-                    if (cached.isNotEmpty()) adapter.setPageLinesFromCache(pageIdx, cached)
-                }
-            }
-            return adapter
-        }
-        if (ext in com.danielsapps.suite1337.core.audiobook.readalong.ReadAlongFormats.COMIC_EXTENSIONS) {
-            return null
-        }
-
-        val lowerName = companion.displayName.lowercase().ifBlank { "book.$ext" }
-        if (com.danielsapps.suite1337.ui.explorer.viewers.epub.EpubReaderBookLoader.isDirectRichFormat(lowerName)) {
-            val book = com.danielsapps.suite1337.ui.explorer.viewers.epub.EpubReaderBookLoader.openDirectRichBook(
-                appContext = appContext,
-                mountRegistry = mountRegistry,
-                mountId = mountId,
-                path = path,
-                uri = uriObj,
-                resolvedName = companion.displayName.ifBlank { lowerName },
-                lowerName = lowerName
-            )
-            return com.danielsapps.suite1337.core.audiobook.readalong.ReflowableBookReadAlongAdapter(
-                companionId = companion.companionId,
-                book = book,
-                formatExtension = ext
-            )
-        }
-        // EPUB archive
-        var stagedDir: File? = null
-        val (resolvedMount, resolvedPath, dir) =
-            com.danielsapps.suite1337.ui.explorer.viewers.epub.EpubReaderBookLoader.resolveEpubArchiveTarget(
-                appContext = appContext,
-                mountRegistry = mountRegistry,
-                mountId = mountId,
-                path = path,
-                uri = uriObj,
-                onStagedDirCreated = { stagedDir = it }
-            )
-        val source = com.danielsapps.suite1337.ui.explorer.viewers.epub.EpubReaderBookLoader.ArchiveBackedEpubSource(
+    ): com.danielsapps.suite1337.core.audiobook.readalong.ReadAlongDocumentAdapter? =
+        AppContainerReadAlongLoader.load(
+            appContext = appContext,
+            mountRegistry = mountRegistry,
             archiveManager = archiveManager,
-            mountId = resolvedMount,
-            archivePath = resolvedPath,
-            archiveAliasName = companion.displayName.ifBlank { "book.epub" },
-            stagedDir = dir ?: stagedDir
+            pdfOcrPageCacheStore = pdfOcrPageCacheStore,
+            companion = companion
         )
-        return source.use { src ->
-            val pkg = com.danielsapps.suite1337.ui.explorer.viewers.epub.EpubParserEngine.parsePackage(src)
-            val smilItems = pkg.manifestById.values.filter {
-                it.mediaType.equals("application/smil+xml", ignoreCase = true) ||
-                    it.resolvedPath.endsWith(".smil", ignoreCase = true)
-            }
-            if (smilItems.isNotEmpty()) {
-                val combined = smilItems.flatMap { item ->
-                    val xml = src.readBytes(item.resolvedPath)?.toString(Charsets.UTF_8).orEmpty()
-                    com.danielsapps.suite1337.core.audiobook.readalong.SmilMediaOverlayParser.parse(xml)
-                }
-                if (combined.isNotEmpty()) {
-                    return@use com.danielsapps.suite1337.core.audiobook.readalong.SmilMediaOverlayReadAlongAdapter(
-                        companionId = companion.companionId,
-                        displayTitle = pkg.metadata.title.ifBlank { companion.displayName },
-                        entries = combined
-                    )
-                }
-            }
-            val chapters = pkg.spine.mapIndexedNotNull { idx, sp ->
-                val raw = src.readBytes(sp.resolvedPath)?.toString(Charsets.UTF_8) ?: return@mapIndexedNotNull null
-                val tocTitle = pkg.toc.firstOrNull { it.spineIndex == idx }?.title.orEmpty()
-                com.danielsapps.suite1337.core.documents.rich.RichHtmlAstParser.parseHtmlToChapter(
-                    html = raw,
-                    chapterId = sp.resolvedPath,
-                    defaultTitle = tocTitle.ifBlank { "Chapter ${idx + 1}" }
-                )
-            }
-            val book = com.danielsapps.suite1337.core.documents.rich.RichDocumentBook(
-                title = pkg.metadata.title.ifBlank { companion.displayName.substringBeforeLast('.') },
-                author = pkg.metadata.author,
-                chapters = chapters,
-                formatLabel = "EPUB"
-            )
-            com.danielsapps.suite1337.core.audiobook.readalong.ReflowableBookReadAlongAdapter(
-                companionId = companion.companionId,
-                book = book,
-                formatExtension = "epub"
-            )
-        }
-    }
 }

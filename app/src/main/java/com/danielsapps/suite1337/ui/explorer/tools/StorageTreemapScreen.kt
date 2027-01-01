@@ -264,6 +264,36 @@ fun StorageTreemapScreen(
                         )
                     }
                 }
+                state.forecast?.let { fc ->
+                    val fcText = if (fc.isTrendingDown && fc.daysUntilFull != null) {
+                        stringResource(
+                            R.string.system_maid_forecast_days_until_full,
+                            fc.daysUntilFull,
+                            Formatter.formatShortFileSize(context, kotlin.math.abs(fc.dailySlopeBytesPerDay).toLong())
+                        )
+                    } else if (fc.sampleCount >= 2) {
+                        stringResource(R.string.system_maid_forecast_stable)
+                    } else {
+                        null
+                    }
+                    if (fcText != null) {
+                        Surface(
+                            color = if (fc.isTrendingDown) MaterialTheme.colorScheme.errorContainer
+                            else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            shape = MaterialTheme.shapes.small
+                        ) {
+                            Text(
+                                text = fcText,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (fc.isTrendingDown) MaterialTheme.colorScheme.onErrorContainer
+                                else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
             }
 
             if (state.isScanning) {

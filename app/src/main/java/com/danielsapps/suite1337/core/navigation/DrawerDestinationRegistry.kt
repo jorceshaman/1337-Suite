@@ -89,10 +89,19 @@ object DrawerDestinationRegistry {
     const val ITEM_SMART_AUDIOBOOKS = "smart_audiobooks"
     const val ITEM_SMART_PLAYLISTS = "smart_playlists"
     const val ITEM_FILE_EXPLORER = "file_explorer_workspace"
+    const val ITEM_TEXT_CODE_EDITOR = "text_code_editor"
     const val ITEM_BOOKS_DOCS_SHELF = "books_docs_shelf"
     const val ITEM_PDF_DOCUMENT_SCANNER = "pdf_document_scanner"
     const val ITEM_CRYPTOMATOR_VAULTS = "cryptomator_vaults"
     const val ITEM_STORAGE_TREEMAP = "storage_treemap"
+    const val ITEM_APP_MANAGER = "app_manager"
+    const val ITEM_PERMISSION_PILOT = "permission_pilot"
+    const val ITEM_SMART_OPEN_WITH = "smart_open_with"
+    const val ITEM_SYSTEM_MAID = "system_maid"
+    const val ITEM_SMS_CALL_BACKUP = "sms_call_backup"
+    const val ITEM_KEEPASS_VAULT = "keepass_vault"
+    const val ITEM_WATCH_FOLDER_RULES = "watch_folder_rules"
+    const val ITEM_SSH_TERMINAL = "ssh_terminal"
     const val ITEM_HOST_DEVICE_FILES = "host_device_files"
     const val ITEM_IMMICH_BROWSER = "immich_browser"
     const val ITEM_NAVIDROME_MUSIC = "navidrome_music"
@@ -134,6 +143,18 @@ object DrawerDestinationRegistry {
     internal const val PATTERN_PDF_VIEWER = "pdf_viewer?mountId={mountId}&path={path}&uri={uri}&name={name}&mode={mode}"
     internal const val PATTERN_CRYPTOMATOR_VAULTS = "cryptomator_vaults?mountId={mountId}&path={path}"
     internal const val PATTERN_STORAGE_TREEMAP = "storage_treemap?mountId={mountId}&path={path}"
+    internal const val PATTERN_APP_MANAGER = "app_manager?tab={tab}"
+    internal const val PATTERN_APP_MANAGER_WITH_PKG = "app_manager?tab={tab}&pkg={pkg}"
+    internal const val PATTERN_PERMISSION_PILOT = "permission_pilot?tab={tab}&pkg={pkg}"
+    internal const val PATTERN_SMART_OPEN_WITH = "smart_open_with?tab={tab}"
+    internal const val PATTERN_SYSTEM_MAID = "system_maid?tab={tab}"
+    internal const val PATTERN_SMS_CALL_BACKUP = "sms_call_backup?tab={tab}"
+    internal const val PATTERN_KEEPASS_VAULT = "keepass_vault?mountId={mountId}&path={path}&name={name}"
+    internal const val PATTERN_WATCH_FOLDER_RULES = "watch_folder_rules"
+    internal const val PATTERN_FOLDER_VISUAL_DIFF = "folder_visual_diff?leftMount={leftMount}&leftPath={leftPath}&rightMount={rightMount}&rightPath={rightPath}"
+    internal const val PATTERN_SSH_TERMINAL = "ssh_terminal?profileId={profileId}&mode={mode}"
+    internal const val PATTERN_TELEPHONY_BACKUP_VIEWER = "telephony_backup_viewer?mountId={mountId}&path={path}&uri={uri}&name={name}"
+    internal const val PATTERN_STORAGE_SWIPER = "storage_swiper?mountId={mountId}&path={path}&preset={preset}"
     internal const val PATTERN_COMIC_READER = "comic_reader?mountId={mountId}&path={path}&uri={uri}&name={name}"
     internal const val PATTERN_EPUB_READER = "epub_reader?mountId={mountId}&path={path}&uri={uri}&name={name}"
     internal const val PATTERN_MEDIA_STUDIO =
@@ -328,6 +349,26 @@ object DrawerDestinationRegistry {
                 return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.CRYPTOMATOR_VAULTS)
             basePath == "storage_treemap" ->
                 return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.STORAGE_TREEMAP)
+            basePath == "app_manager" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.APP_MANAGER)
+            basePath == "permission_pilot" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.PERMISSION_PILOT)
+            basePath == "smart_open_with" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.SMART_OPEN_WITH)
+            basePath == "system_maid" || basePath == "storage_swiper" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.SYSTEM_MAID)
+            basePath == "sms_call_backup" || basePath == "telephony_backup_viewer" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.SMS_CALL_BACKUP)
+            basePath == "keepass_vault" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.KEEPASS_VAULT)
+            basePath == "watch_folder_rules" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.WATCH_FOLDER_RULES)
+            basePath == "folder_visual_diff" ->
+                return settings.isFeatureVisible(AppFeature.FILE_EXPLORER)
+            basePath == "ssh_terminal" ->
+                return settings.isFeatureVisible(AppFeature.SSH_TERMINAL)
+            basePath == "quick_crop" ->
+                return settings.isFeatureVisible(AppFeature.CROP_ROTATE_ASPECT)
             basePath == "explorer_batch_rename" ->
                 return settings.isFeatureVisible(AppFeature.FILE_EXPLORER) && settings.isFeatureVisible(AppFeature.BATCH_RENAME)
             basePath == "text_code_compare" -> return settings.isFeatureVisible(AppFeature.TEXT_CODE_EDITOR)
@@ -410,6 +451,17 @@ object DrawerDestinationRegistry {
                 "pdf_viewer" -> PATTERN_PDF_VIEWER
                 "cryptomator_vaults" -> PATTERN_CRYPTOMATOR_VAULTS
                 "storage_treemap" -> PATTERN_STORAGE_TREEMAP
+                "app_manager" -> PATTERN_APP_MANAGER
+                "permission_pilot" -> PATTERN_PERMISSION_PILOT
+                "smart_open_with" -> PATTERN_SMART_OPEN_WITH
+                "system_maid" -> PATTERN_SYSTEM_MAID
+                "sms_call_backup" -> PATTERN_SMS_CALL_BACKUP
+                "keepass_vault" -> PATTERN_KEEPASS_VAULT
+                "watch_folder_rules" -> PATTERN_WATCH_FOLDER_RULES
+                "folder_visual_diff" -> PATTERN_FOLDER_VISUAL_DIFF
+                "ssh_terminal" -> PATTERN_SSH_TERMINAL
+                "telephony_backup_viewer" -> PATTERN_TELEPHONY_BACKUP_VIEWER
+                "storage_swiper" -> PATTERN_STORAGE_SWIPER
                 "comic_reader" -> PATTERN_COMIC_READER
                 "epub_reader" -> PATTERN_EPUB_READER
                 "paperless_browser" -> "paperless_browser"
@@ -462,6 +514,18 @@ object DrawerDestinationRegistry {
                 items.firstOrNull { it.id == ITEM_PDF_DOCUMENT_SCANNER }
             PATTERN_CRYPTOMATOR_VAULTS -> items.firstOrNull { it.id == ITEM_CRYPTOMATOR_VAULTS }
             PATTERN_STORAGE_TREEMAP -> items.firstOrNull { it.id == ITEM_STORAGE_TREEMAP }
+            PATTERN_APP_MANAGER, PATTERN_APP_MANAGER_WITH_PKG -> items.firstOrNull { it.id == ITEM_APP_MANAGER }
+            PATTERN_PERMISSION_PILOT, "permission_pilot?tab={tab}", "permission_pilot" -> items.firstOrNull { it.id == ITEM_PERMISSION_PILOT }
+            PATTERN_SMART_OPEN_WITH, "smart_open_with" -> items.firstOrNull { it.id == ITEM_SMART_OPEN_WITH }
+            PATTERN_SYSTEM_MAID, "system_maid", PATTERN_STORAGE_SWIPER, "storage_swiper" -> items.firstOrNull { it.id == ITEM_SYSTEM_MAID }
+            PATTERN_SMS_CALL_BACKUP, "sms_call_backup", PATTERN_TELEPHONY_BACKUP_VIEWER, "telephony_backup_viewer" ->
+                items.firstOrNull { it.id == ITEM_SMS_CALL_BACKUP }
+            PATTERN_KEEPASS_VAULT, "keepass_vault" ->
+                items.firstOrNull { it.id == ITEM_KEEPASS_VAULT }
+            PATTERN_WATCH_FOLDER_RULES, "watch_folder_rules" ->
+                items.firstOrNull { it.id == ITEM_WATCH_FOLDER_RULES }
+            PATTERN_SSH_TERMINAL, "ssh_terminal" ->
+                items.firstOrNull { it.id == ITEM_SSH_TERMINAL }
             "books_docs_shelf" -> items.firstOrNull { it.id == ITEM_BOOKS_DOCS_SHELF }
             "paperless_browser" -> items.firstOrNull { it.id == ITEM_PAPERLESS_NGX }
             "opds_browser" -> items.firstOrNull { it.id == ITEM_OPDS_BOOKS_COMICS }

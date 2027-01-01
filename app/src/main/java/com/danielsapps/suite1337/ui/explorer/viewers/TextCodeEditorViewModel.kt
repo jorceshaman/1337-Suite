@@ -13,12 +13,32 @@ import com.danielsapps.suite1337.core.documents.markdown.MarkdownWikiGraphIndex
 import com.danielsapps.suite1337.core.documents.markdown.WikiLinkRef
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerProviderType
 import com.danielsapps.suite1337.core.explorer.fs.MountRegistry
+import com.danielsapps.suite1337.core.explorer.texteditor.BatchReplaceFilePreview
+import com.danielsapps.suite1337.core.explorer.texteditor.ColumnBlockSelection
+import com.danielsapps.suite1337.core.explorer.texteditor.ExternalDiskChange
+import com.danielsapps.suite1337.core.explorer.texteditor.FoldRegion
+import com.danielsapps.suite1337.core.explorer.texteditor.JsonTreeNode
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadCaret
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadEncoding
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadLanguage
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadLexerAndFoldingEngine
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadLineEnding
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadMacroCodec
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadMacroRecorder
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadMacroStep
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadOutlineItem
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadSearchHit
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadSearchMode
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadSessionManager
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadStyleMarkStore
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadTabRecord
+import com.danielsapps.suite1337.core.explorer.texteditor.NotepadWorkspaceState
+import com.danielsapps.suite1337.core.explorer.texteditor.PairMatchResult
+import com.danielsapps.suite1337.core.explorer.texteditor.PieceTableTextBuffer
+import com.danielsapps.suite1337.core.explorer.texteditor.SavedNotepadMacro
+import com.danielsapps.suite1337.core.explorer.texteditor.StyleMark
+import com.danielsapps.suite1337.core.explorer.texteditor.XmlBalanceReport
 import com.danielsapps.suite1337.core.explorer.tools.MyersDiffResult
-import com.danielsapps.suite1337.core.explorer.tools.MyersLineDiffEngine
-import com.danielsapps.suite1337.core.explorer.viewers.ChunkedTextBuffer
-import com.danielsapps.suite1337.core.explorer.viewers.TextLineEnding
-import com.danielsapps.suite1337.core.explorer.viewers.TextSearchMatch
-import com.danielsapps.suite1337.core.explorer.viewers.TextVisualLine
 import com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator
 import com.danielsapps.suite1337.core.remote.nextcloud.NextcloudEtagConflictException
 import com.danielsapps.suite1337.core.remote.nextcloud.NextcloudFileVersion
@@ -27,51 +47,95 @@ import com.danielsapps.suite1337.core.remote.nextcloud.NextcloudNote
 import com.danielsapps.suite1337.core.remote.nextcloud.NextcloudNotesRepository
 import com.danielsapps.suite1337.core.remote.nextcloud.NextcloudUrlUtils
 import com.danielsapps.suite1337.core.remote.nextcloud.NoteSaveOutcome
+import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
+import com.danielsapps.suite1337.core.settings.PrivacyLockManager
+import com.danielsapps.suite1337.core.system.appmanager.LiveLogcatStreamEngine
 import com.danielsapps.suite1337.core.ui.UiText
 import com.danielsapps.suite1337.core.ui.UserFriendlyErrorMapper
+import com.danielsapps.suite1337.core.worker.UnifiedEditConversionRegistry
+import com.danielsapps.suite1337.ui.explorer.viewers.text.applyDiffInternal
+import com.danielsapps.suite1337.ui.explorer.viewers.text.computeFoldAndVisibilityState
+import com.danielsapps.suite1337.ui.explorer.viewers.text.updateCaretsAndBraceState
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 data class TextCodeEditorUiState(
+    val workspace: NotepadWorkspaceState = NotepadWorkspaceState(),
     val hasDocument: Boolean = false,
     val fileName: String = "",
     val displayPath: String = "",
     val isLoading: Boolean = false,
     val isSaving: Boolean = false,
     val isReadOnly: Boolean = false,
+    val isLargeFileReadOnly: Boolean = false,
+    val isChunkedLargeFileMode: Boolean = false,
     val isLikelyBinary: Boolean = false,
     val fileSizeBytes: Long = 0L,
-    val charsetName: String = "UTF-8",
-    val lineEnding: TextLineEnding = TextLineEnding.LF,
-    val language: CodeLanguage = CodeLanguage.PLAIN,
-    val totalVisualLines: Int = 0,
-    val chunkCount: Int = 0,
+    val encoding: NotepadEncoding = NotepadEncoding.UTF_8,
+    val lineEnding: NotepadLineEnding = NotepadLineEnding.LF,
+    val language: NotepadLanguage = NotepadLanguage.PLAIN,
+    val tabWidth: Int = 4,
+    val autoTrimWhitespaceOnSave: Boolean = false,
+    val lineCount: Int = 1,
+    val visibleLineMap: IntArray = IntArray(0),
+    val foldRegions: List<FoldRegion> = emptyList(),
+    val foldedStartLines: Set<Int> = emptySet(),
     val wordWrap: Boolean = true,
     val showLineNumbers: Boolean = true,
+    val showAllCharacters: Boolean = false,
+    val showMinimap: Boolean = false,
     val isDirty: Boolean = false,
     val canUndo: Boolean = false,
     val canRedo: Boolean = false,
-    val editingChunkIndex: Int? = null,
-    val editingChunkText: String = "",
-    val editingChunkStartLine: Int = 1,
+    val carets: List<NotepadCaret> = listOf(NotepadCaret(0, 0)),
+    val multiCaretMode: Boolean = false,
+    val columnBlockMode: Boolean = false,
+    val columnBlock: ColumnBlockSelection? = null,
+    val activePairMatch: PairMatchResult? = null,
+    val bookmarks: Set<Int> = emptySet(),
+    val styleMarks: List<StyleMark> = emptyList(),
+    val bookmarkOnMark: Boolean = false,
+    val csvHeaders: List<String> = emptyList(),
+    val editingLineIndex: Int? = null,
+    val editingLineText: String = "",
     val isSearchVisible: Boolean = false,
     val searchQuery: String = "",
     val replaceQuery: String = "",
+    val searchMode: NotepadSearchMode = NotepadSearchMode.NORMAL,
     val caseSensitive: Boolean = false,
-    val useRegex: Boolean = false,
+    val wholeWord: Boolean = false,
+    val wrapAround: Boolean = true,
+    val dotMatchesNewline: Boolean = false,
+    val inSelectionOnly: Boolean = false,
     val isSearching: Boolean = false,
-    val searchMatches: List<TextSearchMatch> = emptyList(),
+    val searchHits: List<NotepadSearchHit> = emptyList(),
     val activeMatchIndex: Int = -1,
-    val scrollRequestVisualLine: Int? = null,
+    val isSearchResultsPanelOpen: Boolean = false,
+    val findInFilesPendingPreviews: List<BatchReplaceFilePreview> = emptyList(),
+    val isFindInFilesBusy: Boolean = false,
+    val isRecordingMacro: Boolean = false,
+    val recordedMacroStepCount: Int = 0,
+    val lastRecordedMacroSteps: List<NotepadMacroStep> = emptyList(),
+    val savedMacros: List<SavedNotepadMacro> = emptyList(),
+    val outlineItems: List<NotepadOutlineItem> = emptyList(),
+    val jsonTreeRoot: JsonTreeNode? = null,
+    val jsonPathOutput: List<String> = emptyList(),
+    val xmlBalanceReport: XmlBalanceReport? = null,
+    val devToolOutput: String? = null,
+    val externalChangeTabId: String? = null,
+    val externalChangeKind: ExternalDiskChange = ExternalDiskChange.UNCHANGED,
+    val splitDiffResult: MyersDiffResult? = null,
+    val scrollRequestLine: Int? = null,
     val scrollRequestVersion: Int = 0,
     val bufferVersion: Int = 0,
     val errorMessage: UiText? = null,
@@ -109,1322 +173,563 @@ data class TextCodeEditorUiState(
     val markdownTags: List<String> = emptyList(),
     val markdownBacklinks: List<MarkdownBacklinkHit> = emptyList(),
     val markdownOutgoingLinks: List<WikiLinkRef> = emptyList(),
-    val isBacklinksSheetOpen: Boolean = false
-)
+    val isBacklinksSheetOpen: Boolean = false,
+    val isLogcatMode: Boolean = false,
+    val logcatPackageFilter: String = ""
+) {
+    val charsetName: String get() = encoding.displayLabel
+    val primaryCaret: NotepadCaret get() = carets.lastOrNull() ?: NotepadCaret(0, 0)
+    val selectionLength: Int get() = carets.sumOf { it.end - it.start }
+}
 
 class TextCodeEditorViewModel(
-    private val appContext: Context,
-    private val mountRegistry: MountRegistry,
-    private val nextcloudNotesRepository: NextcloudNotesRepository? = null,
-    private val remoteStorageCoordinator: RemoteStorageCoordinator? = null
+    internal val appContext: Context,
+    internal val mountRegistry: MountRegistry,
+    internal val nextcloudNotesRepository: NextcloudNotesRepository? = null,
+    internal val remoteStorageCoordinator: RemoteStorageCoordinator? = null,
+    val liveLogcatEngine: LiveLogcatStreamEngine = LiveLogcatStreamEngine(),
+    internal val sessionManager: NotepadSessionManager = NotepadSessionManager(File(appContext.filesDir, "notepad_sessions")),
+    internal val settingsPreferences: AppSettingsPreferences? = null,
+    internal val editConversionRegistry: UnifiedEditConversionRegistry? = null,
+    private val privacyLockManager: PrivacyLockManager? = null
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(TextCodeEditorUiState())
+    internal val _uiState = MutableStateFlow(TextCodeEditorUiState())
     val uiState: StateFlow<TextCodeEditorUiState> = _uiState.asStateFlow()
 
-    private var buffer: ChunkedTextBuffer? = null
-    private var openedMountId: String? = null
-    private var openedPath: String? = null
-    private var openedUri: Uri? = null
-    private var openedEtag: String? = null
-    private var openedRemoteFileId: String? = null
-    private var compareLeftTextCached: String? = null
-    private var compareRightTextCached: String? = null
+    internal val styleMarks = NotepadStyleMarkStore()
+    internal val macroRecorder = NotepadMacroRecorder()
+
+    internal var activeBuffer: PieceTableTextBuffer? = null
+    private var isMountReadOnly: Boolean = false
+    internal var openedMountId: String? = null
+    internal var openedPath: String? = null
+    internal var openedUri: Uri? = null
+    internal var openedEtag: String? = null
+    internal var openedRemoteFileId: String? = null
+    internal var compareLeftTextCached: String? = null
+    internal var compareRightTextCached: String? = null
     private var activeLockToken: String? = null
     private var lockedMountId: String? = null
     private var lockedPath: String? = null
-    private var openJob: Job? = null
-    private var searchJob: Job? = null
-    private var wikiIndexJob: Job? = null
-    private var wikiGraphIndex: MarkdownWikiGraphIndex = MarkdownWikiGraphIndex.EMPTY
+    internal var openJob: Job? = null
+    internal var searchJob: Job? = null
+    private var hotExitJob: Job? = null
+    internal var wikiIndexJob: Job? = null
+    internal var wikiGraphIndex: MarkdownWikiGraphIndex = MarkdownWikiGraphIndex.EMPTY
     private var observingNotes = false
+    private var workspaceRestored = false
 
-    private fun ensureNotesObserved() {
-        val repo = nextcloudNotesRepository ?: return
-        if (observingNotes) return
-        observingNotes = true
+    init {
         viewModelScope.launch {
-            repo.notesFlow.collectLatest { list ->
-                _uiState.value = _uiState.value.copy(notesList = list)
+            sessionManager.workspace.collectLatest { ws ->
+                _uiState.value = _uiState.value.copy(workspace = ws)
             }
         }
-        viewModelScope.launch {
-            repo.pendingSaveCountFlow.collectLatest { count ->
-                _uiState.value = _uiState.value.copy(pendingOfflineNotesCount = count)
-            }
-        }
-    }
-
-    private suspend fun releaseActiveRemoteLock() {
-        val token = activeLockToken ?: return
-        val mId = lockedMountId
-        val p = lockedPath
-        activeLockToken = null
-        lockedMountId = null
-        lockedPath = null
-        if (!mId.isNullOrBlank() && !p.isNullOrBlank()) {
-            withContext(NonCancellable + Dispatchers.IO) {
-                runCatching {
-                    mountRegistry.getFileSystem(mId)?.releaseWriteLock(p, token)
+        settingsPreferences?.let { prefs ->
+            viewModelScope.launch {
+                prefs.settingsFlow.collectLatest { s ->
+                    val macros = NotepadMacroCodec.decodeList(s.notepadSavedMacrosJson)
+                    _uiState.value = _uiState.value.copy(
+                        savedMacros = macros,
+                        autoTrimWhitespaceOnSave = s.notepadAutoTrimTrailingWhitespaceOnSave,
+                        tabWidth = s.notepadTabWidth
+                    )
                 }
             }
         }
+        privacyLockManager?.let { lockMgr ->
+            viewModelScope.launch {
+                lockMgr.isUnlocked.collectLatest { unlocked ->
+                    if (!unlocked) {
+                        val activePrivate = _uiState.value.workspace.activeTab?.let {
+                            it.isPrivateOrVault || it.isCryptomatorVault
+                        } == true
+                        sessionManager.evictPrivateTabsFromRam()
+                        if (activePrivate) {
+                            activeBuffer = null
+                            openedMountId = null
+                            openedPath = null
+                            openedUri = null
+                            _uiState.value = _uiState.value.copy(
+                                hasDocument = false,
+                                fileName = "",
+                                displayPath = "",
+                                isDirty = false,
+                                editingLineIndex = null,
+                                editingLineText = ""
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        restoreWorkspaceIfNeeded()
     }
 
-    fun loadTarget(
-        mountId: String?,
-        path: String?,
-        uri: Uri?,
-        fileNameHint: String? = null
-    ) {
+    private fun restoreWorkspaceIfNeeded() {
+        if (workspaceRestored) return
+        workspaceRestored = true
+        val unlocked = privacyLockManager?.isUnlocked?.value ?: false
+        val ws = sessionManager.loadPersistedWorkspace(isPrivacyUnlocked = unlocked)
+        val active = ws.activeTab ?: return
+        viewModelScope.launch { activateTab(active) }
+    }
+
+    internal fun ensureNotesObserved() {
+        val repo = nextcloudNotesRepository ?: return
+        if (observingNotes) return
+        observingNotes = true
+        viewModelScope.launch { repo.notesFlow.collectLatest { _uiState.value = _uiState.value.copy(notesList = it) } }
+        viewModelScope.launch { repo.pendingSaveCountFlow.collectLatest { _uiState.value = _uiState.value.copy(pendingOfflineNotesCount = it) } }
+    }
+
+    internal suspend fun releaseActiveRemoteLock() {
+        val token = activeLockToken ?: return
+        val mId = lockedMountId
+        val p = lockedPath
+        activeLockToken = null; lockedMountId = null; lockedPath = null
+        if (!mId.isNullOrBlank() && !p.isNullOrBlank()) {
+            withContext(NonCancellable + Dispatchers.IO) {
+                runCatching { mountRegistry.getFileSystem(mId)?.releaseWriteLock(p, token) }
+            }
+        }
+    }
+
+    fun loadTarget(mountId: String?, path: String?, uri: Uri?, fileNameHint: String? = null) {
         if (mountId == NextcloudUrlUtils.NOTES_MOUNT_ID) {
-            enterNextcloudNotesMode(path?.toLongOrNull())
-            return
+            enterNextcloudNotesMode(path?.toLongOrNull()); return
+        }
+        if (mountId == LiveLogcatStreamEngine.LOGCAT_MOUNT_ID) {
+            enterLogcatMode(path.orEmpty()); return
         }
         if (mountId.isNullOrBlank() && path.isNullOrBlank() && uri == null) return
         val resolvedName = fileNameHint?.takeIf { it.isNotBlank() }
             ?: path?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
             ?: uri?.let(::resolveDisplayNameFromUri)
             ?: appContext.getString(R.string.doc_editor_default_filename)
+        val isPrivate = NotepadSessionManager.classifyPrivatePath(mountId, path, uri?.toString(), emptySet())
+        val (record, _) = sessionManager.openOrFocusFile(mountId, path, uri?.toString(), resolvedName, isPrivate)
+        viewModelScope.launch { activateTab(record) }
+    }
 
+    fun createScratchpadTab() {
+        val record = sessionManager.createScratchpad()
+        val buf = PieceTableTextBuffer.fromText("")
+        sessionManager.putLiveBuffer(record.tabId, buf)
+        viewModelScope.launch { activateTab(record) }
+    }
+
+    fun selectTab(tabId: String) {
+        val record = sessionManager.workspace.value.tabs.firstOrNull { it.tabId == tabId } ?: return
+        sessionManager.selectTab(tabId)
+        viewModelScope.launch { activateTab(record) }
+    }
+
+    fun closeTab(tabId: String) {
+        val wasActive = _uiState.value.workspace.activeTabId == tabId
+        if (!sessionManager.closeTab(tabId)) return
+        if (wasActive) {
+            val next = sessionManager.workspace.value.activeTab
+            if (next != null) viewModelScope.launch { activateTab(next) }
+            else {
+                activeBuffer = null; openedMountId = null; openedPath = null; openedUri = null
+                _uiState.value = _uiState.value.copy(hasDocument = false, fileName = "", displayPath = "", isDirty = false, editingLineIndex = null, editingLineText = "")
+            }
+        }
+    }
+
+    internal suspend fun activateTab(record: NotepadTabRecord) {
         openJob?.cancel()
-        openJob = viewModelScope.launch {
-            releaseActiveRemoteLock()
-            _uiState.value = TextCodeEditorUiState(
-                hasDocument = true,
-                fileName = resolvedName,
-                displayPath = path ?: uri?.toString().orEmpty(),
-                isLoading = true,
-                language = CodeLanguage.fromFileName(resolvedName),
-                wordWrap = _uiState.value.wordWrap,
-                showLineNumbers = _uiState.value.showLineNumbers
-            )
-            runCatching {
-                buffer?.close()
-                buffer = null
-                val stagingDir = File(appContext.cacheDir, "explorer_staging")
-                if (!mountId.isNullOrBlank() && !path.isNullOrBlank()) {
-                    val fs = mountRegistry.getFileSystem(mountId)
-                        ?: throw IllegalStateException("Storage mount unavailable: $mountId")
-                    val node = fs.stat(path)
-                    openedMountId = mountId
-                    openedPath = path
-                    openedUri = null
-                    openedEtag = node?.etag
-                    openedRemoteFileId = node?.remoteFileId?.takeIf {
-                        fs.providerType == ExplorerProviderType.NEXTCLOUD && it.isNotBlank()
-                    }
-                    val readOnly = fs.providerType == ExplorerProviderType.ARCHIVE || node?.isWritable == false
-                    val isDav = fs.providerType == ExplorerProviderType.WEBDAV ||
-                        fs.providerType == ExplorerProviderType.NEXTCLOUD
-                    var acquiredLock: String? = null
-                    if (isDav && !readOnly) {
-                        acquiredLock = try {
-                            fs.acquireWriteLock(path)
-                        } catch (locked: NextcloudLockedException) {
-                            throw locked
-                        } catch (_: Throwable) {
-                            null
-                        }
-                        if (!acquiredLock.isNullOrBlank()) {
-                            activeLockToken = acquiredLock
-                            lockedMountId = mountId
-                            lockedPath = path
-                        }
-                    }
-                    val opened = ChunkedTextBuffer.open(fs, path, stagingDir)
-                    Triple(opened, readOnly, !acquiredLock.isNullOrBlank())
-                } else if (uri != null) {
-                    openedMountId = null
-                    openedPath = null
-                    openedUri = uri
-                    openedEtag = null
-                    openedRemoteFileId = null
-                    val opened = ChunkedTextBuffer.openUri(appContext, uri, stagingDir)
-                    Triple(opened, false, false)
-                } else {
-                    throw MissingEditorTargetException()
-                }
-            }.onSuccess { (openedBuffer, readOnly, lockHeld) ->
-                buffer = openedBuffer
-                val isMd = isMarkdownDoc(resolvedName, CodeLanguage.fromFileName(resolvedName), isNotesMode = false)
-                _uiState.value = _uiState.value.copy(
-                    hasDocument = true,
-                    isLoading = false,
-                    isReadOnly = readOnly,
-                    isLikelyBinary = openedBuffer.isLikelyBinary,
-                    fileSizeBytes = openedBuffer.fileLengthBytes,
-                    charsetName = openedBuffer.charsetName,
-                    lineEnding = openedBuffer.lineEnding,
-                    totalVisualLines = openedBuffer.totalVisualLineCount,
-                    chunkCount = openedBuffer.chunkCount,
-                    isDirty = false,
-                    canUndo = false,
-                    canRedo = false,
-                    bufferVersion = _uiState.value.bufferVersion + 1,
-                    errorMessage = null,
-                    activeWebDavLockHeld = lockHeld,
-                    canCompareNextcloudVersions = openedRemoteFileId != null && remoteStorageCoordinator != null,
-                    isMarkdownKnowledgeMode = isMd
-                )
-                if (isMd) {
-                    refreshMarkdownMetadataAndGraph()
-                }
-            }.onFailure { err ->
-                if (err !is CancellationException) {
-                    val friendly = if (err is MissingEditorTargetException) {
-                        UiText.StringResource(R.string.doc_editor_error_no_target)
-                    } else {
-                        mapEditorError(err, R.string.doc_editor_error_open_failed)
-                    }
-                    _uiState.value = _uiState.value.copy(
-                        isLoading = false,
-                        errorMessage = friendly
-                    )
-                }
-            }
+        releaseActiveRemoteLock()
+        flushPendingLineEdit()
+        styleMarks.clearAll()
+        val lang = NotepadLanguage.fromId(record.languageId).let {
+            if (it == NotepadLanguage.PLAIN && !record.isScratchpad) NotepadLanguage.fromFileName(record.title) else it
         }
-    }
-
-    // ---- Nextcloud Notes Mode ----
-
-    fun enterNextcloudNotesMode(initialNoteId: Long? = null) {
-        val repo = nextcloudNotesRepository ?: return
-        ensureNotesObserved()
-        openJob?.cancel()
-        openJob = viewModelScope.launch {
-            releaseActiveRemoteLock()
-            _uiState.value = _uiState.value.copy(
-                isNextcloudNotesMode = true,
-                language = CodeLanguage.MARKDOWN,
-                isLoading = true,
-                errorMessage = null
-            )
-            val cached = runCatching { repo.getCachedNotes() }.getOrDefault(emptyList())
-            val refreshed = runCatching { repo.refreshNotes() }.getOrDefault(cached)
-            _uiState.value = _uiState.value.copy(
-                notesList = refreshed,
-                isLoading = false
-            )
-            val target = initialNoteId?.let { id -> refreshed.firstOrNull { it.id == id } }
-                ?: refreshed.firstOrNull()
-            if (target != null) {
-                openNextcloudNote(target.id)
-            } else {
-                _uiState.value = _uiState.value.copy(
-                    hasDocument = false,
-                    isNotesPickerOpen = true
-                )
-            }
-        }
-    }
-
-    fun setNotesPickerOpen(open: Boolean) {
-        _uiState.value = _uiState.value.copy(isNotesPickerOpen = open)
-        if (open) {
-            nextcloudNotesRepository?.let { repo ->
-                viewModelScope.launch {
-                    runCatching { repo.refreshNotes() }
-                }
-            }
-        }
-    }
-
-    fun openNextcloudNote(noteId: Long) {
-        val repo = nextcloudNotesRepository ?: return
-        viewModelScope.launch {
-            val note = repo.getCachedNote(noteId) ?: _uiState.value.notesList.firstOrNull { it.id == noteId } ?: return@launch
-            buffer?.close()
-            val stagingDir = File(appContext.cacheDir, "explorer_staging")
-            val opened = ChunkedTextBuffer.openFromText(note.content, stagingDir)
-            buffer = opened
-            _uiState.value = _uiState.value.copy(
-                hasDocument = true,
-                isNextcloudNotesMode = true,
-                isLoading = false,
-                isReadOnly = note.readonly,
-                isLikelyBinary = false,
-                fileName = note.title.ifBlank { appContext.getString(R.string.nextcloud_notes_title) },
-                displayPath = note.category.ifBlank { appContext.getString(R.string.nextcloud_notes_uncategorized) },
-                fileSizeBytes = opened.fileLengthBytes,
-                charsetName = opened.charsetName,
-                lineEnding = opened.lineEnding,
-                language = CodeLanguage.MARKDOWN,
-                totalVisualLines = opened.totalVisualLineCount,
-                chunkCount = opened.chunkCount,
-                isDirty = false,
-                canUndo = false,
-                canRedo = false,
-                editingChunkIndex = null,
-                editingChunkText = "",
-                activeNoteId = note.id,
-                activeNoteTitle = note.title,
-                activeNoteCategory = note.category,
-                activeNoteFavorite = note.favorite,
-                activeNoteEtag = note.etag,
-                activeNoteHasPendingSave = note.hasPendingOfflineSave,
-                isNotesPickerOpen = false,
-                hasNoteConflict412 = false,
-                bufferVersion = _uiState.value.bufferVersion + 1,
-                errorMessage = null,
-                isMarkdownKnowledgeMode = true
-            )
-            refreshMarkdownMetadataAndGraph()
-        }
-    }
-
-    fun createNewNextcloudNote(title: String, category: String) {
-        val repo = nextcloudNotesRepository ?: return
-        viewModelScope.launch {
-            runCatching { repo.createNote(title = title, content = "", category = category) }
-                .onSuccess { outcome ->
-                    val note = when (outcome) {
-                        is NoteSaveOutcome.SavedOnline -> outcome.note
-                        is NoteSaveOutcome.SavedOfflineQueued -> outcome.note
-                    }
-                    openNextcloudNote(note.id)
-                    _uiState.value = _uiState.value.copy(
-                        statusMessage = UiText.StringResource(
-                            if (outcome is NoteSaveOutcome.SavedOnline) {
-                                R.string.nextcloud_notes_saved_online
-                            } else {
-                                R.string.nextcloud_notes_saved_offline
-                            }
-                        )
-                    )
-                }
-                .onFailure { err ->
-                    _uiState.value = _uiState.value.copy(statusMessage = mapEditorError(err, R.string.doc_editor_error_save_failed))
-                }
-        }
-    }
-
-    fun deleteActiveNextcloudNote() {
-        val repo = nextcloudNotesRepository ?: return
-        val noteId = _uiState.value.activeNoteId ?: return
-        viewModelScope.launch {
-            runCatching { repo.deleteNote(noteId) }
-                .onSuccess {
-                    buffer?.close()
-                    buffer = null
-                    val nextNote = repo.getCachedNotes().firstOrNull()
-                    if (nextNote != null) {
-                        openNextcloudNote(nextNote.id)
-                    } else {
-                        _uiState.value = _uiState.value.copy(
-                            hasDocument = false,
-                            activeNoteId = null,
-                            activeNoteTitle = "",
-                            isNotesPickerOpen = true
-                        )
-                    }
-                    _uiState.value = _uiState.value.copy(
-                        statusMessage = UiText.StringResource(R.string.nextcloud_notes_deleted)
-                    )
-                }
-                .onFailure { err ->
-                    _uiState.value = _uiState.value.copy(statusMessage = mapEditorError(err, R.string.doc_editor_error_save_failed))
-                }
-        }
-    }
-
-    fun toggleActiveNextcloudNoteFavorite() {
-        val st = _uiState.value
-        val noteId = st.activeNoteId ?: return
-        val repo = nextcloudNotesRepository ?: return
-        val buf = buffer ?: return
-        st.editingChunkIndex?.let { idx -> buf.updateChunkText(idx, st.editingChunkText) }
-        val nextFav = !st.activeNoteFavorite
-        viewModelScope.launch {
-            val content = buf.exportFullText()
-            runCatching {
-                repo.saveNote(
-                    noteId = noteId,
-                    title = st.activeNoteTitle,
-                    content = content,
-                    category = st.activeNoteCategory,
-                    favorite = nextFav,
-                    baseEtag = st.activeNoteEtag.takeIf { it.isNotBlank() }
-                )
-            }.onSuccess { outcome ->
-                val saved = when (outcome) {
-                    is NoteSaveOutcome.SavedOnline -> outcome.note
-                    is NoteSaveOutcome.SavedOfflineQueued -> outcome.note
-                }
-                _uiState.value = _uiState.value.copy(
-                    activeNoteFavorite = saved.favorite,
-                    activeNoteEtag = saved.etag,
-                    activeNoteHasPendingSave = saved.hasPendingOfflineSave
-                )
-            }.onFailure { err ->
-                if (err is NextcloudEtagConflictException) {
-                    _uiState.value = _uiState.value.copy(hasNoteConflict412 = true)
-                } else {
-                    _uiState.value = _uiState.value.copy(statusMessage = mapEditorError(err, R.string.doc_editor_error_save_failed))
-                }
-            }
-        }
-    }
-
-    fun syncPendingOfflineNotes() {
-        val repo = nextcloudNotesRepository ?: return
-        viewModelScope.launch {
-            runCatching { repo.flushPendingSaves() }
-                .onSuccess { res ->
-                    if (res.conflicts.isNotEmpty() && _uiState.value.activeNoteId in res.conflicts.map { it.id }) {
-                        _uiState.value = _uiState.value.copy(hasNoteConflict412 = true)
-                    } else {
-                        _uiState.value = _uiState.value.copy(
-                            statusMessage = UiText.StringResource(
-                                R.string.nextcloud_notes_synced_pending,
-                                res.syncedCount
-                            )
-                        )
-                    }
-                }
-                .onFailure { err ->
-                    _uiState.value = _uiState.value.copy(statusMessage = mapEditorError(err, R.string.doc_editor_error_save_failed))
-                }
-        }
-    }
-
-    fun dismissNoteConflictDialog() {
-        _uiState.value = _uiState.value.copy(hasNoteConflict412 = false)
-    }
-
-    fun resolveNoteConflictReloadServer() {
-        val repo = nextcloudNotesRepository ?: return
-        val noteId = _uiState.value.activeNoteId ?: return
-        viewModelScope.launch {
-            runCatching { repo.reloadNoteFromServer(noteId) }
-                .onSuccess { openNextcloudNote(it.id) }
-                .onFailure { err ->
-                    _uiState.value = _uiState.value.copy(
-                        hasNoteConflict412 = false,
-                        statusMessage = mapEditorError(err, R.string.doc_editor_error_open_failed)
-                    )
-                }
-        }
-    }
-
-    fun resolveNoteConflictSaveAsCopy() {
-        val repo = nextcloudNotesRepository ?: return
-        val buf = buffer ?: return
-        val st = _uiState.value
-        st.editingChunkIndex?.let { idx -> buf.updateChunkText(idx, st.editingChunkText) }
-        viewModelScope.launch {
-            val content = buf.exportFullText()
-            runCatching {
-                repo.createNote(
-                    title = "${st.activeNoteTitle} (Copy)",
-                    content = content,
-                    category = st.activeNoteCategory,
-                    favorite = st.activeNoteFavorite
-                )
-            }.onSuccess { outcome ->
-                val note = when (outcome) {
-                    is NoteSaveOutcome.SavedOnline -> outcome.note
-                    is NoteSaveOutcome.SavedOfflineQueued -> outcome.note
-                }
-                _uiState.value = _uiState.value.copy(hasNoteConflict412 = false)
-                openNextcloudNote(note.id)
-            }.onFailure { err ->
-                _uiState.value = _uiState.value.copy(
-                    hasNoteConflict412 = false,
-                    statusMessage = mapEditorError(err, R.string.doc_editor_error_save_failed)
-                )
-            }
-        }
-    }
-
-    fun resolveNoteConflictOverwriteServer() {
-        saveNextcloudNoteInternal(forceOverwrite = true)
-    }
-
-    private fun saveNextcloudNoteInternal(forceOverwrite: Boolean) {
-        val repo = nextcloudNotesRepository ?: return
-        val buf = buffer ?: return
-        val st = _uiState.value
-        val noteId = st.activeNoteId ?: return
-        st.editingChunkIndex?.let { idx -> buf.updateChunkText(idx, st.editingChunkText) }
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isSaving = true, hasNoteConflict412 = false)
-            runCatching {
-                val content = buf.exportFullText()
-                repo.saveNote(
-                    noteId = noteId,
-                    title = st.activeNoteTitle,
-                    content = content,
-                    category = st.activeNoteCategory,
-                    favorite = st.activeNoteFavorite,
-                    baseEtag = st.activeNoteEtag.takeIf { it.isNotBlank() },
-                    forceOverwrite = forceOverwrite
-                )
-            }.onSuccess { outcome ->
-                val saved = when (outcome) {
-                    is NoteSaveOutcome.SavedOnline -> outcome.note
-                    is NoteSaveOutcome.SavedOfflineQueued -> outcome.note
-                }
-                _uiState.value = _uiState.value.copy(
-                    isSaving = false,
-                    isDirty = false,
-                    activeNoteId = saved.id,
-                    activeNoteTitle = saved.title,
-                    activeNoteEtag = saved.etag,
-                    activeNoteHasPendingSave = saved.hasPendingOfflineSave,
-                    statusMessage = UiText.StringResource(
-                        if (outcome is NoteSaveOutcome.SavedOnline) {
-                            R.string.nextcloud_notes_saved_online
-                        } else {
-                            R.string.nextcloud_notes_saved_offline
-                        }
-                    )
-                )
-            }.onFailure { err ->
-                if (err is NextcloudEtagConflictException) {
-                    _uiState.value = _uiState.value.copy(
-                        isSaving = false,
-                        hasNoteConflict412 = true
-                    )
-                } else {
-                    _uiState.value = _uiState.value.copy(
-                        isSaving = false,
-                        statusMessage = mapEditorError(err, R.string.doc_editor_error_save_failed)
-                    )
-                }
-            }
-        }
-    }
-
-    fun readVisualLine(visualLineIndex: Int): Pair<TextVisualLine, Int>? =
-        buffer?.getVisualLine(visualLineIndex)
-
-    fun setLanguage(language: CodeLanguage) {
-        val isMd = isMarkdownDoc(_uiState.value.fileName, language, _uiState.value.isNextcloudNotesMode)
-        _uiState.value = _uiState.value.copy(language = language, isMarkdownKnowledgeMode = isMd)
-        if (isMd) refreshMarkdownMetadataAndGraph()
-    }
-
-    // ---- Obsidian-Style Markdown Knowledge Base ----
-
-    fun setMarkdownViewMode(mode: MarkdownViewMode) {
-        _uiState.value = _uiState.value.copy(markdownViewMode = mode)
-        if (mode != MarkdownViewMode.EDIT && _uiState.value.isMarkdownKnowledgeMode) {
-            refreshMarkdownLocalMetadata()
-        }
-    }
-
-    fun setBacklinksSheetOpen(open: Boolean) {
-        _uiState.value = _uiState.value.copy(isBacklinksSheetOpen = open)
-        if (open && _uiState.value.isMarkdownKnowledgeMode) {
-            refreshMarkdownMetadataAndGraph()
-        }
-    }
-
-    fun toggleMarkdownTaskAtLine(zeroBasedLineIndex: Int) {
-        if (_uiState.value.isReadOnly) return
-        val buf = buffer ?: return
-        val currentIdx = _uiState.value.editingChunkIndex
-        if (currentIdx != null) {
-            buf.updateChunkText(currentIdx, _uiState.value.editingChunkText)
-        }
-        var lineCursor = 0
-        var toggled = false
-        for (cIdx in 0 until buf.chunkCount) {
-            val raw = buf.getChunkEditableText(cIdx)
-            val lineCountInChunk = raw.replace("\r\n", "\n").replace('\r', '\n').count { it == '\n' } +
-                if (raw.endsWith('\n') || raw.isEmpty()) 0 else 1
-            if (zeroBasedLineIndex in lineCursor until (lineCursor + lineCountInChunk.coerceAtLeast(1))) {
-                val updated = MarkdownKnowledgeBaseEngine.toggleTaskCheckboxAtLine(raw, zeroBasedLineIndex - lineCursor)
-                if (updated != raw) {
-                    buf.updateChunkText(cIdx, updated)
-                    if (_uiState.value.editingChunkIndex == cIdx) {
-                        _uiState.value = _uiState.value.copy(editingChunkText = updated)
-                    }
-                    toggled = true
-                }
-                break
-            }
-            lineCursor += lineCountInChunk.coerceAtLeast(1)
-        }
-        if (toggled) {
-            _uiState.value = _uiState.value.copy(
-                totalVisualLines = buf.totalVisualLineCount,
-                isDirty = buf.isDirty,
-                canUndo = buf.canUndo,
-                canRedo = buf.canRedo,
-                bufferVersion = _uiState.value.bufferVersion + 1
-            )
-            refreshMarkdownLocalMetadata()
-        }
-    }
-
-    fun openWikiLink(rawTarget: String) {
-        val clean = rawTarget.substringBefore('|').substringBefore('#').trim()
-        if (clean.isEmpty()) return
-        val state = _uiState.value
-        val activeKey = if (state.isNextcloudNotesMode) {
-            "nc:${state.activeNoteId ?: -1L}"
-        } else {
-            openedPath ?: state.displayPath
-        }
-        val match = wikiGraphIndex.resolveWikiLink(clean, fromPath = activeKey)
-        if (match != null) {
-            _uiState.value = _uiState.value.copy(isBacklinksSheetOpen = false)
-            if (state.isNextcloudNotesMode && match.noteId != null) {
-                openNextcloudNote(match.noteId)
-            } else if (!openedMountId.isNullOrBlank()) {
-                loadTarget(openedMountId, match.path, null, match.fileName)
-            }
+        val cached = sessionManager.getLiveBuffer(record.tabId)
+        if (cached != null) {
+            activeBuffer = cached
+            openedMountId = record.mountId; openedPath = record.path
+            openedUri = record.uriString?.let(Uri::parse)
+            bindBufferToUi(record, cached, lang, readOnly = cached.isLargeFileReadOnly, lockHeld = false)
+            checkExternalChangeForTab(record)
             return
         }
         _uiState.value = _uiState.value.copy(
-            statusMessage = UiText.StringResource(R.string.md_kb_link_not_found, clean)
+            hasDocument = true, isLogcatMode = false, isNextcloudNotesMode = false,
+            fileName = record.title, displayPath = record.path ?: record.uriString.orEmpty(),
+            isLoading = true, language = lang, errorMessage = null, editingLineIndex = null, editingLineText = ""
         )
-    }
-
-    fun openBacklinkHit(hit: MarkdownBacklinkHit) {
-        _uiState.value = _uiState.value.copy(isBacklinksSheetOpen = false)
-        if (_uiState.value.isNextcloudNotesMode && hit.sourceNoteId != null) {
-            openNextcloudNote(hit.sourceNoteId)
-        } else if (!openedMountId.isNullOrBlank() && hit.sourcePath.isNotBlank()) {
-            loadTarget(openedMountId, hit.sourcePath, null, hit.sourcePath.substringAfterLast('/'))
-        }
-    }
-
-    private fun isMarkdownDoc(fileName: String, lang: CodeLanguage, isNotesMode: Boolean): Boolean =
-        isNotesMode ||
-            lang == CodeLanguage.MARKDOWN ||
-            MarkdownKnowledgeBaseEngine.isMarkdownFileName(fileName)
-
-    private fun readBoundedMarkdownText(): String {
-        val buf = buffer ?: return ""
-        val count = buf.chunkCount.coerceAtMost(16)
-        return buildString {
-            for (i in 0 until count) {
-                append(buf.getChunkEditableText(i))
-            }
-        }
-    }
-
-    private fun refreshMarkdownLocalMetadata() {
-        val state = _uiState.value
-        if (!state.isMarkdownKnowledgeMode) return
-        val text = readBoundedMarkdownText()
-        val meta = MarkdownKnowledgeBaseEngine.parseFrontmatterAndTags(text)
-        val outgoing = MarkdownKnowledgeBaseEngine.extractWikiLinks(text)
-        _uiState.value = _uiState.value.copy(
-            markdownFullText = text,
-            markdownTags = meta.allTags,
-            markdownOutgoingLinks = outgoing
-        )
-    }
-
-    private fun refreshMarkdownMetadataAndGraph() {
-        refreshMarkdownLocalMetadata()
-        wikiIndexJob?.cancel()
-        val state = _uiState.value
-        val activeId = if (state.isNextcloudNotesMode) {
-            "nc:${state.activeNoteId ?: -1L}"
-        } else {
-            openedPath ?: state.displayPath
-        }
-        val mId = openedMountId
-        val p = openedPath
-        val isNotes = state.isNextcloudNotesMode
-        val notesSnapshot = state.notesList
-        wikiIndexJob = viewModelScope.launch(Dispatchers.IO) {
-            val index = when {
-                isNotes -> MarkdownWikiGraphIndex.buildFromNextcloudNotes(notesSnapshot)
-                !mId.isNullOrBlank() && !p.isNullOrBlank() -> {
-                    val fs = mountRegistry.getFileSystem(mId)
-                    if (fs != null) {
-                        val parentDir = p.replace('\\', '/').substringBeforeLast('/', "/")
-                            .ifBlank { "/" }
-                        runCatching {
-                            MarkdownWikiGraphIndex.buildFromExplorerFolder(fs, parentDir)
-                        }.getOrDefault(MarkdownWikiGraphIndex.EMPTY)
-                    } else MarkdownWikiGraphIndex.EMPTY
-                }
-                else -> MarkdownWikiGraphIndex.EMPTY
-            }
-            wikiGraphIndex = index
-            val backlinks = index.backlinksFor(activeId)
-            _uiState.value = _uiState.value.copy(markdownBacklinks = backlinks)
-        }
-    }
-
-    fun setCharset(charsetName: String) {
-        val buf = buffer ?: return
         runCatching {
-            buf.setCharset(charsetName)
-            _uiState.value = _uiState.value.copy(
-                charsetName = buf.charsetName,
-                bufferVersion = _uiState.value.bufferVersion + 1,
-                statusMessage = UiText.StringResource(
-                    R.string.doc_editor_status_encoding_switched,
-                    buf.charsetName
-                )
-            )
-            if (_uiState.value.editingChunkIndex != null) {
-                val idx = _uiState.value.editingChunkIndex!!
-                _uiState.value = _uiState.value.copy(editingChunkText = buf.getChunkEditableText(idx))
+            val stagingDir = File(appContext.cacheDir, "explorer_staging")
+            if (record.isScratchpad) {
+                val draft = sessionManager.loadHotExitDraft(record).orEmpty()
+                val buf = PieceTableTextBuffer.fromText(draft, NotepadEncoding.fromId(record.encodingId), NotepadLineEnding.fromStored(record.lineEndingName))
+                Triple(buf, false, false)
+            } else if (!record.mountId.isNullOrBlank() && !record.path.isNullOrBlank()) {
+                val fs = mountRegistry.getFileSystem(record.mountId) ?: throw IllegalStateException("Storage mount unavailable.")
+                val node = fs.stat(record.path)
+                openedMountId = record.mountId; openedPath = record.path; openedUri = null
+                openedEtag = node?.etag
+                openedRemoteFileId = node?.remoteFileId?.takeIf { fs.providerType == ExplorerProviderType.NEXTCLOUD && it.isNotBlank() }
+                val readOnly = fs.providerType == ExplorerProviderType.ARCHIVE || node?.isWritable == false
+                val isDav = fs.providerType == ExplorerProviderType.WEBDAV || fs.providerType == ExplorerProviderType.NEXTCLOUD
+                var acquiredLock: String? = null
+                if (isDav && !readOnly) {
+                    acquiredLock = try { fs.acquireWriteLock(record.path) } catch (l: NextcloudLockedException) { throw l } catch (_: Throwable) { null }
+                    if (!acquiredLock.isNullOrBlank()) { activeLockToken = acquiredLock; lockedMountId = record.mountId; lockedPath = record.path }
+                }
+                val draft = if (record.isDirty) sessionManager.loadHotExitDraft(record) else null
+                val buf = if (draft != null) {
+                    PieceTableTextBuffer.fromText(draft, NotepadEncoding.fromId(record.encodingId), NotepadLineEnding.fromStored(record.lineEndingName))
+                } else {
+                    PieceTableTextBuffer.openFromFileSystem(fs, record.path, stagingDir)
+                }
+                sessionManager.updateTab(record.tabId) {
+                    it.copy(diskLastModifiedMs = node?.lastModifiedMs ?: it.diskLastModifiedMs, diskSizeBytes = node?.sizeBytes ?: it.diskSizeBytes)
+                }
+                Triple(buf, readOnly, !acquiredLock.isNullOrBlank())
+            } else if (!record.uriString.isNullOrBlank()) {
+                val uri = Uri.parse(record.uriString)
+                openedMountId = null; openedPath = null; openedUri = uri; openedEtag = null; openedRemoteFileId = null
+                val draft = if (record.isDirty) sessionManager.loadHotExitDraft(record) else null
+                val buf = if (draft != null) PieceTableTextBuffer.fromText(draft) else PieceTableTextBuffer.openFromUri(appContext, uri, stagingDir)
+                Triple(buf, false, false)
+            } else {
+                Triple(PieceTableTextBuffer.fromText(""), false, false)
             }
-        }.onFailure {
-            _uiState.value = _uiState.value.copy(
-                statusMessage = UiText.StringResource(R.string.doc_editor_error_unsupported_encoding)
-            )
+        }.onSuccess { (buf, ro, lockHeld) ->
+            sessionManager.putLiveBuffer(record.tabId, buf)
+            activeBuffer = buf
+            bindBufferToUi(record, buf, lang, ro, lockHeld)
+            if (isMarkdownDoc(record.title, lang, false)) refreshMarkdownMetadataAndGraph()
+        }.onFailure { err ->
+            if (err !is CancellationException) {
+                _uiState.value = _uiState.value.copy(isLoading = false, errorMessage = mapEditorError(err, R.string.doc_editor_error_open_failed))
+            }
         }
     }
 
-    fun toggleLineEnding() {
-        val buf = buffer ?: return
-        val next = if (buf.lineEnding == TextLineEnding.LF) TextLineEnding.CRLF else TextLineEnding.LF
-        buf.lineEnding = next
+    internal fun bindBufferToUi(
+        record: NotepadTabRecord,
+        buf: PieceTableTextBuffer,
+        lang: NotepadLanguage,
+        readOnly: Boolean,
+        lockHeld: Boolean
+    ) {
+        val (regions, visMap) = computeFoldAndVisibilityState(buf, lang, emptySet())
+        val csvHeaders = if (lang.isDelimitedTable && buf.lineCount > 0) {
+            NotepadLexerAndFoldingEngine.parseDelimitedColumns(buf.getLine(0), lang.delimiterChar)
+        } else emptyList()
+        val isMd = isMarkdownDoc(record.title, lang, _uiState.value.isNextcloudNotesMode)
+        isMountReadOnly = readOnly
         _uiState.value = _uiState.value.copy(
-            lineEnding = next,
-            statusMessage = UiText.StringResource(
-                R.string.doc_editor_status_line_endings_set,
-                UiText.StringResource(next.labelRes)
-            )
+            hasDocument = true, isLoading = false, fileName = record.title,
+            displayPath = record.path ?: record.uriString.orEmpty(),
+            isReadOnly = readOnly || buf.isLargeFileReadOnly,
+            isLargeFileReadOnly = buf.isLargeFileReadOnly,
+            isChunkedLargeFileMode = buf.isChunkedLargeFileMode,
+            isLikelyBinary = buf.isLikelyBinary,
+            fileSizeBytes = buf.fileLengthBytes,
+            encoding = buf.encoding,
+            lineEnding = buf.lineEnding,
+            language = lang,
+            lineCount = buf.lineCount,
+            foldRegions = regions,
+            foldedStartLines = emptySet(),
+            visibleLineMap = visMap,
+            csvHeaders = csvHeaders,
+            isDirty = buf.isDirty || record.isDirty,
+            canUndo = buf.canUndo,
+            canRedo = buf.canRedo,
+            carets = listOf(NotepadCaret(record.caretOffset.coerceIn(0, buf.charLength), record.caretOffset.coerceIn(0, buf.charLength))),
+            bookmarks = emptySet(),
+            styleMarks = styleMarks.all(),
+            bufferVersion = _uiState.value.bufferVersion + 1,
+            errorMessage = null,
+            activeWebDavLockHeld = lockHeld,
+            canCompareNextcloudVersions = openedRemoteFileId != null && remoteStorageCoordinator != null,
+            isMarkdownKnowledgeMode = isMd,
+            outlineItems = NotepadLexerAndFoldingEngine.extractOutline(buf, lang)
         )
+        updateCaretsAndBraceState(_uiState.value.carets)
     }
 
-    fun toggleWordWrap() {
-        _uiState.value = _uiState.value.copy(wordWrap = !_uiState.value.wordWrap)
-    }
-
-    fun toggleLineNumbers() {
-        _uiState.value = _uiState.value.copy(showLineNumbers = !_uiState.value.showLineNumbers)
-    }
-
-    fun startEditingChunkAtVisualLine(visualLineIndex: Int) {
-        if (_uiState.value.isReadOnly) {
-            _uiState.value = _uiState.value.copy(
-                statusMessage = UiText.StringResource(R.string.doc_editor_status_read_only_export)
+    private fun checkExternalChangeForTab(record: NotepadTabRecord) {
+        val mId = record.mountId ?: return
+        val path = record.path ?: return
+        if (record.isScratchpad) return
+        viewModelScope.launch(Dispatchers.IO) {
+            val fs = mountRegistry.getFileSystem(mId) ?: return@launch
+            val node = runCatching { fs.stat(path) }.getOrNull()
+            val change = sessionManager.checkExternalFileChange(
+                tab = record, existsOnDisk = node != null,
+                currentLastModifiedMs = node?.lastModifiedMs ?: 0L,
+                currentSizeBytes = node?.sizeBytes ?: 0L
             )
+            if (change != ExternalDiskChange.UNCHANGED) {
+                _uiState.value = _uiState.value.copy(externalChangeTabId = record.tabId, externalChangeKind = change)
+            }
+        }
+    }
+
+    fun resolveExternalChangeReload() {
+        val tabId = _uiState.value.externalChangeTabId ?: return
+        val tab = sessionManager.workspace.value.tabs.firstOrNull { it.tabId == tabId } ?: return
+        sessionManager.removeLiveBuffer(tabId, close = true)
+        sessionManager.updateTab(tabId) { it.copy(isDirty = false, draftFileName = null) }
+        _uiState.value = _uiState.value.copy(externalChangeTabId = null, externalChangeKind = ExternalDiskChange.UNCHANGED)
+        viewModelScope.launch { activateTab(tab.copy(isDirty = false, draftFileName = null)) }
+    }
+
+    fun resolveExternalChangeKeepEdits() {
+        _uiState.value = _uiState.value.copy(externalChangeTabId = null, externalChangeKind = ExternalDiskChange.UNCHANGED)
+    }
+
+    fun resolveExternalChangeCompare() {
+        val tabId = _uiState.value.externalChangeTabId ?: return
+        val tab = sessionManager.workspace.value.tabs.firstOrNull { it.tabId == tabId } ?: return
+        _uiState.value = _uiState.value.copy(externalChangeTabId = null, externalChangeKind = ExternalDiskChange.UNCHANGED)
+        if (!tab.mountId.isNullOrBlank() && !tab.path.isNullOrBlank()) {
+            compareWithExplorerPath(tab.mountId, tab.path)
+        }
+    }
+
+    fun scheduleHotExitSave() {
+        val tabId = _uiState.value.workspace.activeTabId ?: return
+        val buf = activeBuffer ?: return
+        if (buf.isChunkedLargeFileMode) return
+        hotExitJob?.cancel()
+        hotExitJob = viewModelScope.launch {
+            delay(450L)
+            sessionManager.saveHotExitDraft(tabId, buf.exportAllText(), buf.isDirty)
+        }
+    }
+
+    fun readLineText(lineIndex: Int): String = activeBuffer?.getLine(lineIndex).orEmpty()
+    fun getLineStartOffset(lineIndex: Int): Int = activeBuffer?.getLineStartOffset(lineIndex) ?: 0
+    fun getSecondaryLineText(lineIndex: Int): String {
+        val secId = _uiState.value.workspace.secondaryTabId ?: return ""
+        return sessionManager.getLiveBuffer(secId)?.getLine(lineIndex).orEmpty()
+    }
+    fun getSecondaryLineCount(): Int {
+        val secId = _uiState.value.workspace.secondaryTabId ?: return 0
+        return sessionManager.getLiveBuffer(secId)?.lineCount ?: 0
+    }
+
+    internal fun refreshBufferSnapshot(bumpVersion: Boolean = true) {
+        val buf = activeBuffer ?: return
+        val st = _uiState.value
+        val (regions, visMap) = computeFoldAndVisibilityState(buf, st.language, st.foldedStartLines)
+        val csvHeaders = if (st.language.isDelimitedTable && buf.lineCount > 0) {
+            NotepadLexerAndFoldingEngine.parseDelimitedColumns(buf.getLine(0), st.language.delimiterChar)
+        } else emptyList()
+        _uiState.value = st.copy(
+            lineCount = buf.lineCount,
+            foldRegions = regions,
+            visibleLineMap = visMap,
+            csvHeaders = csvHeaders,
+            isDirty = buf.isDirty,
+            canUndo = buf.canUndo,
+            canRedo = buf.canRedo,
+            encoding = buf.encoding,
+            lineEnding = buf.lineEnding,
+            styleMarks = styleMarks.all(),
+            isLargeFileReadOnly = buf.isLargeFileReadOnly,
+            isReadOnly = isMountReadOnly || buf.isLargeFileReadOnly,
+            bufferVersion = if (bumpVersion) st.bufferVersion + 1 else st.bufferVersion
+        )
+        if (st.isMarkdownKnowledgeMode) refreshMarkdownLocalMetadata()
+        scheduleHotExitSave()
+    }
+
+    fun enableChunkedLargeFileEditing() {
+        val buf = activeBuffer ?: return
+        buf.enableChunkedEditing()
+        _uiState.value = _uiState.value.copy(isLargeFileReadOnly = false, isReadOnly = isMountReadOnly)
+    }
+
+    fun startEditingLine(lineIndex: Int) {
+        if (_uiState.value.isReadOnly) {
+            _uiState.value = _uiState.value.copy(statusMessage = UiText.StringResource(R.string.doc_editor_status_read_only_export))
             return
         }
-        val buf = buffer ?: return
-        val currentIdx = _uiState.value.editingChunkIndex
-        if (currentIdx != null) {
-            buf.updateChunkText(currentIdx, _uiState.value.editingChunkText)
-        }
-        val chunkIdx = buf.getChunkIndexForVisualLine(visualLineIndex)
-        val meta = buf.getChunkMeta(chunkIdx)
-        val text = buf.getChunkEditableText(chunkIdx)
-        _uiState.value = _uiState.value.copy(
-            editingChunkIndex = chunkIdx,
-            editingChunkText = text,
-            editingChunkStartLine = (meta?.startLogicalLine ?: 0) + 1,
-            totalVisualLines = buf.totalVisualLineCount,
-            isDirty = buf.isDirty,
-            canUndo = buf.canUndo,
-            canRedo = buf.canRedo,
-            bufferVersion = _uiState.value.bufferVersion + 1
-        )
+        flushPendingLineEdit()
+        val buf = activeBuffer ?: return
+        val clamped = lineIndex.coerceIn(0, (buf.lineCount - 1).coerceAtLeast(0))
+        val text = buf.getLine(clamped)
+        val offset = buf.getLineStartOffset(clamped)
+        _uiState.value = _uiState.value.copy(editingLineIndex = clamped, editingLineText = text)
+        updateCaretsAndBraceState(listOf(NotepadCaret(offset, offset)))
     }
 
-    fun updateEditingChunkText(newText: String) {
-        val idx = _uiState.value.editingChunkIndex ?: return
-        val buf = buffer ?: return
-        buf.updateChunkText(idx, newText)
-        _uiState.value = _uiState.value.copy(
-            editingChunkText = newText,
-            totalVisualLines = buf.totalVisualLineCount,
-            isDirty = buf.isDirty,
-            canUndo = buf.canUndo,
-            canRedo = buf.canRedo,
-            bufferVersion = _uiState.value.bufferVersion + 1
-        )
-        if (_uiState.value.isMarkdownKnowledgeMode) {
-            refreshMarkdownLocalMetadata()
+    fun updateEditingLineText(newText: String) {
+        val idx = _uiState.value.editingLineIndex ?: return
+        val buf = activeBuffer ?: return
+        val range = buf.getLineRange(idx)
+        buf.replaceRange(range.first, (range.last + 1) - range.first, newText)
+        if (macroRecorder.isRecording) {
+            macroRecorder.record(NotepadMacroStep(com.danielsapps.suite1337.core.explorer.texteditor.NotepadMacroStepType.INSERT_TEXT, textArg = newText))
         }
+        _uiState.value = _uiState.value.copy(editingLineText = newText)
+        refreshBufferSnapshot()
     }
 
-    fun finishChunkEdit() {
-        val idx = _uiState.value.editingChunkIndex ?: return
-        val buf = buffer ?: return
-        buf.updateChunkText(idx, _uiState.value.editingChunkText)
-        _uiState.value = _uiState.value.copy(
-            editingChunkIndex = null,
-            editingChunkText = "",
-            totalVisualLines = buf.totalVisualLineCount,
-            isDirty = buf.isDirty,
-            canUndo = buf.canUndo,
-            canRedo = buf.canRedo,
-            bufferVersion = _uiState.value.bufferVersion + 1
-        )
-        if (_uiState.value.isMarkdownKnowledgeMode) {
-            refreshMarkdownMetadataAndGraph()
-        }
+    fun flushPendingLineEdit() {
+        val idx = _uiState.value.editingLineIndex ?: return
+        _uiState.value = _uiState.value.copy(editingLineIndex = null, editingLineText = "")
+        if (activeBuffer != null && idx >= 0) refreshBufferSnapshot(bumpVersion = false)
     }
 
     fun insertTextAtCursor(text: String) {
-        if (text.isBlank()) return
-        val buf = buffer ?: return
-        val curIdx = _uiState.value.editingChunkIndex
-        if (curIdx != null) {
-            val existing = _uiState.value.editingChunkText
-            val sep = if (existing.isEmpty() || existing.endsWith('\n') || existing.endsWith(' ')) "" else " "
-            updateEditingChunkText(existing + sep + text)
-        } else {
-            val targetChunk = (buf.chunkCount - 1).coerceAtLeast(0)
-            val existing = buf.getChunkEditableText(targetChunk)
-            val sep = if (existing.isEmpty() || existing.endsWith('\n')) "" else "\n"
-            buf.updateChunkText(targetChunk, existing + sep + text)
-            _uiState.value = _uiState.value.copy(
-                totalVisualLines = buf.totalVisualLineCount,
-                isDirty = buf.isDirty,
-                canUndo = buf.canUndo,
-                canRedo = buf.canRedo,
-                bufferVersion = _uiState.value.bufferVersion + 1
-            )
-            if (_uiState.value.isMarkdownKnowledgeMode) {
-                refreshMarkdownMetadataAndGraph()
-            }
+        val buf = activeBuffer ?: return
+        if (text.isEmpty() || _uiState.value.isReadOnly) return
+        val carets = _uiState.value.carets
+        val shifted = com.danielsapps.suite1337.core.explorer.texteditor.NotepadMultiCursorAndColumnEngine.insertAtCarets(buf, carets, text)
+        if (macroRecorder.isRecording) {
+            macroRecorder.record(NotepadMacroStep(com.danielsapps.suite1337.core.explorer.texteditor.NotepadMacroStepType.INSERT_TEXT, textArg = text))
         }
+        refreshBufferSnapshot()
+        updateCaretsAndBraceState(shifted)
     }
 
     fun readDocumentExcerptForAi(maxChars: Int = 18_000): String {
-        val buf = buffer ?: return ""
-        val sb = StringBuilder(minOf(maxChars, 4096))
-        for (i in 0 until buf.chunkCount) {
-            if (sb.length >= maxChars) break
-            val chunk = buf.getChunkEditableText(i)
-            val take = minOf(chunk.length, maxChars - sb.length)
-            sb.append(chunk, 0, take)
-            if (take == chunk.length && i < buf.chunkCount - 1 && sb.length < maxChars) sb.append('\n')
-        }
-        return sb.toString()
+        val buf = activeBuffer ?: return ""
+        return buf.readRange(0, minOf(buf.charLength, maxChars))
     }
 
     fun undo() {
-        val buf = buffer ?: return
-        if (!buf.undo()) return
-        val activeChunk = _uiState.value.editingChunkIndex
-        _uiState.value = _uiState.value.copy(
-            editingChunkText = if (activeChunk != null) buf.getChunkEditableText(activeChunk) else "",
-            totalVisualLines = buf.totalVisualLineCount,
-            isDirty = buf.isDirty,
-            canUndo = buf.canUndo,
-            canRedo = buf.canRedo,
-            bufferVersion = _uiState.value.bufferVersion + 1
-        )
+        if (activeBuffer?.undo() == true) {
+            _uiState.value = _uiState.value.copy(editingLineIndex = null, editingLineText = "")
+            refreshBufferSnapshot()
+        }
     }
 
     fun redo() {
-        val buf = buffer ?: return
-        if (!buf.redo()) return
-        val activeChunk = _uiState.value.editingChunkIndex
-        _uiState.value = _uiState.value.copy(
-            editingChunkText = if (activeChunk != null) buf.getChunkEditableText(activeChunk) else "",
-            totalVisualLines = buf.totalVisualLineCount,
-            isDirty = buf.isDirty,
-            canUndo = buf.canUndo,
-            canRedo = buf.canRedo,
-            bufferVersion = _uiState.value.bufferVersion + 1
-        )
-    }
-
-    // ---- Search & Replace ----
-
-    fun toggleSearchBar() {
-        val opening = !_uiState.value.isSearchVisible
-        _uiState.value = _uiState.value.copy(
-            isSearchVisible = opening,
-            searchMatches = if (opening) _uiState.value.searchMatches else emptyList(),
-            activeMatchIndex = if (opening) _uiState.value.activeMatchIndex else -1
-        )
-    }
-
-    fun updateSearchQuery(query: String) {
-        _uiState.value = _uiState.value.copy(searchQuery = query)
-    }
-
-    fun updateReplaceQuery(replace: String) {
-        _uiState.value = _uiState.value.copy(replaceQuery = replace)
-    }
-
-    fun toggleCaseSensitive() {
-        _uiState.value = _uiState.value.copy(caseSensitive = !_uiState.value.caseSensitive)
-        if (_uiState.value.searchQuery.isNotEmpty()) runSearch()
-    }
-
-    fun toggleUseRegex() {
-        _uiState.value = _uiState.value.copy(useRegex = !_uiState.value.useRegex)
-        if (_uiState.value.searchQuery.isNotEmpty()) runSearch()
-    }
-
-    fun runSearch() {
-        val buf = buffer ?: return
-        val q = _uiState.value.searchQuery
-        searchJob?.cancel()
-        if (q.isEmpty()) {
-            _uiState.value = _uiState.value.copy(searchMatches = emptyList(), activeMatchIndex = -1, isSearching = false)
-            return
-        }
-        searchJob = viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isSearching = true)
-            runCatching {
-                buf.findMatches(
-                    query = q,
-                    caseSensitive = _uiState.value.caseSensitive,
-                    useRegex = _uiState.value.useRegex
-                )
-            }.onSuccess { matches ->
-                val firstLine = matches.firstOrNull()?.globalVisualLine
-                _uiState.value = _uiState.value.copy(
-                    isSearching = false,
-                    searchMatches = matches,
-                    activeMatchIndex = if (matches.isNotEmpty()) 0 else -1,
-                    scrollRequestVisualLine = firstLine ?: _uiState.value.scrollRequestVisualLine,
-                    scrollRequestVersion = if (firstLine != null) _uiState.value.scrollRequestVersion + 1 else _uiState.value.scrollRequestVersion
-                )
-            }.onFailure { err ->
-                if (err !is CancellationException) {
-                    _uiState.value = _uiState.value.copy(
-                        isSearching = false,
-                        statusMessage = UiText.StringResource(R.string.doc_editor_error_search_failed)
-                    )
-                }
-            }
+        if (activeBuffer?.redo() == true) {
+            _uiState.value = _uiState.value.copy(editingLineIndex = null, editingLineText = "")
+            refreshBufferSnapshot()
         }
     }
-
-    fun nextMatch() {
-        val matches = _uiState.value.searchMatches
-        if (matches.isEmpty()) return
-        val next = (_uiState.value.activeMatchIndex + 1) % matches.size
-        _uiState.value = _uiState.value.copy(
-            activeMatchIndex = next,
-            scrollRequestVisualLine = matches[next].globalVisualLine,
-            scrollRequestVersion = _uiState.value.scrollRequestVersion + 1
-        )
-    }
-
-    fun prevMatch() {
-        val matches = _uiState.value.searchMatches
-        if (matches.isEmpty()) return
-        val prev = if (_uiState.value.activeMatchIndex <= 0) matches.lastIndex else _uiState.value.activeMatchIndex - 1
-        _uiState.value = _uiState.value.copy(
-            activeMatchIndex = prev,
-            scrollRequestVisualLine = matches[prev].globalVisualLine,
-            scrollRequestVersion = _uiState.value.scrollRequestVersion + 1
-        )
-    }
-
-    fun replaceActiveMatch() {
-        if (_uiState.value.isReadOnly) return
-        val buf = buffer ?: return
-        val match = _uiState.value.searchMatches.getOrNull(_uiState.value.activeMatchIndex) ?: return
-        if (buf.replaceSingleMatch(match, _uiState.value.replaceQuery)) {
-            val activeChunk = _uiState.value.editingChunkIndex
-            _uiState.value = _uiState.value.copy(
-                editingChunkText = if (activeChunk != null) buf.getChunkEditableText(activeChunk) else "",
-                isDirty = buf.isDirty,
-                canUndo = buf.canUndo,
-                canRedo = buf.canRedo,
-                totalVisualLines = buf.totalVisualLineCount,
-                bufferVersion = _uiState.value.bufferVersion + 1
-            )
-            runSearch()
-        }
-    }
-
-    fun replaceAllMatches() {
-        if (_uiState.value.isReadOnly) return
-        val buf = buffer ?: return
-        val q = _uiState.value.searchQuery
-        if (q.isEmpty()) return
-        viewModelScope.launch {
-            runCatching {
-                buf.replaceAll(
-                    query = q,
-                    replacement = _uiState.value.replaceQuery,
-                    caseSensitive = _uiState.value.caseSensitive,
-                    useRegex = _uiState.value.useRegex
-                )
-            }.onSuccess { count ->
-                val activeChunk = _uiState.value.editingChunkIndex
-                _uiState.value = _uiState.value.copy(
-                    editingChunkText = if (activeChunk != null) buf.getChunkEditableText(activeChunk) else "",
-                    isDirty = buf.isDirty,
-                    canUndo = buf.canUndo,
-                    canRedo = buf.canRedo,
-                    totalVisualLines = buf.totalVisualLineCount,
-                    bufferVersion = _uiState.value.bufferVersion + 1,
-                    statusMessage = UiText.PluralResource(
-                        R.plurals.doc_editor_status_replaced,
-                        count,
-                        count
-                    )
-                )
-                runSearch()
-            }.onFailure {
-                _uiState.value = _uiState.value.copy(
-                    statusMessage = UiText.StringResource(R.string.doc_editor_error_replace_failed)
-                )
-            }
-        }
-    }
-
-    fun jumpToLine(oneBasedLine: Int) {
-        val target = (oneBasedLine - 1).coerceIn(0, (_uiState.value.totalVisualLines - 1).coerceAtLeast(0))
-        _uiState.value = _uiState.value.copy(
-            scrollRequestVisualLine = target,
-            scrollRequestVersion = _uiState.value.scrollRequestVersion + 1
-        )
-    }
-
-    // ---- Atomic Save & Save Copy ----
 
     fun saveFile() {
-        if (_uiState.value.isNextcloudNotesMode) {
-            saveNextcloudNoteInternal(forceOverwrite = false)
-            return
-        }
-        val buf = buffer ?: return
+        if (_uiState.value.isNextcloudNotesMode) { saveNextcloudNoteInternalExt(forceOverwrite = false); return }
+        val buf = activeBuffer ?: return
         if (_uiState.value.isReadOnly) {
-            _uiState.value = _uiState.value.copy(
-                statusMessage = UiText.StringResource(R.string.doc_editor_status_read_only_export)
-            )
-            return
+            _uiState.value = _uiState.value.copy(statusMessage = UiText.StringResource(R.string.doc_editor_status_read_only_export)); return
         }
-        _uiState.value.editingChunkIndex?.let { idx ->
-            buf.updateChunkText(idx, _uiState.value.editingChunkText)
-        }
-
+        flushPendingLineEdit()
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isSaving = true)
-            val mId = openedMountId
-            val p = openedPath
-            val u = openedUri
+            val mId = openedMountId; val p = openedPath; val u = openedUri
+            val trimWs = _uiState.value.autoTrimWhitespaceOnSave
             runCatching {
                 when {
                     mId != null && p != null -> {
-                        val fs = mountRegistry.getFileSystem(mId)
-                            ?: throw IllegalStateException("Mount unavailable.")
-                        val isDav = fs.providerType == ExplorerProviderType.WEBDAV ||
-                            fs.providerType == ExplorerProviderType.NEXTCLOUD
-                        if (isDav) {
-                            buf.saveWithRemoteLockAndEtag(
-                                targetFs = fs,
-                                targetPath = p,
-                                lockToken = activeLockToken,
-                                ifMatchEtag = openedEtag
-                            )
-                            releaseActiveRemoteLock()
-                        } else {
-                            buf.saveAtomically(fs, p)
+                        val fs = mountRegistry.getFileSystem(mId) ?: throw IllegalStateException("Mount unavailable.")
+                        buf.saveAtomically(fs, p, trimTrailingWhitespace = trimWs, lockToken = activeLockToken, ifMatchEtag = openedEtag)
+                        releaseActiveRemoteLock()
+                        val updatedNode = runCatching { fs.stat(p) }.getOrNull()
+                        _uiState.value.workspace.activeTabId?.let { tid ->
+                            sessionManager.updateTab(tid) {
+                                it.copy(isDirty = false, draftFileName = null, diskLastModifiedMs = updatedNode?.lastModifiedMs ?: it.diskLastModifiedMs, diskSizeBytes = updatedNode?.sizeBytes ?: buf.fileLengthBytes)
+                            }
                         }
-                        loadTarget(mId, p, null, _uiState.value.fileName)
                     }
                     u != null -> {
-                        buf.saveAtomicallyToUri(appContext, u)
-                        loadTarget(null, null, u, _uiState.value.fileName)
+                        buf.saveAtomicallyToUri(appContext, u, trimTrailingWhitespace = trimWs)
+                        _uiState.value.workspace.activeTabId?.let { tid ->
+                            sessionManager.updateTab(tid) { it.copy(isDirty = false, draftFileName = null) }
+                        }
                     }
-                    else -> throw MissingSaveDestinationException()
+                    else -> throw IllegalStateException("No save destination for scratchpad. Use Save Copy.")
                 }
             }.onSuccess {
                 _uiState.value = _uiState.value.copy(
-                    isSaving = false,
-                    isDirty = false,
-                    activeWebDavLockHeld = false,
-                    statusMessage = UiText.StringResource(
-                        R.string.doc_editor_status_saved,
-                        _uiState.value.charsetName
-                    )
+                    isSaving = false, isDirty = false, fileSizeBytes = buf.fileLengthBytes, activeWebDavLockHeld = false,
+                    statusMessage = UiText.StringResource(R.string.doc_editor_status_saved, buf.encoding.displayLabel)
                 )
             }.onFailure { err ->
-                val friendly = if (err is MissingSaveDestinationException) {
-                    UiText.StringResource(R.string.doc_editor_error_no_save_destination)
-                } else {
-                    mapEditorError(err, R.string.doc_editor_error_save_failed)
-                }
-                _uiState.value = _uiState.value.copy(
-                    isSaving = false,
-                    statusMessage = friendly
-                )
+                _uiState.value = _uiState.value.copy(isSaving = false, statusMessage = mapEditorError(err, R.string.doc_editor_error_save_failed))
             }
         }
     }
 
     fun saveCopyToUri(destUri: Uri) {
-        val buf = buffer ?: return
-        _uiState.value.editingChunkIndex?.let { idx ->
-            buf.updateChunkText(idx, _uiState.value.editingChunkText)
-        }
+        val buf = activeBuffer ?: return
+        flushPendingLineEdit()
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isSaving = true)
-            runCatching {
-                buf.saveAtomicallyToUri(appContext, destUri)
-            }.onSuccess {
-                _uiState.value = _uiState.value.copy(
-                    isSaving = false,
-                    statusMessage = UiText.StringResource(R.string.doc_editor_status_saved_copy)
-                )
-            }.onFailure { err ->
-                _uiState.value = _uiState.value.copy(
-                    isSaving = false,
-                    statusMessage = mapEditorError(err, R.string.doc_editor_error_save_copy_failed)
-                )
-            }
+            runCatching { buf.saveAtomicallyToUri(appContext, destUri, trimTrailingWhitespace = _uiState.value.autoTrimWhitespaceOnSave) }
+                .onSuccess { _uiState.value = _uiState.value.copy(isSaving = false, statusMessage = UiText.StringResource(R.string.doc_editor_status_saved_copy)) }
+                .onFailure { err -> _uiState.value = _uiState.value.copy(isSaving = false, statusMessage = mapEditorError(err, R.string.doc_editor_error_save_copy_failed)) }
         }
     }
 
-    private fun mapEditorError(err: Throwable, fallbackResId: Int): UiText {
-        val mapped = UserFriendlyErrorMapper.map(err)
-        return if (mapped == UiText.StringResource(R.string.error_unexpected_fallback)) {
-            UiText.StringResource(fallbackResId)
-        } else {
-            mapped
-        }
+    fun jumpToLine(oneBasedLine: Int) {
+        val target = (oneBasedLine - 1).coerceIn(0, (_uiState.value.lineCount - 1).coerceAtLeast(0))
+        _uiState.value = _uiState.value.copy(scrollRequestLine = target, scrollRequestVersion = _uiState.value.scrollRequestVersion + 1)
     }
 
-    private class MissingEditorTargetException : IllegalArgumentException()
-    private class MissingSaveDestinationException : IllegalStateException()
+    fun toggleWordWrap() { _uiState.value = _uiState.value.copy(wordWrap = !_uiState.value.wordWrap) }
+    fun toggleLineNumbers() { _uiState.value = _uiState.value.copy(showLineNumbers = !_uiState.value.showLineNumbers) }
+    fun toggleShowAllCharacters() { _uiState.value = _uiState.value.copy(showAllCharacters = !_uiState.value.showAllCharacters) }
+    fun toggleMinimap() { _uiState.value = _uiState.value.copy(showMinimap = !_uiState.value.showMinimap) }
+    fun clearStatusMessage() { _uiState.value = _uiState.value.copy(statusMessage = null) }
+    fun showStatusMessage(message: String) { _uiState.value = _uiState.value.copy(statusMessage = UiText.DynamicString(message)) }
+    fun showStatusRes(resId: Int, vararg args: Any) { _uiState.value = _uiState.value.copy(statusMessage = UiText.StringResource(resId, *args)) }
 
-    fun clearStatusMessage() {
-        _uiState.value = _uiState.value.copy(statusMessage = null)
+    // ---- Preserved Nextcloud Notes, Markdown Wiki, Compare & Logcat ----
+
+    fun enterNextcloudNotesMode(initialNoteId: Long? = null) = enterNextcloudNotesModeExt(initialNoteId)
+
+    fun compareWithUri(uri: Uri) = applyDiffInternal(resolveDisplayNameFromUri(uri)) {
+        appContext.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: throw java.io.IOException("Read failed")
     }
-
-    // ---- 2-Pane Myers Diff Compare Mode ----
-
-    private fun readCurrentBufferText(maxChars: Int = 2_000_000): String {
-        val buf = buffer ?: return ""
-        val sb = StringBuilder()
-        val count = _uiState.value.chunkCount
-        for (idx in 0 until count) {
-            if (sb.length >= maxChars) break
-            val chunk = buf.getChunkEditableText(idx)
-            val remaining = maxChars - sb.length
-            sb.append(if (chunk.length <= remaining) chunk else chunk.substring(0, remaining))
-        }
-        return sb.toString()
+    fun compareWithExplorerPath(mountId: String, path: String) = applyDiffInternal(path.substringAfterLast('/')) {
+        val fs = mountRegistry.getFileSystem(mountId) ?: throw java.io.IOException("Mount unavailable")
+        fs.openInputStream(path).use { it.readBytes() }
     }
-
-    private fun decodeBoundedTextOrThrowBinary(input: java.io.InputStream, maxBytes: Int = 2 * 1024 * 1024): String {
-        val out = java.io.ByteArrayOutputStream()
-        val tmp = ByteArray(16 * 1024)
-        var total = 0
-        while (total < maxBytes) {
-            val n = input.read(tmp, 0, minOf(tmp.size, maxBytes - total))
-            if (n < 0) break
-            out.write(tmp, 0, n)
-            total += n
-        }
-        val bytes = out.toByteArray()
-        val checkLen = minOf(bytes.size, 4096)
-        for (i in 0 until checkLen) {
-            if (bytes[i] == 0.toByte()) {
-                throw BinaryCompareException()
-            }
-        }
-        return String(bytes, java.nio.charset.Charset.forName(_uiState.value.charsetName))
-    }
-
-    private class BinaryCompareException : IllegalArgumentException()
-
-    fun compareWithUri(uri: Uri) {
-        viewModelScope.launch {
-            val leftLabel = resolveDisplayNameFromUri(uri)
-            val rightLabel = _uiState.value.fileName.ifBlank { appContext.getString(R.string.diff_right_label) }
-            _uiState.value = _uiState.value.copy(isCompareLoading = true)
-            runCatching {
-                val leftText = withContext(Dispatchers.IO) {
-                    appContext.contentResolver.openInputStream(uri)?.use { decodeBoundedTextOrThrowBinary(it) }
-                        ?: throw java.io.IOException("Unable to read selected file.")
-                }
-                val rightText = withContext(Dispatchers.IO) { readCurrentBufferText() }
-                leftText to rightText
-            }.onSuccess { (leftText, rightText) ->
-                applyComputedDiff(leftLabel, rightLabel, leftText, rightText)
-            }.onFailure { err ->
-                val msg = if (err is BinaryCompareException) {
-                    UiText.StringResource(R.string.diff_error_binary)
-                } else {
-                    UiText.StringResource(R.string.diff_error_load_failed, err.message.orEmpty())
-                }
-                _uiState.value = _uiState.value.copy(isCompareLoading = false, statusMessage = msg)
-            }
-        }
-    }
-
-    fun compareWithExplorerPath(mountId: String, path: String) {
-        viewModelScope.launch {
-            val leftLabel = path.substringAfterLast('/').ifBlank { appContext.getString(R.string.diff_left_label) }
-            val rightLabel = _uiState.value.fileName.ifBlank { appContext.getString(R.string.diff_right_label) }
-            _uiState.value = _uiState.value.copy(isCompareLoading = true)
-            runCatching {
-                val fs = mountRegistry.getFileSystem(mountId)
-                    ?: throw java.io.IOException("Storage mount unavailable.")
-                val leftText = withContext(Dispatchers.IO) {
-                    fs.openInputStream(path).use { decodeBoundedTextOrThrowBinary(it) }
-                }
-                val rightText = withContext(Dispatchers.IO) { readCurrentBufferText() }
-                leftText to rightText
-            }.onSuccess { (leftText, rightText) ->
-                applyComputedDiff(leftLabel, rightLabel, leftText, rightText)
-            }.onFailure { err ->
-                val msg = if (err is BinaryCompareException) {
-                    UiText.StringResource(R.string.diff_error_binary)
-                } else {
-                    UiText.StringResource(R.string.diff_error_load_failed, err.message.orEmpty())
-                }
-                _uiState.value = _uiState.value.copy(isCompareLoading = false, statusMessage = msg)
-            }
-        }
-    }
-
     fun openNextcloudVersionsForCompare() {
-        val fileId = openedRemoteFileId ?: return
-        val client = remoteStorageCoordinator?.nextcloudClient ?: return
+        val fid = openedRemoteFileId ?: return; val c = remoteStorageCoordinator?.nextcloudClient ?: return
         _uiState.value = _uiState.value.copy(isVersionsSheetOpen = true, isVersionsLoading = true)
         viewModelScope.launch {
-            val list = withContext(Dispatchers.IO) {
-                runCatching { client.listFileVersions(fileId) }.getOrDefault(emptyList())
-            }
+            val list = withContext(Dispatchers.IO) { runCatching { c.listFileVersions(fid) }.getOrDefault(emptyList()) }
             _uiState.value = _uiState.value.copy(isVersionsLoading = false, nextcloudVersions = list)
         }
     }
-
-    fun dismissNextcloudVersionsSheet() {
+    fun dismissNextcloudVersionsSheet() { _uiState.value = _uiState.value.copy(isVersionsSheetOpen = false) }
+    fun compareWithNextcloudVersion(v: NextcloudFileVersion) {
+        val c = remoteStorageCoordinator?.nextcloudClient ?: return
         _uiState.value = _uiState.value.copy(isVersionsSheetOpen = false)
+        applyDiffInternal("v${v.versionId}") { c.openVersionInputStream(v).use { it.readBytes() } }
+    }
+    fun enterLogcatMode(initialPackageFilter: String = "") {
+        openJob?.cancel()
+        _uiState.value = TextCodeEditorUiState(hasDocument = true, fileName = appContext.getString(R.string.logcat_viewer_title), isReadOnly = true, isLogcatMode = true, logcatPackageFilter = initialPackageFilter.trim())
     }
 
-    fun compareWithNextcloudVersion(version: NextcloudFileVersion) {
-        val client = remoteStorageCoordinator?.nextcloudClient ?: return
-        _uiState.value = _uiState.value.copy(isVersionsSheetOpen = false, isCompareLoading = true)
-        viewModelScope.launch {
-            val leftLabel = "v${version.versionId}"
-            val rightLabel = _uiState.value.fileName.ifBlank { appContext.getString(R.string.diff_right_label) }
-            runCatching {
-                val leftText = withContext(Dispatchers.IO) {
-                    client.openVersionInputStream(version).use { decodeBoundedTextOrThrowBinary(it) }
-                }
-                val rightText = withContext(Dispatchers.IO) { readCurrentBufferText() }
-                leftText to rightText
-            }.onSuccess { (leftText, rightText) ->
-                applyComputedDiff(leftLabel, rightLabel, leftText, rightText)
-            }.onFailure { err ->
-                val msg = if (err is BinaryCompareException) {
-                    UiText.StringResource(R.string.diff_error_binary)
-                } else {
-                    UiText.StringResource(R.string.diff_error_load_failed, err.message.orEmpty())
-                }
-                _uiState.value = _uiState.value.copy(isCompareLoading = false, statusMessage = msg)
-            }
-        }
+    internal fun mapEditorError(err: Throwable, fallbackResId: Int): UiText {
+        val mapped = UserFriendlyErrorMapper.map(err)
+        return if (mapped == UiText.StringResource(R.string.error_unexpected_fallback)) UiText.StringResource(fallbackResId) else mapped
     }
-
-    private suspend fun applyComputedDiff(
-        leftLabel: String,
-        rightLabel: String,
-        leftText: String,
-        rightText: String
-    ) {
-        compareLeftTextCached = leftText
-        compareRightTextCached = rightText
-        val ignoreWs = _uiState.value.diffIgnoreWhitespace
-        val result = withContext(Dispatchers.Default) {
-            MyersLineDiffEngine.diffTexts(leftText, rightText, ignoreWhitespace = ignoreWs)
-        }
-        val firstHunk = result.hunkRowIndices.firstOrNull()
-        _uiState.value = _uiState.value.copy(
-            isCompareMode = true,
-            isCompareLoading = false,
-            compareLeftLabel = leftLabel,
-            compareRightLabel = rightLabel,
-            diffResult = result,
-            activeHunkIndex = if (firstHunk != null) 0 else -1,
-            diffScrollRowIndex = firstHunk,
-            diffScrollVersion = _uiState.value.diffScrollVersion + 1
-        )
-    }
-
-    fun setDiffIgnoreWhitespace(ignore: Boolean) {
-        val left = compareLeftTextCached ?: return
-        val right = compareRightTextCached ?: return
-        _uiState.value = _uiState.value.copy(diffIgnoreWhitespace = ignore, isCompareLoading = true)
-        viewModelScope.launch {
-            val result = withContext(Dispatchers.Default) {
-                MyersLineDiffEngine.diffTexts(left, right, ignoreWhitespace = ignore)
-            }
-            val firstHunk = result.hunkRowIndices.firstOrNull()
-            _uiState.value = _uiState.value.copy(
-                isCompareLoading = false,
-                diffResult = result,
-                activeHunkIndex = if (firstHunk != null) 0 else -1,
-                diffScrollRowIndex = firstHunk,
-                diffScrollVersion = _uiState.value.diffScrollVersion + 1
-            )
-        }
-    }
-
-    fun setDiffChangesOnly(changesOnly: Boolean) {
-        _uiState.value = _uiState.value.copy(diffChangesOnly = changesOnly)
-    }
-
-    fun setDiffStackedLayout(stacked: Boolean) {
-        _uiState.value = _uiState.value.copy(diffStackedLayout = stacked)
-    }
-
-    fun jumpDiffHunk(delta: Int) {
-        val hunks = _uiState.value.diffResult?.hunkRowIndices.orEmpty()
-        if (hunks.isEmpty()) return
-        val cur = if (_uiState.value.activeHunkIndex in hunks.indices) _uiState.value.activeHunkIndex else 0
-        val next = (cur + delta + hunks.size) % hunks.size
-        _uiState.value = _uiState.value.copy(
-            activeHunkIndex = next,
-            diffScrollRowIndex = hunks[next],
-            diffScrollVersion = _uiState.value.diffScrollVersion + 1
-        )
-    }
-
-    fun exitCompareMode() {
-        compareLeftTextCached = null
-        compareRightTextCached = null
-        _uiState.value = _uiState.value.copy(
-            isCompareMode = false,
-            isCompareLoading = false,
-            diffResult = null,
-            activeHunkIndex = -1,
-            diffScrollRowIndex = null,
-            isVersionsSheetOpen = false
-        )
-    }
-
-    private fun resolveDisplayNameFromUri(uri: Uri): String {
-        if (uri.scheme == "file" && !uri.path.isNullOrBlank()) {
-            return File(uri.path!!).name
-        }
-        val defaultName = appContext.getString(R.string.doc_editor_default_filename)
-        runCatching {
-            appContext.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
-                if (c.moveToFirst()) return c.getString(0) ?: defaultName
-            }
-        }
-        return uri.lastPathSegment?.substringAfterLast('/') ?: defaultName
+    internal fun resolveDisplayNameFromUri(uri: Uri): String {
+        if (uri.scheme == "file" && !uri.path.isNullOrBlank()) return File(uri.path!!).name
+        val def = appContext.getString(R.string.doc_editor_default_filename)
+        runCatching { appContext.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) return it.getString(0) ?: def } }
+        return uri.lastPathSegment?.substringAfterLast('/') ?: def
     }
 
     override fun onCleared() {
-        val token = activeLockToken
-        val mId = lockedMountId
-        val p = lockedPath
-        activeLockToken = null
-        lockedMountId = null
-        lockedPath = null
+        val token = activeLockToken; val mId = lockedMountId; val p = lockedPath
+        activeLockToken = null; lockedMountId = null; lockedPath = null
         if (!token.isNullOrBlank() && !mId.isNullOrBlank() && !p.isNullOrBlank()) {
-            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO).launch {
-                runCatching { mountRegistry.getFileSystem(mId)?.releaseWriteLock(p, token) }
-            }
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.IO).launch { runCatching { mountRegistry.getFileSystem(mId)?.releaseWriteLock(p, token) } }
         }
         super.onCleared()
-        openJob?.cancel()
-        searchJob?.cancel()
-        runCatching { buffer?.close() }
-        buffer = null
+        openJob?.cancel(); searchJob?.cancel(); hotExitJob?.cancel(); wikiIndexJob?.cancel()
+        liveLogcatEngine.stop()
     }
 
     companion object {
@@ -1432,17 +737,25 @@ class TextCodeEditorViewModel(
             context: Context,
             mountRegistry: MountRegistry,
             nextcloudNotesRepository: NextcloudNotesRepository? = null,
-            remoteStorageCoordinator: RemoteStorageCoordinator? = null
+            remoteStorageCoordinator: RemoteStorageCoordinator? = null,
+            liveLogcatEngine: LiveLogcatStreamEngine? = null,
+            sessionManager: NotepadSessionManager? = null,
+            settingsPreferences: AppSettingsPreferences? = null,
+            editConversionRegistry: UnifiedEditConversionRegistry? = null,
+            privacyLockManager: PrivacyLockManager? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return TextCodeEditorViewModel(
-                    appContext = context.applicationContext,
-                    mountRegistry = mountRegistry,
-                    nextcloudNotesRepository = nextcloudNotesRepository,
-                    remoteStorageCoordinator = remoteStorageCoordinator
-                ) as T
-            }
+            override fun <T : ViewModel> create(modelClass: Class<T>): T = TextCodeEditorViewModel(
+                appContext = context.applicationContext,
+                mountRegistry = mountRegistry,
+                nextcloudNotesRepository = nextcloudNotesRepository,
+                remoteStorageCoordinator = remoteStorageCoordinator,
+                liveLogcatEngine = liveLogcatEngine ?: LiveLogcatStreamEngine(),
+                sessionManager = sessionManager ?: NotepadSessionManager(File(context.applicationContext.filesDir, "notepad_sessions")),
+                settingsPreferences = settingsPreferences,
+                editConversionRegistry = editConversionRegistry,
+                privacyLockManager = privacyLockManager
+            ) as T
         }
     }
 }

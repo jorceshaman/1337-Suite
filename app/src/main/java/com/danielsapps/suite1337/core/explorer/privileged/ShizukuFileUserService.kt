@@ -194,6 +194,13 @@ class ShizukuFileUserService : IShizukuFileService.Stub() {
         apkFds: Array<ParcelFileDescriptor>?,
         apkSizes: LongArray?,
         splitNames: Array<String>?
+    ): String = installPackageSessionFromFdsWithFlags(apkFds, apkSizes, splitNames, allowDowngrade = false)
+
+    override fun installPackageSessionFromFdsWithFlags(
+        apkFds: Array<ParcelFileDescriptor>?,
+        apkSizes: LongArray?,
+        splitNames: Array<String>?,
+        allowDowngrade: Boolean
     ): String {
         val fds = apkFds ?: return JSONObject().put("ok", false).put("error", "No APK descriptors provided.").toString()
         val sizes = apkSizes ?: return JSONObject().put("ok", false).put("error", "Missing APK sizes.").toString()
@@ -204,7 +211,12 @@ class ShizukuFileUserService : IShizukuFileService.Stub() {
                 return JSONObject().put("ok", false).put("error", "Mismatched APK descriptor counts.").toString()
             }
             val totalBytes = sizes.sum().coerceAtLeast(1L)
-            val createProc = ProcessBuilder("pm", "install-create", "-r", "-S", totalBytes.toString())
+            val createArgs = if (allowDowngrade) {
+                arrayOf("pm", "install-create", "-r", "-d", "-S", totalBytes.toString())
+            } else {
+                arrayOf("pm", "install-create", "-r", "-S", totalBytes.toString())
+            }
+            val createProc = ProcessBuilder(*createArgs)
                 .redirectErrorStream(true)
                 .start()
             val createOut = createProc.inputStream.bufferedReader(StandardCharsets.UTF_8).use { it.readText() }
@@ -250,6 +262,165 @@ class ShizukuFileUserService : IShizukuFileService.Stub() {
         } finally {
             fds.forEach { fd -> runCatching { fd.close() } }
         }
+    }
+
+    override fun runPackageCommand(action: String?, packageName: String?): String {
+        val pkg = packageName?.trim().orEmpty()
+        if (!PACKAGE_NAME_REGEX.matches(pkg)) {
+            return JSONObject().put("ok", false).put("error", "Invalid package name.").toString()
+        }
+        val argv = when (action?.trim()?.lowercase()) {
+            "uninstall" -> listOf("pm", "uninstall", "--user", "0", pkg)
+            "disable-user" -> listOf("pm", "disable-user", "--user", "0", pkg)
+            "enable" -> listOf("pm", "enable", pkg)
+            "force-stop" -> listOf("am", "force-stop", pkg)
+            else -> return JSONObject().put("ok", false).put("error", "Unsupported package action.").toString()
+        }
+        return executeValidatedProcess(argv)
+    }
+
+    override fun runPermissionCommand(
+        action: String?,
+        packageName: String?,
+        target: String?,
+        mode: String?,
+        userId: Int
+    ): String {
+        val pkg = packageName?.trim().orEmpty()
+        if (!PACKAGE_NAME_REGEX.matches(pkg)) {
+            return JSONObject().put("ok", false).put("error", "Invalid package name.").toString()
+        }
+        if (userId < 0 || userId > 999) {
+            return JSONObject().put("ok", false).put("error", "Invalid user profile ID.").toString()
+        }
+        val cleanTarget = target?.trim().orEmpty()
+        val cleanMode = mode?.trim()?.lowercase().orEmpty()
+        val argv = when (action?.trim()?.lowercase()) {
+            "grant" -> {
+                if (!PERMISSION_NAME_REGEX.matches(cleanTarget)) {
+                    return JSONObject().put("ok", false).put("error", "Invalid permission name.").toString()
+                }
+                listOf("pm", "grant", "--user", userId.toString(), pkg, cleanTarget)
+            }
+            "revoke" -> {
+                if (!PERMISSION_NAME_REGEX.matches(cleanTarget)) {
+                    return JSONObject().put("ok", false).put("error", "Invalid permission name.").toString()
+                }
+                listOf("pm", "revoke", "--user", userId.toString(), pkg, cleanTarget)
+            }
+            "appops-set" -> {
+                if (cleanTarget !in APPOPS_OP_ALLOWLIST) {
+                    return JSONObject().put("ok", false).put("error", "Unsupported AppOps operation.").toString()
+                }
+                if (cleanMode !in APPOPS_MODE_ALLOWLIST) {
+                    return JSONObject().put("ok", false).put("error", "Unsupported AppOps mode.").toString()
+                }
+                listOf("appops", "set", "--user", userId.toString(), pkg, cleanTarget, cleanMode)
+            }
+            "appops-get" -> {
+                if (cleanTarget.isNotEmpty() && cleanTarget !in APPOPS_OP_ALLOWLIST) {
+                    return JSONObject().put("ok", false).put("error", "Unsupported AppOps operation.").toString()
+                }
+                if (cleanTarget.isEmpty()) {
+                    listOf("appops", "get", "--user", userId.toString(), pkg)
+                } else {
+                    listOf("appops", "get", "--user", userId.toString(), pkg, cleanTarget)
+                }
+            }
+            "set-app-links-allowed" -> {
+                if (cleanMode != "true" && cleanMode != "false") {
+                    return JSONObject().put("ok", false).put("error", "Invalid app-links allowed value.").toString()
+                }
+                listOf("pm", "set-app-links-allowed", "--user", "current", "--package", pkg, cleanMode)
+            }
+            else -> return JSONObject().put("ok", false).put("error", "Unsupported permission action.").toString()
+        }
+        return executeValidatedProcess(argv)
+    }
+
+    override fun trimCaches(desiredFreeBytes: Long): String {
+        val clamped = desiredFreeBytes.coerceIn(1L, 999_999_999_999L)
+        return executeValidatedProcess(listOf("pm", "trim-caches", clamped.toString()))
+    }
+
+    private fun executeValidatedProcess(argv: List<String>): String {
+        return try {
+            val proc = ProcessBuilder(argv).redirectErrorStream(true).start()
+            val output = proc.inputStream.bufferedReader(StandardCharsets.UTF_8).use { it.readText() }.trim()
+            val exitCode = proc.waitFor()
+            if (exitCode == 0) {
+                JSONObject().put("ok", true).put("output", output.ifBlank { "Success" }).toString()
+            } else {
+                JSONObject().put("ok", false).put("error", output.ifBlank { "Command exited with $exitCode" }).toString()
+            }
+        } catch (t: Throwable) {
+            JSONObject().put("ok", false).put("error", t.message ?: t.javaClass.simpleName).toString()
+        }
+    }
+
+    override fun openLogcatPipe(minPriority: String?, tagFilter: String?, pidFilter: Int): ParcelFileDescriptor {
+        val priority = when (minPriority?.trim()?.uppercase()) {
+            "D", "I", "W", "E", "F" -> minPriority.trim().uppercase()
+            else -> "V"
+        }
+        val args = mutableListOf("logcat", "-v", "threadtime")
+        if (pidFilter > 0) {
+            args += "--pid=$pidFilter"
+        }
+        val cleanTag = tagFilter?.trim().orEmpty().replace(Regex("[^A-Za-z0-9_.:/-]"), "")
+        if (cleanTag.isNotEmpty()) {
+            args += "$cleanTag:$priority"
+            args += "*:S"
+        } else {
+            args += "*:$priority"
+        }
+        val pipe = ParcelFileDescriptor.createPipe()
+        val readEnd = pipe[0]
+        val writeEnd = pipe[1]
+        thread(name = "ShizukuLogcatPipe", isDaemon = true) {
+            var proc: Process? = null
+            try {
+                proc = ProcessBuilder(args).redirectErrorStream(true).start()
+                ParcelFileDescriptor.AutoCloseOutputStream(writeEnd).use { out ->
+                    proc.inputStream.use { inp ->
+                        val buf = ByteArray(16 * 1024)
+                        while (true) {
+                            val r = inp.read(buf)
+                            if (r < 0) break
+                            if (r > 0) {
+                                out.write(buf, 0, r)
+                                out.flush()
+                            }
+                        }
+                    }
+                }
+            } catch (_: Throwable) {
+                runCatching { writeEnd.close() }
+            } finally {
+                proc?.let { p ->
+                    runCatching { p.destroy() }
+                    if (runCatching { p.isAlive }.getOrDefault(false)) {
+                        runCatching { p.destroyForcibly() }
+                    }
+                }
+            }
+        }
+        return readEnd
+    }
+
+    private companion object {
+        val PACKAGE_NAME_REGEX = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$")
+        val PERMISSION_NAME_REGEX = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)+$")
+        val APPOPS_OP_ALLOWLIST = setOf(
+            "MANAGE_EXTERNAL_STORAGE",
+            "SYSTEM_ALERT_WINDOW",
+            "REQUEST_INSTALL_PACKAGES",
+            "GET_USAGE_STATS",
+            "WRITE_SETTINGS",
+            "PICTURE_IN_PICTURE",
+            "SCHEDULE_EXACT_ALARM"
+        )
+        val APPOPS_MODE_ALLOWLIST = setOf("allow", "ignore", "default")
     }
 
     private fun chmodRecursive(target: File, modeBits: Int) {

@@ -120,7 +120,7 @@ class ShizukuPrivilegeManager(
             .daemon(false)
             .processNameSuffix("shizuku_fs")
             .debuggable(false)
-            .version(1)
+            .version(2)
     }
 
     private val serviceConnection = object : ServiceConnection {
@@ -436,7 +436,10 @@ class ShizukuPrivilegeManager(
     val isActivelyAuthorized: Boolean
         get() = optInEnabled && _status.value == ShizukuStatus.CONNECTED
 
-    suspend fun silentInstallApks(apkFiles: List<File>): Result<String> = withContext(Dispatchers.IO) {
+    suspend fun silentInstallApks(
+        apkFiles: List<File>,
+        allowDowngrade: Boolean = false
+    ): Result<String> = withContext(Dispatchers.IO) {
         if (!isActivelyAuthorized) {
             return@withContext Result.failure(IllegalStateException("Shizuku is not currently authorized."))
         }
@@ -451,7 +454,7 @@ class ShizukuPrivilegeManager(
                     sizes[idx] = file.length().coerceAtLeast(0L)
                 }
                 val raw = withService { svc ->
-                    svc.installPackageSessionFromFds(openFds.toTypedArray(), sizes, names)
+                    svc.installPackageSessionFromFdsWithFlags(openFds.toTypedArray(), sizes, names, allowDowngrade)
                 }
                 val json = JSONObject(raw)
                 if (json.optBoolean("ok", false)) {
@@ -463,6 +466,66 @@ class ShizukuPrivilegeManager(
                 openFds.forEach { runCatching { it.close() } }
             }
         }
+    }
+
+    suspend fun runPackageCommand(action: String, packageName: String): Result<String> = withContext(Dispatchers.IO) {
+        if (!isActivelyAuthorized) {
+            return@withContext Result.failure(IllegalStateException("Shizuku is not currently authorized."))
+        }
+        runCatching {
+            val raw = withService { svc -> svc.runPackageCommand(action, packageName) }
+            val json = JSONObject(raw)
+            if (json.optBoolean("ok", false)) {
+                json.optString("output").ifBlank { "Success" }
+            } else {
+                throw IOException(json.optString("error").ifBlank { "Shizuku package command failed." })
+            }
+        }
+    }
+
+    suspend fun trimCaches(desiredFreeBytes: Long = 999_999_999_999L): Result<String> = withContext(Dispatchers.IO) {
+        if (!isActivelyAuthorized) {
+            return@withContext Result.failure(IllegalStateException("Shizuku is not currently authorized."))
+        }
+        runCatching {
+            val raw = withService { svc -> svc.trimCaches(desiredFreeBytes) }
+            val json = JSONObject(raw)
+            if (json.optBoolean("ok", false)) {
+                json.optString("output").ifBlank { "Success" }
+            } else {
+                throw IOException(json.optString("error").ifBlank { "Shizuku trim-caches failed." })
+            }
+        }
+    }
+
+    suspend fun runPermissionCommand(
+        action: String,
+        packageName: String,
+        target: String,
+        mode: String = "",
+        userId: Int = 0
+    ): Result<String> = withContext(Dispatchers.IO) {
+        if (!isActivelyAuthorized) {
+            return@withContext Result.failure(IllegalStateException("Shizuku is not currently authorized."))
+        }
+        runCatching {
+            val raw = withService { svc -> svc.runPermissionCommand(action, packageName, target, mode, userId) }
+            val json = JSONObject(raw)
+            if (json.optBoolean("ok", false)) {
+                json.optString("output").ifBlank { "Success" }
+            } else {
+                throw IOException(json.optString("error").ifBlank { "Shizuku permission command failed." })
+            }
+        }
+    }
+
+    suspend fun openLogcatStream(
+        minPriority: String = "V",
+        tagFilter: String = "",
+        pidFilter: Int = -1
+    ): java.io.InputStream = withService { svc ->
+        val pfd = svc.openLogcatPipe(minPriority, tagFilter, pidFilter)
+        ParcelFileDescriptor.AutoCloseInputStream(pfd)
     }
 
     override suspend fun readProcMounts(): List<ProcMountEntry> = withContext(Dispatchers.IO) {

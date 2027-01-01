@@ -459,7 +459,23 @@ fun ApkInspectAndInstallSheet(
                                     plan.selectedApkEntries.size
                                 )
                             )
+                            if (plan.obbEntryNames.isNotEmpty()) {
+                                StatusBadgeChip(
+                                    text = pluralStringResource(
+                                        R.plurals.apk_install_obb_count,
+                                        plan.obbEntryNames.size,
+                                        plan.obbEntryNames.size
+                                    )
+                                )
+                            }
                         }
+                    }
+                    if (!summary.splitPlan?.obbEntryNames.isNullOrEmpty()) {
+                        Text(
+                            text = stringResource(R.string.apk_install_obb_staging_note, summary.packageName),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
 
                     // Primary actions

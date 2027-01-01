@@ -194,7 +194,8 @@ class DrawerDestinationRegistryTest {
             AppFeature.FOLDER_SYNC.id,
             AppFeature.LOCALSEND_LAN_DROP.id,
             AppFeature.PAPERLESS_NGX.id,
-            AppFeature.OPDS_BOOKS_COMICS.id
+            AppFeature.OPDS_BOOKS_COMICS.id,
+            AppFeature.SSH_TERMINAL.id
         )
         val settings = AppSettings(
             showAllFeatures = false,
@@ -240,7 +241,14 @@ class DrawerDestinationRegistryTest {
                 AppFeature.PDF_DOCUMENT_SCANNER.id,
                 AppFeature.CRYPTOMATOR_VAULTS.id,
                 AppFeature.STORAGE_TREEMAP.id,
-                AppFeature.BOOKS_DOCS_SHELF.id
+                AppFeature.BOOKS_DOCS_SHELF.id,
+                AppFeature.APP_MANAGER.id,
+                AppFeature.PERMISSION_PILOT.id,
+                AppFeature.SMART_OPEN_WITH.id,
+                AppFeature.SYSTEM_MAID.id,
+                AppFeature.SMS_CALL_BACKUP.id,
+                AppFeature.KEEPASS_VAULT.id,
+                AppFeature.WATCH_FOLDER_RULES.id
             )
         )
         val explorerVisible = DrawerDestinationRegistry.resolveOrderedTopLevelEntries(
@@ -263,7 +271,14 @@ class DrawerDestinationRegistryTest {
                 DrawerDestinationRegistry.ITEM_PDF_DOCUMENT_SCANNER,
                 DrawerDestinationRegistry.ITEM_CRYPTOMATOR_VAULTS,
                 DrawerDestinationRegistry.ITEM_STORAGE_TREEMAP,
-                DrawerDestinationRegistry.ITEM_BOOKS_DOCS_SHELF
+                DrawerDestinationRegistry.ITEM_BOOKS_DOCS_SHELF,
+                DrawerDestinationRegistry.ITEM_APP_MANAGER,
+                DrawerDestinationRegistry.ITEM_PERMISSION_PILOT,
+                DrawerDestinationRegistry.ITEM_SMART_OPEN_WITH,
+                DrawerDestinationRegistry.ITEM_SYSTEM_MAID,
+                DrawerDestinationRegistry.ITEM_SMS_CALL_BACKUP,
+                DrawerDestinationRegistry.ITEM_KEEPASS_VAULT,
+                DrawerDestinationRegistry.ITEM_WATCH_FOLDER_RULES
             ),
             allExplorerItems.items.map { it.id }.toSet()
         )
@@ -276,6 +291,42 @@ class DrawerDestinationRegistryTest {
         assertEquals(
             DrawerDestinationRegistry.ITEM_CRYPTOMATOR_VAULTS,
             DrawerDestinationRegistry.matchActiveItem("cryptomator_vaults?mountId={mountId}&path={path}")?.id
+        )
+        assertFalse(DrawerDestinationRegistry.isRouteAccessible("app_manager?tab=", explorerHiddenViewers))
+        assertTrue(DrawerDestinationRegistry.isRouteAccessible("app_manager?tab=", AppSettings()))
+        assertEquals(
+            DrawerDestinationRegistry.ITEM_APP_MANAGER,
+            DrawerDestinationRegistry.matchActiveItem("app_manager?tab={tab}")?.id
+        )
+        assertFalse(DrawerDestinationRegistry.isRouteAccessible("permission_pilot?tab=&pkg=", explorerHiddenViewers))
+        assertTrue(DrawerDestinationRegistry.isRouteAccessible("permission_pilot?tab=&pkg=", AppSettings()))
+        assertEquals(
+            DrawerDestinationRegistry.ITEM_PERMISSION_PILOT,
+            DrawerDestinationRegistry.matchActiveItem("permission_pilot?tab={tab}&pkg={pkg}")?.id
+        )
+        assertFalse(DrawerDestinationRegistry.isRouteAccessible("smart_open_with?tab=", explorerHiddenViewers))
+        assertTrue(DrawerDestinationRegistry.isRouteAccessible("smart_open_with?tab=", AppSettings()))
+        assertFalse(DrawerDestinationRegistry.isRouteAccessible("keepass_vault?mountId=&path=&name=", explorerHiddenViewers))
+        assertTrue(DrawerDestinationRegistry.isRouteAccessible("keepass_vault?mountId=&path=&name=", AppSettings()))
+        assertEquals(
+            DrawerDestinationRegistry.ITEM_KEEPASS_VAULT,
+            DrawerDestinationRegistry.matchActiveItem("keepass_vault?mountId={mountId}&path={path}&name={name}")?.id
+        )
+        assertEquals(
+            DrawerDestinationRegistry.ITEM_SMART_OPEN_WITH,
+            DrawerDestinationRegistry.matchActiveItem("smart_open_with?tab={tab}")?.id
+        )
+        assertFalse(DrawerDestinationRegistry.isRouteAccessible("system_maid?tab=", explorerHiddenViewers))
+        assertTrue(DrawerDestinationRegistry.isRouteAccessible("system_maid?tab=", AppSettings()))
+        assertFalse(DrawerDestinationRegistry.isRouteAccessible("storage_swiper?mountId=&path=&preset=", explorerHiddenViewers))
+        assertTrue(DrawerDestinationRegistry.isRouteAccessible("storage_swiper?mountId=&path=&preset=", AppSettings()))
+        assertEquals(
+            DrawerDestinationRegistry.ITEM_SYSTEM_MAID,
+            DrawerDestinationRegistry.matchActiveItem("system_maid?tab={tab}")?.id
+        )
+        assertEquals(
+            DrawerDestinationRegistry.ITEM_SYSTEM_MAID,
+            DrawerDestinationRegistry.matchActiveItem("storage_swiper?mountId={mountId}&path={path}&preset={preset}")?.id
         )
         assertEquals(
             DrawerDestinationRegistry.ITEM_STORAGE_TREEMAP,

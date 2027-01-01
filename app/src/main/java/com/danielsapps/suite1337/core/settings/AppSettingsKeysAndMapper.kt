@@ -752,7 +752,9 @@ internal object AppSettingsPrefsCodec {
             unattendedAutoBackupFolderLabel = prefs[AppSettingsKeys.keyUnattendedAutoBackupFolderLabel].orEmpty(),
             unattendedAutoBackupIncludeCredentials = prefs[AppSettingsKeys.keyUnattendedAutoBackupIncludeCreds] ?: false,
             unattendedAutoBackupLastRunAtMs = prefs[AppSettingsKeys.keyUnattendedAutoBackupLastRunAtMs] ?: 0L
-        )
+        ).let { AppSettingsAppBackupCodec.applyFromPrefs(prefs, it) }
+            .let { AppSettingsSecurityCodec.applyFromPrefs(prefs, it) }
+            .let { AppSettingsNotepadCodec.applyFromPrefs(prefs, it) }
     
     }
 }

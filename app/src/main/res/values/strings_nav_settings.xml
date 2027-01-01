@@ -1293,4 +1293,75 @@
     <string name="settings_video_drag_seek_sub">Drag left/right on playing videos to scrub position instead of swiping to next/previous media</string>
     <string name="settings_video_vol_key_boost_title">Volume-Up Key Boost Over 100%</string>
     <string name="settings_video_vol_key_boost_sub" formatted="false">Let hardware Volume-Up step in-viewer boost in +10% increments past 100% up to 200%</string>
+
+    <!-- App Manager Feature & Drawer Entry -->
+    <string name="feature_app_manager_title">App Manager &amp; APK Backup</string>
+    <string name="feature_app_manager_desc">Inspect installed apps, 16 KB alignment, signing certs, full APK/split/XAPK backups, auto-archive on update, rollback &amp; live Logcat</string>
+    <string name="drawer_item_app_manager">App Manager</string>
+    <string name="drawer_sub_app_manager">Installed apps, APK/APKS/XAPK backup, rollback &amp; Logcat</string>
+
+    <!-- Permission Pilot & Package Watcher Feature & Drawer Entry -->
+    <string name="feature_permission_pilot_title">Permission Pilot &amp; Package Watcher</string>
+    <string name="feature_permission_pilot_desc">Audit multi-profile runtime permissions, AppOps special access, binary AndroidManifest.xml, live install/update permission diffs &amp; exports</string>
+    <string name="drawer_item_permission_pilot">Permission Pilot</string>
+    <string name="drawer_sub_permission_pilot">App permissions, AppOps, manifest XML &amp; change watcher</string>
+
+    <!-- Smart Open With Feature, Drawer Entry & Disabled-by-Default Alias Labels -->
+    <string name="feature_smart_open_with_title">Smart Open With</string>
+    <string name="feature_smart_open_with_desc">Delayed-default Open With chooser, ROLE_BROWSER domain routing, URL tracking-parameter cleaner, temporary overrides &amp; Verified App-Links manager</string>
+    <string name="drawer_item_smart_open_with">Smart Open With</string>
+    <string name="drawer_sub_smart_open_with">Default chooser, domain rules, URL cleaner &amp; app links</string>
+    <string name="smart_open_alias_browser">1337 Smart Open (Links &amp; Browser)</string>
+    <string name="smart_open_alias_pdf">1337 Smart Open (PDF)</string>
+    <string name="smart_open_alias_image">1337 Smart Open (Images)</string>
+    <string name="smart_open_alias_video">1337 Smart Open (Video)</string>
+    <string name="smart_open_alias_audio">1337 Smart Open (Audio)</string>
+    <string name="smart_open_alias_text_code">1337 Smart Open (Text &amp; Code)</string>
+    <string name="smart_open_alias_ebook_comic">1337 Smart Open (eBooks &amp; Comics)</string>
+    <string name="smart_open_alias_archive">1337 Smart Open (Archives)</string>
+    <string name="smart_open_alias_calendar_vcard">1337 Smart Open (Calendar &amp; Contacts)</string>
+    <string name="smart_open_alias_mail_geo_tel">1337 Smart Open (Mail, Maps &amp; Phone)</string>
+    <string name="smart_open_alias_apk">1337 Smart Open (APK Packages)</string>
+
+    <!-- System Maid & Cleaner Feature & Drawer Entry -->
+    <string name="feature_system_maid_title">System Maid &amp; Cleaner</string>
+    <string name="feature_system_maid_desc">Uninstalled app remnants, expendable app caches, custom junk filters, SQLite VACUUM optimizer, Swiper triage, storage forecast &amp; scheduled maintenance</string>
+    <string name="drawer_item_system_maid">System Maid &amp; Cleaner</string>
+    <string name="drawer_sub_system_maid">CorpseFinder, caches, filters, SQLite VACUUM &amp; Swiper</string>
+
+    <!-- SMS, MMS, RCS & Call Log Backup Feature & Drawer Entry -->
+    <string name="feature_sms_call_backup_title">SMS &amp; Call Log Backup</string>
+    <string name="feature_sms_call_backup_desc">SyncTech-compatible streaming XML &amp; AES-256 ZIP backups for SMS, MMS, RCS &amp; Call Logs, schedules, retention cleanup, temporary ROLE_SMS restore &amp; chat-bubble viewer</string>
+    <string name="drawer_item_sms_call_backup">SMS &amp; Call Log Backup</string>
+    <string name="drawer_sub_sms_call_backup">Backup, restore, schedules &amp; chat-bubble viewer</string>
+
+    <!-- KeePass Password & TOTP Vault Feature, Drawer Entry, Autofill & Crypto Search -->
+    <string name="feature_keepass_vault_title">Password &amp; TOTP Vault (.kdbx)</string>
+    <string name="feature_keepass_vault_desc">Open, edit, and save KeePass .kdbx v3.1/v4 vaults with Argon2d/Argon2id/AES-KDF, ChaCha20/AES-256-CBC, TOTP 2FA, password generator, sensitive clipboard clear, and opt-in Android Autofill</string>
+    <string name="drawer_item_keepass_vault">Password Vault (.kdbx)</string>
+    <string name="drawer_sub_keepass_vault">KeePass v3.1/v4, TOTP 2FA, Generator &amp; Autofill</string>
+    <string name="keepass_autofill_service_label">1337 Suite Password Vault</string>
+    <string name="settings_item_keepass_vault_title">Password Vault (.kdbx) &amp; Autofill</string>
+    <string name="settings_item_keepass_vault_sub">KeePass v3.1/v4 vaults, TOTP codes, opt-in Android Autofill &amp; sensitive clipboard auto-clear (15s / 30s / 60s)</string>
+    <string name="settings_item_file_crypto_title">Post-Quantum .1337enc &amp; Signatures</string>
+    <string name="settings_item_file_crypto_sub">Streaming Argon2id and hybrid X25519 + ML-KEM-768 file encryption plus detached .sig / .asc / .minisig verifier</string>
+
+    <!-- v1.2.0 Wave 2: SSH/Local VT100 Terminal, Watch-Folder Rules & Wake-on-LAN -->
+    <string name="feature_ssh_terminal_title">SSH &amp; Local Terminal (VT100)</string>
+    <string name="feature_ssh_terminal_desc">Termux-style xterm-256color SSH shell with hybrid PQC KEX, sandboxed local shell, on-device Ed25519/RSA-4096 keygen &amp; saved command macros</string>
+    <string name="drawer_item_ssh_terminal">SSH &amp; Local Terminal</string>
+    <string name="drawer_sub_ssh_terminal">VT100 shell, SSH keygen &amp; command macros</string>
+    <string name="feature_watch_folder_rules_title">Watch-Folder Automation Rules</string>
+    <string name="feature_watch_folder_rules_desc">Debounced local folder rules to auto-convert, strip EXIF/GPS, compress, or sort incoming files with loop protection</string>
+    <string name="drawer_item_watch_folder_rules">Watch-Folder Rules</string>
+    <string name="drawer_sub_watch_folder_rules">Auto-convert, strip EXIF, zip or sort incoming files</string>
+    <string name="servers_wol_section_title">Wake-on-LAN (WoL)</string>
+    <string name="servers_wol_mac_label">MAC Address (e.g. 04:7C:16:A2:4B:19)</string>
+    <string name="servers_wol_broadcast_label">Subnet Broadcast (optional, e.g. 192.168.47.255)</string>
+    <string name="servers_wol_auto_wake_label">Auto-wake &amp; wait for boot before sync / AI jobs</string>
+    <string name="servers_wol_boot_wait_label">Boot wait timeout (seconds)</string>
+    <string name="servers_wol_wake_btn">Wake Server (WoL)</string>
+    <string name="servers_wol_waking">Waking…</string>
+    <string name="licenses_lib_keepass_summary">KeePass KDBX v3.1/v4, OpenPGP &amp; SyncTech XML open format implementations</string>
+    <string name="licenses_lib_vt100_wol_summary">ECMA-48 / VT100 / xterm-256color terminal protocol and AMD Magic Packet Wake-on-LAN specification</string>
 </resources>

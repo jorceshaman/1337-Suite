@@ -32,7 +32,8 @@ enum class ConversionDomain(
     TORRENT_AND_CHECKSUM(R.string.conversion_domain_torrent),
     COLOR_LUT(R.string.conversion_domain_lut),
     PKI_CERTIFICATE(R.string.conversion_domain_pki),
-    CONTACT_CALENDAR(R.string.conversion_domain_pim);
+    CONTACT_CALENDAR(R.string.conversion_domain_pim),
+    TELEPHONY_BACKUP(R.string.conversion_domain_telephony);
 
     fun isVisible(settings: AppSettings): Boolean = when (this) {
         IMAGE -> settings.isFeatureVisible(AppFeature.BATCH_IMAGE)
@@ -51,6 +52,9 @@ enum class ConversionDomain(
         TORRENT_AND_CHECKSUM, PKI_CERTIFICATE ->
             settings.isFeatureVisible(AppFeature.FILE_EXPLORER)
         COLOR_LUT -> settings.isFeatureVisible(AppFeature.RAW_LUT_STUDIO)
+        TELEPHONY_BACKUP ->
+            settings.isFeatureVisible(AppFeature.FILE_EXPLORER) &&
+                settings.isFeatureVisible(AppFeature.SMS_CALL_BACKUP)
     }
 
     companion object {

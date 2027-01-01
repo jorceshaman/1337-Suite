@@ -62,6 +62,7 @@ import com.danielsapps.suite1337.ui.components.SuiteSwitch
 import com.danielsapps.suite1337.ui.remote.onboarding.LanScanDiscoverySheet
 import com.danielsapps.suite1337.ui.settings.displayNameRes
 import com.danielsapps.suite1337.ui.settings.labelRes
+import kotlinx.coroutines.launch
 
 private const val S3_GIB_BYTES = 1024L * 1024L * 1024L
 private val KEYLESS_LAN_SERVICES = setOf(
@@ -140,6 +141,15 @@ internal fun ServiceEndpointEditorCard(
     var ftpsImplicitTls by remember(id, config.ftpsImplicitTls) { mutableStateOf(config.ftpsImplicitTls) }
     var useClassicalTlsFallback by remember(id, config.useClassicalTlsFallback) { mutableStateOf(config.useClassicalTlsFallback) }
     var useLegacySshKex by remember(id, config.useLegacySshKex) { mutableStateOf(config.useLegacySshKex) }
+    var wolMacAddress by remember(id, config.wolMacAddress) { mutableStateOf(config.wolMacAddress) }
+    var wolBroadcastAddress by remember(id, config.wolBroadcastAddress) { mutableStateOf(config.wolBroadcastAddress) }
+    var wolAutoWakeBeforeJobs by remember(id, config.wolAutoWakeBeforeJobs) { mutableStateOf(config.wolAutoWakeBeforeJobs) }
+    var wolBootWaitSecondsText by remember(id, config.wolBootWaitSeconds) { mutableStateOf(config.wolBootWaitSeconds.toString()) }
+    var wolStatusText by remember(id) { mutableStateOf<String?>(null) }
+    var isWaking by remember(id) { mutableStateOf(false) }
+    val wolScope = androidx.compose.runtime.rememberCoroutineScope()
+    val wolResources = androidx.compose.ui.platform.LocalResources.current
+    val wolLanGate = com.danielsapps.suite1337.core.remote.network.rememberLocalNetworkPermissionGate()
     var smbThumbPackEnabled by remember(id, config.smbThumbPackEnabled) { mutableStateOf(config.smbThumbPackEnabled) }
     var smbWriteThumbPackToShare by remember(id, config.smbWriteThumbPackToShare) { mutableStateOf(config.smbWriteThumbPackToShare) }
     var allowKeylessLocalAuth by remember(id, config.allowKeylessLocalAuth) { mutableStateOf(config.allowKeylessLocalAuth) }
@@ -182,6 +192,9 @@ internal fun ServiceEndpointEditorCard(
             sshPrivateKeyPem = sshPrivateKeyPem, sshPrivateKeyPassphrase = sshPrivateKeyPassphrase,
             pinnedHostFingerprint = pinnedHostFingerprint, ftpsImplicitTls = ftpsImplicitTls,
             useClassicalTlsFallback = useClassicalTlsFallback, useLegacySshKex = useLegacySshKex,
+            wolMacAddress = wolMacAddress, wolBroadcastAddress = wolBroadcastAddress,
+            wolAutoWakeBeforeJobs = wolAutoWakeBeforeJobs,
+            wolBootWaitSeconds = (wolBootWaitSecondsText.toIntOrNull() ?: 45).coerceIn(10, 180),
             smbThumbPackEnabled = smbThumbPackEnabled, smbWriteThumbPackToShare = smbWriteThumbPackToShare,
             oauthClientId = oauthClientId, oauthClientSecret = oauthClientSecret, oauthTenantId = oauthTenantId, oauthScopes = oauthScopes,
             s3Region = s3Region, s3BucketName = s3BucketName, s3KeyPrefix = s3KeyPrefix, s3ForcePathStyle = s3ForcePathStyle,
@@ -301,6 +314,21 @@ internal fun ServiceEndpointEditorCard(
                             SuiteSwitch(useClassicalTlsFallback, { useClassicalTlsFallback = it })
                         }
                     }
+                    if (id.supportsTwoTier) {
+                        Text(stringResource(R.string.servers_wol_section_title), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                        OutlinedTextField(wolMacAddress, { wolMacAddress = it }, label = { Text(stringResource(R.string.servers_wol_mac_label)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(wolBroadcastAddress, { wolBroadcastAddress = it }, label = { Text(stringResource(R.string.servers_wol_broadcast_label)) }, singleLine = true, modifier = Modifier.weight(1.4f))
+                            OutlinedTextField(wolBootWaitSecondsText, { wolBootWaitSecondsText = it.filter(Char::isDigit).take(3) }, label = { Text(stringResource(R.string.servers_wol_boot_wait_label)) }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.weight(0.9f))
+                        }
+                        Row(modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                            Text(stringResource(R.string.servers_wol_auto_wake_label), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f).padding(end = 8.dp))
+                            SuiteSwitch(wolAutoWakeBeforeJobs, { wolAutoWakeBeforeJobs = it })
+                        }
+                        wolStatusText?.let { msg ->
+                            Text(msg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
                     diagnosticReport?.let { diag ->
                         Surface(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(8.dp), modifier = Modifier.fillMaxWidth()) {
                             Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -329,6 +357,32 @@ internal fun ServiceEndpointEditorCard(
                         OutlinedButton(onClick = { onTestConnection(buildDraftConfig()) }, enabled = !isTesting, modifier = Modifier.heightIn(min = 48.dp)) {
                             if (isTesting) { CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp); Text("  " + stringResource(R.string.servers_testing)) }
                             else { Icon(Icons.Rounded.NetworkCheck, null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(R.string.servers_test_connection)) }
+                        }
+                        if (id.supportsTwoTier && com.danielsapps.suite1337.core.remote.network.WakeOnLanEngine.isValidMacAddress(wolMacAddress)) {
+                            OutlinedButton(
+                                onClick = {
+                                    val draft = buildDraftConfig()
+                                    wolLanGate.runOrRequest {
+                                        isWaking = true
+                                        wolScope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                                            val res = com.danielsapps.suite1337.core.remote.network.WakeOnLanEngine.sendMagicPacket(
+                                                macAddress = draft.wolMacAddress,
+                                                broadcastAddress = draft.wolBroadcastAddress,
+                                                tier1LocalUrl = draft.tier1LocalUrl
+                                            )
+                                            wolStatusText = res.fold(
+                                                onSuccess = { out -> wolResources.getString(R.string.wol_status_packet_sent, out.macNormalized, out.broadcastAddress) },
+                                                onFailure = { err -> wolResources.getString(R.string.wol_error_send_failed, err.message.orEmpty()) }
+                                            )
+                                            isWaking = false
+                                        }
+                                    }
+                                },
+                                enabled = !isWaking,
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            ) {
+                                Text(stringResource(if (isWaking) R.string.servers_wol_waking else R.string.servers_wol_wake_btn))
+                            }
                         }
                         if (endpointSnapshot?.state == TwoTierConnectionState.UNREACHABLE && config.hasAnyEndpoint) {
                             OutlinedButton(onClick = onRetryNow, modifier = Modifier.heightIn(min = 48.dp)) { Icon(Icons.Default.Refresh, null, modifier = Modifier.size(18.dp)); Text("  " + stringResource(R.string.common_retry_now)) }

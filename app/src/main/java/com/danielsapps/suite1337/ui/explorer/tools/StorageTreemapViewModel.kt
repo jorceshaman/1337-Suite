@@ -16,8 +16,11 @@ import com.danielsapps.suite1337.core.explorer.tools.TreemapScanProgress
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.RecycleBinManager
 import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
+import com.danielsapps.suite1337.core.system.maid.StorageForecastEngine
+import com.danielsapps.suite1337.core.system.maid.StorageForecastResult
 import com.danielsapps.suite1337.core.ui.UiText
 import com.danielsapps.suite1337.core.ui.UserFriendlyErrorMapper
+import com.danielsapps.suite1337.data.local.StorageSnapshotDao
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,6 +44,7 @@ data class StorageTreemapUiState(
     val selectionMode: Boolean = false,
     val selectedIds: Set<String> = emptySet(),
     val recycleBinEnabled: Boolean = true,
+    val forecast: StorageForecastResult? = null,
     val message: UiText? = null,
     val isError: Boolean = false
 ) {
@@ -64,7 +68,8 @@ class StorageTreemapViewModel(
     private val settingsPreferences: AppSettingsPreferences,
     private val mediaStoreRepository: MediaStoreRepository?,
     initialMountId: String? = null,
-    initialPath: String? = null
+    initialPath: String? = null,
+    private val storageSnapshotDao: StorageSnapshotDao? = null
 ) : ViewModel() {
 
     private data class LocalState(
@@ -76,6 +81,7 @@ class StorageTreemapViewModel(
         val navigationStack: List<TreemapItem> = emptyList(),
         val selectionMode: Boolean = false,
         val selectedIds: Set<String> = emptySet(),
+        val forecast: StorageForecastResult? = null,
         val message: UiText? = null,
         val isError: Boolean = false
     )
@@ -111,6 +117,7 @@ class StorageTreemapViewModel(
             selectionMode = local.selectionMode,
             selectedIds = local.selectedIds,
             recycleBinEnabled = settings.isRecycleBinActive,
+            forecast = local.forecast,
             message = local.message,
             isError = local.isError
         )
@@ -130,6 +137,16 @@ class StorageTreemapViewModel(
                 ?: mounts.firstOrNull()
             if (startMount != null) {
                 startScan(startMount.mountId, initialPath?.takeIf { it.isNotBlank() } ?: startMount.rootPath)
+            }
+            val dao = storageSnapshotDao
+            val primaryDir = runCatching { android.os.Environment.getExternalStorageDirectory() }.getOrNull()
+            if (dao != null && primaryDir != null && primaryDir.isDirectory) {
+                val snap = runCatching {
+                    StorageForecastEngine.recordDailyInternalSnapshot(dao, primaryDir)
+                }.getOrNull()
+                if (snap != null) {
+                    localState.update { it.copy(forecast = snap) }
+                }
             }
         }
     }
@@ -339,7 +356,8 @@ class StorageTreemapViewModel(
             settingsPreferences: AppSettingsPreferences,
             mediaStoreRepository: MediaStoreRepository?,
             initialMountId: String? = null,
-            initialPath: String? = null
+            initialPath: String? = null,
+            storageSnapshotDao: StorageSnapshotDao? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
@@ -350,7 +368,8 @@ class StorageTreemapViewModel(
                     settingsPreferences = settingsPreferences,
                     mediaStoreRepository = mediaStoreRepository,
                     initialMountId = initialMountId,
-                    initialPath = initialPath
+                    initialPath = initialPath,
+                    storageSnapshotDao = storageSnapshotDao
                 ) as T
         }
     }

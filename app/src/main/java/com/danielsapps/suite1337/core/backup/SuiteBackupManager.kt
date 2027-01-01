@@ -111,293 +111,29 @@ interface SuiteBackupDataSource {
 
     suspend fun exportPhotoLooksJson(): String = ""
     suspend fun restorePhotoLooksJson(rawJson: String, merge: Boolean): Int = 0
-}
 
-class AndroidSuiteBackupDataSource(
-    private val settingsPreferences: AppSettingsPreferences,
-    private val folderSyncDao: FolderSyncDao,
-    private val presetRepository: PresetRepository,
-    private val localAiModelRepository: LocalAiModelRepository,
-    private val workflowPresetRepository: WorkflowPresetRepository,
-    private val serverConfigRepository: ServerConfigRepository,
-    private val podcastDao: com.danielsapps.suite1337.data.local.PodcastDao? = null,
-    private val lutRepository: com.danielsapps.suite1337.core.studio.color.LutRepository? = null,
-    private val externalAutomationManager: com.danielsapps.suite1337.core.automation.ExternalAutomationManager? = null,
-    private val folderRulesDao: FolderRulesDao? = null,
-    private val internetRadioDao: InternetRadioDao? = null,
-    private val onRadioRestoredCallback: (suspend () -> Unit)? = null,
-    private val audiobookDao: AudiobookDao? = null,
-    private val includedNetworkGalleryFolderDao: IncludedNetworkGalleryFolderDao? = null,
-    private val readAlongDao: ReadAlongDao? = null,
-    private val pdfSignatureStampVault: com.danielsapps.suite1337.core.pdf.security.PdfSignatureStampVault? = null,
-    private val photoLookRepository: com.danielsapps.suite1337.core.studio.photo.stack.PhotoLookRepository? = null,
-) : SuiteBackupDataSource {
+    suspend fun exportSmartOpenWithJson(): String = ""
+    suspend fun restoreSmartOpenWithJson(rawJson: String, merge: Boolean): Int = 0
+    suspend fun onSmartOpenWithRestored() = Unit
 
-    override suspend fun readAppSettings(): AppSettings =
-        settingsPreferences.awaitLoadedSettings()
+    suspend fun exportSystemMaidJson(): String = ""
+    suspend fun restoreSystemMaidJson(rawJson: String, merge: Boolean): Int = 0
+    suspend fun onSystemMaidRestored() = Unit
 
-    override suspend fun writeAppSettings(restored: AppSettings, mergeCollections: Boolean) {
-        settingsPreferences.applyBackupSnapshot(restored = restored, mergeCollections = mergeCollections)
-    }
+    suspend fun exportTelephonyBackupJson(): String = ""
+    suspend fun restoreTelephonyBackupJson(rawJson: String, merge: Boolean): Int = 0
+    suspend fun onTelephonyBackupRestored() = Unit
 
-    override suspend fun readSyncProfiles(): List<SyncProfileEntity> =
-        folderSyncDao.getAllProfiles()
+    suspend fun exportSshCommandMacrosJson(): String = ""
+    suspend fun restoreSshCommandMacrosJson(rawJson: String, merge: Boolean): Int = 0
 
-    override suspend fun writeSyncProfiles(profiles: List<SyncProfileEntity>, merge: Boolean): Int {
-        folderSyncDao.replaceProfilesTransactional(profiles, merge = merge)
-        return profiles.size
-    }
+    suspend fun exportWatchFolderRulesJson(): String = ""
+    suspend fun restoreWatchFolderRulesJson(rawJson: String, merge: Boolean): Int = 0
+    suspend fun onWatchFolderRulesRestored() = Unit
 
-    override suspend fun exportEnhancerPresets(): ImmichJsonArray =
-        presetRepository.exportEnhancerPresetsImmichArray()
-
-    override suspend fun importEnhancerPresets(array: ImmichJsonArray, merge: Boolean): Int =
-        presetRepository.importEnhancerPresetsImmichArray(array, merge = merge)
-
-    override suspend fun exportMediaPresets(): ImmichJsonObject =
-        presetRepository.exportMediaPresetsImmichObj()
-
-    override suspend fun importMediaPresets(obj: ImmichJsonObject, merge: Boolean): Int {
-        val (exportCount, ffmpegCount) = presetRepository.importMediaPresetsImmichObj(obj, merge = merge)
-        return exportCount + ffmpegCount
-    }
-
-    override suspend fun exportCustomModelsManifest(): ImmichJsonArray =
-        localAiModelRepository.exportCustomModelsManifestJson()
-
-    override suspend fun importCustomModelsManifest(array: ImmichJsonArray, merge: Boolean): Int =
-        localAiModelRepository.importCustomModelsManifestJson(array, merge = merge)
-
-    override suspend fun listMissingCustomModelWeights(): List<String> =
-        localAiModelRepository.listMissingCustomManifestModels()
-
-    override suspend fun exportWorkflowPresets(): ImmichJsonArray =
-        workflowPresetRepository.exportCustomPresetsImmichArray()
-
-    override suspend fun importWorkflowPresets(array: ImmichJsonArray, merge: Boolean): Int =
-        workflowPresetRepository.importCustomPresetsImmichArray(array, merge = merge)
-
-    override suspend fun readServerConfigs(): List<RemoteServiceConfig> {
-        val map = serverConfigRepository.awaitLoadedConfigs()
-        return RemoteServiceId.entries.mapNotNull { id ->
-            map[id]?.takeIf { cfg ->
-                cfg.isEnabled ||
-                    cfg.hasSavedCredentials ||
-                    cfg.tier1LocalUrl.isNotBlank() ||
-                    cfg.tier2HostedUrl.isNotBlank() ||
-                    cfg.jellyfinUserId.isNotBlank() ||
-                    cfg.absDefaultLibraryId.isNotBlank() ||
-                    cfg.customHeadersRaw.isNotBlank()
-            }
-        }
-    }
-
-    override suspend fun writeServerConfigs(configs: List<RemoteServiceConfig>, merge: Boolean): Int {
-        val byId = configs.associateBy { it.serviceId }
-        if (!merge) {
-            for (serviceId in RemoteServiceId.entries) {
-                if (serviceId !in byId) {
-                    serverConfigRepository.saveConfig(RemoteServiceConfig(serviceId = serviceId))
-                }
-            }
-        }
-        for (cfg in configs) {
-            serverConfigRepository.saveConfig(cfg)
-        }
-        return configs.size
-    }
-
-    override suspend fun readExtraServerProfiles(): List<SavedRemoteServerProfile> =
-        serverConfigRepository.awaitLoadedExtraProfiles()
-
-    override suspend fun writeExtraServerProfiles(
-        profiles: List<SavedRemoteServerProfile>,
-        merge: Boolean
-    ): Int {
-        if (!merge) {
-            val keepIds = profiles.map { it.profileId }.toSet()
-            serverConfigRepository.awaitLoadedExtraProfiles()
-                .filter { it.profileId !in keepIds }
-                .forEach { serverConfigRepository.removeExtraProfile(it.profileId) }
-        }
-        profiles.forEach { p ->
-            serverConfigRepository.saveExtraProfile(p.profileId, p.config)
-        }
-        return profiles.size
-    }
-
-    override suspend fun exportPodcastOpml(): String {
-        val dao = podcastDao ?: return ""
-        val shows = dao.getAllShows()
-        return if (shows.isEmpty()) "" else com.danielsapps.suite1337.core.music.podcasts.OpmlCodec.exportOpml(shows)
-    }
-
-    override suspend fun importPodcastOpml(opmlXml: String, merge: Boolean): Int {
-        val dao = podcastDao ?: return 0
-        if (opmlXml.isBlank()) return 0
-        val subs = runCatching {
-            com.danielsapps.suite1337.core.music.podcasts.OpmlCodec.parseOpml(opmlXml)
-        }.getOrDefault(emptyList())
-        if (!merge) {
-            dao.deleteAllShows()
-        }
-        var count = 0
-        for (sub in subs) {
-            val existing = dao.getShow(sub.feedUrl)
-            if (existing == null) {
-                dao.upsertShow(
-                    com.danielsapps.suite1337.data.local.PodcastShowEntity(
-                        feedUrl = sub.feedUrl,
-                        title = sub.title,
-                        websiteUrl = sub.htmlUrl,
-                        isSubscribed = true
-                    )
-                )
-                count++
-            } else if (!merge) {
-                dao.upsertShow(existing.copy(title = sub.title, websiteUrl = sub.htmlUrl, isSubscribed = true))
-                count++
-            }
-        }
-        return count
-    }
-
-    override suspend fun exportCustomLuts(): ImmichJsonArray =
-        lutRepository?.exportCustomLutsJson() ?: ImmichJsonArray(emptyList())
-
-    override suspend fun importCustomLuts(array: ImmichJsonArray, merge: Boolean): Int =
-        lutRepository?.importCustomLutsJson(array, merge = merge) ?: 0
-
-    override suspend fun readAutomationToken(): String? =
-        externalAutomationManager?.getTokenOrNull()
-
-    override suspend fun writeAutomationToken(token: String) {
-        externalAutomationManager?.setRestoredToken(token)
-    }
-
-    override suspend fun readFolderCategoryOverrides(): List<FolderCategoryOverrideEntity> =
-        folderRulesDao?.getAllCategoryOverrides().orEmpty()
-
-    override suspend fun writeFolderCategoryOverrides(
-        overrides: List<FolderCategoryOverrideEntity>,
-        merge: Boolean
-    ): Int {
-        val dao = folderRulesDao ?: return 0
-        dao.replaceCategoryOverridesChunked(overrides, merge = merge)
-        return overrides.size
-    }
-
-    override suspend fun readFolderVisibilityRules(): List<FolderVisibilityRuleEntity> =
-        folderRulesDao?.getAllVisibilityRules().orEmpty()
-
-    override suspend fun writeFolderVisibilityRules(
-        rules: List<FolderVisibilityRuleEntity>,
-        merge: Boolean
-    ): Int {
-        val dao = folderRulesDao ?: return 0
-        dao.replaceVisibilityRulesChunked(rules, merge = merge)
-        return rules.size
-    }
-
-    override suspend fun readRadioStations(): List<RadioStationEntity> =
-        internetRadioDao?.getAllStations().orEmpty()
-
-    override suspend fun writeRadioStations(stations: List<RadioStationEntity>, merge: Boolean): Int {
-        val dao = internetRadioDao ?: return 0
-        dao.replaceStationsChunked(stations, merge = merge)
-        return stations.size
-    }
-
-    override suspend fun readRadioSongHistory(): List<RadioSongHistoryEntity> =
-        internetRadioDao?.getRecentSongHistory(limit = 2000).orEmpty()
-
-    override suspend fun writeRadioSongHistory(entries: List<RadioSongHistoryEntity>, merge: Boolean): Int {
-        val dao = internetRadioDao ?: return 0
-        dao.replaceSongHistoryChunked(entries, merge = merge)
-        return entries.size
-    }
-
-    override suspend fun readRadioAlarms(): List<RadioAlarmEntity> =
-        internetRadioDao?.getAllAlarms().orEmpty()
-
-    override suspend fun writeRadioAlarms(alarms: List<RadioAlarmEntity>, merge: Boolean): Int {
-        val dao = internetRadioDao ?: return 0
-        dao.replaceAlarmsChunked(alarms, merge = merge)
-        return alarms.size
-    }
-
-    override suspend fun readRadioSchedules(): List<RadioScheduleEntity> =
-        internetRadioDao?.getAllSchedules().orEmpty()
-
-    override suspend fun writeRadioSchedules(schedules: List<RadioScheduleEntity>, merge: Boolean): Int {
-        val dao = internetRadioDao ?: return 0
-        dao.replaceSchedulesChunked(schedules, merge = merge)
-        return schedules.size
-    }
-
-    override suspend fun onRadioAlarmsAndSchedulesRestored() {
-        onRadioRestoredCallback?.invoke()
-    }
-
-    override suspend fun readAudiobookTimelines(): List<AudiobookBookTimelineEntity> =
-        audiobookDao?.getAllTimelines().orEmpty()
-
-    override suspend fun writeAudiobookTimelines(
-        timelines: List<AudiobookBookTimelineEntity>,
-        merge: Boolean
-    ): Int {
-        val dao = audiobookDao ?: return 0
-        dao.replaceTimelinesChunked(timelines, merge = merge)
-        return timelines.size
-    }
-
-    override suspend fun readAudiobookCharacterNotes(): List<AudiobookCharacterNoteEntity> =
-        audiobookDao?.getAllCharacterNotes().orEmpty()
-
-    override suspend fun writeAudiobookCharacterNotes(
-        notes: List<AudiobookCharacterNoteEntity>,
-        merge: Boolean
-    ): Int {
-        val dao = audiobookDao ?: return 0
-        dao.replaceCharacterNotesChunked(notes, merge = merge)
-        return notes.size
-    }
-
-    override suspend fun readAudiobookCompanionLinks(): List<AudiobookCompanionLinkEntity> =
-        readAlongDao?.getAllCompanionLinks().orEmpty()
-
-    override suspend fun writeAudiobookCompanionLinks(
-        links: List<AudiobookCompanionLinkEntity>,
-        merge: Boolean
-    ): Int {
-        val dao = readAlongDao ?: return 0
-        dao.replaceCompanionLinksChunked(links, merge = merge)
-        return links.size
-    }
-
-    override suspend fun exportIncludedNetworkGalleryFolders(): List<IncludedNetworkGalleryFolderEntity> =
-        includedNetworkGalleryFolderDao?.getAll().orEmpty()
-
-    override suspend fun restoreIncludedNetworkGalleryFolders(
-        items: List<IncludedNetworkGalleryFolderEntity>,
-        merge: Boolean
-    ): Int {
-        val dao = includedNetworkGalleryFolderDao ?: return 0
-        dao.restoreFromBackup(items, merge = merge)
-        return items.size
-    }
-
-    override suspend fun exportPdfVectorSignaturesJson(): String =
-        pdfSignatureStampVault?.exportBackupJson().orEmpty()
-
-    override suspend fun restorePdfVectorSignaturesJson(rawJson: String, merge: Boolean): Int =
-        pdfSignatureStampVault?.importBackupJson(rawJson, merge = merge) ?: 0
-
-    override suspend fun exportPhotoLooksJson(): String =
-        photoLookRepository?.exportBackupJson().orEmpty()
-
-    override suspend fun restorePhotoLooksJson(rawJson: String, merge: Boolean): Int =
-        photoLookRepository?.importBackupJson(rawJson, merge = merge) ?: 0
+    suspend fun exportP2pSyncPeersJson(): String = ""
+    suspend fun restoreP2pSyncPeersJson(rawJson: String, merge: Boolean): Int = 0
+    suspend fun onP2pPeersRestored() = Unit
 }
 
 /**
@@ -438,6 +174,12 @@ class SuiteBackupManager(
             includedNetworkGalleryFolders = dataSource.exportIncludedNetworkGalleryFolders(),
             pdfVectorSignaturesJson = dataSource.exportPdfVectorSignaturesJson(),
             photoLooksJson = dataSource.exportPhotoLooksJson(),
+            smartOpenWithJson = dataSource.exportSmartOpenWithJson(),
+            systemMaidJson = dataSource.exportSystemMaidJson(),
+            telephonyBackupJson = dataSource.exportTelephonyBackupJson(),
+            sshCommandMacrosJson = dataSource.exportSshCommandMacrosJson(),
+            watchFolderRulesJson = dataSource.exportWatchFolderRulesJson(),
+            p2pSyncPeersJson = dataSource.exportP2pSyncPeersJson(),
         )
 
     private suspend fun applyPayload(
@@ -477,6 +219,30 @@ class SuiteBackupManager(
             payload.photoLooksJson,
             merge = merge
         )
+        val smartOpenCount = dataSource.restoreSmartOpenWithJson(
+            payload.smartOpenWithJson,
+            merge = merge
+        )
+        runCatching { dataSource.onSmartOpenWithRestored() }
+        val systemMaidCount = dataSource.restoreSystemMaidJson(
+            payload.systemMaidJson,
+            merge = merge
+        )
+        runCatching { dataSource.onSystemMaidRestored() }
+        val telephonyBackupCount = dataSource.restoreTelephonyBackupJson(
+            payload.telephonyBackupJson,
+            merge = merge
+        )
+        if (telephonyBackupCount > 0) {
+            runCatching { dataSource.onTelephonyBackupRestored() }
+        }
+        val sshMacrosCount = dataSource.restoreSshCommandMacrosJson(payload.sshCommandMacrosJson, merge = merge)
+        val watchRulesCount = dataSource.restoreWatchFolderRulesJson(payload.watchFolderRulesJson, merge = merge)
+        runCatching { dataSource.onWatchFolderRulesRestored() }
+        val p2pPeersCount = dataSource.restoreP2pSyncPeersJson(payload.p2pSyncPeersJson, merge = merge)
+        if (p2pPeersCount > 0) {
+            runCatching { dataSource.onP2pPeersRestored() }
+        }
         if (radioAlarmsCount > 0 || radioSchedulesCount > 0) {
             runCatching { dataSource.onRadioAlarmsAndSchedulesRestored() }
         }
@@ -522,6 +288,12 @@ class SuiteBackupManager(
             includedNetworkGalleryFoldersRestoredCount = includedLanFoldersCount,
             pdfVectorSignaturesRestoredCount = pdfSigsCount,
             photoLooksRestoredCount = photoLooksCount,
+            smartOpenWithRestoredCount = smartOpenCount,
+            systemMaidRestoredCount = systemMaidCount,
+            telephonyBackupRestoredCount = telephonyBackupCount,
+            sshCommandMacrosRestoredCount = sshMacrosCount,
+            watchFolderRulesRestoredCount = watchRulesCount,
+            p2pSyncPeersRestoredCount = p2pPeersCount,
         )
     }
 

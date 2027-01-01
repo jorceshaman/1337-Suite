@@ -453,6 +453,103 @@ class TwoTierEndpointResolver(
         updateState(serviceId, EndpointResolutionSnapshot(serviceId = serviceId))
     }
 
+    /**
+     * Sends Wake-on-LAN UDP magic packets (ports 9 & 7) for a configured Tier 1 server and
+     * optionally polls Tier 1 reachability every `2.5s` up to `config.wolBootWaitSeconds`.
+     */
+    suspend fun wakeServer(
+        serviceId: RemoteServiceId,
+        configOverride: RemoteServiceConfig? = null,
+        waitForBoot: Boolean = false,
+        onPollTick: ((elapsedSec: Int) -> Unit)? = null
+    ): WolWakeOutcome = withContext(ioDispatcher) {
+        val config = configOverride ?: configRepository.getConfig(serviceId)
+        if (!config.hasWolMacAddress) {
+            return@withContext WolWakeOutcome(
+                packetSent = false,
+                becameReachable = false,
+                elapsedMs = 0L,
+                broadcastUsed = "",
+                errorMessage = "No valid Wake-on-LAN MAC address configured."
+            )
+        }
+        val startMs = clockMs()
+        val sendResult = WakeOnLanEngine.sendMagicPacket(
+            macAddress = config.wolMacAddress,
+            broadcastAddress = config.wolBroadcastAddress,
+            tier1LocalUrl = config.tier1LocalUrl
+        )
+        val sent = sendResult.getOrElse { err ->
+            return@withContext WolWakeOutcome(
+                packetSent = false,
+                becameReachable = false,
+                elapsedMs = (clockMs() - startMs).coerceAtLeast(0L),
+                broadcastUsed = "",
+                errorMessage = err.message ?: "Wake-on-LAN packet send failed."
+            )
+        }
+        if (!waitForBoot || !config.hasTier1Endpoint) {
+            return@withContext WolWakeOutcome(
+                packetSent = true,
+                becameReachable = false,
+                elapsedMs = (clockMs() - startMs).coerceAtLeast(0L),
+                broadcastUsed = sent.broadcastAddress
+            )
+        }
+        val deadlineMs = startMs + config.wolBootWaitSeconds.coerceIn(10, 180) * 1_000L
+        invalidateServer(serviceId.id)
+        while (true) {
+            val outcome = validateAndProbe(serviceId, config, tier = 1, rawUrl = config.tier1LocalUrl)
+            val elapsedMs = (clockMs() - startMs).coerceAtLeast(0L)
+            if (outcome.reachable) {
+                updateState(
+                    serviceId,
+                    EndpointResolutionSnapshot(
+                        serviceId = serviceId,
+                        state = TwoTierConnectionState.ACTIVE_TIER_1_LOCAL,
+                        activeBaseUrl = outcome.targetUrl,
+                        activeLatencyMs = outcome.latencyMs,
+                        tier1LastOutcome = outcome,
+                        lastResolvedAtMs = clockMs(),
+                        statusMessage = "Awake on Tier 1 Local IP (${outcome.latencyMs ?: 0}ms)"
+                    )
+                )
+                return@withContext WolWakeOutcome(
+                    packetSent = true,
+                    becameReachable = true,
+                    elapsedMs = elapsedMs,
+                    broadcastUsed = sent.broadcastAddress
+                )
+            }
+            onPollTick?.invoke((elapsedMs / 1_000L).toInt())
+            if (clockMs() >= deadlineMs) break
+            kotlinx.coroutines.delay(WOL_POLL_INTERVAL_MS)
+        }
+        WolWakeOutcome(
+            packetSent = true,
+            becameReachable = false,
+            elapsedMs = (clockMs() - startMs).coerceAtLeast(0L),
+            broadcastUsed = sent.broadcastAddress
+        )
+    }
+
+    /**
+     * Auto-wake helper invoked before scheduled sync or remote AI requests: probes first, and
+     * only if unreachable sends WoL magic packets and waits up to `config.wolBootWaitSeconds`.
+     */
+    suspend fun ensureAwakeIfConfigured(
+        serviceId: RemoteServiceId,
+        configOverride: RemoteServiceConfig? = null
+    ): Boolean = withContext(ioDispatcher) {
+        val config = configOverride ?: configRepository.getConfig(serviceId)
+        if (!config.wolAutoWakeBeforeJobs || !config.hasWolMacAddress || !config.hasTier1Endpoint) {
+            return@withContext false
+        }
+        val initial = validateAndProbe(serviceId, config, tier = 1, rawUrl = config.tier1LocalUrl)
+        if (initial.reachable) return@withContext true
+        wakeServer(serviceId, configOverride = config, waitForBoot = true).becameReachable
+    }
+
     private suspend fun resolveLocked(
         serviceId: RemoteServiceId,
         config: RemoteServiceConfig,
@@ -615,6 +712,7 @@ class TwoTierEndpointResolver(
 
     companion object {
         const val RESOLVED_ENDPOINT_TTL_MS = 60_000L
+        const val WOL_POLL_INTERVAL_MS = 2_500L
         const val TIER_1_CONNECT_TIMEOUT_MS = 1_500
         const val TIER_1_READ_TIMEOUT_MS = 2_500
         const val TIER_2_CONNECT_TIMEOUT_MS = 5_000

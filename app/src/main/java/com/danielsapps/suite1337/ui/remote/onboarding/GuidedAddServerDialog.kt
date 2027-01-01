@@ -599,6 +599,22 @@ fun GuidedAddServerDialog(
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth()
                                     )
+                                    if (svc.supportsTwoTier) {
+                                        OutlinedTextField(
+                                            value = draft.wolMacAddress,
+                                            onValueChange = { draft = draft.copy(wolMacAddress = it) },
+                                            label = { Text(stringResource(R.string.servers_wol_mac_label)) },
+                                            singleLine = true,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        OutlinedTextField(
+                                            value = draft.wolBroadcastAddress,
+                                            onValueChange = { draft = draft.copy(wolBroadcastAddress = it) },
+                                            label = { Text(stringResource(R.string.servers_wol_broadcast_label)) },
+                                            singleLine = true,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                    }
                                 }
                             }
 

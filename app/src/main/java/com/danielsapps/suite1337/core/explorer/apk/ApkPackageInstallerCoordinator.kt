@@ -77,7 +77,11 @@ class ApkPackageInstallerCoordinator(
     private var activeJob: Job? = null
     private var installJob: Job? = null
     private var activeTransferId: String? = null
-    private val sessionInstaller = ApkSessionInstaller(appContext)
+    private val sessionInstaller = ApkSessionInstaller(
+        context = appContext,
+        shizukuProvider = { if (isShizukuInitialized()) shizukuProvider() else null },
+        rootProvider = { if (isRootInitialized()) rootProvider() else null }
+    )
 
     /** `mountId::path` of the folder the user was browsing; persisted in the self-update restart marker. */
     @Volatile
@@ -257,21 +261,36 @@ class ApkPackageInstallerCoordinator(
         }
     }
 
-    fun performSilentInstall(backend: SilentInstallBackend) {
+    fun performSilentInstall(backend: SilentInstallBackend, allowDowngrade: Boolean = false) {
         val ready = _sheetState.value as? ApkSheetSessionState.Ready ?: return
         _sheetState.value = ready.copy(installPhase = ApkInstallPhase.VERIFYING_AND_LAUNCHING, installError = null)
         val request = PendingApkInstallRequest(ready.localFile, ready.summary, ready.node, ready.restartAfterUpdate)
         scope.launch {
             val tempDir = File(stagingDir, ".silent_${UUID.randomUUID()}").apply { mkdirs() }
             try {
+                if (ready.summary.containerKind.isSplitBundle && !ready.summary.splitPlan?.obbEntryNames.isNullOrEmpty()) {
+                    val obbNames = ready.summary.splitPlan!!.obbEntryNames
+                    runCatching {
+                        ZipFile(ready.localFile).use { zip ->
+                            ObbExpansionStager.stageObbsFromZip(
+                                zip = zip,
+                                obbEntryNames = obbNames,
+                                packageNameHint = ready.summary.packageName,
+                                externalStorageRoot = runCatching { android.os.Environment.getExternalStorageDirectory() }.getOrNull(),
+                                shizukuProvider = { if (isShizukuInitialized()) shizukuProvider() else null },
+                                rootProvider = { if (isRootInitialized()) rootProvider() else null }
+                            )
+                        }
+                    }
+                }
                 val apkFiles = extractInstallableApkFiles(ready.localFile, ready.summary, tempDir)
                 // Self-update: this process is replaced mid-command, so persist the relaunch marker first.
                 persistSelfUpdateMarkerIfRequested(request)
                 val result = when (backend) {
                     SilentInstallBackend.SHIZUKU ->
-                        shizukuProvider()?.silentInstallApks(apkFiles)
+                        shizukuProvider()?.silentInstallApks(apkFiles, allowDowngrade = allowDowngrade)
                             ?: Result.failure(IllegalStateException("Shizuku unavailable."))
-                    SilentInstallBackend.ROOT -> silentInstallViaRoot(apkFiles)
+                    SilentInstallBackend.ROOT -> silentInstallViaRoot(apkFiles, allowDowngrade = allowDowngrade)
                 }
                 result.onSuccess {
                     _sheetState.value = ready.copy(installPhase = ApkInstallPhase.IDLE, installError = null)
@@ -517,12 +536,16 @@ class ApkPackageInstallerCoordinator(
         }
     }
 
-    private suspend fun silentInstallViaRoot(apkFiles: List<File>): Result<String> = withContext(Dispatchers.IO) {
+    private suspend fun silentInstallViaRoot(
+        apkFiles: List<File>,
+        allowDowngrade: Boolean = false
+    ): Result<String> = withContext(Dispatchers.IO) {
         val root = rootProvider() ?: return@withContext Result.failure(IllegalStateException("Root unavailable."))
         if (apkFiles.isEmpty()) return@withContext Result.failure(IOException("No APK files to install."))
         runCatching {
             val totalSize = apkFiles.sumOf { it.length().coerceAtLeast(0L) }
-            val createRes = root.daemon.execute("pm install-create -r -S $totalSize")
+            val downgradeFlag = if (allowDowngrade) "-d " else ""
+            val createRes = root.daemon.execute("pm install-create -r $downgradeFlag-S $totalSize")
             val sessionId = Regex("\\[(\\d+)]").find(createRes.stdoutText)?.groupValues?.get(1)
                 ?: throw IOException(createRes.stdoutText.ifBlank { createRes.stderr.ifBlank { "pm install-create failed" } })
             try {

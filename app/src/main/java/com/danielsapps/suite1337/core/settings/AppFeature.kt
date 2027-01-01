@@ -12,20 +12,6 @@ enum class FeatureCategory(@param:StringRes @get:StringRes val titleRes: Int) {
     AI_AND_SELF_HOSTED(R.string.feature_cat_ai_remote)
 }
 
-enum class ExportCollisionRule(
-    @param:StringRes @get:StringRes val labelRes: Int,
-    @param:StringRes @get:StringRes val subtitleRes: Int
-) {
-    AUTO_INCREMENT(
-        labelRes = R.string.collision_auto_increment_label,
-        subtitleRes = R.string.collision_auto_increment_sub
-    ),
-    APPEND_TIMESTAMP(
-        labelRes = R.string.collision_append_timestamp_label,
-        subtitleRes = R.string.collision_append_timestamp_sub
-    )
-}
-
 /**
  * Canonical registry of toggleable app features controlled by [AppSettingsPreferences].
  * When a feature is hidden (`!settings.isFeatureVisible(feature)`), all entry points across
@@ -162,6 +148,48 @@ enum class AppFeature(
         id = "storage_treemap",
         titleRes = R.string.feature_storage_treemap_title,
         descriptionRes = R.string.feature_storage_treemap_desc,
+        category = FeatureCategory.FILE_EXPLORER,
+        isImplemented = true
+    ),
+    APP_MANAGER(
+        id = "app_manager",
+        titleRes = R.string.feature_app_manager_title,
+        descriptionRes = R.string.feature_app_manager_desc,
+        category = FeatureCategory.FILE_EXPLORER,
+        isImplemented = true
+    ),
+    PERMISSION_PILOT(
+        id = "permission_pilot",
+        titleRes = R.string.feature_permission_pilot_title,
+        descriptionRes = R.string.feature_permission_pilot_desc,
+        category = FeatureCategory.FILE_EXPLORER,
+        isImplemented = true
+    ),
+    SMART_OPEN_WITH(
+        id = "smart_open_with",
+        titleRes = R.string.feature_smart_open_with_title,
+        descriptionRes = R.string.feature_smart_open_with_desc,
+        category = FeatureCategory.FILE_EXPLORER,
+        isImplemented = true
+    ),
+    SYSTEM_MAID(
+        id = "system_maid",
+        titleRes = R.string.feature_system_maid_title,
+        descriptionRes = R.string.feature_system_maid_desc,
+        category = FeatureCategory.FILE_EXPLORER,
+        isImplemented = true
+    ),
+    SMS_CALL_BACKUP(
+        id = "sms_call_backup",
+        titleRes = R.string.feature_sms_call_backup_title,
+        descriptionRes = R.string.feature_sms_call_backup_desc,
+        category = FeatureCategory.FILE_EXPLORER,
+        isImplemented = true
+    ),
+    KEEPASS_VAULT(
+        id = "keepass_vault",
+        titleRes = R.string.feature_keepass_vault_title,
+        descriptionRes = R.string.feature_keepass_vault_desc,
         category = FeatureCategory.FILE_EXPLORER,
         isImplemented = true
     ),
@@ -703,6 +731,20 @@ enum class AppFeature(
         descriptionRes = R.string.feature_transfers_queue_desc,
         category = FeatureCategory.FILE_EXPLORER,
         isImplemented = true
+    ),
+    SSH_TERMINAL(
+        id = "ssh_terminal",
+        titleRes = R.string.feature_ssh_terminal_title,
+        descriptionRes = R.string.feature_ssh_terminal_desc,
+        category = FeatureCategory.AI_AND_SELF_HOSTED,
+        isImplemented = true
+    ),
+    WATCH_FOLDER_RULES(
+        id = "watch_folder_rules",
+        titleRes = R.string.feature_watch_folder_rules_title,
+        descriptionRes = R.string.feature_watch_folder_rules_desc,
+        category = FeatureCategory.FILE_EXPLORER,
+        isImplemented = true
     );
 
     companion object {
@@ -711,42 +753,4 @@ enum class AppFeature(
 
         fun fromId(id: String): AppFeature? = entries.firstOrNull { it.id == id }
     }
-}
-
-enum class DuplicateSelectionStrategy(
-    @param:StringRes @get:StringRes val labelRes: Int,
-    @param:StringRes @get:StringRes val subtitleRes: Int
-) {
-    KEEP_HIGHEST_QUALITY(
-        labelRes = R.string.dup_strategy_highest_quality_label,
-        subtitleRes = R.string.dup_strategy_highest_quality_sub
-    ),
-    KEEP_LOWEST_RESOLUTION(
-        labelRes = R.string.dup_strategy_lowest_res_label,
-        subtitleRes = R.string.dup_strategy_lowest_res_sub
-    ),
-    KEEP_OLDEST(
-        labelRes = R.string.dup_strategy_oldest_label,
-        subtitleRes = R.string.dup_strategy_oldest_sub
-    ),
-    KEEP_NEWEST(
-        labelRes = R.string.dup_strategy_newest_label,
-        subtitleRes = R.string.dup_strategy_newest_sub
-    ),
-    KEEP_LARGEST_FILE(
-        labelRes = R.string.dup_strategy_largest_label,
-        subtitleRes = R.string.dup_strategy_largest_sub
-    ),
-    KEEP_CLEAN_FILENAME(
-        labelRes = R.string.dup_strategy_clean_name_label,
-        subtitleRes = R.string.dup_strategy_clean_name_sub
-    ),
-    KEEP_RAW_LOSSLESS_MASTER(
-        labelRes = R.string.dup_strategy_raw_master_label,
-        subtitleRes = R.string.dup_strategy_raw_master_sub
-    ),
-    MANUAL_NONE(
-        labelRes = R.string.dup_strategy_manual_label,
-        subtitleRes = R.string.dup_strategy_manual_sub
-    )
 }

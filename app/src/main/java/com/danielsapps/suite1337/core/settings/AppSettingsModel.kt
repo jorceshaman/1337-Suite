@@ -492,7 +492,32 @@ data class AppSettings(
     val unattendedAutoBackupTreeUri: String = "",
     val unattendedAutoBackupFolderLabel: String = "",
     val unattendedAutoBackupIncludeCredentials: Boolean = false,
-    val unattendedAutoBackupLastRunAtMs: Long = 0L
+    val unattendedAutoBackupLastRunAtMs: Long = 0L,
+
+    // App Manager & Installed-App APK/APKS/XAPK Backup Settings (included in .1337backup v2)
+    val apkBackupMountId: String = com.danielsapps.suite1337.core.system.appbackup.AppBackupOptions.DEFAULT_BACKUP_MOUNT_ID,
+    val apkBackupFolderPath: String = com.danielsapps.suite1337.core.system.appbackup.AppBackupOptions.DEFAULT_BACKUP_FOLDER_PATH,
+    val apkBackupFolderLabel: String = "",
+    val apkBackupFolderLayout: com.danielsapps.suite1337.core.system.appbackup.ApkBackupFolderLayout =
+        com.danielsapps.suite1337.core.system.appbackup.ApkBackupFolderLayout.PER_APP_SUBFOLDERS,
+    val apkAutoBackupMode: com.danielsapps.suite1337.core.system.appbackup.ApkAutoBackupMode =
+        com.danielsapps.suite1337.core.system.appbackup.ApkAutoBackupMode.OFF,
+    val apkBackupVersionsToKeep: com.danielsapps.suite1337.core.system.appbackup.ApkBackupVersionsToKeep =
+        com.danielsapps.suite1337.core.system.appbackup.ApkBackupVersionsToKeep.KEEP_3,
+    val apkBackupIncludeObb: Boolean = false,
+    val apkBackupIncludeExternalData: Boolean = false,
+    val apkBackupIncludeRootData: Boolean = false,
+    val apkBackupRequireWifiForRemote: Boolean = true,
+    val apkBackupStarredPackages: Set<String> = emptySet(),
+    val permissionWatcherSilentAlertsEnabled: Boolean = false,
+    // KeePass .kdbx Password & TOTP Vault non-secret preferences (never stores passwords or raw keys)
+    val keepassClipboardClearSeconds: Int = AppSettingsSecurityCodec.DEFAULT_CLIPBOARD_CLEAR_SECONDS,
+    val keepassAutofillEnabled: Boolean = false,
+    val keepassVaultBookmarksJson: String = "[]",
+    // Text & Code Editor (Notepad++ parity) non-secret preferences & saved macros (.1337backup v2)
+    val notepadSavedMacrosJson: String = "[]",
+    val notepadAutoTrimTrailingWhitespaceOnSave: Boolean = false,
+    val notepadTabWidth: Int = AppSettingsNotepadCodec.DEFAULT_TAB_WIDTH
 ) {
     fun isFeatureVisible(feature: AppFeature): Boolean {
         if (!feature.isImplemented) return false
