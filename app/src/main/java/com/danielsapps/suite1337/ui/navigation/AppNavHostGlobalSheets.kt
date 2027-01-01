@@ -62,6 +62,7 @@ internal fun AppNavHostGlobalSheets(
     activeConversionSourcesState: MutableState<List<ConversionSourceRef>?>,
     activeSmartShareUrisState: MutableState<List<Uri>>,
     activeLocalSendUrisState: MutableState<List<Uri>>,
+    activeBatchLookTargetsState: MutableState<List<com.danielsapps.suite1337.core.studio.photo.stack.BatchLookTarget>>,
     activePaperlessUploadState: MutableState<Triple<File, String, String>?>,
     pendingPaperlessQueueCount: Int,
     activeCaptionSheetRequestState: MutableState<CaptionReviewSheetRequest?>,
@@ -356,7 +357,11 @@ internal fun AppNavHostGlobalSheets(
                     val msg = if (sources.size == 1) resources.getString(R.string.conversion_queued_snackbar)
                     else resources.getString(R.string.conversion_queued_snackbar_multi, sources.size)
                     val result = snackbarHostState.showSnackbar(msg, actionLabel = resources.getString(R.string.conversion_view_action))
-                    if (result == SnackbarResult.ActionPerformed) navController.navigate(AppRoutes.BATCH_QUEUE)
+                    if (result == SnackbarResult.ActionPerformed) {
+                        navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                            launchSingleTop = true
+                        }
+                    }
                 }
             }
         )
@@ -434,6 +439,14 @@ internal fun AppNavHostGlobalSheets(
             trackTitle = req.trackTitle,
             trackArtist = req.trackArtist,
             trackAlbum = req.trackAlbum,
+            aiTextAssistantEngine = container.aiTextAssistantEngine,
+            onIndexCompletedCues = if (req.mode == CaptionReviewContextMode.SUBTITLES_VIDEO) {
+                { cues ->
+                    navScope.launch {
+                        container.videoSpokenSearchIndexer.indexCuesForVideo(req.sourceUri.toString(), cues)
+                    }
+                }
+            } else null,
             onOpenModelManager = { cap ->
                 activeCaptionSheetRequestState.value = null
                 navController.navigate(AppRoutes.onnxModelManagerRoute(cap))
@@ -472,7 +485,9 @@ internal fun AppNavHostGlobalSheets(
             },
             onOpenActivityHub = {
                 activeAutoTagSheetRequestState.value = null
-                navController.navigate(AppRoutes.BATCH_QUEUE)
+                navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                    launchSingleTop = true
+                }
             },
             onOpenQuotaSettings = {
                 activeAutoTagSheetRequestState.value = null
@@ -506,6 +521,20 @@ internal fun AppNavHostGlobalSheets(
             node = propsNode,
             mountRegistry = container.mountRegistry,
             onDismiss = { globalPropsNodeState.value = null }
+        )
+    }
+
+    if (activeBatchLookTargetsState.value.isNotEmpty() && settings.isFeatureVisible(AppFeature.PHOTO_EDIT_STACK)) {
+        com.danielsapps.suite1337.ui.studio.photo.stack.BatchApplyLookSheet(
+            targets = activeBatchLookTargetsState.value,
+            lookRepository = container.photoLookRepository,
+            batchApplier = container.photoStackBatchApplier,
+            onOpenQueueTab2 = {
+                navController.navigate(
+                    AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)
+                ) { launchSingleTop = true }
+            },
+            onDismiss = { activeBatchLookTargetsState.value = emptyList() }
         )
     }
 }

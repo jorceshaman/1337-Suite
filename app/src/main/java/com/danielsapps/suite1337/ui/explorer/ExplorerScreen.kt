@@ -119,6 +119,7 @@ fun ExplorerScreen(
     onOpenInPdfViewer: (ExplorerNode) -> Unit = {},
     onOpenInComicReader: (ExplorerNode) -> Unit = {},
     onOpenInEpubReader: (ExplorerNode) -> Unit = {},
+    onOpenInLayerStudio: ((ExplorerNode) -> Unit)? = null,
     onImagesToPdf: (List<Uri>) -> Unit = {},
     onArchiveToPaperless: ((File, String, String) -> Unit)? = null,
     onOpenJobQueue: (() -> Unit)? = null,
@@ -141,7 +142,10 @@ fun ExplorerScreen(
     recursiveThumbnailJobManager: RecursiveThumbnailJobManager? = null,
     thumbsDbOrphanPruner: com.danielsapps.suite1337.core.explorer.thumbs.ThumbsDbOrphanPruner? = null,
     onOpenEditsConversionsQueue: (() -> Unit)? = null,
-    lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null
+    lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null,
+    audioSpectrogramAnalyzer: com.danielsapps.suite1337.core.media.AudioSpectrogramAnalyzer? = null,
+    audioRingtoneSetter: com.danielsapps.suite1337.core.media.AudioRingtoneSetter? = null,
+    mediaChapterEditorService: com.danielsapps.suite1337.core.studio.video.MediaChapterEditorService? = null
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val nextcloudShareState by viewModel.nextcloudShareSheetState.collectAsStateWithLifecycle()
@@ -171,6 +175,9 @@ fun ExplorerScreen(
     var renameTargetNode by remember { mutableStateOf<ExplorerNode?>(null) }
     var deleteConfirmNodes by remember { mutableStateOf<List<ExplorerNode>?>(null) }
     var actionSheetNode by remember { mutableStateOf<ExplorerNode?>(null) }
+    var spectrogramTarget by remember { mutableStateOf<Pair<Uri, String>?>(null) }
+    var ringtoneTarget by remember { mutableStateOf<Pair<Uri, String>?>(null) }
+    var chapterTarget by remember { mutableStateOf<Pair<Uri, String>?>(null) }
     var activeLocationQuota by remember { mutableStateOf<ExplorerStorageQuota?>(null) }
     var inspectThumbsDbFile by remember { mutableStateOf<File?>(null) }
     var showThumbsDbManager by remember { mutableStateOf(false) }
@@ -352,73 +359,25 @@ fun ExplorerScreen(
     }
 
     fun openExternalIntent(node: ExplorerNode) {
-        viewModel.stageNodesForHandoff(listOf(node)) { uris ->
-            val targetUri = uris.firstOrNull() ?: return@stageNodesForHandoff
-            runCatching {
-                val grantable = if (targetUri.scheme == "content") targetUri else fileTransferManager.resolveGrantableUri(targetUri, node.name)
-                val intent = Intent(Intent.ACTION_VIEW).setDataAndType(grantable, node.mimeType.ifBlank { "*/*" }).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                context.startActivity(Intent.createChooser(intent, resources.getString(R.string.explorer_scr_open_chooser, node.name)))
-            }.onFailure { viewModel.showStatusMessage(UiText.StringResource(R.string.explorer_scr_no_external_app, node.name)) }
-        }
+        ExplorerFileOpenDispatcher.openExternalIntent(context, resources, viewModel, fileTransferManager, node)
     }
 
     fun handlePrimaryNodeTap(tab: ExplorerTabState, node: ExplorerNode) {
-        if (state.isSelectionMode) { viewModel.toggleSelect(node); return }
-        if (node.isDirectory) { viewModel.navigateTo(tab.tabId, node.mountId, node.path, true); return }
-        if ((node.name.equals("vault.cryptomator", true) || node.name.equals("masterkey.cryptomator", true)) && onOpenCryptomatorVaults != null) {
-            onOpenCryptomatorVaults(tab.mountId, tab.currentPath); return
-        }
-        if (node.isAndroidInstallablePackage) {
-            if (apkInstallerCoordinator != null) apkInstallerCoordinator.openForExplorerNode(node)
-            else viewModel.inspectApk(node)
-            return
-        }
-        if ((com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore.isThumbsDbFileName(node.name) ||
-                com.danielsapps.suite1337.core.explorer.thumbs.MirroredHashListStore.isHashListFileName(node.name)) &&
-            node.providerType == ExplorerProviderType.LOCAL_DIRECT &&
-            mirroredThumbDbStore != null
-        ) {
-            val clickedFile = File(node.path)
-            inspectThumbsDbFile = if (com.danielsapps.suite1337.core.explorer.thumbs.MirroredHashListStore.isHashListFileName(node.name)) {
-                File(clickedFile.parentFile ?: clickedFile, com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore.DB_FILE_NAME)
-            } else clickedFile
-            return
-        }
-        when {
-            node.isAudioLike && state.settings.isFeatureVisible(AppFeature.UNIVERSAL_PLAYER) -> {
-                viewModel.recordViewerOpenFromTab(tab.tabId, node.name)
-                if (node.providerType != ExplorerProviderType.LOCAL_DIRECT && !node.uriString.startsWith("http", true)) {
-                    viewModel.stageNodesForHandoff(listOf(node)) { it.firstOrNull()?.let(onOpenInMediaPlayer) }
-                } else onOpenInMediaPlayer(
-                    com.danielsapps.suite1337.core.explorer.viewer.ExplorerMediaGalleryBridge.toSafeMediaUri(node)
-                )
-            }
-            com.danielsapps.suite1337.core.explorer.viewer.ExplorerMediaGalleryBridge.isVisualMedia(node) -> {
-                viewModel.recordViewerOpenFromTab(tab.tabId, node.name)
-                val c = state.tabContents[tab.tabId]
-                val hasNomedia = c?.hasNomediaSentinel == true || node.isHidden
-                val session = com.danielsapps.suite1337.core.explorer.viewer.ExplorerMediaGalleryBridge.createSession(
-                    sourceTabId = tab.tabId,
-                    mountId = tab.mountId,
-                    folderPath = tab.currentPath,
-                    folderNodes = c?.nodes.orEmpty().ifEmpty { listOf(node) },
-                    tappedNode = node,
-                    hasNomediaSentinel = hasNomedia
-                )
-                if (session != null) {
-                    onOpenInGalleryViewer(tab.currentPath, hasNomedia, session.sessionId, session.initialItemId)
-                } else {
-                    onOpenInGalleryViewer(tab.currentPath, hasNomedia, node.uriString, node.name)
-                }
-            }
-            node.isPdf && state.settings.isFeatureVisible(AppFeature.PDF_DOCUMENT_SCANNER) -> { viewModel.recordViewerOpenFromTab(tab.tabId, node.name); onOpenInPdfViewer(node) }
-            node.isComicArchive && state.settings.isFeatureVisible(AppFeature.PDF_DOCUMENT_SCANNER) -> { viewModel.recordViewerOpenFromTab(tab.tabId, node.name); onOpenInComicReader(node) }
-            node.isEpub && state.settings.isFeatureVisible(AppFeature.PDF_DOCUMENT_SCANNER) -> { viewModel.recordViewerOpenFromTab(tab.tabId, node.name); onOpenInEpubReader(node) }
-            node.isArchive && state.settings.isFeatureVisible(AppFeature.ARCHIVE_TOOLS) -> viewModel.openArchiveInline(tab.tabId, node)
-            node.isSqliteDatabase && state.settings.isFeatureVisible(AppFeature.SQLITE_APK_INSPECTOR) -> { viewModel.recordViewerOpenFromTab(tab.tabId, node.name); onOpenInSqliteViewer(node) }
-            (node.isTextOrCode || node.mimeType.startsWith("text/")) && state.settings.isFeatureVisible(AppFeature.TEXT_CODE_EDITOR) -> { viewModel.recordViewerOpenFromTab(tab.tabId, node.name); onOpenInTextEditor(node) }
-            else -> actionSheetNode = node
-        }
+        ExplorerFileOpenDispatcher.dispatch(
+            tab = tab, node = node, state = state, viewModel = viewModel, settings = state.settings,
+            apkInstallerCoordinator = apkInstallerCoordinator, mirroredThumbDbStore = mirroredThumbDbStore,
+            onOpenCryptomatorVaults = onOpenCryptomatorVaults,
+            onInspectThumbsDb = { inspectThumbsDbFile = it },
+            onOpenInMediaPlayer = onOpenInMediaPlayer,
+            onOpenInGalleryViewer = onOpenInGalleryViewer,
+            onOpenInPdfViewer = onOpenInPdfViewer,
+            onOpenInComicReader = onOpenInComicReader,
+            onOpenInEpubReader = onOpenInEpubReader,
+            onOpenInSqliteViewer = onOpenInSqliteViewer,
+            onOpenInTextEditor = onOpenInTextEditor,
+            onOpenInLayerStudio = onOpenInLayerStudio,
+            onFallbackActionSheet = { actionSheetNode = it }
+        )
     }
 
     val canPopInsideExplorer = state.isSelectionMode || activeTab?.isSearchOpen == true || (activeTab != null && viewModel.canNavigateUp(activeTab.tabId))
@@ -820,8 +779,63 @@ fun ExplorerScreen(
                         openIncludeInGalleryDraft(targetMount, node.path, node.name)
                     }
                 }
-            } else null
+            } else null,
+            onOpenSpectrogramForNode = audioSpectrogramAnalyzer?.let {
+                { node ->
+                    viewModel.stageNodesForHandoff(listOf(node)) { uris ->
+                        uris.firstOrNull()?.let { spectrogramTarget = it to node.name }
+                    }
+                }
+            },
+            onSetRingtoneForNode = audioRingtoneSetter?.let {
+                { node ->
+                    viewModel.stageNodesForHandoff(listOf(node)) { uris ->
+                        uris.firstOrNull()?.let { ringtoneTarget = it to node.name }
+                    }
+                }
+            },
+            onOpenChapterEditorForNode = mediaChapterEditorService?.let {
+                { node ->
+                    viewModel.stageNodesForHandoff(listOf(node)) { uris ->
+                        uris.firstOrNull()?.let { chapterTarget = it to node.name }
+                    }
+                }
+            }
         )
+
+        spectrogramTarget?.let { (uri, name) ->
+            if (audioSpectrogramAnalyzer != null) {
+                com.danielsapps.suite1337.ui.music.AudioSpectrogramSheet(
+                    uri = uri,
+                    displayName = name,
+                    analyzer = audioSpectrogramAnalyzer,
+                    onDismiss = { spectrogramTarget = null }
+                )
+            }
+        }
+        ringtoneTarget?.let { (uri, name) ->
+            if (audioRingtoneSetter != null) {
+                com.danielsapps.suite1337.ui.music.SetRingtoneDialog(
+                    uri = uri,
+                    displayName = name,
+                    ringtoneSetter = audioRingtoneSetter,
+                    onResultMessage = { msg -> viewModel.showStatusMessage(UiText.DynamicString(msg)) },
+                    onDismiss = { ringtoneTarget = null }
+                )
+            }
+        }
+        chapterTarget?.let { (uri, name) ->
+            if (mediaChapterEditorService != null) {
+                com.danielsapps.suite1337.ui.studio.ChapterEditorSheet(
+                    sourceUri = uri,
+                    displayName = name,
+                    durationMs = 0L,
+                    currentPlayheadMs = 0L,
+                    service = mediaChapterEditorService,
+                    onDismiss = { chapterTarget = null }
+                )
+            }
+        }
 
         IncludeNetworkFolderSheetHost(
             draft = includeGalleryDraft, repo = lanGalleryRepository, coroutineScope = coroutineScope,

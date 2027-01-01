@@ -4,25 +4,32 @@ import android.graphics.BlendMode
 import android.net.Uri
 import androidx.annotation.StringRes
 import com.danielsapps.suite1337.R
-import org.json.JSONArray
-import org.json.JSONObject
+import com.danielsapps.suite1337.core.studio.layers.LayerProjectJsonCodec
+import com.danielsapps.suite1337.core.studio.raw.LightroomGradingBundle
 import java.util.UUID
 import kotlin.math.abs
 
+/** All 14 compositing blend modes mapped identically to Android [BlendMode] and Adobe `.psd` 4-byte keys. */
 enum class StudioBlendMode(
     @param:StringRes @get:StringRes val labelRes: Int,
     val label: String,
-    val androidBlendMode: BlendMode
+    val androidBlendMode: BlendMode,
+    val psdKey: String
 ) {
-    NORMAL(R.string.layer_blend_normal, "Normal", BlendMode.SRC_OVER),
-    MULTIPLY(R.string.layer_blend_multiply, "Multiply", BlendMode.MULTIPLY),
-    SCREEN(R.string.layer_blend_screen, "Screen", BlendMode.SCREEN),
-    OVERLAY(R.string.layer_blend_overlay, "Overlay", BlendMode.OVERLAY),
-    DARKEN(R.string.layer_blend_darken, "Darken", BlendMode.DARKEN),
-    LIGHTEN(R.string.layer_blend_lighten, "Lighten", BlendMode.LIGHTEN),
-    COLOR_DODGE(R.string.layer_blend_color_dodge, "Color Dodge", BlendMode.COLOR_DODGE),
-    COLOR_BURN(R.string.layer_blend_color_burn, "Color Burn", BlendMode.COLOR_BURN),
-    DIFFERENCE(R.string.layer_blend_difference, "Difference", BlendMode.DIFFERENCE)
+    NORMAL(R.string.layer_blend_normal, "Normal", BlendMode.SRC_OVER, "norm"),
+    MULTIPLY(R.string.layer_blend_multiply, "Multiply", BlendMode.MULTIPLY, "mul "),
+    SCREEN(R.string.layer_blend_screen, "Screen", BlendMode.SCREEN, "scrn"),
+    OVERLAY(R.string.layer_blend_overlay, "Overlay", BlendMode.OVERLAY, "over"),
+    SOFT_LIGHT(R.string.layer_blend_soft_light, "Soft Light", BlendMode.SOFT_LIGHT, "sLit"),
+    HARD_LIGHT(R.string.layer_blend_hard_light, "Hard Light", BlendMode.HARD_LIGHT, "hLit"),
+    COLOR_DODGE(R.string.layer_blend_color_dodge, "Color Dodge", BlendMode.COLOR_DODGE, "div "),
+    COLOR_BURN(R.string.layer_blend_color_burn, "Color Burn", BlendMode.COLOR_BURN, "idiv"),
+    DARKEN(R.string.layer_blend_darken, "Darken", BlendMode.DARKEN, "dark"),
+    LIGHTEN(R.string.layer_blend_lighten, "Lighten", BlendMode.LIGHTEN, "lite"),
+    DIFFERENCE(R.string.layer_blend_difference, "Difference", BlendMode.DIFFERENCE, "diff"),
+    EXCLUSION(R.string.layer_blend_exclusion, "Exclusion", BlendMode.EXCLUSION, "smud"),
+    HUE(R.string.layer_blend_hue, "Hue", BlendMode.HUE, "hue "),
+    LUMINOSITY(R.string.layer_blend_luminosity, "Luminosity", BlendMode.LUMINOSITY, "lum ")
 }
 
 enum class PhotoFilterPreset(
@@ -41,15 +48,15 @@ enum class PhotoFilterPreset(
 }
 
 data class ColorAdjustments(
-    val brightness: Float = 0f,     // -1f..1f
-    val contrast: Float = 0f,       // -1f..1f
-    val saturation: Float = 0f,     // -1f..1f
-    val exposure: Float = 0f,       // -1f..1f
-    val warmth: Float = 0f,         // -1f..1f
-    val highlights: Float = 0f,     // -1f..1f
-    val shadows: Float = 0f,        // -1f..1f
-    val sharpness: Float = 0f,      // 0f..1f
-    val vignette: Float = 0f,       // 0f..1f
+    val brightness: Float = 0f,
+    val contrast: Float = 0f,
+    val saturation: Float = 0f,
+    val exposure: Float = 0f,
+    val warmth: Float = 0f,
+    val highlights: Float = 0f,
+    val shadows: Float = 0f,
+    val sharpness: Float = 0f,
+    val vignette: Float = 0f,
     val filterPreset: PhotoFilterPreset = PhotoFilterPreset.NONE,
     val lutFilePath: String? = null,
     val lutIntensity: Float = 1.0f
@@ -66,44 +73,6 @@ data class ColorAdjustments(
             sharpness < 0.005f &&
             vignette < 0.005f &&
             (lutFilePath.isNullOrBlank() || lutIntensity <= 0.005f)
-
-    fun toJson(): JSONObject = JSONObject().apply {
-        put("brightness", brightness.toDouble())
-        put("contrast", contrast.toDouble())
-        put("saturation", saturation.toDouble())
-        put("exposure", exposure.toDouble())
-        put("warmth", warmth.toDouble())
-        put("highlights", highlights.toDouble())
-        put("shadows", shadows.toDouble())
-        put("sharpness", sharpness.toDouble())
-        put("vignette", vignette.toDouble())
-        put("filterPreset", filterPreset.name)
-        lutFilePath?.let { put("lutFilePath", it) }
-        put("lutIntensity", lutIntensity.toDouble())
-    }
-
-    companion object {
-        fun fromJson(obj: JSONObject?): ColorAdjustments {
-            if (obj == null) return ColorAdjustments()
-            val preset = runCatching {
-                PhotoFilterPreset.valueOf(obj.optString("filterPreset", PhotoFilterPreset.NONE.name))
-            }.getOrDefault(PhotoFilterPreset.NONE)
-            return ColorAdjustments(
-                brightness = obj.optDouble("brightness", 0.0).toFloat(),
-                contrast = obj.optDouble("contrast", 0.0).toFloat(),
-                saturation = obj.optDouble("saturation", 0.0).toFloat(),
-                exposure = obj.optDouble("exposure", 0.0).toFloat(),
-                warmth = obj.optDouble("warmth", 0.0).toFloat(),
-                highlights = obj.optDouble("highlights", 0.0).toFloat(),
-                shadows = obj.optDouble("shadows", 0.0).toFloat(),
-                sharpness = obj.optDouble("sharpness", 0.0).toFloat(),
-                vignette = obj.optDouble("vignette", 0.0).toFloat(),
-                filterPreset = preset,
-                lutFilePath = obj.optString("lutFilePath", "").takeIf { it.isNotBlank() },
-                lutIntensity = obj.optDouble("lutIntensity", 1.0).toFloat().coerceIn(0f, 1f)
-            )
-        }
-    }
 }
 
 enum class BrushToolType(
@@ -124,42 +93,7 @@ data class BrushStroke(
     val widthFraction: Float = 0.025f,
     val softness: Float = 0.25f,
     val points: List<NormalizedPoint> = emptyList()
-) {
-    fun toJson(): JSONObject = JSONObject().apply {
-        put("tool", tool.name)
-        put("colorArgb", colorArgb)
-        put("widthFraction", widthFraction.toDouble())
-        put("softness", softness.toDouble())
-        val pts = JSONArray()
-        points.forEach { pt ->
-            pts.put(JSONObject().put("x", pt.x.toDouble()).put("y", pt.y.toDouble()))
-        }
-        put("points", pts)
-    }
-
-    companion object {
-        fun fromJson(obj: JSONObject): BrushStroke {
-            val tool = runCatching { BrushToolType.valueOf(obj.optString("tool")) }
-                .getOrDefault(BrushToolType.FREEHAND_PEN)
-            val arr = obj.optJSONArray("points")
-            val pts = buildList {
-                if (arr != null) {
-                    for (i in 0 until arr.length()) {
-                        val p = arr.getJSONObject(i)
-                        add(NormalizedPoint(p.optDouble("x", 0.5).toFloat(), p.optDouble("y", 0.5).toFloat()))
-                    }
-                }
-            }
-            return BrushStroke(
-                tool = tool,
-                colorArgb = obj.optInt("colorArgb", 0xFFFF3B30.toInt()),
-                widthFraction = obj.optDouble("widthFraction", 0.025).toFloat(),
-                softness = obj.optDouble("softness", 0.25).toFloat(),
-                points = pts
-            )
-        }
-    }
-}
+)
 
 enum class StudioFontStyle(
     @param:StringRes @get:StringRes val labelRes: Int,
@@ -190,10 +124,39 @@ enum class StudioShapeType(
     CIRCLE(R.string.layer_shape_circle, "Circle"),
     STAR(R.string.layer_shape_star, "Star"),
     ARROW(R.string.layer_shape_arrow, "Arrow"),
+    LINE_ARROW(R.string.layer_shape_line_arrow, "Line Arrow"),
+    CURVED_ARROW(R.string.layer_shape_curved_arrow, "Curved Arrow"),
+    CALLOUT_SPEECH(R.string.layer_shape_callout_speech, "Speech Callout"),
+    CALLOUT_THOUGHT(R.string.layer_shape_callout_thought, "Thought Callout"),
+    POLYGON_HEX(R.string.layer_shape_hex, "Hexagon"),
     HEART(R.string.layer_shape_heart, "Heart"),
     BADGE(R.string.layer_shape_badge, "Pill Badge"),
     CHECKMARK(R.string.layer_shape_check, "Check")
 }
+
+data class LayerShadowEffect(
+    val dropEnabled: Boolean = false,
+    val dropOpacity: Float = 0.45f,
+    val dropBlurFraction: Float = 0.025f,
+    val dropOffsetXFraction: Float = 0.012f,
+    val dropOffsetYFraction: Float = 0.018f,
+    val dropColorArgb: Int = 0xFF000000.toInt(),
+    val contactEnabled: Boolean = false,
+    val contactOpacity: Float = 0.50f,
+    val contactSpreadFraction: Float = 0.06f
+) {
+    val isActive: Boolean get() = (dropEnabled && dropOpacity > 0.01f) || (contactEnabled && contactOpacity > 0.01f)
+}
+
+data class LayerAlphaMaskData(
+    val width: Int,
+    val height: Int,
+    val compressedAlphaBase64: String = "",
+    val maskAssetPath: String? = null,
+    val inverted: Boolean = false,
+    val featherPx: Int = 0,
+    val expandContractPx: Int = 0
+)
 
 sealed interface StudioLayer {
     val id: String
@@ -202,13 +165,19 @@ sealed interface StudioLayer {
     val locked: Boolean
     val opacity: Float
     val blendMode: StudioBlendMode
+    val clipToBelow: Boolean
+    val parentGroupId: String?
+    val layerMask: LayerAlphaMaskData?
 
     fun withCommon(
         name: String = this.name,
         visible: Boolean = this.visible,
         locked: Boolean = this.locked,
         opacity: Float = this.opacity,
-        blendMode: StudioBlendMode = this.blendMode
+        blendMode: StudioBlendMode = this.blendMode,
+        clipToBelow: Boolean = this.clipToBelow,
+        parentGroupId: String? = this.parentGroupId,
+        layerMask: LayerAlphaMaskData? = this.layerMask
     ): StudioLayer
 
     fun duplicateWithNewId(): StudioLayer
@@ -218,31 +187,24 @@ sealed interface StudioLayer {
         override val name: String = "Base Photo",
         val photoUri: String,
         val adjustments: ColorAdjustments = ColorAdjustments(),
+        val embeddedAssetPath: String? = null,
         override val visible: Boolean = true,
         override val locked: Boolean = false,
         override val opacity: Float = 1f,
-        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL
+        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL,
+        override val clipToBelow: Boolean = false,
+        override val parentGroupId: String? = null,
+        override val layerMask: LayerAlphaMaskData? = null
     ) : StudioLayer {
         override fun withCommon(
-            name: String,
-            visible: Boolean,
-            locked: Boolean,
-            opacity: Float,
-            blendMode: StudioBlendMode
-        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode)
+            name: String, visible: Boolean, locked: Boolean, opacity: Float,
+            blendMode: StudioBlendMode, clipToBelow: Boolean, parentGroupId: String?, layerMask: LayerAlphaMaskData?
+        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode, clipToBelow = clipToBelow, parentGroupId = parentGroupId, layerMask = layerMask)
 
         override fun duplicateWithNewId(): StudioLayer = ImageOverlay(
-            id = UUID.randomUUID().toString(),
-            name = "$name Copy",
-            imageUri = photoUri,
-            centerX = 0.5f,
-            centerY = 0.5f,
-            scale = 1f,
-            rotationDeg = 0f,
-            visible = visible,
-            locked = false,
-            opacity = opacity,
-            blendMode = blendMode
+            id = UUID.randomUUID().toString(), name = "$name Copy", imageUri = photoUri,
+            embeddedAssetPath = embeddedAssetPath, centerX = 0.5f, centerY = 0.5f, scale = 1f,
+            rotationDeg = 0f, visible = visible, locked = false, opacity = opacity, blendMode = blendMode
         )
     }
 
@@ -250,30 +212,31 @@ sealed interface StudioLayer {
         override val id: String = UUID.randomUUID().toString(),
         override val name: String = "Photo Layer",
         val imageUri: String,
+        val embeddedAssetPath: String? = null,
         val centerX: Float = 0.5f,
         val centerY: Float = 0.5f,
         val scale: Float = 0.5f,
         val rotationDeg: Float = 0f,
         val isSubjectCutout: Boolean = false,
+        val harmonizeStrength: Float = 0f,
+        val shadowEffect: LayerShadowEffect = LayerShadowEffect(),
         override val visible: Boolean = true,
         override val locked: Boolean = false,
         override val opacity: Float = 1f,
-        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL
+        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL,
+        override val clipToBelow: Boolean = false,
+        override val parentGroupId: String? = null,
+        override val layerMask: LayerAlphaMaskData? = null
     ) : StudioLayer {
         override fun withCommon(
-            name: String,
-            visible: Boolean,
-            locked: Boolean,
-            opacity: Float,
-            blendMode: StudioBlendMode
-        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode)
+            name: String, visible: Boolean, locked: Boolean, opacity: Float,
+            blendMode: StudioBlendMode, clipToBelow: Boolean, parentGroupId: String?, layerMask: LayerAlphaMaskData?
+        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode, clipToBelow = clipToBelow, parentGroupId = parentGroupId, layerMask = layerMask)
 
         override fun duplicateWithNewId(): StudioLayer = copy(
-            id = UUID.randomUUID().toString(),
-            name = "$name Copy",
+            id = UUID.randomUUID().toString(), name = "$name Copy",
             centerX = (centerX + 0.04f).coerceIn(0.05f, 0.95f),
-            centerY = (centerY + 0.04f).coerceIn(0.05f, 0.95f),
-            locked = false
+            centerY = (centerY + 0.04f).coerceIn(0.05f, 0.95f), locked = false
         )
     }
 
@@ -284,21 +247,17 @@ sealed interface StudioLayer {
         override val visible: Boolean = true,
         override val locked: Boolean = false,
         override val opacity: Float = 1f,
-        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL
+        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL,
+        override val clipToBelow: Boolean = false,
+        override val parentGroupId: String? = null,
+        override val layerMask: LayerAlphaMaskData? = null
     ) : StudioLayer {
         override fun withCommon(
-            name: String,
-            visible: Boolean,
-            locked: Boolean,
-            opacity: Float,
-            blendMode: StudioBlendMode
-        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode)
+            name: String, visible: Boolean, locked: Boolean, opacity: Float,
+            blendMode: StudioBlendMode, clipToBelow: Boolean, parentGroupId: String?, layerMask: LayerAlphaMaskData?
+        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode, clipToBelow = clipToBelow, parentGroupId = parentGroupId, layerMask = layerMask)
 
-        override fun duplicateWithNewId(): StudioLayer = copy(
-            id = UUID.randomUUID().toString(),
-            name = "$name Copy",
-            locked = false
-        )
+        override fun duplicateWithNewId(): StudioLayer = copy(id = UUID.randomUUID().toString(), name = "$name Copy", locked = false)
     }
 
     data class TextOverlay(
@@ -306,12 +265,18 @@ sealed interface StudioLayer {
         override val name: String = "Text Layer",
         val text: String = "Tap to edit",
         val fontStyle: StudioFontStyle = StudioFontStyle.BOLD,
+        val customFontPath: String? = null,
+        val customFontName: String? = null,
         val textAlign: StudioTextAlign = StudioTextAlign.CENTER,
         val fontSizeFraction: Float = 0.08f,
         val colorArgb: Int = 0xFFFFFFFF.toInt(),
         val strokeColorArgb: Int = 0xFF000000.toInt(),
         val strokeWidthFraction: Float = 0.004f,
         val hasShadow: Boolean = true,
+        val pillBackgroundEnabled: Boolean = false,
+        val pillColorArgb: Int = 0xCC000000.toInt(),
+        val pillCornerRadiusFraction: Float = 0.25f,
+        val pillPaddingFraction: Float = 0.22f,
         val centerX: Float = 0.5f,
         val centerY: Float = 0.5f,
         val scale: Float = 1f,
@@ -319,22 +284,20 @@ sealed interface StudioLayer {
         override val visible: Boolean = true,
         override val locked: Boolean = false,
         override val opacity: Float = 1f,
-        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL
+        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL,
+        override val clipToBelow: Boolean = false,
+        override val parentGroupId: String? = null,
+        override val layerMask: LayerAlphaMaskData? = null
     ) : StudioLayer {
         override fun withCommon(
-            name: String,
-            visible: Boolean,
-            locked: Boolean,
-            opacity: Float,
-            blendMode: StudioBlendMode
-        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode)
+            name: String, visible: Boolean, locked: Boolean, opacity: Float,
+            blendMode: StudioBlendMode, clipToBelow: Boolean, parentGroupId: String?, layerMask: LayerAlphaMaskData?
+        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode, clipToBelow = clipToBelow, parentGroupId = parentGroupId, layerMask = layerMask)
 
         override fun duplicateWithNewId(): StudioLayer = copy(
-            id = UUID.randomUUID().toString(),
-            name = "$name Copy",
+            id = UUID.randomUUID().toString(), name = "$name Copy",
             centerX = (centerX + 0.04f).coerceIn(0.05f, 0.95f),
-            centerY = (centerY + 0.04f).coerceIn(0.05f, 0.95f),
-            locked = false
+            centerY = (centerY + 0.04f).coerceIn(0.05f, 0.95f), locked = false
         )
     }
 
@@ -355,232 +318,92 @@ sealed interface StudioLayer {
         override val visible: Boolean = true,
         override val locked: Boolean = false,
         override val opacity: Float = 1f,
-        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL
+        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL,
+        override val clipToBelow: Boolean = false,
+        override val parentGroupId: String? = null,
+        override val layerMask: LayerAlphaMaskData? = null
     ) : StudioLayer {
         override fun withCommon(
-            name: String,
-            visible: Boolean,
-            locked: Boolean,
-            opacity: Float,
-            blendMode: StudioBlendMode
-        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode)
+            name: String, visible: Boolean, locked: Boolean, opacity: Float,
+            blendMode: StudioBlendMode, clipToBelow: Boolean, parentGroupId: String?, layerMask: LayerAlphaMaskData?
+        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode, clipToBelow = clipToBelow, parentGroupId = parentGroupId, layerMask = layerMask)
 
         override fun duplicateWithNewId(): StudioLayer = copy(
-            id = UUID.randomUUID().toString(),
-            name = "$name Copy",
+            id = UUID.randomUUID().toString(), name = "$name Copy",
             centerX = (centerX + 0.04f).coerceIn(0.05f, 0.95f),
-            centerY = (centerY + 0.04f).coerceIn(0.05f, 0.95f),
-            locked = false
+            centerY = (centerY + 0.04f).coerceIn(0.05f, 0.95f), locked = false
         )
+    }
+
+    data class AdjustmentLayer(
+        override val id: String = UUID.randomUUID().toString(),
+        override val name: String = "Adjustment",
+        val adjustments: ColorAdjustments = ColorAdjustments(),
+        val grading: LightroomGradingBundle = LightroomGradingBundle(),
+        override val visible: Boolean = true,
+        override val locked: Boolean = false,
+        override val opacity: Float = 1f,
+        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL,
+        override val clipToBelow: Boolean = false,
+        override val parentGroupId: String? = null,
+        override val layerMask: LayerAlphaMaskData? = null
+    ) : StudioLayer {
+        override fun withCommon(
+            name: String, visible: Boolean, locked: Boolean, opacity: Float,
+            blendMode: StudioBlendMode, clipToBelow: Boolean, parentGroupId: String?, layerMask: LayerAlphaMaskData?
+        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode, clipToBelow = clipToBelow, parentGroupId = parentGroupId, layerMask = layerMask)
+
+        override fun duplicateWithNewId(): StudioLayer = copy(id = UUID.randomUUID().toString(), name = "$name Copy", locked = false)
+    }
+
+    data class LayerGroup(
+        override val id: String = UUID.randomUUID().toString(),
+        override val name: String = "Group",
+        val collapsed: Boolean = false,
+        override val visible: Boolean = true,
+        override val locked: Boolean = false,
+        override val opacity: Float = 1f,
+        override val blendMode: StudioBlendMode = StudioBlendMode.NORMAL,
+        override val clipToBelow: Boolean = false,
+        override val parentGroupId: String? = null,
+        override val layerMask: LayerAlphaMaskData? = null
+    ) : StudioLayer {
+        override fun withCommon(
+            name: String, visible: Boolean, locked: Boolean, opacity: Float,
+            blendMode: StudioBlendMode, clipToBelow: Boolean, parentGroupId: String?, layerMask: LayerAlphaMaskData?
+        ) = copy(name = name, visible = visible, locked = locked, opacity = opacity, blendMode = blendMode, clipToBelow = clipToBelow, parentGroupId = parentGroupId, layerMask = layerMask)
+
+        override fun duplicateWithNewId(): StudioLayer = copy(id = UUID.randomUUID().toString(), name = "$name Copy", locked = false)
     }
 }
 
 data class LayerStudioProject(
     val basePhotoUri: String,
-    val layers: List<StudioLayer>
+    val layers: List<StudioLayer>,
+    val canvasWidth: Int = 0,
+    val canvasHeight: Int = 0,
+    val transparentBackground: Boolean = false,
+    val projectFileUri: String? = null
 ) {
     val baseLayer: StudioLayer.BasePhoto?
         get() = layers.filterIsInstance<StudioLayer.BasePhoto>().firstOrNull()
 
-    fun toJson(): String {
-        val root = JSONObject()
-        root.put("basePhotoUri", basePhotoUri)
-        val arr = JSONArray()
-        layers.forEach { layer ->
-            val o = JSONObject()
-            o.put("id", layer.id)
-            o.put("name", layer.name)
-            o.put("visible", layer.visible)
-            o.put("locked", layer.locked)
-            o.put("opacity", layer.opacity.toDouble())
-            o.put("blendMode", layer.blendMode.name)
-            when (layer) {
-                is StudioLayer.BasePhoto -> {
-                    o.put("type", "BasePhoto")
-                    o.put("photoUri", layer.photoUri)
-                    o.put("adjustments", layer.adjustments.toJson())
-                }
-                is StudioLayer.ImageOverlay -> {
-                    o.put("type", "ImageOverlay")
-                    o.put("imageUri", layer.imageUri)
-                    o.put("centerX", layer.centerX.toDouble())
-                    o.put("centerY", layer.centerY.toDouble())
-                    o.put("scale", layer.scale.toDouble())
-                    o.put("rotationDeg", layer.rotationDeg.toDouble())
-                    o.put("isSubjectCutout", layer.isSubjectCutout)
-                }
-                is StudioLayer.BrushDraw -> {
-                    o.put("type", "BrushDraw")
-                    val strokesArr = JSONArray()
-                    layer.strokes.forEach { strokesArr.put(it.toJson()) }
-                    o.put("strokes", strokesArr)
-                }
-                is StudioLayer.TextOverlay -> {
-                    o.put("type", "TextOverlay")
-                    o.put("text", layer.text)
-                    o.put("fontStyle", layer.fontStyle.name)
-                    o.put("textAlign", layer.textAlign.name)
-                    o.put("fontSizeFraction", layer.fontSizeFraction.toDouble())
-                    o.put("colorArgb", layer.colorArgb)
-                    o.put("strokeColorArgb", layer.strokeColorArgb)
-                    o.put("strokeWidthFraction", layer.strokeWidthFraction.toDouble())
-                    o.put("hasShadow", layer.hasShadow)
-                    o.put("centerX", layer.centerX.toDouble())
-                    o.put("centerY", layer.centerY.toDouble())
-                    o.put("scale", layer.scale.toDouble())
-                    o.put("rotationDeg", layer.rotationDeg.toDouble())
-                }
-                is StudioLayer.ShapeSticker -> {
-                    o.put("type", "ShapeSticker")
-                    o.put("shapeType", layer.shapeType.name)
-                    o.put("fillColorArgb", layer.fillColorArgb)
-                    o.put("strokeColorArgb", layer.strokeColorArgb)
-                    o.put("strokeWidthFraction", layer.strokeWidthFraction.toDouble())
-                    o.put("filled", layer.filled)
-                    o.put("widthFraction", layer.widthFraction.toDouble())
-                    o.put("heightFraction", layer.heightFraction.toDouble())
-                    o.put("centerX", layer.centerX.toDouble())
-                    o.put("centerY", layer.centerY.toDouble())
-                    o.put("scale", layer.scale.toDouble())
-                    o.put("rotationDeg", layer.rotationDeg.toDouble())
-                }
-            }
-            arr.put(o)
-        }
-        root.put("layers", arr)
-        return root.toString()
-    }
+    fun toJson(): String = LayerProjectJsonCodec.encodeProjectJson(this)
 
     companion object {
         fun initial(baseUri: Uri): LayerStudioProject {
             val uriStr = baseUri.toString()
-            return LayerStudioProject(
-                basePhotoUri = uriStr,
-                layers = listOf(StudioLayer.BasePhoto(photoUri = uriStr))
-            )
+            return LayerStudioProject(basePhotoUri = uriStr, layers = listOf(StudioLayer.BasePhoto(photoUri = uriStr)))
         }
 
-        fun fromJson(json: String): LayerStudioProject {
-            val root = JSONObject(json)
-            val baseUri = root.optString("basePhotoUri", "")
-            val arr = root.optJSONArray("layers") ?: JSONArray()
-            val layers = buildList {
-                for (i in 0 until arr.length()) {
-                    val o = arr.getJSONObject(i)
-                    val id = o.optString("id", UUID.randomUUID().toString())
-                    val name = o.optString("name", "Layer")
-                    val visible = o.optBoolean("visible", true)
-                    val locked = o.optBoolean("locked", false)
-                    val opacity = o.optDouble("opacity", 1.0).toFloat()
-                    val blendMode = runCatching {
-                        StudioBlendMode.valueOf(o.optString("blendMode", StudioBlendMode.NORMAL.name))
-                    }.getOrDefault(StudioBlendMode.NORMAL)
+        fun transparentCanvas(width: Int = 1080, height: Int = 1080): LayerStudioProject =
+            LayerStudioProject(basePhotoUri = "", layers = emptyList(), canvasWidth = width, canvasHeight = height, transparentBackground = true)
 
-                    when (o.optString("type")) {
-                        "BasePhoto" -> add(
-                            StudioLayer.BasePhoto(
-                                id = id,
-                                name = name,
-                                photoUri = o.optString("photoUri", baseUri),
-                                adjustments = ColorAdjustments.fromJson(o.optJSONObject("adjustments")),
-                                visible = visible,
-                                locked = locked,
-                                opacity = opacity,
-                                blendMode = blendMode
-                            )
-                        )
-                        "ImageOverlay" -> add(
-                            StudioLayer.ImageOverlay(
-                                id = id,
-                                name = name,
-                                imageUri = o.optString("imageUri", ""),
-                                centerX = o.optDouble("centerX", 0.5).toFloat(),
-                                centerY = o.optDouble("centerY", 0.5).toFloat(),
-                                scale = o.optDouble("scale", 0.5).toFloat(),
-                                rotationDeg = o.optDouble("rotationDeg", 0.0).toFloat(),
-                                isSubjectCutout = o.optBoolean("isSubjectCutout", false),
-                                visible = visible,
-                                locked = locked,
-                                opacity = opacity,
-                                blendMode = blendMode
-                            )
-                        )
-                        "BrushDraw" -> {
-                            val sArr = o.optJSONArray("strokes") ?: JSONArray()
-                            val strokes = buildList {
-                                for (j in 0 until sArr.length()) {
-                                    add(BrushStroke.fromJson(sArr.getJSONObject(j)))
-                                }
-                            }
-                            add(
-                                StudioLayer.BrushDraw(
-                                    id = id,
-                                    name = name,
-                                    strokes = strokes,
-                                    visible = visible,
-                                    locked = locked,
-                                    opacity = opacity,
-                                    blendMode = blendMode
-                                )
-                            )
-                        }
-                        "TextOverlay" -> add(
-                            StudioLayer.TextOverlay(
-                                id = id,
-                                name = name,
-                                text = o.optString("text", ""),
-                                fontStyle = runCatching { StudioFontStyle.valueOf(o.optString("fontStyle")) }.getOrDefault(StudioFontStyle.BOLD),
-                                textAlign = runCatching { StudioTextAlign.valueOf(o.optString("textAlign")) }.getOrDefault(StudioTextAlign.CENTER),
-                                fontSizeFraction = o.optDouble("fontSizeFraction", 0.08).toFloat(),
-                                colorArgb = o.optInt("colorArgb", 0xFFFFFFFF.toInt()),
-                                strokeColorArgb = o.optInt("strokeColorArgb", 0xFF000000.toInt()),
-                                strokeWidthFraction = o.optDouble("strokeWidthFraction", 0.004).toFloat(),
-                                hasShadow = o.optBoolean("hasShadow", true),
-                                centerX = o.optDouble("centerX", 0.5).toFloat(),
-                                centerY = o.optDouble("centerY", 0.5).toFloat(),
-                                scale = o.optDouble("scale", 1.0).toFloat(),
-                                rotationDeg = o.optDouble("rotationDeg", 0.0).toFloat(),
-                                visible = visible,
-                                locked = locked,
-                                opacity = opacity,
-                                blendMode = blendMode
-                            )
-                        )
-                        "ShapeSticker" -> add(
-                            StudioLayer.ShapeSticker(
-                                id = id,
-                                name = name,
-                                shapeType = runCatching { StudioShapeType.valueOf(o.optString("shapeType")) }.getOrDefault(StudioShapeType.STAR),
-                                fillColorArgb = o.optInt("fillColorArgb", 0xFFFFD60A.toInt()),
-                                strokeColorArgb = o.optInt("strokeColorArgb", 0xFFFFFFFF.toInt()),
-                                strokeWidthFraction = o.optDouble("strokeWidthFraction", 0.008).toFloat(),
-                                filled = o.optBoolean("filled", true),
-                                widthFraction = o.optDouble("widthFraction", 0.28).toFloat(),
-                                heightFraction = o.optDouble("heightFraction", 0.28).toFloat(),
-                                centerX = o.optDouble("centerX", 0.5).toFloat(),
-                                centerY = o.optDouble("centerY", 0.5).toFloat(),
-                                scale = o.optDouble("scale", 1.0).toFloat(),
-                                rotationDeg = o.optDouble("rotationDeg", 0.0).toFloat(),
-                                visible = visible,
-                                locked = locked,
-                                opacity = opacity,
-                                blendMode = blendMode
-                            )
-                        )
-                    }
-                }
-            }
-            return LayerStudioProject(basePhotoUri = baseUri, layers = layers)
-        }
+        fun fromJson(json: String): LayerStudioProject = LayerProjectJsonCodec.decodeProjectJson(json)
     }
 }
 
-/**
- * Bounded immutable Undo/Redo history stack (default 40 snapshots) for Layer Photo Studio.
- */
-class UndoRedoStack<T>(
-    private val maxHistory: Int = 40
-) {
+class UndoRedoStack<T>(private val maxHistory: Int = 40) {
     private val undoList = ArrayDeque<T>()
     private val redoList = ArrayDeque<T>()
 
@@ -590,9 +413,7 @@ class UndoRedoStack<T>(
     fun recordBeforeMutation(previousState: T) {
         if (undoList.lastOrNull() == previousState) return
         undoList.addLast(previousState)
-        while (undoList.size > maxHistory) {
-            undoList.removeFirst()
-        }
+        while (undoList.size > maxHistory) undoList.removeFirst()
         redoList.clear()
     }
 
@@ -610,8 +431,5 @@ class UndoRedoStack<T>(
         return next
     }
 
-    fun clear() {
-        undoList.clear()
-        redoList.clear()
-    }
+    fun clear() { undoList.clear(); redoList.clear() }
 }

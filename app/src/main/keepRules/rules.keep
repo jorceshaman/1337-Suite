@@ -185,6 +185,9 @@
 -keep class com.danielsapps.suite1337.core.music.auto.AutoArtworkContentProvider { public <init>(); *; }
 -keep class com.danielsapps.suite1337.core.explorer.provider.SuiteDocumentsProvider { public <init>(); *; }
 -keep class * extends android.service.quicksettings.TileService { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.media.booster.VolumeBoosterService { public <init>(); *; }
+-keep class com.danielsapps.suite1337.core.media.booster.VolumeBoosterTileService { public <init>(); *; }
+-keep class com.danielsapps.suite1337.ui.music.booster.MediaLevelerTileService { public <init>(); *; }
 -keep class com.danielsapps.suite1337.core.automation.ExternalAutomationReceiver { public <init>(); *; }
 
 # 15. Protocol DTOs, Cryptomator Vault Models & Audio Taggers

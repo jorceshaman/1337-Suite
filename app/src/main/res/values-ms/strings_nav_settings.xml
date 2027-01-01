@@ -1010,7 +1010,9 @@
     <string name="licenses_lib_maplibre_summary">Peta vektor luar talian bebas Play-Services dengan sokongan arkib serantau PMTiles v3 dan pengelompokan pin.</string>
     <string name="licenses_lib_mapdata_summary">Vektor negara dunia luar talian yang dibundel secara padat dan pengekod-geomas songsang 34,302-bandar GeoNames.</string>
     <string name="drawer_item_transfers_queue">Muat Naik &amp; Muat Turun</string>
-    <string name="feature_transfers_queue_title">Muat Naik &amp; Muat Turun</string>
+    <string name="drawer_item_transfers_activity_quotas">Pemindahan, Aktiviti &amp; Kuota</string>
+    <string name="drawer_sub_transfers_activity_quotas">Muat naik/muat turun aktif, suntingan &amp; penukaran, sejarah bersepadu dan had penggunaan pelayan</string>
+    <string name="feature_transfers_queue_title">Pemindahan, Aktiviti &amp; Kuota</string>
     <string name="feature_transfers_queue_desc">Baris gilir bersatu untuk pemindahan .1337part yang aktif, dijeda, ditangguhkan, dan boleh disambung semula merentas setiap modul</string>
     <string name="settings_transfers_queue_search_sub">Lihat kelajuan langsung, sebab kelewatan, fail .1337part separa, dan kawalan penyambungan semula</string>
     <string name="thumbs_db_settings_card_sub">Folder setempat yang menyimpan pangkalan data ⟦X1337T0⟧thumbs.1337db\n binari yang dicerminkan (jangan sesekali membuang imej atau pek perkongsian jauh)</string>
@@ -1072,6 +1074,10 @@
     <string name="settings_sync_conflict_skip">Langkau Fail yang Bercanggah</string>
     <string name="settings_network_history_retention_title">Pengekalan Sejarah Pemindahan &amp; Tugasan</string>
     <string name="settings_network_history_retention_sub">Berapa lama item yang lengkap dan gagal kekal dalam Sejarah Baris Gilir Pemindahan.</string>
+    <string name="settings_history_save_title">Simpan Sejarah Pemindahan &amp; Tugasan</string>
+    <string name="settings_history_save_sub">Simpan log pemindahan, suntingan dan penukaran yang selesai atau gagal. Mematikannya akan mengosongkan log yang disimpan serta-merta tanpa memadam fail.</string>
+    <string name="settings_history_exclude_private_title">Kecualikan Item Tersembunyi &amp; Bilik Kebal</string>
+    <string name="settings_history_exclude_private_sub">Sembunyikan folder .nomedia, perkongsian LAN terikat-tersembunyi, bilik kebal Cryptomator dan folder berkunci daripada Sejarah.</string>
     <string name="settings_history_retention_1d">24 Jam</string>
     <string name="settings_history_retention_7d">7 Hari</string>
     <string name="settings_history_retention_30d">30 Hari (Lalai)</string>
@@ -1148,4 +1154,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 Penuh sehingga 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 Penuh sehingga 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Sentiasa Baca SHA-256 Penuh</string>
+    <string name="feature_volume_booster_title">Penggalak Kelantangan &amp; Pengawal Anti-Keratan</string>
+    <string name="feature_volume_booster_desc">Penggalak LoudnessEnhancer dalam apl dan apl luaran sehingga +15 dB dengan pengehad soft-knee, tetapan semula keselamatan set kepala dan jubin Tetapan Pantas</string>
+    <string name="drawer_item_volume_booster">Penguat Kelantangan</string>
+    <string name="drawer_sub_volume_booster">Peningkatan dalam apl &amp; sistem (+15 dB)</string>
+    <string name="booster_qs_tile_label">Peningkatan Kelantangan</string>
+    <string name="booster_qs_tile_off">Mati</string>
+    <string name="booster_qs_tile_disabled">Tersembunyi</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Kamera Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Rakaman DNG RAW Kamera Manual2, 50/200 MP tanpa bin, video .cube LUT Log/HLG 10-bit, dan jambatan auto-ingest 200 MP OEM</string>
+    <string name="drawer_item_pro_raw_camera">Kamera Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG Manual, 50/200 MP, video LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Kamera Pro</string>
+    <string name="shortcut_pro_camera_long">Buka Kamera Pro RAW</string>
+    <string name="leveler_qs_tile_label">Penyama Media</string>
+    <string name="leveler_qs_tile_off">Mati</string>
+    <string name="leveler_qs_tile_disabled">Tersembunyi</string>
+    <string name="leveler_qs_tile_card_title">Jubin Penyama Media</string>
+    <string name="leveler_qs_tile_card_sub">Togol pratetap Penyama Langsung aktif terakhir anda terus daripada Tetapan Pantas Android</string>
+    <string name="settings_opened_brightness_title">Kecerahan Semasa Membuka Media</string>
+    <string name="settings_opened_brightness_sub">Kecerahan tetingkap yang digunakan semasa melihat sebarang foto, RAW atau video (dipulihkan secara automatik semasa keluar)</string>
+    <string name="settings_opened_brightness_system_label">Lalai Sistem</string>
+    <string name="settings_opened_brightness_system_sub">Ikut kecerahan peranti sehingga dilaraskan dengan seretan tepi kiri</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Sentiasa 100%</string>
+    <string name="settings_opened_brightness_100_sub">Buka setiap foto, RAW dan video pada kecerahan maksimum</string>
+    <string name="settings_opened_brightness_custom_label">Tahap Tetap Tersuai</string>
+    <string name="settings_opened_brightness_custom_sub">Buka setiap item media pada peratusan kecerahan tetap</string>
+    <string name="settings_opened_brightness_remember_label">Ingat Tahap Pemapar Terakhir</string>
+    <string name="settings_opened_brightness_remember_sub">Guna semula kecerahan terakhir yang diseret di dalam pemapar</string>
+    <string name="settings_opened_brightness_custom_slider">Kecerahan Tersuai: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Seret Mendatar untuk Cari Halus</string>
+    <string name="settings_video_drag_seek_sub">Seret kiri/kanan pada video yang dimainkan untuk melangkau posisi dan bukannya meleret ke media seterusnya/sebelumnya</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Peningkatan Kekunci Naikkan Kelantangan Melebihi 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Benarkan langkah naikkan kelantangan perkakasan dalam pemapar untuk meningkat dalam kenaikan +10% melebihi 100% sehingga 200%</string>
 </resources>

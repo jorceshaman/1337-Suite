@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-laus offline vigurkort með stuðningi við PMTiles v3 svæðisbundin skjalasöfn og hnappaklasamyndun.</string>
     <string name="licenses_lib_mapdata_summary">Samþjöppuð offline vigur-gögn fyrir heimslönd og 34.302 borga GeoNames öfug-landfræðileg staðsetning.</string>
     <string name="drawer_item_transfers_queue">Upphal og niðurhal</string>
-    <string name="feature_transfers_queue_title">Upphal og niðurhal</string>
+    <string name="drawer_item_transfers_activity_quotas">Flutningar, virkni og kvótar</string>
+    <string name="drawer_sub_transfers_activity_quotas">Virkt upphal/niðurhal, breytingar og umbreytingar, samræmd saga og takmörk netþjóna</string>
+    <string name="feature_transfers_queue_title">Flutningar, virkni og kvótar</string>
     <string name="feature_transfers_queue_desc">Sameinuð biðröð fyrir virka, hlésetta, seinkaða og ókláraða .1337part flutninga fyrir allar einingar</string>
     <string name="settings_transfers_queue_search_sub">Skoða rauntímahraða, ástæður tafa, ókláraðar .1337part skrár og stjórn á framhaldi</string>
     <string name="thumbs_db_settings_card_sub">Staðbundin mappa sem geymir speglaðar pakkaðar tvíundar-smámyndir.1337db gagnasöfn (aldrei lausar myndir eða fjartengda hlutdeildarpakka)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Sleppa árekstraskrám</string>
     <string name="settings_network_history_retention_title">Varðveisla flutninga- og verksögu</string>
     <string name="settings_network_history_retention_sub">Hversu lengi lokið og misheppnuð atriði haldast í sögu flutningabiðraðar.</string>
+    <string name="settings_history_save_title">Vista flutnings- og verkssögu</string>
+    <string name="settings_history_save_sub">Haltu annál yfir loknum og misheppnuðum flutningum, breytingum og umbreytingum. Að slökkva á hreinsar vistaða annála tafarlaust án þess að eyða skrám.</string>
+    <string name="settings_history_exclude_private_title">Undanskilja faldar skrár og hvelfingar</string>
+    <string name="settings_history_exclude_private_sub">Fela .nomedia möppur, faldar LAN-deilingar, Cryptomator hvelfingar og læstar möppur úr sögu.</string>
     <string name="settings_history_retention_1d">24 klukkustundir</string>
     <string name="settings_history_retention_7d">7 dagar</string>
     <string name="settings_history_retention_30d">30 dagar (sjálfgefið)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Fullt SHA-256 upp í 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Fullt SHA-256 upp í 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Lesa alltaf fullt SHA-256</string>
+    <string name="feature_volume_booster_title">Hljóðstyrksörvun &amp; vörn gegn bjögun</string>
+    <string name="feature_volume_booster_desc">LoudnessEnhancer örvun í forriti og fyrir ytri forrit allt að +15 dB með soft-knee takmarkara, öryggisendurstillingu fyrir heyrnartól og flýtistillingarflís</string>
+    <string name="drawer_item_volume_booster">Hljóðstyrksauki</string>
+    <string name="drawer_sub_volume_booster">Örvun í forriti og kerfisörvun (+15 dB)</string>
+    <string name="booster_qs_tile_label">Hljóðstyrksörvun</string>
+    <string name="booster_qs_tile_off">Slökkt</string>
+    <string name="booster_qs_tile_disabled">Falið</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW myndavél</string>
+    <string name="feature_pro_raw_camera_desc">Handvirk Camera2 DNG RAW töku, 50/200 MP óþjöppuð, Log/HLG 10-bita .cube LUT myndband, og OEM 200 MP sjálfvirk brú</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW myndavél</string>
+    <string name="drawer_sub_pro_raw_camera">Handvirk DNG, 50/200 MP, Log/HLG LUT myndband</string>
+    <string name="shortcut_pro_camera_short">Pro myndavél</string>
+    <string name="shortcut_pro_camera_long">Opna Pro RAW myndavél</string>
+    <string name="leveler_qs_tile_label">Miðlajafnari</string>
+    <string name="leveler_qs_tile_off">Slökkt</string>
+    <string name="leveler_qs_tile_disabled">Falið</string>
+    <string name="leveler_qs_tile_card_title">Flís miðlajafnara</string>
+    <string name="leveler_qs_tile_card_sub">Virkjaðu síðasta virka „Live Leveler“-forstillingu beint úr flýtistillingum Android</string>
+    <string name="settings_opened_brightness_title">Birtustig við opnun miðils</string>
+    <string name="settings_opened_brightness_sub">Gluggabirtustig notað við skoðun á myndum, RAW-skrám eða myndböndum (endurstillist sjálfkrafa við lokun)</string>
+    <string name="settings_opened_brightness_system_label">Sjálfgefið kerfistungumál</string>
+    <string name="settings_opened_brightness_system_sub">Fylgja birtustigi tækis þar til því er breytt með því að draga á vinstri kanti</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Alltaf 100%</string>
+    <string name="settings_opened_brightness_100_sub">Opna allar myndir, RAW-skrár og myndbönd með hámarksbirtu</string>
+    <string name="settings_opened_brightness_custom_label">Sérsniðið fast birtustig</string>
+    <string name="settings_opened_brightness_custom_sub">Opna alla miðla með föstu birtustigi í prósentum</string>
+    <string name="settings_opened_brightness_remember_label">Muna síðasta birtustig</string>
+    <string name="settings_opened_brightness_remember_sub">Nota aftur síðasta birtustigið sem var valið í skoðaranum</string>
+    <string name="settings_opened_brightness_custom_slider">Sérsniðin birta: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Nákvæm leit með láréttum drætti</string>
+    <string name="settings_video_drag_seek_sub">Dragðu til vinstri/hægri á myndböndum sem eru í spilun til að flakka frekar en að strjúka á milli miðla</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Hækkun á hljóðstyrk yfir 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Leyfa hljóðstyrkstakkanum að auka hljóð í spilara í +10% skrefum umfram 100% upp í 200%</string>
 </resources>

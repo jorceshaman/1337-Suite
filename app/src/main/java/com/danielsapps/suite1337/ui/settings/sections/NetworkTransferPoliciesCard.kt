@@ -57,6 +57,8 @@ internal fun NetworkTransferPoliciesHeader(
     onSetExplorerShowThumbnails: (Boolean) -> Unit,
     onSetDefaultSyncConflictPolicy: (String) -> Unit,
     onSetTransferHistoryRetentionDays: (Int) -> Unit,
+    onSetSaveTransferConversionHistory: (Boolean) -> Unit = {},
+    onSetExcludePrivateHiddenFromHistory: (Boolean) -> Unit = {},
     onSetGenerateHashesWithThumbnails: (Boolean) -> Unit = {},
     onSetThumbHashScopeMode: (com.danielsapps.suite1337.core.explorer.thumbs.ThumbHashScopeMode) -> Unit = {},
     onSetThumbHashFullReadThreshold: (com.danielsapps.suite1337.core.explorer.thumbs.ThumbHashFullReadThreshold) -> Unit = {},
@@ -199,6 +201,30 @@ internal fun NetworkTransferPoliciesHeader(
             optionLabel = { retentionLabels[it] ?: "${it}d" },
             onOptionSelected = onSetTransferHistoryRetentionDays
         )
+
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(stringResource(R.string.settings_history_save_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.settings_history_save_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            SuiteSwitch(checked = settings.saveTransferConversionHistory, onCheckedChange = onSetSaveTransferConversionHistory)
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(stringResource(R.string.settings_history_exclude_private_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.settings_history_exclude_private_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            SuiteSwitch(checked = settings.excludePrivateHiddenFromHistory, onCheckedChange = onSetExcludePrivateHiddenFromHistory)
+        }
 
         Row(
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

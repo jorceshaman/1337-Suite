@@ -45,7 +45,8 @@ data class AiSubtitlesAndStemsUiState(
     val isStemRunning: Boolean = false,
     val stemProgressPercent: Int = 0,
     val stemStatusMessage: String? = null,
-    val exportProgress: MediaProgress? = null
+    val exportProgress: MediaProgress? = null,
+    val previewStemWavFiles: Map<com.danielsapps.suite1337.core.ai.stems.AudioStemKind, java.io.File> = emptyMap()
 )
 
 class AiSubtitlesAndStemsViewModel(
@@ -186,11 +187,14 @@ class AiSubtitlesAndStemsViewModel(
                         is StemSeparationProgress.Completed -> {
                             val uris = prog.result.exportedUriStrings.map(Uri::parse)
                             val first = uris.firstOrNull()
+                            val previewFiles = prog.result.previewStemWavPaths.mapValues { java.io.File(it.value) }
+                                .filterValues { it.isFile && it.length() > 44L }
                             _uiState.update {
                                 it.copy(
                                     isStemRunning = false,
                                     stemProgressPercent = 100,
                                     stemStatusMessage = appContext.getString(R.string.ai_stems_done_msg, uris.size),
+                                    previewStemWavFiles = previewFiles,
                                     exportProgress = if (first != null) {
                                         MediaProgress.Success(
                                             outputUri = first,
@@ -269,6 +273,12 @@ class AiSubtitlesAndStemsViewModel(
 
     fun isCapabilityInstalled(capability: LocalAiCapability): Boolean =
         localAiModelRepository.isCapabilityAvailable(capability)
+
+    override fun onCleared() {
+        super.onCleared()
+        activeStemJob?.cancel()
+        runCatching { java.io.File(appContext.cacheDir, "stems_mixer_preview").deleteRecursively() }
+    }
 
     private fun resolveDisplayName(uri: Uri): String {
         val fromQuery = runCatching {

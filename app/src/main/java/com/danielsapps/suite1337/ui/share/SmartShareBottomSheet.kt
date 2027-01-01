@@ -125,7 +125,9 @@ fun SmartShareBottomSheet(
     var selectedPreset by remember(uris) { mutableStateOf(SmartShareSizePreset.defaultPreset) }
     var presetMenuExpanded by remember { mutableStateOf(false) }
     var customSizeMbText by remember(uris) { mutableStateOf("10") }
-    var stripMetadata by remember(uris) { mutableStateOf(false) }
+    var stripMetadata by remember(settings.autoStripGpsSerialsOnShare) {
+        mutableStateOf(settings.autoStripGpsSerialsOnShare)
+    }
     var saveToGallery by remember(settings.saveSmartShareToGalleryDefault) {
         mutableStateOf(settings.saveSmartShareToGalleryDefault)
     }
@@ -164,14 +166,13 @@ fun SmartShareBottomSheet(
         customSizeMbText.trim().toDoubleOrNull()?.takeIf { it > 0.0 }
             ?.let { (it * SmartShareSizePreset.MB.toDouble()).toLong().coerceAtLeast(64L * 1024L) }
     }
-    val needsTranscode = remember(allResizableMedia, selectedPreset, customTargetBytes, totalSourceBytes, stripMetadata) {
-        val sizeTranscode = SmartShareTargetResolver.shouldTranscodeMedia(
+    val needsTranscode = remember(allResizableMedia, selectedPreset, customTargetBytes, totalSourceBytes) {
+        SmartShareTargetResolver.shouldTranscodeMedia(
             allResizableMedia = allResizableMedia,
             preset = selectedPreset,
             customTargetBytes = customTargetBytes,
             totalSourceBytes = totalSourceBytes
         )
-        sizeTranscode || (allResizableMedia && stripMetadata)
     }
     val isRunning = progressState is SmartShareProgress.Running
 
@@ -209,8 +210,18 @@ fun SmartShareBottomSheet(
                 val safeUris = withContext(Dispatchers.IO) {
                     storage?.cleanupStaleSmartShareFiles()
                     uris.mapIndexed { idx, uri ->
-                        val hint = descriptors.getOrNull(idx)?.displayName
-                        storage?.ensureSmartShareRetentionUri(uri, hint) ?: uri
+                        val desc = descriptors.getOrNull(idx)
+                        val hint = desc?.displayName
+                        if (allResizableMedia && stripMetadata) {
+                            com.danielsapps.suite1337.core.share.ShareExifScrubber.scrubCopyForShare(
+                                context = context,
+                                sourceUri = uri,
+                                displayName = hint ?: "shared_${idx + 1}.jpg",
+                                mimeType = desc?.mimeType ?: effectiveMime
+                            )
+                        } else {
+                            storage?.ensureSmartShareRetentionUri(uri, hint) ?: uri
+                        }
                     }
                 }
                 dispatchResolvedUris(safeUris, effectiveMime, target)
@@ -387,7 +398,7 @@ fun SmartShareBottomSheet(
                         onCheckedChange = { stripMetadata = it }
                     )
                     Text(
-                        text = stringResource(R.string.share_strip_metadata_check),
+                        text = stringResource(R.string.share_auto_strip_gps_serials),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f)
                     )

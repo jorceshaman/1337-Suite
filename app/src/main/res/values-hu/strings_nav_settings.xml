@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-szolgáltatásoktól mentes offline vektortérképek PMTiles v3 regionális archívum támogatással és gombostű csoportosítással.</string>
     <string name="licenses_lib_mapdata_summary">Kompakt, csomagolt offline világtérkép vektorok és 34 302 várost tartalmazó GeoNames fordított geokódoló.</string>
     <string name="drawer_item_transfers_queue">Feltöltések és letöltések</string>
-    <string name="feature_transfers_queue_title">Feltöltések és letöltések</string>
+    <string name="drawer_item_transfers_activity_quotas">Átvitelek, tevékenység és kvóták</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktív feltöltések/letöltések, szerkesztések és konvertálások, egységes előzmények és szerverhasználati korlátok</string>
+    <string name="feature_transfers_queue_title">Átvitelek, tevékenység és kvóták</string>
     <string name="feature_transfers_queue_desc">Egységes sor az összes modul aktív, szüneteltetett, késleltetett és folytatható .1337part átviteleihez</string>
     <string name="settings_transfers_queue_search_sub">Élő sebességek, késleltetési okok, részleges .1337part fájlok és folytatási vezérlők megtekintése</string>
     <string name="thumbs_db_settings_card_sub">A tükrözött csomagolt bináris bélyegkép-adatbázisokat (.1337db) tároló helyi mappa (soha ne tegyen ide laza képeket vagy távoli megosztási csomagokat)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Ütköző fájlok kihagyása</string>
     <string name="settings_network_history_retention_title">Átviteli és feladatelőzmények megőrzése</string>
     <string name="settings_network_history_retention_sub">Mennyi ideig maradjanak meg a befejezett és sikertelen elemek az Átviteli előzményekben.</string>
+    <string name="settings_history_save_title">Átviteli és feladatelőzmények mentése</string>
+    <string name="settings_history_save_sub">Napló vezetése a befejezett és sikertelen átvitelekről, szerkesztésekről és konvertálásokról. A kikapcsolás azonnal törli a mentett naplókat, a fájlok törlése nélkül.</string>
+    <string name="settings_history_exclude_private_title">Rejtett és tárolt elemek kizárása</string>
+    <string name="settings_history_exclude_private_sub">A .nomedia mappák, rejtett hálózati megosztások, Cryptomator tárolók és zárolt mappák elrejtése az előzményekből.</string>
     <string name="settings_history_retention_1d">24 óra</string>
     <string name="settings_history_retention_7d">7 nap</string>
     <string name="settings_history_retention_30d">30 nap (alapértelmezett)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Teljes SHA-256 16 MiB-ig</string>
     <string name="thumb_hash_threshold_64mb">Teljes SHA-256 64 MiB-ig</string>
     <string name="thumb_hash_threshold_always_full">Mindig teljes SHA-256 olvasása</string>
+    <string name="feature_volume_booster_title">Hangerő-erősítő és torzításgátló védelem</string>
+    <string name="feature_volume_booster_desc">Alkalmazáson belüli és külső LoudnessEnhancer erősítő +15 dB-ig lágy töréspontú limiterrel, fejhallgató biztonsági visszaállítással és Gyorsbeállítások csempével</string>
+    <string name="drawer_item_volume_booster">Hangerő-fokozó</string>
+    <string name="drawer_sub_volume_booster">Alkalmazáson belüli és rendszererősítés (+15 dB)</string>
+    <string name="booster_qs_tile_label">Hangerő-erősítés</string>
+    <string name="booster_qs_tile_off">Ki</string>
+    <string name="booster_qs_tile_disabled">Rejtett</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW kamera</string>
+    <string name="feature_pro_raw_camera_desc">Manuális Camera2 DNG RAW rögzítés, 50/200 MP rekeszezés nélküli, Log/HLG 10-bites .cube LUT videó, és OEM 200 MP automatikus betöltő híd</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Manuális DNG, 50/200 MP, Log/HLG LUT videó</string>
+    <string name="shortcut_pro_camera_short">Pro kamera</string>
+    <string name="shortcut_pro_camera_long">Pro RAW kamera megnyitása</string>
+    <string name="leveler_qs_tile_label">Médiaszintező</string>
+    <string name="leveler_qs_tile_off">Ki</string>
+    <string name="leveler_qs_tile_disabled">Rejtett</string>
+    <string name="leveler_qs_tile_card_title">Médiaszintező csempe</string>
+    <string name="leveler_qs_tile_card_sub">Váltson az utoljára használt Élő szintező előbeállításra közvetlenül az Android gyorsbeállításaiból</string>
+    <string name="settings_opened_brightness_title">Fényerő média megnyitásakor</string>
+    <string name="settings_opened_brightness_sub">Ablak fényereje fényképek, RAW fájlok vagy videók megtekintésekor (kilépéskor automatikusan visszaáll)</string>
+    <string name="settings_opened_brightness_system_label">Rendszer alapértelmezett</string>
+    <string name="settings_opened_brightness_system_sub">Eszköz fényerejének követése, amíg a bal szél húzásával nem módosítod</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Mindig 100%</string>
+    <string name="settings_opened_brightness_100_sub">Minden fénykép, RAW fájl és videó megnyitása maximális fényerővel</string>
+    <string name="settings_opened_brightness_custom_label">Egyéni rögzített szint</string>
+    <string name="settings_opened_brightness_custom_sub">Minden médiaelem megnyitása rögzített fényerőszázalékkal</string>
+    <string name="settings_opened_brightness_remember_label">Utolsó megtekintési szint megjegyzése</string>
+    <string name="settings_opened_brightness_remember_sub">A nézőben utoljára beállított fényerő ismételt alkalmazása</string>
+    <string name="settings_opened_brightness_custom_slider">Egyéni fényerő: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Vízszintes húzás finomkereséshez</string>
+    <string name="settings_video_drag_seek_sub">Videók közben balra/jobbra húzással keresés a pozícióban, a következő/előző médiára suhintás helyett</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Hangerő-növelő gomb 100% feletti erősítése</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Lehetővé teszi a hardveres Hangerő-növelő gomb használatát a nézőben, 10%-os lépésekben 200%-ig</string>
 </resources>

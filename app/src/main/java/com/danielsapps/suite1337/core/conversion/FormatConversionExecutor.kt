@@ -63,10 +63,11 @@ class FormatConversionExecutor(
     private val conversionNotificationController: EditConversionNotificationController? = null,
     private val fileUriResolver: (File) -> Uri = { Uri.fromFile(it) },
     private val ebookToM4bGeneratorProvider: (() -> com.danielsapps.suite1337.core.ai.local.tts.EbookToM4bGenerator?)? = null,
-    private val localAiImageEngineProvider: (() -> com.danielsapps.suite1337.core.ai.local.LocalAiImageEngine?)? = null
+    private val localAiImageEngineProvider: (() -> com.danielsapps.suite1337.core.ai.local.LocalAiImageEngine?)? = null,
+    private val soundFontPathProvider: () -> String? = { null }
 ) {
     private val mediaEngine by lazy {
-        HeadlessMediaConversionEngine(context, imageTranscoder, mediaJobRouter, fileUriResolver)
+        HeadlessMediaConversionEngine(context, imageTranscoder, mediaJobRouter, fileUriResolver, soundFontPathProvider)
     }
 
     private val _completionEvents = MutableSharedFlow<FormatConversionCompletionEvent>(extraBufferCapacity = 16)
@@ -126,26 +127,21 @@ class FormatConversionExecutor(
             val primaryOut = File(itemStage, outputFileName)
 
             when (target.id) {
-                // ---- Images & RAW ----
-                FormatConversionRegistry.IMG_JPG,
-                FormatConversionRegistry.IMG_PNG,
-                FormatConversionRegistry.IMG_WEBP,
-                FormatConversionRegistry.IMG_AVIF,
-                FormatConversionRegistry.IMG_PDF -> {
-                    val imageInput = if (sourceExt in FormatConversionRegistry.ICON_EXTS) {
-                        val raw = stagedInput.readBytes()
-                        val pngBytes = if (sourceExt == "icns") {
-                            IconFontAndLutConverters.extractLargestImageFromIcns(raw)
-                        } else {
-                            IconFontAndLutConverters.extractLargestImageFromIco(raw)
-                        }
-                        File(itemStage, "extracted_icon.png").apply { writeBytes(pngBytes) }
+                // ---- Images & RAW & .1337layers -> PNG / WebP / JPG / PDF / PSD ----
+                FormatConversionRegistry.IMG_JPG, FormatConversionRegistry.IMG_PNG, FormatConversionRegistry.IMG_WEBP,
+                FormatConversionRegistry.IMG_AVIF, FormatConversionRegistry.IMG_PDF, FormatConversionRegistry.IMG_PSD -> {
+                    if (sourceExt == com.danielsapps.suite1337.core.studio.layers.LayerProjectZipCodec.EXTENSION || target.id == FormatConversionRegistry.IMG_PSD) {
+                        com.danielsapps.suite1337.core.studio.layers.LayerProjectConversionAdapter.convertViaFormatRegistry(
+                            context, stagedInput, sourceExt, target.id, options.quality, primaryOut, imageTranscoder
+                        )
                     } else {
-                        stagedInput
-                    }
-                    val inputExt = if (imageInput !== stagedInput) "png" else sourceExt
-                    mediaEngine.convertImageOrRaw(imageInput, inputExt, target.id, options, primaryOut) { p ->
-                        onProgress(15 + (p * 70) / 100)
+                        val imageInput = if (sourceExt in FormatConversionRegistry.ICON_EXTS) {
+                            val raw = stagedInput.readBytes()
+                            val pngBytes = if (sourceExt == "icns") IconFontAndLutConverters.extractLargestImageFromIcns(raw) else IconFontAndLutConverters.extractLargestImageFromIco(raw)
+                            File(itemStage, "extracted_icon.png").apply { writeBytes(pngBytes) }
+                        } else stagedInput
+                        val inputExt = if (imageInput !== stagedInput) "png" else sourceExt
+                        mediaEngine.convertImageOrRaw(imageInput, inputExt, target.id, options, primaryOut) { p -> onProgress(15 + (p * 70) / 100) }
                     }
                 }
 

@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">PMTiles v3 ریجنل آرکائیو سپورٹ اور پن کلسٹرنگ کے ساتھ پلے-سروسز سے پاک آف لائن ویکٹر نقشے۔</string>
     <string name="licenses_lib_mapdata_summary">کمپیکٹ بنڈل آف لائن ورلڈ کنٹری ویکٹرز اور 34,302-شہروں کا جیو نیمز ریورس-جیو کوڈر۔</string>
     <string name="drawer_item_transfers_queue">اپ لوڈز اور ڈاؤن لوڈز</string>
-    <string name="feature_transfers_queue_title">اپ لوڈز اور ڈاؤن لوڈز</string>
+    <string name="drawer_item_transfers_activity_quotas">منتقلی، سرگرمی اور کوٹہ جات</string>
+    <string name="drawer_sub_transfers_activity_quotas">فعال اپ لوڈز/ڈاؤن لوڈز، ترامیم اور کنورژن، متحد ہسٹری، اور سرور کے استعمال کی حدود</string>
+    <string name="feature_transfers_queue_title">منتقلی، سرگرمی اور کوٹہ جات</string>
     <string name="feature_transfers_queue_desc">ہر ماڈیول میں فعال، موقوف، مؤخر، اور قابلِ دوبارہ شروع .1337part ٹرانسفرز کے لیے متحد قطار</string>
     <string name="settings_transfers_queue_search_sub">براہ راست رفتار، تاخیر کی وجوہات، جزوی .1337part فائلیں، اور دوبارہ شروع کرنے کے کنٹرول دیکھیں</string>
     <string name="thumbs_db_settings_card_sub">مقامی فولڈر جو عکس بند کردہ پیکڈ بائنری تھمبز ذخیرہ کرتا ہے۔1337db ڈیٹا بیس (کبھی بھی تصاویر یا ریموٹ شیئر پیک ضائع نہ کریں)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">متصادم فائلیں چھوڑ دیں</string>
     <string name="settings_network_history_retention_title">ٹرانسفر اور جاب ہسٹری کا تحفظ</string>
     <string name="settings_network_history_retention_sub">مکمل اور ناکام آئٹمز ٹرانسفر قطار کی ہسٹری میں کتنی دیر تک رہیں۔</string>
+    <string name="settings_history_save_title">منتقلی اور جاب کی ہسٹری محفوظ کریں</string>
+    <string name="settings_history_save_sub">مکمل اور ناکام منتقلیوں، ترامیم اور کنورژن کا لاگ رکھیں۔ اسے بند کرنے سے فائلیں حذف کیے بغیر محفوظ شدہ لاگز فوری طور پر صاف ہو جاتے ہیں۔</string>
+    <string name="settings_history_exclude_private_title">پوشیدہ اور والٹ آئٹمز کو خارج کریں</string>
+    <string name="settings_history_exclude_private_sub">ہسٹری سے .nomedia فولڈرز، پوشیدہ LAN شیئرز، Cryptomator والٹس اور مقفل فولڈرز کو چھپائیں۔</string>
     <string name="settings_history_retention_1d">24 گھنٹے</string>
     <string name="settings_history_retention_7d">7 دن</string>
     <string name="settings_history_retention_30d">30 دن (پہلے سے طے شدہ)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">16 MiB تک مکمل SHA-256</string>
     <string name="thumb_hash_threshold_64mb">64 MiB تک مکمل SHA-256</string>
     <string name="thumb_hash_threshold_always_full">ہمیشہ مکمل SHA-256 پڑھیں</string>
+    <string name="feature_volume_booster_title">والیوم بوسٹر اور اینٹی-کلپ گارڈ</string>
+    <string name="feature_volume_booster_desc">ان-ایپ اور ایکسٹرنل-ایپ LoudnessEnhancer بوسٹر +15 dB تک سافٹ-نی لمیٹر، ہیڈسیٹ سیفٹی ری سیٹ، اور کوئیک سیٹنگز ٹائل کے ساتھ</string>
+    <string name="drawer_item_volume_booster">والیوم بوسٹر</string>
+    <string name="drawer_sub_volume_booster">ان-ایپ اور سسٹم بوسٹ (+15 dB)</string>
+    <string name="booster_qs_tile_label">والیوم بوسٹ</string>
+    <string name="booster_qs_tile_off">آف</string>
+    <string name="booster_qs_tile_disabled">پوشیدہ</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">پرو RAW کیمرا</string>
+    <string name="feature_pro_raw_camera_desc">مینوئل Camera2 DNG RAW کیپچر، ان-بنڈ 50/200 MP، Log/HLG 10-bit .cube LUT ویڈیو، اور OEM 200 MP آٹو-انجسٹر برج</string>
+    <string name="drawer_item_pro_raw_camera">پرو RAW کیمرا</string>
+    <string name="drawer_sub_pro_raw_camera">مینوئل DNG، 50/200 MP، Log/HLG LUT ویڈیو</string>
+    <string name="shortcut_pro_camera_short">پرو کیمرا</string>
+    <string name="shortcut_pro_camera_long">پرو RAW کیمرا کھولیں</string>
+    <string name="leveler_qs_tile_label">میڈیا لیولر</string>
+    <string name="leveler_qs_tile_off">آف</string>
+    <string name="leveler_qs_tile_disabled">پوشیدہ</string>
+    <string name="leveler_qs_tile_card_title">میڈیا لیولر ٹائل</string>
+    <string name="leveler_qs_tile_card_sub">Android کوئیک سیٹنگز سے براہ راست اپنے آخری فعال لائیو لیولر پری سیٹ کو ٹوگل کریں</string>
+    <string name="settings_opened_brightness_title">میڈیا کھولتے وقت برائٹنس</string>
+    <string name="settings_opened_brightness_sub">کوئی بھی تصویر، RAW، یا ویڈیو دیکھتے وقت ونڈو کی برائٹنس لاگو ہوتی ہے (باہر نکلنے پر خود بخود بحال ہو جاتی ہے)</string>
+    <string name="settings_opened_brightness_system_label">سسٹم ڈیفالٹ</string>
+    <string name="settings_opened_brightness_system_sub">بائیں کنارے کو ڈریگ کر کے ایڈجسٹ کرنے تک ڈیوائس کی برائٹنس پر عمل کریں</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">ہمیشہ 100%</string>
+    <string name="settings_opened_brightness_100_sub">ہر تصویر، RAW، اور ویڈیو کو زیادہ سے زیادہ برائٹنس پر کھولیں</string>
+    <string name="settings_opened_brightness_custom_label">کسٹم فکسڈ لیول</string>
+    <string name="settings_opened_brightness_custom_sub">ہر میڈیا آئٹم کو ایک مقررہ برائٹنس فیصد پر کھولیں</string>
+    <string name="settings_opened_brightness_remember_label">آخری ویور لیول یاد رکھیں</string>
+    <string name="settings_opened_brightness_remember_sub">ویور کے اندر آخری بار ڈریگ کی گئی برائٹنس کو دوبارہ لاگو کریں</string>
+    <string name="settings_opened_brightness_custom_slider">کسٹم برائٹنس: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">افقی ڈریگ فائن سیک</string>
+    <string name="settings_video_drag_seek_sub">اگلی/پچھلی میڈیا پر سوائپ کرنے کے بجائے پوزیشن کو اسکرپ کرنے کے لیے چلنے والی ویڈیوز پر بائیں/دائیں ڈریگ کریں</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">والیوم-اپ کی بوسٹ 100% سے اوپر</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">ہارڈ ویئر والیوم-اپ کو ویور میں 100% سے 200% تک 10% کے اضافے کے ساتھ بوسٹ کرنے دیں</string>
 </resources>

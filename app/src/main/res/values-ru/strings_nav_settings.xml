@@ -1013,7 +1013,9 @@
     <string name="licenses_lib_maplibre_summary">Офлайн-векторные карты без использования сервисов Play, с поддержкой региональных архивов PMTiles v3 и кластеризацией меток.</string>
     <string name="licenses_lib_mapdata_summary">Компактные встроенные офлайн-векторы стран мира и геокодер GeoNames для 34,302 городов с обратным поиском.</string>
     <string name="drawer_item_transfers_queue">Загрузки</string>
-    <string name="feature_transfers_queue_title">Загрузки</string>
+    <string name="drawer_item_transfers_activity_quotas">Передачи, активность и квоты</string>
+    <string name="drawer_sub_transfers_activity_quotas">Активные загрузки/выгрузки, правки и конвертации, единая история и лимиты использования сервера</string>
+    <string name="feature_transfers_queue_title">Передачи, активность и квоты</string>
     <string name="feature_transfers_queue_desc">Единая очередь для активных, приостановленных, отложенных и возобновляемых .1337part-передач по всем модулям</string>
     <string name="settings_transfers_queue_search_sub">Просмотр скорости в реальном времени, причин задержки, частичных .1337part-файлов и элементов управления</string>
     <string name="thumbs_db_settings_card_sub">Локальная папка для хранения зеркальных упакованных бинарных миниатюр .1337db баз данных (никогда не теряйте изображения или удаленные общие пакеты)</string>
@@ -1075,6 +1077,10 @@
     <string name="settings_sync_conflict_skip">Пропустить конфликтующие файлы</string>
     <string name="settings_network_history_retention_title">Хранение истории передачи и заданий</string>
     <string name="settings_network_history_retention_sub">Как долго завершенные и неудачные элементы остаются в истории очереди передачи.</string>
+    <string name="settings_history_save_title">Сохранять историю передач и заданий</string>
+    <string name="settings_history_save_sub">Вести журнал завершенных и неудачных передач, правок и конвертаций. Отключение этой функции немедленно очищает сохраненные журналы, не удаляя файлы.</string>
+    <string name="settings_history_exclude_private_title">Исключить скрытые и защищенные элементы</string>
+    <string name="settings_history_exclude_private_sub">Скрывать папки .nomedia, сетевые ресурсы со скрытыми атрибутами, хранилища Cryptomator и заблокированные папки из истории.</string>
     <string name="settings_history_retention_1d">24 часа</string>
     <string name="settings_history_retention_7d">7 дней</string>
     <string name="settings_history_retention_30d">30 дней (по умолчанию)</string>
@@ -1151,4 +1157,38 @@
     <string name="thumb_hash_threshold_16mb">Полный SHA-256 до 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Полный SHA-256 до 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Всегда считывать полный SHA-256</string>
+    <string name="feature_volume_booster_title">Усилитель громкости и защита от клиппирования</string>
+    <string name="feature_volume_booster_desc">Усилитель громкости (LoudnessEnhancer) для приложений и системы до +15 дБ с лимитером, сбросом безопасности наушников и плиткой в быстрых настройках</string>
+    <string name="drawer_item_volume_booster">Усилитель громкости</string>
+    <string name="drawer_sub_volume_booster">Усиление громкости (приложения и система, +15 дБ)</string>
+    <string name="booster_qs_tile_label">Усиление громкости</string>
+    <string name="booster_qs_tile_off">Выкл.</string>
+    <string name="booster_qs_tile_disabled">Скрытые</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW Камера</string>
+    <string name="feature_pro_raw_camera_desc">Ручная съемка DNG RAW Camera2, несвязанные 50/200 Мп, Log/HLG 10-битное видео .cube LUT и мост автоматического захвата OEM 200 Мп</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW Камера</string>
+    <string name="drawer_sub_pro_raw_camera">Ручной DNG, 50/200 Мп, Log/HLG LUT видео</string>
+    <string name="shortcut_pro_camera_short">Pro Камера</string>
+    <string name="shortcut_pro_camera_long">Открыть Pro RAW Камеру</string>
+    <string name="leveler_qs_tile_label">Нормализатор медиа</string>
+    <string name="leveler_qs_tile_off">Выкл.</string>
+    <string name="leveler_qs_tile_disabled">Скрытые</string>
+    <string name="leveler_qs_tile_card_title">Плитка нормализатора медиа</string>
+    <string name="leveler_qs_tile_card_sub">Переключайте последний активный пресет Live Leveler прямо из быстрых настроек Android</string>
+    <string name="settings_opened_brightness_title">Яркость при открытии медиа</string>
+    <string name="settings_opened_brightness_sub">Яркость окна при просмотре фото, RAW или видео (автоматически восстанавливается при выходе)</string>
+    <string name="settings_opened_brightness_system_label">Системный по умолчанию</string>
+    <string name="settings_opened_brightness_system_sub">Следовать яркости устройства, пока она не изменена перетаскиванием по левому краю</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Всегда 100%</string>
+    <string name="settings_opened_brightness_100_sub">Открывать все фото, RAW и видео на максимальной яркости</string>
+    <string name="settings_opened_brightness_custom_label">Пользовательский фиксированный уровень</string>
+    <string name="settings_opened_brightness_custom_sub">Открывать все медиафайлы с фиксированным процентом яркости</string>
+    <string name="settings_opened_brightness_remember_label">Запоминать последний уровень яркости</string>
+    <string name="settings_opened_brightness_remember_sub">Применять последний уровень яркости, установленный перетаскиванием в плеере</string>
+    <string name="settings_opened_brightness_custom_slider">Пользовательская яркость: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Точная перемотка горизонтальным перетаскиванием</string>
+    <string name="settings_video_drag_seek_sub">Перетаскивайте влево/вправо на видео для прокрутки вместо свайпа к следующему/предыдущему медиа</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Усиление выше 100% кнопкой увеличения громкости</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Позволить аппаратной кнопке громкости увеличивать усиление в плеере с шагом +10% выше 100% до 200%</string>
 </resources>

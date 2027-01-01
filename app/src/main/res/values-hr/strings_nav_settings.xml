@@ -1012,7 +1012,9 @@
     <string name="licenses_lib_maplibre_summary">Izvanmrežne vektorske karte bez Play-Services s podrškom za regionalnu arhivu PMTiles v3 i grupiranjem oznaka.</string>
     <string name="licenses_lib_mapdata_summary">Kompaktni priloženi izvanmrežni vektori svjetskih zemalja i GeoNames reverzni geokoder za 34.302 grada.</string>
     <string name="drawer_item_transfers_queue">Prijenosi i preuzimanja</string>
-    <string name="feature_transfers_queue_title">Prijenosi i preuzimanja</string>
+    <string name="drawer_item_transfers_activity_quotas">Prijenosi, aktivnost i kvote</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktivna učitavanja/preuzimanja, uređivanja i konverzije, objedinjena povijest i ograničenja upotrebe poslužitelja</string>
+    <string name="feature_transfers_queue_title">Prijenosi, aktivnost i kvote</string>
     <string name="feature_transfers_queue_desc">Objedinjeni red za aktivne, pauzirane, odgođene i nastavljive .1337part prijenose kroz svaki modul</string>
     <string name="settings_transfers_queue_search_sub">Pregledajte brzine uživo, razloge odgode, djelomične .1337part datoteke i kontrole nastavka</string>
     <string name="thumbs_db_settings_card_sub">Lokalna mapa za pohranu zrcaljenih upakiranih binarnih sličica.1337db baza podataka (nikada ne gubite slike ili pakete udaljenih dijeljenja)</string>
@@ -1074,6 +1076,10 @@
     <string name="settings_sync_conflict_skip">Preskoči datoteke u sukobu</string>
     <string name="settings_network_history_retention_title">Zadržavanje povijesti prijenosa i zadataka</string>
     <string name="settings_network_history_retention_sub">Koliko dugo dovršene i neuspjele stavke ostaju u povijesti reda čekanja prijenosa.</string>
+    <string name="settings_history_save_title">Spremi povijest prijenosa i zadataka</string>
+    <string name="settings_history_save_sub">Vodite zapisnik o dovršenim i neuspjelim prijenosima, uređivanjima i konverzijama. Isključivanje odmah briše spremljene zapise bez brisanja datoteka.</string>
+    <string name="settings_history_exclude_private_title">Isključi skrivene i trezorske stavke</string>
+    <string name="settings_history_exclude_private_sub">Sakrij .nomedia mape, mrežne dijeljene resurse povezane sa skrivenim stavkama, Cryptomator trezore i zaključane mape iz povijesti.</string>
     <string name="settings_history_retention_1d">24 sata</string>
     <string name="settings_history_retention_7d">7 dana</string>
     <string name="settings_history_retention_30d">30 dana (zadano)</string>
@@ -1150,4 +1156,38 @@
     <string name="thumb_hash_threshold_16mb">Puni SHA-256 do 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Puni SHA-256 do 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Uvijek pročitaj puni SHA-256</string>
+    <string name="feature_volume_booster_title">Pojačivač glasnoće i zaštita protiv distorzije</string>
+    <string name="feature_volume_booster_desc">LoudnessEnhancer unutar i izvan aplikacije do +15 dB s limiterom za meko koljeno, sigurnosnim resetiranjem za slušalice i pločicom za brze postavke</string>
+    <string name="drawer_item_volume_booster">Pojačivač glasnoće</string>
+    <string name="drawer_sub_volume_booster">Poboljšanje unutar aplikacije i sustava (+15 dB)</string>
+    <string name="booster_qs_tile_label">Pojačanje glasnoće</string>
+    <string name="booster_qs_tile_off">Isključeno</string>
+    <string name="booster_qs_tile_disabled">Skriveno</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW kamera</string>
+    <string name="feature_pro_raw_camera_desc">Ručno Camera2 DNG RAW snimanje, nebinirani 50/200 MP, Log/HLG 10-bit .cube LUT video i OEM 200 MP most za automatski unos</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Ručni DNG, 50/200 MP, Log/HLG LUT video</string>
+    <string name="shortcut_pro_camera_short">Pro kamera</string>
+    <string name="shortcut_pro_camera_long">Otvori Pro RAW kameru</string>
+    <string name="leveler_qs_tile_label">Izravnivač medija</string>
+    <string name="leveler_qs_tile_off">Isključeno</string>
+    <string name="leveler_qs_tile_disabled">Skriveno</string>
+    <string name="leveler_qs_tile_card_title">Pločica izravnivača medija</string>
+    <string name="leveler_qs_tile_card_sub">Uključite svoju posljednju aktivnu postavku Live Leveler izravno iz brzih postavki sustava Android</string>
+    <string name="settings_opened_brightness_title">Svjetlina pri otvaranju medija</string>
+    <string name="settings_opened_brightness_sub">Svjetlina prozora primijenjena pri gledanju bilo koje fotografije, RAW datoteke ili videozapisa (automatski se vraća pri izlasku)</string>
+    <string name="settings_opened_brightness_system_label">Zadano od sustava</string>
+    <string name="settings_opened_brightness_system_sub">Prati svjetlinu uređaja dok se ne prilagodi povlačenjem lijevog ruba</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Uvijek 100%</string>
+    <string name="settings_opened_brightness_100_sub">Otvori svaku fotografiju, RAW i videozapis pri maksimalnoj svjetlini</string>
+    <string name="settings_opened_brightness_custom_label">Prilagođena fiksna razina</string>
+    <string name="settings_opened_brightness_custom_sub">Otvori svaku medijsku stavku pri fiksnom postotku svjetline</string>
+    <string name="settings_opened_brightness_remember_label">Zapamti posljednju razinu gledatelja</string>
+    <string name="settings_opened_brightness_remember_sub">Ponovno primijeni posljednju svjetlinu povučenu unutar preglednika</string>
+    <string name="settings_opened_brightness_custom_slider">Prilagođena svjetlina: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontalno povlačenje za precizno traženje</string>
+    <string name="settings_video_drag_seek_sub">Povucite lijevo/desno na videozapisima koji se reproduciraju za pomicanje položaja umjesto prevlačenja na sljedeći/prethodni medij</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Pojačanje tipkom za pojačavanje zvuka iznad 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Dopusti hardverskoj tipki za pojačavanje zvuka povećanje u pregledniku u koracima od +10% iznad 100% do 200%</string>
 </resources>

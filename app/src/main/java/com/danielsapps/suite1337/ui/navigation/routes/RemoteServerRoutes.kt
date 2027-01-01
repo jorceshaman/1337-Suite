@@ -116,7 +116,11 @@ internal fun NavGraphBuilder.remoteServerRoutes(
             onRequestPrivacyUnlock = requestPrivacyUnlock,
             onOpenSettings = { navController.navigate(AppRoutes.SETTINGS) },
             onOpenCloudAccounts = { navController.navigate(AppRoutes.CLOUD_ACCOUNTS) },
-            onOpenActivityHub = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenActivityHub = {
+                navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                    launchSingleTop = true
+                }
+            },
             onBack = { navController.popBackStack() }
         )
     }
@@ -174,7 +178,11 @@ internal fun NavGraphBuilder.remoteServerRoutes(
                     showImmichSetup = true
                 }
             },
-            onOpenActivityHub = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenActivityHub = {
+                navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                    launchSingleTop = true
+                }
+            },
             onOpenExportsInExplorer = if (settings.isFeatureVisible(AppFeature.FILE_EXPLORER)) {
                 {
                     val exportDir = File(
@@ -384,65 +392,20 @@ internal fun NavGraphBuilder.remoteServerRoutes(
         }
     }
 
-    // Unified Resumable Transfers Queue ("Uploads & Downloads")
+    // Unified 4-Tab Hub ("Transfers, Activity & Quotas")
     composable(
         AppRoutes.TRANSFERS_QUEUE_PATTERN,
         arguments = listOf(androidx.navigation.navArgument("tab") { type = androidx.navigation.NavType.StringType; nullable = true; defaultValue = null })
     ) { backStackEntry ->
         val initialQueueTab = com.danielsapps.suite1337.ui.transfer.QueueHubTab.fromRouteArg(backStackEntry.arguments?.getString("tab"))
-        val registry = container.unifiedTransferRegistry
-        val vm: com.danielsapps.suite1337.ui.transfer.TransfersQueueViewModel = viewModel(
-            factory = com.danielsapps.suite1337.ui.transfer.TransfersQueueViewModel.Factory(registry)
-        )
-        var editServerId by remember { mutableStateOf<String?>(null) }
-        val editGuidedController = remember {
-            GuidedAddServerController(
-                serverConfigRepository = container.serverConfigRepository,
-                endpointResolver = container.twoTierEndpointResolver
-            )
-        }
-        val activeEditServiceId = editServerId?.let { RemoteServiceId.fromId(it) }
-        if (activeEditServiceId != null) {
-            GuidedAddServerDialog(
-                controller = editGuidedController,
-                settings = settings,
-                initialServiceId = activeEditServiceId,
-                forcePrimarySlot = true,
-                onDismiss = { editServerId = null },
-                onSaved = {
-                    val savedId = activeEditServiceId.id
-                    editServerId = null
-                    container.notifyServerCredentialsSavedForTransfers(savedId)
-                }
-            )
-        }
-        val pendingQueueFocus by container.pendingQueueFocusFlow.collectAsStateWithLifecycle()
-        com.danielsapps.suite1337.ui.transfer.TransfersQueueScreen(
-            viewModel = vm,
+        UnifiedTransfersHubRoute(
+            container = container,
+            navController = navController,
+            context = context,
+            settings = settings,
             initialTab = initialQueueTab,
-            editConversionRegistry = container.unifiedEditConversionRegistry,
-            historyEnabled = settings.transferHistoryRetentionDays > 0,
-            deepLinkFocusRequest = pendingQueueFocus,
-            onConsumeDeepLinkFocus = { container.pendingQueueFocusFlow.value = null },
-            onBack = { navController.popBackStack() },
-            onEditServer = { serverId ->
-                if (RemoteServiceId.fromId(serverId) != null) {
-                    editServerId = serverId
-                } else {
-                    navController.navigate(AppRoutes.SETTINGS)
-                }
-            },
-            onRevealInFolder = { item ->
-                val target = if (item.destParentUri.contains(":") &&
-                    !com.danielsapps.suite1337.core.remote.transfer.ResumableTransferLedger.looksLikeLocalFilePath(item.destParentUri)
-                ) {
-                    val mount = item.destParentUri.substringBefore(":")
-                    val path = item.destParentUri.substringAfter(":")
-                    AppRoutes.explorerRoute(mountId = mount, path = path)
-                } else {
-                    AppRoutes.explorerRoute(path = item.destParentUri)
-                }
-                navController.navigate(target)
+            openClassifiedUri = { uri, mime ->
+                navController.navigate(AppRoutes.mediaViewerStandaloneRoute(uri, mime))
             }
         )
     }

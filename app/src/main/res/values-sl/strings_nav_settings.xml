@@ -1013,7 +1013,9 @@
     <string name="licenses_lib_maplibre_summary">Povezovalni vektorski zemljevidi brez storitev Play-Services s podporo za regionalni arhiv PMTiles v3 in združevanjem žebljičkov.</string>
     <string name="licenses_lib_mapdata_summary">Kompaktni vključeni vektorski zemljevidi sveta brez povezave in geokodirnik GeoNames za 34.302 mest.</string>
     <string name="drawer_item_transfers_queue">Prenosi in prenos v sistem</string>
-    <string name="feature_transfers_queue_title">Prenosi in prenos v sistem</string>
+    <string name="drawer_item_transfers_activity_quotas">Prenosi, dejavnost in kvote</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktivni prenosi, urejanja in pretvorbe, združena zgodovina ter omejitve uporabe strežnika</string>
+    <string name="feature_transfers_queue_title">Prenosi, dejavnost in kvote</string>
     <string name="feature_transfers_queue_desc">Poenotena čakalna vrsta za aktivne, zaustavljene, zakasnjene in .1337part prenose z možnostjo nadaljevanja v vseh modulih</string>
     <string name="settings_transfers_queue_search_sub">Ogled hitrosti v živo, razlogov za zakasnitev, delnih .1337part datotek in kontrol za nadaljevanje</string>
     <string name="thumbs_db_settings_card_sub">Lokalna mapa za shranjevanje zrcaljenih pakiranih binarnih sličic.1337db podatkovnih baz (nikoli ohlapnih slik ali oddaljenih paketov v skupni rabi)</string>
@@ -1075,6 +1077,10 @@
     <string name="settings_sync_conflict_skip">Preskoči datoteke s konflikti</string>
     <string name="settings_network_history_retention_title">Ohranjanje zgodovine prenosov in opravil</string>
     <string name="settings_network_history_retention_sub">Kako dolgo ostanejo dokončani in neuspešni elementi v zgodovini čakalne vrste prenosov.</string>
+    <string name="settings_history_save_title">Shrani zgodovino prenosov in opravil</string>
+    <string name="settings_history_save_sub">Ohrani dnevnik dokončanih in neuspešnih prenosov, urejanj in pretvorb. Izklop takoj počisti shranjene dnevnike, ne da bi pri tem izbrisal datoteke.</string>
+    <string name="settings_history_exclude_private_title">Izključi skrite in zaščitene predmete</string>
+    <string name="settings_history_exclude_private_sub">Skrij mape .nomedia, skrite LAN skupne rabe, trezorje Cryptomator in zaklenjene mape iz zgodovine.</string>
     <string name="settings_history_retention_1d">24 ur</string>
     <string name="settings_history_retention_7d">7 dni</string>
     <string name="settings_history_retention_30d">30 dni (privzeto)</string>
@@ -1151,4 +1157,38 @@
     <string name="thumb_hash_threshold_16mb">Polni SHA-256 do 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Polni SHA-256 do 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Vedno preberi polni SHA-256</string>
+    <string name="feature_volume_booster_title">Ojačevalnik glasnosti in zaščita proti popačenju</string>
+    <string name="feature_volume_booster_desc">Ojačevalnik LoudnessEnhancer v aplikaciji in zunaj nje do +15 dB z omejevalnikom mehkega kolena, ponastavitvijo varnosti slušalk in ploščico s hitrimi nastavitvami</string>
+    <string name="drawer_item_volume_booster">Ojačevalec glasnosti</string>
+    <string name="drawer_sub_volume_booster">Ojačitev v aplikaciji in sistemu (+15 dB)</string>
+    <string name="booster_qs_tile_label">Ojačitev glasnosti</string>
+    <string name="booster_qs_tile_off">Izklopljeno</string>
+    <string name="booster_qs_tile_disabled">Skrito</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW kamera</string>
+    <string name="feature_pro_raw_camera_desc">Ročno zajemanje DNG RAW s Camera2, nezdruženo 50/200 MP, Log/HLG 10-bitni .cube LUT video in most za samodejni vnos OEM 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Ročni DNG, 50/200 MP, Log/HLG LUT video</string>
+    <string name="shortcut_pro_camera_short">Pro kamera</string>
+    <string name="shortcut_pro_camera_long">Odpri Pro RAW kamero</string>
+    <string name="leveler_qs_tile_label">Izravnalnik medijev</string>
+    <string name="leveler_qs_tile_off">Izklopljeno</string>
+    <string name="leveler_qs_tile_disabled">Skrito</string>
+    <string name="leveler_qs_tile_card_title">Ploščica izravnalnika medijev</string>
+    <string name="leveler_qs_tile_card_sub">Preklopite svojo zadnjo aktivno prednastavitev Live Leveler neposredno iz hitrih nastavitev Androida</string>
+    <string name="settings_opened_brightness_title">Svetlost ob odpiranju medija</string>
+    <string name="settings_opened_brightness_sub">Svetlost okna, uporabljena med ogledom katere koli fotografije, datoteke RAW ali videoposnetka (samodejno se obnovi ob izhodu)</string>
+    <string name="settings_opened_brightness_system_label">Sistemsko privzeto</string>
+    <string name="settings_opened_brightness_system_sub">Sledi svetlosti naprave, dokler ni prilagojena s potegom po levem robu</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Vedno 100 %</string>
+    <string name="settings_opened_brightness_100_sub">Odprite vsako fotografijo, datoteko RAW in videoposnetek pri največji svetlosti</string>
+    <string name="settings_opened_brightness_custom_label">Fiksna raven po meri</string>
+    <string name="settings_opened_brightness_custom_sub">Odprite vsak medijski element pri fiksni odstotni vrednosti svetlosti</string>
+    <string name="settings_opened_brightness_remember_label">Zapomni si zadnjo raven pregledovalnika</string>
+    <string name="settings_opened_brightness_remember_sub">Ponovno uporabi zadnjo raven svetlosti, nastavljeno s potegom v pregledovalniku</string>
+    <string name="settings_opened_brightness_custom_slider">Svetlost po meri: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Natančno iskanje z vodoravnim potegom</string>
+    <string name="settings_video_drag_seek_sub">Povlecite levo/desno po videoposnetkih, ki se predvajajo, za premikanje po položaju namesto drsenja do naslednjega/prejšnjega medija</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Povečanje nad 100 % s tipko za povečanje glasnosti</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Dovoli strojni tipki za povečanje glasnosti povečavo v pregledovalniku v korakih po +10 % nad 100 % do 200 %</string>
 </resources>

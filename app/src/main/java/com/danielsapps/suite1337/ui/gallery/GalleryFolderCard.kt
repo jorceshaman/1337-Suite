@@ -270,6 +270,24 @@ internal fun FolderCard(
                                 )
                             }
                         }
+                    } else if (folder.lanMeta != null) {
+                        LanFolderTopOverlayBadges(meta = folder.lanMeta)
+                        if (folder.groupedSubfolderCount > 0) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.secondary,
+                                shape = RoundedCornerShape(6.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.gallery_grouped_subfolders_badge, folder.groupedSubfolderCount),
+                                    color = MaterialTheme.colorScheme.onSecondary,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                                )
+                            }
+                        }
                     } else if (folder.isRollupParent) {
                         Surface(
                             color = MaterialTheme.colorScheme.secondary,
@@ -287,7 +305,11 @@ internal fun FolderCard(
                                     modifier = Modifier.size(11.dp)
                                 )
                                 Text(
-                                    text = "${folder.memberBucketIds.size + if (folder.ownsDirectMedia) 1 else 0}",
+                                    text = if (folder.groupedSubfolderCount > 0) {
+                                        stringResource(R.string.gallery_grouped_subfolders_badge, folder.groupedSubfolderCount)
+                                    } else {
+                                        "${folder.memberBucketIds.size + if (folder.ownsDirectMedia) 1 else 0}"
+                                    },
                                     color = MaterialTheme.colorScheme.onSecondary,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
@@ -298,8 +320,6 @@ internal fun FolderCard(
                         if (folder.hasNomedia || folder.isHiddenFolder) {
                             NomediaBadge()
                         }
-                    } else if (folder.lanMeta != null) {
-                        LanFolderTopOverlayBadges(meta = folder.lanMeta)
                     } else if (folder.isHiddenFolder || folder.hasNomedia) {
                         NomediaBadge()
                     }

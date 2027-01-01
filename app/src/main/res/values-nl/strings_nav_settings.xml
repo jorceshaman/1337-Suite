@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-vrije offline vectorkaarten met ondersteuning voor PMTiles v3 regionale archieven en pin-clustering.</string>
     <string name="licenses_lib_mapdata_summary">Compacte gebundelde offline wereld-landvectoren en GeoNames reverse-geocoder voor 34.302 steden.</string>
     <string name="drawer_item_transfers_queue">Uploads &amp; Downloads</string>
-    <string name="feature_transfers_queue_title">Uploads &amp; Downloads</string>
+    <string name="drawer_item_transfers_activity_quotas">Overdrachten, activiteit &amp; quota</string>
+    <string name="drawer_sub_transfers_activity_quotas">Actieve uploads/downloads, bewerkingen &amp; conversies, geünificeerde geschiedenis en servergebruikslimieten</string>
+    <string name="feature_transfers_queue_title">Overdrachten, activiteit &amp; quota</string>
     <string name="feature_transfers_queue_desc">Geïntegreerde wachtrij voor actieve, gepauzeerde, vertraagde en hervatbare .1337part overdrachten uit alle modules</string>
     <string name="settings_transfers_queue_search_sub">Bekijk live snelheden, redenen voor vertraging, gedeeltelijke .1337part bestanden en hervatbesturing</string>
     <string name="thumbs_db_settings_card_sub">Lokale map waarin gespiegelde gepakte binaire thumbnail-databases worden opgeslagen.1337db (nooit losse afbeeldingen of externe gedeelde pakketten)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Conflicterende bestanden overslaan</string>
     <string name="settings_network_history_retention_title">Retentie van overdracht- en taakgeschiedenis</string>
     <string name="settings_network_history_retention_sub">Hoe lang voltooide en mislukte items in de geschiedenis van de overdrachtswachtrij blijven staan.</string>
+    <string name="settings_history_save_title">Overdracht- &amp; taakgeschiedenis opslaan</string>
+    <string name="settings_history_save_sub">Houd een logboek bij van voltooide en mislukte overdrachten, bewerkingen en conversies. Uitschakelen wist opgeslagen logboeken onmiddellijk zonder bestanden te verwijderen.</string>
+    <string name="settings_history_exclude_private_title">Verborgen &amp; Kluis-items uitsluiten</string>
+    <string name="settings_history_exclude_private_sub">Verberg .nomedia-mappen, aan verborgen gekoppelde LAN-shares, Cryptomator-kluizen en vergrendelde mappen uit de Geschiedenis.</string>
     <string name="settings_history_retention_1d">24 uur</string>
     <string name="settings_history_retention_7d">7 dagen</string>
     <string name="settings_history_retention_30d">30 dagen (standaard)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Volledige SHA-256 tot 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Volledige SHA-256 tot 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Altijd volledige SHA-256 lezen</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-Clip Guard</string>
+    <string name="feature_volume_booster_desc">In-app en externe-app LoudnessEnhancer-booster tot +15 dB met soft-knee begrenzer, headset-veiligheidsreset en tegel voor snelle instellingen</string>
+    <string name="drawer_item_volume_booster">Volume-versterker</string>
+    <string name="drawer_sub_volume_booster">In-app &amp; systeembolst (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume Boost</string>
+    <string name="booster_qs_tile_off">Uit</string>
+    <string name="booster_qs_tile_disabled">Verborgen</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW-camera</string>
+    <string name="feature_pro_raw_camera_desc">Handmatige Camera2 DNG RAW-opname, ongebinnde 50/200 MP, Log/HLG 10-bits .cube LUT-video en OEM 200 MP auto-ingest bridge</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW-camera</string>
+    <string name="drawer_sub_pro_raw_camera">Handmatige DNG, 50/200 MP, Log/HLG LUT-video</string>
+    <string name="shortcut_pro_camera_short">Pro-camera</string>
+    <string name="shortcut_pro_camera_long">Open Pro RAW-camera</string>
+    <string name="leveler_qs_tile_label">Media-leveler</string>
+    <string name="leveler_qs_tile_off">Uit</string>
+    <string name="leveler_qs_tile_disabled">Verborgen</string>
+    <string name="leveler_qs_tile_card_title">Media-leveler-tegel</string>
+    <string name="leveler_qs_tile_card_sub">Schakel direct je laatst actieve Live Leveler-voorinstelling in via de snelle instellingen van Android</string>
+    <string name="settings_opened_brightness_title">Helderheid bij openen media</string>
+    <string name="settings_opened_brightness_sub">Vensterhelderheid toegepast bij het bekijken van foto\'s, RAW-bestanden of video\'s (herstelt automatisch bij afsluiten)</string>
+    <string name="settings_opened_brightness_system_label">Systeemstandaard</string>
+    <string name="settings_opened_brightness_system_sub">Volg apparaathelderheid totdat deze wordt aangepast door aan de linkerkant te slepen</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Altijd 100%</string>
+    <string name="settings_opened_brightness_100_sub">Open elke foto, RAW-bestand en video op maximale helderheid</string>
+    <string name="settings_opened_brightness_custom_label">Aangepast vast niveau</string>
+    <string name="settings_opened_brightness_custom_sub">Open elk mediabestand op een vast helderheidspercentage</string>
+    <string name="settings_opened_brightness_remember_label">Onthoud laatste kijkerniveau</string>
+    <string name="settings_opened_brightness_remember_sub">Pas de laatst gebruikte helderheid in de viewer opnieuw toe</string>
+    <string name="settings_opened_brightness_custom_slider">Aangepaste helderheid: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontaal slepen voor nauwkeurig zoeken</string>
+    <string name="settings_video_drag_seek_sub">Sleep naar links/rechts op afspelende video\'s om door de positie te scrollen in plaats van te vegen naar de volgende/vorige media</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Volume-omhoogtoets boost boven 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Laat de hardware-volumeknop in de viewer de boost met stappen van +10% verhogen tot boven 100% tot maximaal 200%</string>
 </resources>

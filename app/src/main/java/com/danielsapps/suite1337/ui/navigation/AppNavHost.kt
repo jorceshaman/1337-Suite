@@ -157,10 +157,11 @@ fun AppNavHost(container: AppContainer) {
         AppRoutes.TRACKS_AUDIO_SYNC, AppRoutes.LOCAL_AI_STUDIO, AppRoutes.IOPAINT_STUDIO, AppRoutes.SNAPOTTER_STUDIO,
         AppRoutes.VISION_AI_STUDIO, AppRoutes.AI_ENHANCER_STUDIO, AppRoutes.LAYER_PHOTO_STUDIO, AppRoutes.COLLAGE_MAKER,
         AppRoutes.IMAGE_STITCH_SPLIT, AppRoutes.COLOR_QR_TOOLS, AppRoutes.PDF_VIEWER, AppRoutes.DOCUMENT_SCANNER,
-        AppRoutes.COMIC_READER, AppRoutes.EPUB_READER
+        AppRoutes.COMIC_READER, AppRoutes.EPUB_READER, AppRoutes.PRO_RAW_CAMERA, AppRoutes.PHOTO_SCAN, AppRoutes.PHOTO_EDIT_STACK, AppRoutes.PORTRAIT_STUDIO, AppRoutes.BEST_TAKE_STUDIO
     )
     val hideMiniPlayer = currentRoute in setOf(
-        AppRoutes.MEDIA_VIEWER, AppRoutes.MEDIA_VIEWER_STANDALONE, AppRoutes.MEDIA_PLAYER, AppRoutes.SETUP_WIZARD
+        AppRoutes.MEDIA_VIEWER, AppRoutes.MEDIA_VIEWER_STANDALONE, AppRoutes.MEDIA_PLAYER, AppRoutes.SETUP_WIZARD,
+        AppRoutes.PRO_RAW_CAMERA, AppRoutes.PHOTO_SCAN
     )
     val pipController = LocalPipHostController.current
     val isInPipMode by pipController?.isInPipMode?.collectAsStateWithLifecycle() ?: remember { mutableStateOf(false) }
@@ -211,6 +212,7 @@ fun AppNavHost(container: AppContainer) {
     val showNowPlayingSheetState = remember { mutableStateOf(false) }
     val activeSmartShareUrisState = remember { mutableStateOf<List<Uri>>(emptyList()) }
     val activeConversionSourcesState = remember { mutableStateOf<List<ConversionSourceRef>?>(null) }
+    val activeBatchLookTargetsState = remember { mutableStateOf<List<com.danielsapps.suite1337.core.studio.photo.stack.BatchLookTarget>>(emptyList()) }
     val activeLocalSendUrisState = remember { mutableStateOf<List<Uri>>(emptyList()) }
     val activePaperlessUploadState = remember { mutableStateOf<Triple<File, String, String>?>(null) }
     var pendingPaperlessQueue by remember { mutableStateOf<List<Triple<File, String, String>>>(emptyList()) }
@@ -282,6 +284,28 @@ fun AppNavHost(container: AppContainer) {
                 )
                 navController.navigate(
                     AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)
+                ) { launchSingleTop = true }
+                coord.markConsumed(event.eventNonce)
+            }
+            is com.danielsapps.suite1337.core.navigation.NotificationDeepLinkTarget.HistoryTab3 -> {
+                container.pendingQueueFocusFlow.value = Triple(
+                    com.danielsapps.suite1337.ui.transfer.QueueHubTab.HISTORY,
+                    target.focusRecordId,
+                    event.eventNonce
+                )
+                navController.navigate(
+                    AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.HISTORY)
+                ) { launchSingleTop = true }
+                coord.markConsumed(event.eventNonce)
+            }
+            is com.danielsapps.suite1337.core.navigation.NotificationDeepLinkTarget.QuotasLimitsTab4 -> {
+                container.pendingQueueFocusFlow.value = Triple(
+                    com.danielsapps.suite1337.ui.transfer.QueueHubTab.QUOTAS_LIMITS,
+                    target.focusServiceId,
+                    event.eventNonce
+                )
+                navController.navigate(
+                    AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.QUOTAS_LIMITS)
                 ) { launchSingleTop = true }
                 coord.markConsumed(event.eventNonce)
             }
@@ -393,6 +417,18 @@ fun AppNavHost(container: AppContainer) {
                                             settings,
                                             privacyUnlocked
                                         ))
+                            }
+                        }) ||
+                    (com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.isSessionScope(bucket) &&
+                        run {
+                            val session = com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.getSession(bucket)
+                            if (session == null) {
+                                true
+                            } else {
+                                (session.containsHiddenItems && (!privacyUnlocked || !settings.showHiddenFolders)) ||
+                                    session.lanBucketIds.any {
+                                        !container.lanGalleryRepository.isLanBucketPermitted(it, settings, privacyUnlocked)
+                                    }
                             }
                         })
                 (targetsHidden && (!privacyUnlocked || !settings.showHiddenFolders)) ||
@@ -642,7 +678,11 @@ fun AppNavHost(container: AppContainer) {
         explorerQuickActions = if (currentRoute?.startsWith("explorer") == true) explorerQuickActions else null,
         gesturesEnabled = drawerGesturesEnabled,
         onSelectItem = ::navigateFromDrawer,
-        onOpenActivityHub = { DrawerDestinationRegistry.findItemByRouteOrId(DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS)?.let(::navigateFromDrawer) },
+        onOpenActivityHub = {
+            navController.navigate(
+                AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)
+            ) { launchSingleTop = true }
+        },
         onToggleGroupExpanded = { groupId -> navScope.launch { container.appSettingsPreferences.toggleDrawerGroupExpanded(groupId) } },
         onSetSectionOrder = { sectionIds -> navScope.launch { container.appSettingsPreferences.setDrawerSectionOrder(sectionIds) } },
         onSetSubItemOrder = { groupId, itemIds -> navScope.launch { container.appSettingsPreferences.setDrawerSubItemOrder(groupId, itemIds) } },
@@ -679,6 +719,13 @@ fun AppNavHost(container: AppContainer) {
                 Modifier.fillMaxSize().padding(bottom = outerPadding.calculateBottomPadding()).consumeWindowInsets(outerPadding)
             } else Modifier.fillMaxSize()
             Box(modifier = contentModifier) {
+                com.danielsapps.suite1337.ui.studio.portrait.ProvidePhotoStudioLaunchers(
+                    settings = settings,
+                    onOpenPhotoStack = { uri, look -> navController.navigate(AppRoutes.photoEditStackRoute(uri, look)) { launchSingleTop = true } },
+                    onOpenBatchLook = { targets -> activeBatchLookTargetsState.value = targets },
+                    onOpenPortraitStudio = { uri -> navController.navigate(AppRoutes.portraitStudioRoute(uri)) { launchSingleTop = true } },
+                    onOpenBestTake = { uris -> launchWithSelection(uris, AppRoutes.BEST_TAKE_STUDIO) }
+                ) {
                 CompositionLocalProvider(
                     LocalAppNavigationChrome provides AppNavigationChrome(
                         openDrawer = { navScope.launch { drawerState.open() } },
@@ -720,11 +767,13 @@ fun AppNavHost(container: AppContainer) {
                         photoToolRoutes(container, navController, settings, ::openSmartShare)
                     }
                 }
+                }
 
                 AppNavHostGlobalSheets(
                     container, navController, settings, resources, navScope, snackbarHostState, privacyUnlocked,
                     activeConfiguredRemoteServices, incomingShareBatch, isSavingIncomingCopyState, incomingSaveStatusState,
                     activeConversionSourcesState, activeSmartShareUrisState, activeLocalSendUrisState,
+                    activeBatchLookTargetsState,
                     activePaperlessUploadState, pendingPaperlessQueue.size, activeCaptionSheetRequestState,
                     activeAutoTagSheetRequestState, { lyricsRefreshTrigger++ }, ::requestPrivacyUnlock,
                     ::launchWithSelection, ::openRepair, ::openSmartShare, ::openLocalSend,

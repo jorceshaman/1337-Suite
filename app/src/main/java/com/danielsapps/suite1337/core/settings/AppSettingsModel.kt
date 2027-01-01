@@ -13,6 +13,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.danielsapps.suite1337.core.explorer.ExplorerStateCodec
+import com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout
 import com.danielsapps.suite1337.core.gallery.FolderFilterMode
 import com.danielsapps.suite1337.core.gallery.FolderMediaClassifier
 import com.danielsapps.suite1337.core.gallery.FolderMediaTag
@@ -165,6 +166,57 @@ enum class RadioHeadsetPauseBehavior {
     }
 }
 
+enum class OpenedMediaBrightnessMode(
+    @param:androidx.annotation.StringRes @get:androidx.annotation.StringRes val labelRes: Int,
+    @param:androidx.annotation.StringRes @get:androidx.annotation.StringRes val subtitleRes: Int
+) {
+    SYSTEM_DEFAULT(
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_system_label,
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_system_sub
+    ),
+    ALWAYS_100_PERCENT(
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_100_label,
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_100_sub
+    ),
+    CUSTOM_FIXED_LEVEL(
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_custom_label,
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_custom_sub
+    ),
+    REMEMBER_LAST_VIEWER_LEVEL(
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_remember_label,
+        com.danielsapps.suite1337.R.string.settings_opened_brightness_remember_sub
+    );
+
+    companion object {
+        fun fromStored(raw: String?): OpenedMediaBrightnessMode =
+            entries.firstOrNull { it.name.equals(raw?.trim(), ignoreCase = true) }
+                ?: SYSTEM_DEFAULT
+    }
+}
+
+enum class HistoryRetentionPolicy(
+    val days: Int,
+    @param:androidx.annotation.StringRes @get:androidx.annotation.StringRes val labelRes: Int
+) {
+    FOREVER(0, com.danielsapps.suite1337.R.string.settings_history_retention_forever),
+    DAYS_30(30, com.danielsapps.suite1337.R.string.settings_history_retention_30d),
+    DAYS_7(7, com.danielsapps.suite1337.R.string.settings_history_retention_7d),
+    HOURS_24(1, com.danielsapps.suite1337.R.string.settings_history_retention_1d);
+
+    val maxAgeMs: Long?
+        get() = if (days <= 0) null else days.toLong() * 86_400_000L
+
+    companion object {
+        fun fromDays(days: Int): HistoryRetentionPolicy =
+            entries.firstOrNull { it.days == days } ?: when {
+                days <= 0 -> FOREVER
+                days <= 1 -> HOURS_24
+                days <= 7 -> DAYS_7
+                else -> DAYS_30
+            }
+    }
+}
+
 data class AppSettings(
     // First-Run Setup Wizard & Local AI Defaults
     val hasCompletedSetup: Boolean = false,
@@ -173,6 +225,8 @@ data class AppSettings(
     val preferredAiModelsByCapability: Map<String, String> = emptyMap(),
     val allowMobileDataTransfers: Boolean = true,
     val autoTagNewPhotosWhenCharging: Boolean = false,
+    val idleScreenshotOcrIndexingEnabled: Boolean = false,
+    val autoStripGpsSerialsOnShare: Boolean = false,
     val allowByokCloudAi: Boolean = false,
     val hardBlockCloudAi: Boolean = false,
 
@@ -196,6 +250,12 @@ data class AppSettings(
     val showUnlockedLanFolders: Boolean = true,
     /** Auto-hide delay in seconds for `MediaViewerScreen` video controls (`0` = Never / manual tap only). */
     val videoControlsAutoHideSeconds: Int = DEFAULT_VIDEO_CONTROLS_AUTO_HIDE_SECONDS,
+    /** Global per-window brightness policy applied across all opened photos, RAWs, and videos. */
+    val openedMediaBrightnessMode: OpenedMediaBrightnessMode = OpenedMediaBrightnessMode.SYSTEM_DEFAULT,
+    val openedMediaCustomBrightnessPercent: Int = 100,
+    val rememberedViewerBrightnessPercent: Int = -1,
+    val videoHorizontalDragSeekEnabled: Boolean = true,
+    val allowVolumeKeyBoostOver100: Boolean = false,
     val requirePrivacyAuth: Boolean = false,
     val filterMode: FolderFilterMode = FolderFilterMode.EXCLUDE_MODE,
     val excludedBucketIds: Set<String> = emptySet(),
@@ -210,6 +270,10 @@ data class AppSettings(
     val collapseSystemAudioFolders: Boolean = true,
     /** Show only the top-level card for multi-level directory trees in Folders View. */
     val collapseNestedFolderTrees: Boolean = false,
+    /** Visible subfolder nesting depth (0..3) when [collapseNestedFolderTrees] is enabled. */
+    val subfolderGroupingMaxDepth: Int = DEFAULT_SUBFOLDER_GROUPING_MAX_DEPTH,
+    /** Subfolder display mode inside `FolderDetailScreen` (top grid tiles vs. horizontal strip). */
+    val folderDetailSubfolderLayout: FolderDetailSubfolderLayout = FolderDetailSubfolderLayout.TOP_GRID_TILES,
     /** Serialized user "Group Under Parent Card" groups (see `FolderRollup.parseUserGroups`). */
     val userFolderGroups: Set<String> = emptySet(),
     /** SAF tree roots granted as the `.nomedia` discovery fallback when All-files access is unavailable. */
@@ -347,6 +411,8 @@ data class AppSettings(
     val skipSilenceThresholdMode: SkipSilenceThresholdMode = SkipSilenceThresholdMode.BALANCED,
     val defaultSyncConflictPolicy: String = "KEEP_BOTH",
     val transferHistoryRetentionDays: Int = DEFAULT_TRANSFER_HISTORY_RETENTION_DAYS,
+    val saveTransferConversionHistory: Boolean = true,
+    val excludePrivateHiddenFromHistory: Boolean = true,
     val remoteAiReadTimeoutSec: Int = DEFAULT_REMOTE_AI_READ_TIMEOUT_SEC,
     val remoteAiTierPreference: RemoteAiTierPreference = RemoteAiTierPreference.PREFER_TIER1_LAN,
     val musicHeadsetDoubleAction: String = "NEXT_TRACK",
@@ -375,6 +441,25 @@ data class AppSettings(
     val radioHeadsetPauseBehavior: RadioHeadsetPauseBehavior = RadioHeadsetPauseBehavior.STOP_STREAM_SAVE_DATA,
     val radioHideStationLogos: Boolean = false,
 
+    // Volume Booster preferences (persisted & included in .1337backup v2)
+    val volumeBoosterBoostPercent: Int = 0,
+    val volumeBoosterMaxCapPercent: Int = 60,
+    val volumeBoosterCurve: String = "LINEAR_DB",
+    val volumeBoosterExternalApps: Boolean = false,
+    val volumeBoosterAntiClipEnabled: Boolean = true,
+    val volumeBoosterAutoResetHeadset: Boolean = true,
+    val volumeBoosterPerOutputMemory: Boolean = false,
+    val volumeBoosterSavedPerOutputJson: String = "{}",
+    val volumeBoosterSafetyAccepted: Boolean = false,
+    val volumeBoosterHighCapAccepted: Boolean = false,
+    val volumeBoosterLastNonZeroPercent: Int = 25,
+    val volumeBoosterLevelerMode: String = "OFF",
+    val volumeBoosterLastActiveLevelerMode: String = "MOVIE_NIGHT",
+    val volumeBoosterLevelerStrengthPercent: Int = 70,
+    val volumeBoosterVoiceClarityLift: Boolean = true,
+    val volumeBoosterAutoVideoLeveler: Boolean = false,
+    val volumeBoosterExcludedPackages: Set<String> = emptySet(),
+
     // Android Auto & Car Playback preferences
     val showVideosInAndroidAuto: Boolean = true,
     val autoVoiceFocusInCar: Boolean = false,
@@ -392,6 +477,12 @@ data class AppSettings(
 
     // Scoped Folder Eligibility Filters (included in .1337backup v2)
     val eligibleFoldersOnlyScopes: Set<FolderVisibilityScope> = emptySet(),
+
+    // Pro RAW Camera C1-C3 custom presets JSON (included in .1337backup v2)
+    val proCameraPresetsJson: String = "{}",
+
+    // Sticky batch archival date (ISO YYYY-MM-DD) for PhotoScan EXIF DateTimeOriginal
+    val photoScanStickyDateIso: String = "",
 
     // Unattended Post-Quantum Auto-Backup (stores PUBLIC key & schedule ONLY — never private keys)
     val unattendedPqPublicKeyBase64: String = "",
@@ -420,6 +511,12 @@ data class AppSettings(
     /** Hidden Folders is enabled unless the `hidden_folders` feature id is explicitly turned off. */
     val isHiddenFoldersFeatureEnabled: Boolean
         get() = isFeatureIdVisible(AppFeature.HIDDEN_FOLDERS.id)
+
+    val collapseNestedSubfolders: Boolean
+        get() = collapseNestedFolderTrees
+
+    val historyRetentionPolicy: HistoryRetentionPolicy
+        get() = HistoryRetentionPolicy.fromDays(transferHistoryRetentionDays)
 
     val isMultiClipMergerVisible: Boolean
         get() = isFeatureVisible(AppFeature.MERGE)
@@ -486,6 +583,9 @@ data class AppSettings(
 
     companion object {
         const val DEFAULT_START_DESTINATION = "gallery"
+        const val DEFAULT_SUBFOLDER_GROUPING_MAX_DEPTH = 1
+        const val MIN_SUBFOLDER_GROUPING_DEPTH = 0
+        const val MAX_SUBFOLDER_GROUPING_DEPTH = 3
         const val DEFAULT_THUMBNAILS_ROOT_FOLDER_PATH = "/storage/emulated/0/1337 Suite/Thumbnails"
         const val DEFAULT_VIDEO_CONTROLS_AUTO_HIDE_SECONDS = 3
         val VIDEO_CONTROLS_AUTO_HIDE_OPTIONS: List<Int> = listOf(1, 2, 3, 5, 10, 15, 0)

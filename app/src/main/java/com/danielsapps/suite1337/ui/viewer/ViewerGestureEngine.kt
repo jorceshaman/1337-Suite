@@ -11,6 +11,12 @@ enum class ViewerVerticalEdgeZone {
     RIGHT_VOLUME
 }
 
+enum class VideoDoubleTapZone {
+    LEFT_SEEK_BACK,
+    CENTER_ZOOM,
+    RIGHT_SEEK_FORWARD
+}
+
 data class DismissVisuals(
     val progress: Float,
     val cardScale: Float,
@@ -18,22 +24,24 @@ data class DismissVisuals(
 )
 
 data class ViewerZoomPanState(
-    val scale: Float = ViewerGestureEngine.MIN_ZOOM,
+    val scale: Float = ViewerGestureEngine.DEFAULT_ZOOM,
     val panOffset: Offset = Offset.Zero
 )
 
 /**
  * Pure-Kotlin gesture math & auto-hide decision engine shared by **both** photo and video pages
- * in [MediaViewerScreen] (and double-tap zoom step parity across `QuickCompareScreen`,
- * `ComicReaderScreen`, and `PdfViewerScreen`).
+ * in [MediaViewerScreen] (supporting `0.25x–8.0x` zoom-out/in, focal double-tap zoom, and
+ * outer-12% brightness/volume edge disambiguation).
  */
 object ViewerGestureEngine {
 
-    const val MIN_ZOOM = 1.0f
+    const val MIN_ZOOM = 0.25f
+    const val DEFAULT_ZOOM = 1.0f
     const val MAX_ZOOM = 8.0f
     const val MEDIUM_DOUBLE_TAP_ZOOM = 2.5f
     const val DEEP_DOUBLE_TAP_ZOOM = 5.0f
     const val ZOOMED_THRESHOLD = 1.01f
+    const val RESET_CHIP_EPSILON = 0.02f
 
     const val EDGE_ZONE_FRACTION = 0.12f
     const val SWIPE_DISMISS_DISTANCE_DP = 110f
@@ -41,14 +49,22 @@ object ViewerGestureEngine {
     const val VERTICAL_SLOPE_RATIO = 1.2f
     const val MIN_DISMISS_SCALE = 0.86f
 
+    fun clampZoomScale(scale: Float): Float =
+        if (scale.isFinite()) scale.coerceIn(MIN_ZOOM, MAX_ZOOM) else DEFAULT_ZOOM
+
+    fun shouldShowResetZoomChip(scale: Float): Boolean =
+        abs(clampZoomScale(scale) - DEFAULT_ZOOM) > RESET_CHIP_EPSILON
+
     /**
-     * Stepped double-tap cycle: `1.0x -> 2.5x -> 5.0x -> 1.0x` (zoom-out reset),
-     * handling manual pinch states cleanly (`< 1.75f -> 2.5f`; `< 4.0f -> 5.0f`; `>= 4.0f -> 1.0f`).
+     * Stepped double-tap cycle:
+     * - zoomed-out (`< 0.98f`) -> `1.0x` reset
+     * - `1.0x` -> `2.5x` -> `5.0x` -> `1.0x`.
      */
     fun nextDoubleTapScale(currentScale: Float): Float = when {
+        currentScale < 0.98f -> DEFAULT_ZOOM
         currentScale < 1.75f -> MEDIUM_DOUBLE_TAP_ZOOM
         currentScale < 4.0f -> DEEP_DOUBLE_TAP_ZOOM
-        else -> MIN_ZOOM
+        else -> DEFAULT_ZOOM
     }
 
     /**
@@ -76,7 +92,8 @@ object ViewerGestureEngine {
     }
 
     /**
-     * Dynamically clamps 1-finger pan offsets to the scaled media bounds whenever `scale > 1.01f`.
+     * Dynamically clamps 1-finger pan offsets to the scaled media bounds whenever `scale > 1.01f`;
+     * returns [Offset.Zero] when `scale <= 1.01f` (including zoomed-out `0.25x..1.0x`).
      */
     fun clampPanOffset(
         offset: Offset,
@@ -95,7 +112,7 @@ object ViewerGestureEngine {
 
     /**
      * Focal-anchored stepped double-tap zoom transform keeping [tapPoint] stationary under the tap,
-     * and resetting cleanly to `(1.0f, Offset.Zero)` when zooming out.
+     * and resetting cleanly to `(1.0f, Offset.Zero)` when zooming out or recovering from `< 1.0f`.
      */
     fun computeDoubleTapTransform(
         currentScale: Float,
@@ -106,7 +123,7 @@ object ViewerGestureEngine {
     ): Pair<Float, Offset> {
         val targetScale = nextDoubleTapScale(currentScale).coerceIn(MIN_ZOOM, MAX_ZOOM)
         if (targetScale <= ZOOMED_THRESHOLD) {
-            return MIN_ZOOM to Offset.Zero
+            return DEFAULT_ZOOM to Offset.Zero
         }
         val safeCurrent = currentScale.coerceAtLeast(MIN_ZOOM)
         val centerX = viewportSize.width.toFloat() / 2f
@@ -129,6 +146,16 @@ object ViewerGestureEngine {
             fraction < EDGE_ZONE_FRACTION -> ViewerVerticalEdgeZone.LEFT_BRIGHTNESS
             fraction > 1f - EDGE_ZONE_FRACTION -> ViewerVerticalEdgeZone.RIGHT_VOLUME
             else -> ViewerVerticalEdgeZone.CENTER_VIEWPORT
+        }
+    }
+
+    fun classifyHorizontalDoubleTapZone(touchX: Float, viewportWidthPx: Float): VideoDoubleTapZone {
+        val safeWidth = viewportWidthPx.coerceAtLeast(1f)
+        val fraction = (touchX / safeWidth).coerceIn(0f, 1f)
+        return when {
+            fraction < 0.33f -> VideoDoubleTapZone.LEFT_SEEK_BACK
+            fraction > 0.67f -> VideoDoubleTapZone.RIGHT_SEEK_FORWARD
+            else -> VideoDoubleTapZone.CENTER_ZOOM
         }
     }
 
@@ -163,7 +190,7 @@ object ViewerGestureEngine {
     /**
      * Only consume pointer events for zoomed panning once pointer movement exceeds `touchSlop`
      * (or when multi-touch pinch-zoom is active), so stationary single taps toggle the overlay
-     * chrome at any zoom level (`1.0x..8.0x`).
+     * chrome at any zoom level (`0.25x..8.0x`).
      */
     fun shouldConsumeZoomedGestureEvent(
         pointerCount: Int,

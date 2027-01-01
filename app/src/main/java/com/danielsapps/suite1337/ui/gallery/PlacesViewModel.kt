@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.gallery.LocationCluster
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.OfflinePlacesClusterer
@@ -14,12 +15,17 @@ import com.danielsapps.suite1337.core.gallery.places.GeoTrackOverlay
 import com.danielsapps.suite1337.core.gallery.places.GpxKmlTrackCodecAndInterpolator
 import com.danielsapps.suite1337.core.gallery.places.NonDestructivePhotoGeotagger
 import com.danielsapps.suite1337.core.gallery.places.PmtilesAndMapStyleBuilder
+import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
 import com.danielsapps.suite1337.core.ui.UiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -41,7 +47,8 @@ data class PlacesUiState(
     val isGeotagModeActive: Boolean = false,
     val geotagCandidate: GalleryMediaItem? = null,
     val statusMessage: UiText? = null,
-    val errorMessage: UiText? = null
+    val errorMessage: UiText? = null,
+    val sortOption: GallerySortOption = GallerySortOption.DATE_DESC
 ) {
     val activeCluster: LocationCluster?
         get() = clusters.firstOrNull { it.id == activeClusterId }
@@ -54,7 +61,8 @@ class PlacesViewModel(
     private val repository: MediaStoreRepository,
     private val clusterer: OfflinePlacesClusterer,
     private val appContext: Context? = null,
-    private val geotagger: NonDestructivePhotoGeotagger? = null
+    private val geotagger: NonDestructivePhotoGeotagger? = null,
+    private val settingsPreferences: AppSettingsPreferences? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PlacesUiState())
@@ -66,11 +74,20 @@ class PlacesViewModel(
     }
 
     private fun observeVisibleMediaForPlaces() {
+        val sortOptionFlow = settingsPreferences?.settingsFlow
+            ?.map { it.sortOption }
+            ?.distinctUntilChanged()
+            ?: flowOf(GallerySortOption.DATE_DESC)
         viewModelScope.launch {
-            repository.observeAllMedia().collectLatest { visibleItems ->
-                _uiState.update { it.copy(isLoading = it.clusters.isEmpty(), errorMessage = null) }
+            combine(
+                repository.observeAllMedia(),
+                sortOptionFlow
+            ) { visibleItems, sortOpt ->
+                visibleItems to sortOpt
+            }.collectLatest { (visibleItems, sortOpt) ->
+                _uiState.update { it.copy(isLoading = it.clusters.isEmpty(), errorMessage = null, sortOption = sortOpt) }
                 runCatching {
-                    clusterer.buildLocationClusters(visibleItems)
+                    clusterer.buildLocationClusters(visibleItems, sortOption = sortOpt)
                 }.onSuccess { clusters ->
                     val visibleItemIds = visibleItems.mapTo(HashSet(visibleItems.size)) { it.id }
                     val photosOnly = visibleItems.filter { !it.isVideo && !it.isAudio }
@@ -82,7 +99,8 @@ class PlacesViewModel(
                             allVisiblePhotos = photosOnly,
                             activeClusterId = if (activeStillExists) current.activeClusterId else null,
                             selectedItemIds = current.selectedItemIds.intersect(visibleItemIds),
-                            totalGeotaggedItems = clusters.sumOf { it.itemCount }
+                            totalGeotaggedItems = clusters.sumOf { it.itemCount },
+                            sortOption = sortOpt
                         )
                     }
                 }.onFailure { err ->
@@ -101,11 +119,12 @@ class PlacesViewModel(
 
     fun refreshPlaces() {
         refreshInstalledPmtiles()
+        val sortOpt = settingsPreferences?.settingsState?.value?.sortOption ?: _uiState.value.sortOption
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+            _uiState.update { it.copy(isLoading = true, errorMessage = null, sortOption = sortOpt) }
             runCatching {
                 val allItems = repository.loadAllVisibleMediaSnapshot()
-                allItems to clusterer.buildLocationClusters(allItems)
+                allItems to clusterer.buildLocationClusters(allItems, sortOption = sortOpt)
             }.onSuccess { (allItems, clusters) ->
                 _uiState.update { current ->
                     val activeStillExists = clusters.any { it.id == current.activeClusterId }
@@ -286,7 +305,8 @@ class PlacesViewModel(
             repository: MediaStoreRepository,
             clusterer: OfflinePlacesClusterer,
             appContext: Context? = null,
-            geotagger: NonDestructivePhotoGeotagger? = null
+            geotagger: NonDestructivePhotoGeotagger? = null,
+            settingsPreferences: AppSettingsPreferences? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -294,7 +314,8 @@ class PlacesViewModel(
                     repository = repository,
                     clusterer = clusterer,
                     appContext = appContext,
-                    geotagger = geotagger
+                    geotagger = geotagger,
+                    settingsPreferences = settingsPreferences
                 ) as T
             }
         }

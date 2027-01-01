@@ -65,6 +65,17 @@ class SuiteShortcutManager(
                     )
                 )
             }
+            if (settings.isFeatureVisible(AppFeature.PRO_RAW_CAMERA)) {
+                add(
+                    buildShortcut(
+                        id = SHORTCUT_PRO_CAMERA,
+                        shortLabel = context.getString(R.string.shortcut_pro_camera_short),
+                        longLabel = context.getString(R.string.shortcut_pro_camera_long),
+                        route = "pro_raw_camera",
+                        iconRes = R.drawable.ic_shortcut_pro_camera
+                    )
+                )
+            }
         }
         val activeIds = candidates.mapTo(HashSet()) { it.id }
         val disabledIds = ALL_SHORTCUT_IDS.filterNot { it in activeIds }
@@ -104,11 +115,13 @@ class SuiteShortcutManager(
         const val SHORTCUT_CRYPTOMATOR = "shortcut_cryptomator"
         const val SHORTCUT_SYNC = "shortcut_folder_sync"
         const val SHORTCUT_LOCALSEND = "shortcut_localsend"
+        const val SHORTCUT_PRO_CAMERA = "shortcut_pro_camera"
         private val ALL_SHORTCUT_IDS = listOf(
             SHORTCUT_EXPLORER,
             SHORTCUT_CRYPTOMATOR,
             SHORTCUT_SYNC,
-            SHORTCUT_LOCALSEND
+            SHORTCUT_LOCALSEND,
+            SHORTCUT_PRO_CAMERA
         )
     }
 }

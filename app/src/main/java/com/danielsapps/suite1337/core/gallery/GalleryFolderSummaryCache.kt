@@ -86,7 +86,8 @@ class GalleryFolderSummaryCache(
                 a.coverUri.toString() == b.coverUri.toString() &&
                 a.coverIsVideo == b.coverIsVideo &&
                 a.itemCount == b.itemCount &&
-                a.latestModifiedSec == b.latestModifiedSec &&
+                a.effectiveLatestModifiedMs == b.effectiveLatestModifiedMs &&
+                a.totalSizeBytes == b.totalSizeBytes &&
                 a.mediaTag == b.mediaTag &&
                 a.isManualTag == b.isManualTag &&
                 a.mediaTags == b.mediaTags &&
@@ -109,7 +110,8 @@ class GalleryFolderSummaryCache(
                 appendJsonBool(sb, "coverIsVideo", f.coverIsVideo)
                 appendJsonNumber(sb, "mediaCount", f.itemCount.toLong())
                 appendJsonField(sb, "classifiedType", f.mediaTag.name)
-                appendJsonNumber(sb, "latestModifiedMs", f.latestModifiedSec * 1000L)
+                appendJsonNumber(sb, "latestModifiedMs", f.effectiveLatestModifiedMs)
+                appendJsonNumber(sb, "totalSizeBytes", f.totalSizeBytes)
                 appendJsonBool(sb, "isManualTag", f.isManualTag)
                 appendJsonField(sb, "mediaTags", f.effectiveTags.joinToString(",") { it.name })
                 appendJsonBool(sb, "isPinned", f.isPinned)
@@ -154,7 +156,8 @@ class GalleryFolderSummaryCache(
                         if (catName.isNullOrBlank()) FolderMediaClassifier.categoryFromTag(mediaTag)
                         else FolderCategoryType.valueOf(catName)
                     }.getOrDefault(FolderMediaClassifier.categoryFromTag(mediaTag))
-                    val latestMs = (obj["latestModifiedMs"] as? Number)?.toLong() ?: 0L
+                    val latestMs = ((obj["latestModifiedMs"] as? Number)?.toLong() ?: 0L).coerceAtLeast(0L)
+                    val totalSizeBytes = ((obj["totalSizeBytes"] as? Number)?.toLong() ?: 0L).coerceAtLeast(0L)
                     val mediaCount = ((obj["mediaCount"] as? Number)?.toInt() ?: 0).coerceAtLeast(0)
                     if (mediaCount <= 0) return@mapNotNull null
                     GalleryFolder(
@@ -164,7 +167,7 @@ class GalleryFolderSummaryCache(
                         coverUri = coverUri,
                         coverIsVideo = obj["coverIsVideo"] as? Boolean ?: false,
                         itemCount = mediaCount,
-                        latestModifiedSec = latestMs / 1000L,
+                        latestModifiedSec = latestMs / 1_000L,
                         isHiddenFolder = false,
                         mediaTag = mediaTag,
                         isManualTag = obj["isManualTag"] as? Boolean ?: false,
@@ -175,7 +178,9 @@ class GalleryFolderSummaryCache(
                         hasCustomCover = obj["hasCustomCover"] as? Boolean ?: false,
                         hasNomedia = false,
                         categoryType = category,
-                        isManualCategory = obj["isManualCategory"] as? Boolean ?: false
+                        isManualCategory = obj["isManualCategory"] as? Boolean ?: false,
+                        totalSizeBytes = totalSizeBytes,
+                        latestModifiedMs = latestMs
                     )
                 }
             }.getOrDefault(emptyList())

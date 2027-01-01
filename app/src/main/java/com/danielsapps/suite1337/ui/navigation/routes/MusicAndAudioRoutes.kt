@@ -348,6 +348,35 @@ internal fun NavGraphBuilder.musicAndAudioRoutes(
         LocalNetworkAutoGateEffect(requiresLan = jfUsesLan, key = AppRoutes.JELLYFIN_VIDEO_TV) {
             jfVm.refreshAll()
         }
+        if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) {
+            val jfPlayerState by jfVm.hybridPlayer.state.collectAsStateWithLifecycle()
+            val jfBoosterState by container.volumeBoosterEngine.state.collectAsStateWithLifecycle()
+            com.danielsapps.suite1337.ui.music.booster.VolumeBoosterSessionBinder(
+                engine = container.volumeBoosterEngine,
+                sourceTag = "jellyfin_player",
+                audioSessionId = jfPlayerState.audioSessionId,
+                isPlaying = jfPlayerState.isPlaying,
+                isVideo = true
+            )
+            androidx.compose.runtime.LaunchedEffect(
+                jfBoosterState.levelerMode,
+                jfBoosterState.config.levelerStrengthPercent,
+                jfBoosterState.config.voiceClarityLift,
+                jfBoosterState.config.autoEnableLevelerForInAppVideos,
+                jfBoosterState.hardwareDpFailedForInApp
+            ) {
+                val effMode = container.volumeBoosterEngine.resolveEffectiveInAppLevelerMode(isVideoPlayback = true)
+                jfVm.hybridPlayer.setLiveLevelerConfig(
+                    com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig(
+                        mode = effMode,
+                        strengthPercent = jfBoosterState.config.levelerStrengthPercent,
+                        voiceClarityLift = jfBoosterState.config.voiceClarityLift
+                    ),
+                    hardwareDpActive = effMode != com.danielsapps.suite1337.core.media.booster.LiveLevelerMode.OFF &&
+                        !jfBoosterState.hardwareDpFailedForInApp
+                )
+            }
+        }
         com.danielsapps.suite1337.ui.remote.jellyfin.JellyfinBrowserScreen(
             viewModel = jfVm,
             remoteImageLoader = container.remoteImageLoader,
@@ -437,6 +466,37 @@ internal fun NavGraphBuilder.musicAndAudioRoutes(
                 mountRegistryProvider = { container.mountRegistry }
             )
         )
+        if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) {
+            val mpState by vm.playerState.collectAsStateWithLifecycle()
+            val mpBoosterState by container.volumeBoosterEngine.state.collectAsStateWithLifecycle()
+            val mpIsVideo = mpState.videoWidth > 0 && mpState.videoHeight > 0
+            com.danielsapps.suite1337.ui.music.booster.VolumeBoosterSessionBinder(
+                engine = container.volumeBoosterEngine,
+                sourceTag = "universal_player",
+                audioSessionId = mpState.audioSessionId,
+                isPlaying = mpState.isPlaying,
+                isVideo = mpIsVideo
+            )
+            androidx.compose.runtime.LaunchedEffect(
+                mpIsVideo,
+                mpBoosterState.levelerMode,
+                mpBoosterState.config.levelerStrengthPercent,
+                mpBoosterState.config.voiceClarityLift,
+                mpBoosterState.config.autoEnableLevelerForInAppVideos,
+                mpBoosterState.hardwareDpFailedForInApp
+            ) {
+                val effMode = container.volumeBoosterEngine.resolveEffectiveInAppLevelerMode(isVideoPlayback = mpIsVideo)
+                vm.player.setLiveLevelerConfig(
+                    com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig(
+                        mode = effMode,
+                        strengthPercent = mpBoosterState.config.levelerStrengthPercent,
+                        voiceClarityLift = mpBoosterState.config.voiceClarityLift
+                    ),
+                    hardwareDpActive = effMode != com.danielsapps.suite1337.core.media.booster.LiveLevelerMode.OFF &&
+                        !mpBoosterState.hardwareDpFailedForInApp
+                )
+            }
+        }
         MediaPlayerScreen(
             viewModel = vm,
             initialUri = parsedUri,
@@ -473,6 +533,7 @@ internal fun NavGraphBuilder.musicAndAudioRoutes(
                 alarmCoordinator = container.radioAlarmCoordinator,
                 settingsPreferences = container.appSettingsPreferences,
                 exportDestinationManager = container.exportDestinationManager,
+                volumeBoosterEngine = if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) container.volumeBoosterEngine else null,
                 initialTabName = tabArg
             )
         )
@@ -482,6 +543,16 @@ internal fun NavGraphBuilder.musicAndAudioRoutes(
             dlnaCastController = container.dlnaCastSessionController,
             unifiedCastController = container.unifiedCastSessionController,
             onOpenQueue = { navController.navigate(AppRoutes.TRANSFERS_QUEUE) },
+            onOpenVolumeBooster = if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) {
+                { navController.navigate(AppRoutes.VOLUME_BOOSTER) { launchSingleTop = true } }
+            } else null,
+            onBack = { navController.popBackStack() }
+        )
+    }
+
+    composable(route = AppRoutes.VOLUME_BOOSTER) {
+        com.danielsapps.suite1337.ui.music.booster.VolumeBoosterScreen(
+            engine = container.volumeBoosterEngine,
             onBack = { navController.popBackStack() }
         )
     }

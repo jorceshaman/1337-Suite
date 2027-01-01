@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Ramani za vekta za nje ya mtandao zisizo na Play-Services zenye usaidizi wa kumbukumbu ya kikanda ya PMTiles v3 na upangaji wa pini.</string>
     <string name="licenses_lib_mapdata_summary">Vekta za nchi za ulimwengu za nje ya mtandao zilizounganishwa na kifaa na kigeuza anwani cha GeoNames cha miji 34,302.</string>
     <string name="drawer_item_transfers_queue">Upakiaji na Vipakuzi</string>
-    <string name="feature_transfers_queue_title">Upakiaji na Vipakuzi</string>
+    <string name="drawer_item_transfers_activity_quotas">Uhamisho, Shughuli na Akiba</string>
+    <string name="drawer_sub_transfers_activity_quotas">Upakiaji/Upakuaji unaoendelea, uhariri na ubadilishaji, historia iliyounganishwa, na vikomo vya matumizi ya seva</string>
+    <string name="feature_transfers_queue_title">Uhamisho, Shughuli na Akiba</string>
     <string name="feature_transfers_queue_desc">Foleni iliyounganishwa kwa ajili ya uhamisho unaoendelea, uliositishwa, uliocheleweshwa, na unaoweza kurejeshwa wa .1337part katika kila moduli</string>
     <string name="settings_transfers_queue_search_sub">Tazama kasi ya moja kwa moja, sababu za kuchelewa, faili za sehemu za .1337part, na vidhibiti vya kurejesha</string>
     <string name="thumbs_db_settings_card_sub">Folda ya ndani inayohifadhi nakala za bini za vidole 1337db (usipoteze kamwe picha au vifurushi vya kushiriki vya mbali)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Ruka Faili Zinazokinzana</string>
     <string name="settings_network_history_retention_title">Uwekaji wa Historia ya Uhamishaji na Kazi</string>
     <string name="settings_network_history_retention_sub">Muda ambao vipengee vilivyokamilika na vilivyoshindwa vinakaa katika Historia ya Foleni ya Uhamishaji.</string>
+    <string name="settings_history_save_title">Hifadhi Historia ya Uhamisho na Kazi</string>
+    <string name="settings_history_save_sub">Weka kumbukumbu ya uhamisho, uhariri, na ubadilishaji uliokamilika na ulioshindwa. Kuzima kutafuta kumbukumbu zilizohifadhiwa mara moja bila kufuta faili.</string>
+    <string name="settings_history_exclude_private_title">Ondoa Vipengee Vilivyofichwa na Vault</string>
+    <string name="settings_history_exclude_private_sub">Ficha folda za .nomedia, washiriki wa LAN waliofichwa, vault za Cryptomator, na folda zilizofungwa kutoka kwenye Historia.</string>
     <string name="settings_history_retention_1d">Saa 24</string>
     <string name="settings_history_retention_7d">Siku 7</string>
     <string name="settings_history_retention_30d">Siku 30 (Chaguomsingi)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 Kamili hadi 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 Kamili hadi 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Soma SHA-256 Kamili Kila Wakati</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Kinga ya Kuzuia Uharibifu</string>
+    <string name="feature_volume_booster_desc">Kiongeza sauti cha LoudnessEnhancer cha ndani ya programu na nje ya programu hadi +15 dB chenye kikomo cha soft-knee, uwekaji upya wa usalama wa vipokea sauti, na kigae cha Mipangilio ya Haraka</string>
+    <string name="drawer_item_volume_booster">Kiongeza Sauti</string>
+    <string name="drawer_sub_volume_booster">Ongezeko la ndani ya programu na mfumo (+15 dB)</string>
+    <string name="booster_qs_tile_label">Ongezeko la Sauti</string>
+    <string name="booster_qs_tile_off">Zima</string>
+    <string name="booster_qs_tile_disabled">Iliyofichwa</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Kamera ya Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Nasa picha ya DNG RAW ya Manual Camera2, 50/200 MP isiyobiniwa, video ya Log/HLG 10-bit .cube LUT, na daraja la otomatiki la OEM 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Kamera ya Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG ya Manual, 50/200 MP, video ya Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">Kamera ya Pro</string>
+    <string name="shortcut_pro_camera_long">Fungua Kamera ya Pro RAW</string>
+    <string name="leveler_qs_tile_label">Kirekebishaji cha Midia</string>
+    <string name="leveler_qs_tile_off">Zima</string>
+    <string name="leveler_qs_tile_disabled">Iliyofichwa</string>
+    <string name="leveler_qs_tile_card_title">Kirekebishaji cha Midia</string>
+    <string name="leveler_qs_tile_card_sub">Washa usanidi wako wa mwisho wa Live Leveler moja kwa moja kutoka kwenye Mipangilio ya Haraka ya Android</string>
+    <string name="settings_opened_brightness_title">Mwangaza Unapofungua Midia</string>
+    <string name="settings_opened_brightness_sub">Mwangaza wa dirisha unatumika wakati wa kutazama picha yoyote, RAW, au video (hurejea kiotomatiki unapotoka)</string>
+    <string name="settings_opened_brightness_system_label">Chaguo-msingi la Mfumo</string>
+    <string name="settings_opened_brightness_system_sub">Fuata mwangaza wa kifaa hadi urekebishwe kwa kuburuta ukingo wa kushoto</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Daima 100%</string>
+    <string name="settings_opened_brightness_100_sub">Fungua kila picha, RAW, na video kwa mwangaza wa juu zaidi</string>
+    <string name="settings_opened_brightness_custom_label">Kiwango Maalumu Kilichowekwa</string>
+    <string name="settings_opened_brightness_custom_sub">Fungua kila kipengee cha midia kwa asilimia ya mwangaza iliyowekwa</string>
+    <string name="settings_opened_brightness_remember_label">Kumbuka Kiwango cha Mwisho cha Kitazamaji</string>
+    <string name="settings_opened_brightness_remember_sub">Tumia tena mwangaza wa mwisho uliovutwa ndani ya kitazamaji</string>
+    <string name="settings_opened_brightness_custom_slider">Mwangaza Maalumu: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Utafutaji Sahihi kwa Kuburuta kwa Mlalo</string>
+    <string name="settings_video_drag_seek_sub">Buruta kushoto/kulia kwenye video zinazocheza ili kutafuta nafasi badala ya kutelezesha kidole kwenye midia inayofuata/iliyotangulia</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Ongezeko la Kitufe cha Kuongeza Sauti Zaidi ya 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Ruhusu kitufe cha maunzi cha Kuongeza Sauti kiongeze sauti ndani ya kitazamaji kwa nyongeza ya +10% zaidi ya 100% hadi 200%</string>
 </resources>

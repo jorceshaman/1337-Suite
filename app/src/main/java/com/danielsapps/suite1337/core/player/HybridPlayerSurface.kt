@@ -134,20 +134,48 @@ private class AspectRatioTextureContainer(
         if (containerW <= 0 || containerH <= 0 || videoWidth <= 0 || videoHeight <= 0) {
             return
         }
-        val videoRatio = videoWidth.toFloat() / videoHeight.toFloat()
-        val viewRatio = containerW.toFloat() / containerH.toFloat()
-        val useWidth = when (scaleMode) {
-            VideoScaleMode.FIT -> videoRatio > viewRatio
-            VideoScaleMode.ZOOM_TO_FILL -> videoRatio < viewRatio
-        }
         val targetW: Int
         val targetH: Int
-        if (useWidth) {
-            targetW = containerW
-            targetH = (containerW / videoRatio).toInt().coerceAtLeast(1)
-        } else {
-            targetH = containerH
-            targetW = (containerH * videoRatio).toInt().coerceAtLeast(1)
+        when (scaleMode) {
+            VideoScaleMode.STRETCH -> {
+                targetW = containerW
+                targetH = containerH
+            }
+            VideoScaleMode.RATIO_16_9,
+            VideoScaleMode.RATIO_4_3,
+            VideoScaleMode.ORIGINAL_1_1 -> {
+                val forcedRatio = when (scaleMode) {
+                    VideoScaleMode.RATIO_16_9 -> 16f / 9f
+                    VideoScaleMode.RATIO_4_3 -> 4f / 3f
+                    else -> 1f
+                }
+                val viewRatio = containerW.toFloat() / containerH.toFloat()
+                if (forcedRatio > viewRatio) {
+                    targetW = containerW
+                    targetH = (containerW / forcedRatio).toInt().coerceAtLeast(1)
+                } else {
+                    targetH = containerH
+                    targetW = (containerH * forcedRatio).toInt().coerceAtLeast(1)
+                }
+            }
+            VideoScaleMode.BEST_FIT,
+            VideoScaleMode.FIT,
+            VideoScaleMode.ZOOM_TO_FILL -> {
+                val videoRatio = videoWidth.toFloat() / videoHeight.toFloat()
+                val viewRatio = containerW.toFloat() / containerH.toFloat()
+                val useWidth = if (scaleMode == VideoScaleMode.ZOOM_TO_FILL) {
+                    videoRatio < viewRatio
+                } else {
+                    videoRatio > viewRatio
+                }
+                if (useWidth) {
+                    targetW = containerW
+                    targetH = (containerW / videoRatio).toInt().coerceAtLeast(1)
+                } else {
+                    targetH = containerH
+                    targetW = (containerH * videoRatio).toInt().coerceAtLeast(1)
+                }
+            }
         }
         textureView.measure(
             MeasureSpec.makeMeasureSpec(targetW, MeasureSpec.EXACTLY),

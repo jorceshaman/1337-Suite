@@ -382,6 +382,12 @@ fun FilePropertiesSheet(
                     }
                 }
             }
+            if (!node.isDirectory && node.providerType == ExplorerProviderType.LOCAL_DIRECT) {
+                com.danielsapps.suite1337.ui.viewer.MediaForensicsCard(
+                    localFile = File(node.path),
+                    extensionHint = node.name.substringAfterLast('.', "")
+                )
+            }
             Spacer(Modifier.size(8.dp))
         }
     }

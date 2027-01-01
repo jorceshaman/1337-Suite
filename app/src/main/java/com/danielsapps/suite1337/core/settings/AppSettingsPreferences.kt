@@ -231,6 +231,8 @@ class AppSettingsPreferences(
     suspend fun setPreferredAiModelForCapability(capabilityId: String, modelId: String?) = setPreferredAiModelForCapabilityImpl(capabilityId, modelId)
     suspend fun setAllowMobileDataTransfers(allow: Boolean) = setAllowMobileDataTransfersImpl(allow)
     suspend fun setAutoTagNewPhotosWhenCharging(enabled: Boolean) = setAutoTagNewPhotosWhenChargingImpl(enabled)
+    suspend fun setIdleScreenshotOcrIndexingEnabled(enabled: Boolean) = setIdleScreenshotOcrIndexingEnabledImpl(enabled)
+    suspend fun setAutoStripGpsSerialsOnShare(enabled: Boolean) = setAutoStripGpsSerialsOnShareImpl(enabled)
     suspend fun setAllowByokCloudAi(allow: Boolean) = setAllowByokCloudAiImpl(allow)
     suspend fun setHardBlockCloudAi(blocked: Boolean) = setHardBlockCloudAiImpl(blocked)
     suspend fun setCustomExportTreeUri(uri: String?, displayName: String? = null) = setCustomExportTreeUriImpl(uri, displayName)
@@ -249,6 +251,10 @@ class AppSettingsPreferences(
     suspend fun addNomediaSafTree(treeUri: String) = addNomediaSafTreeImpl(treeUri)
     suspend fun setCollapseSystemAudioFolders(collapse: Boolean) = setCollapseSystemAudioFoldersImpl(collapse)
     suspend fun setCollapseNestedFolderTrees(collapse: Boolean) = setCollapseNestedFolderTreesImpl(collapse)
+    suspend fun setSubfolderGroupingMaxDepth(depth: Int) = setSubfolderGroupingMaxDepthImpl(depth)
+    suspend fun setFolderDetailSubfolderLayout(layout: com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout) = setFolderDetailSubfolderLayoutImpl(layout)
+    suspend fun setSaveTransferConversionHistory(enabled: Boolean) = setSaveTransferConversionHistoryImpl(enabled)
+    suspend fun setExcludePrivateHiddenFromHistory(exclude: Boolean) = setExcludePrivateHiddenFromHistoryImpl(exclude)
     suspend fun groupFoldersUnderParent(name: String, bucketIds: Collection<String>) = groupFoldersUnderParentImpl(name, bucketIds)
     suspend fun ungroupFolders(parentGroupName: String) = ungroupFoldersImpl(parentGroupName)
     suspend fun togglePinnedFolder(bucketId: String) = togglePinnedFolderImpl(bucketId)
@@ -295,6 +301,11 @@ class AppSettingsPreferences(
     suspend fun setLanGalleryVisibilityPolicy(policy: LanGalleryVisibilityPolicy) = setLanGalleryVisibilityPolicyImpl(policy)
     suspend fun setShowUnlockedLanFolders(show: Boolean) = setShowUnlockedLanFoldersImpl(show)
     suspend fun setVideoControlsAutoHideSeconds(seconds: Int) = setVideoControlsAutoHideSecondsImpl(seconds)
+    suspend fun setOpenedMediaBrightnessMode(mode: OpenedMediaBrightnessMode) = setOpenedMediaBrightnessModeImpl(mode)
+    suspend fun setOpenedMediaCustomBrightnessPercent(percent: Int) = setOpenedMediaCustomBrightnessPercentImpl(percent)
+    suspend fun setRememberedViewerBrightnessPercent(percent: Int) = setRememberedViewerBrightnessPercentImpl(percent)
+    suspend fun setVideoHorizontalDragSeekEnabled(enabled: Boolean) = setVideoHorizontalDragSeekEnabledImpl(enabled)
+    suspend fun setAllowVolumeKeyBoostOver100(enabled: Boolean) = setAllowVolumeKeyBoostOver100Impl(enabled)
     suspend fun setFilterMode(mode: FolderFilterMode) = setFilterModeImpl(mode)
     suspend fun setFolderVisibilityInCurrentMode(bucketId: String, visible: Boolean) = setFolderVisibilityInCurrentModeImpl(bucketId, visible)
     suspend fun excludeFoldersBatch(bucketIds: Collection<String>) = excludeFoldersBatchImpl(bucketIds)
@@ -386,6 +397,43 @@ class AppSettingsPreferences(
     suspend fun setPodcastRefreshIntervalHours(hours: Int) = setPodcastRefreshIntervalHoursImpl(hours)
     suspend fun setRadioHeadsetPauseBehavior(behavior: RadioHeadsetPauseBehavior) = setRadioHeadsetPauseBehaviorImpl(behavior)
     suspend fun setRadioHideStationLogos(hide: Boolean) = setRadioHideStationLogosImpl(hide)
+    suspend fun saveVolumeBoosterConfig(
+        boostPercent: Int,
+        maxCapPercent: Int,
+        curveName: String,
+        boostExternalApps: Boolean,
+        antiClipLimiterEnabled: Boolean,
+        autoResetOnHeadsetConnect: Boolean,
+        perOutputBoostMemoryEnabled: Boolean,
+        savedPerOutputJson: String,
+        safetyWarningAccepted: Boolean,
+        highCapWarningAccepted: Boolean,
+        lastNonZeroBoostPercent: Int,
+        levelerMode: String = "OFF",
+        lastActiveLevelerMode: String = "MOVIE_NIGHT",
+        levelerStrengthPercent: Int = 70,
+        voiceClarityLift: Boolean = true,
+        autoEnableLevelerForInAppVideos: Boolean = false,
+        levelerExcludedPackages: Set<String> = emptySet()
+    ) = saveVolumeBoosterConfigImpl(
+        boostPercent = boostPercent,
+        maxCapPercent = maxCapPercent,
+        curveName = curveName,
+        boostExternalApps = boostExternalApps,
+        antiClipLimiterEnabled = antiClipLimiterEnabled,
+        autoResetOnHeadsetConnect = autoResetOnHeadsetConnect,
+        perOutputBoostMemoryEnabled = perOutputBoostMemoryEnabled,
+        savedPerOutputJson = savedPerOutputJson,
+        safetyWarningAccepted = safetyWarningAccepted,
+        highCapWarningAccepted = highCapWarningAccepted,
+        lastNonZeroBoostPercent = lastNonZeroBoostPercent,
+        levelerMode = levelerMode,
+        lastActiveLevelerMode = lastActiveLevelerMode,
+        levelerStrengthPercent = levelerStrengthPercent,
+        voiceClarityLift = voiceClarityLift,
+        autoEnableLevelerForInAppVideos = autoEnableLevelerForInAppVideos,
+        levelerExcludedPackages = levelerExcludedPackages
+    )
     suspend fun setShowVideosInAndroidAuto(enabled: Boolean) = setShowVideosInAndroidAutoImpl(enabled)
     suspend fun setAutoVoiceFocusInCar(enabled: Boolean) = setAutoVoiceFocusInCarImpl(enabled)
     suspend fun setIncludeUnlockedHiddenInAndroidAuto(enabled: Boolean) = setIncludeUnlockedHiddenInAndroidAutoImpl(enabled)
@@ -402,6 +450,8 @@ class AppSettingsPreferences(
     suspend fun setEpubLineHeightMultiplier(multiplier: Float) = setEpubLineHeightMultiplierImpl(multiplier)
     suspend fun setEpubMarginDp(marginDp: Int) = setEpubMarginDpImpl(marginDp)
     suspend fun setScopeEligibleFoldersOnly(scope: FolderVisibilityScope, enabled: Boolean) = setScopeEligibleFoldersOnlyImpl(scope, enabled)
+    suspend fun setProCameraPresetsJson(json: String) = setProCameraPresetsJsonImpl(json)
+    suspend fun setPhotoScanStickyDateIso(dateIso: String) = setPhotoScanStickyDateIsoImpl(dateIso)
     suspend fun setUnattendedPqPublicKey(publicKeyBase64: String, keyIdHex: String, createdAtMs: Long) = setUnattendedPqPublicKeyImpl(publicKeyBase64, keyIdHex, createdAtMs)
     suspend fun clearUnattendedPqPublicKey() = clearUnattendedPqPublicKeyImpl()
     suspend fun setUnattendedAutoBackupIntervalHours(hours: Int) = setUnattendedAutoBackupIntervalHoursImpl(hours)

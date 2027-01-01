@@ -515,6 +515,40 @@ class MediaStudioViewModel(
     fun setCropInsetPercent(pct: Int) = updateAndRecompute { it.copy(cropInsetPercent = pct.coerceIn(0, 35)) }
     fun setSpeedFactor(speed: Float) = updateAndRecompute { it.copy(speedFactor = speed.coerceIn(0.25f, 4.0f)) }
     fun setSmoothMotionInterpolate(enabled: Boolean) = updateAndRecompute { it.copy(smoothMotionInterpolate = enabled) }
+    fun setVoiceoverTrack(
+        uri: Uri?,
+        displayName: String?,
+        offsetMs: Long,
+        autoDuck: Boolean,
+        useGtcrn: Boolean,
+        normalizeLufs: Boolean
+    ) = updateAndRecompute {
+        it.copy(
+            voiceoverAudioUri = uri,
+            voiceoverDisplayName = displayName,
+            voiceoverOffsetMs = offsetMs.coerceAtLeast(0L),
+            voiceoverAutoDuckBackground = autoDuck,
+            voiceoverUseGtcrnDenoise = useGtcrn,
+            voiceoverNormalizeLufs = normalizeLufs
+        )
+    }
+    fun clearVoiceoverTrack() = updateAndRecompute {
+        it.copy(voiceoverAudioUri = null, voiceoverDisplayName = null, voiceoverOffsetMs = 0L)
+    }
+    fun setChromaKeyEnabled(enabled: Boolean) = updateAndRecompute { it.copy(chromaKeyEnabled = enabled) }
+    fun setChromaKeyColorHex(hex: String) = updateAndRecompute { it.copy(chromaKeyHexColor = hex.trimStart('#').uppercase().take(6).ifBlank { "00FF00" }) }
+    fun setChromaKeySimilarity(value: Float) = updateAndRecompute { it.copy(chromaKeySimilarity = value.coerceIn(0.02f, 0.7f)) }
+    fun setChromaKeyBlend(value: Float) = updateAndRecompute { it.copy(chromaKeyBlend = value.coerceIn(0.0f, 0.5f)) }
+    fun setChromaKeyDespillType(type: String) = updateAndRecompute { it.copy(chromaKeyDespillType = if (type == "blue") "blue" else "green") }
+    fun setTimelapseDeflicker(enabled: Boolean) = updateAndRecompute { it.copy(timelapseDeflicker = enabled) }
+    fun applyAutoTrimHighlights(segments: List<TimeRangeMs>) = updateAndRecompute { cur ->
+        if (segments.isEmpty()) cur
+        else cur.copy(
+            cutUndoStack = cur.cutUndoStack + listOf(cur.keptSegments),
+            keptSegments = segments.sortedBy { it.startMs },
+            statusMessage = UiText.StringResource(R.string.studio_highlights_applied_fmt, segments.size)
+        )
+    }
     fun setReverseMode(mode: ReverseMode) = updateAndRecompute { it.copy(reverseMode = mode) }
     fun setWatermarkText(text: String) = updateAndRecompute { it.copy(watermarkText = text) }
     fun setWatermarkPosition(pos: WatermarkPosition) = updateAndRecompute { it.copy(watermarkPosition = pos) }

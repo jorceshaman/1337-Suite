@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services இல்லாத ஆஃப்லைன் வெக்டர் மேப்கள், PMTiles v3 பிராந்திய காப்பக ஆதரவு மற்றும் பின் கிளஸ்டரிங் வசதியுடன்.</string>
     <string name="licenses_lib_mapdata_summary">சிறிய அளவிலான ஆஃப்லைன் உலக நாட்டு வெக்டர்கள் மற்றும் 34,302-நகரங்களைக் கொண்ட GeoNames ரிவர்ஸ்-ஜியோகோடர்.</string>
     <string name="drawer_item_transfers_queue">பதிவேற்றங்கள் &amp; பதிவிறக்கங்கள்</string>
-    <string name="feature_transfers_queue_title">பதிவேற்றங்கள் &amp; பதிவிறக்கங்கள்</string>
+    <string name="drawer_item_transfers_activity_quotas">பரிமாற்றங்கள், செயல்பாடு &amp; ஒதுக்கீடுகள்</string>
+    <string name="drawer_sub_transfers_activity_quotas">செயலில் உள்ள பதிவேற்றங்கள்/பதிவிறக்கங்கள், திருத்தங்கள் &amp; மாற்றங்கள், ஒருங்கிணைந்த வரலாறு மற்றும் சேவையக பயன்பாட்டு வரம்புகள்</string>
+    <string name="feature_transfers_queue_title">பரிமாற்றங்கள், செயல்பாடு &amp; ஒதுக்கீடுகள்</string>
     <string name="feature_transfers_queue_desc">ஒவ்வொரு தொகுதியிலும் செயலில் உள்ள, இடைநிறுத்தப்பட்ட, தாமதமான மற்றும் மீண்டும் தொடரக்கூடிய .1337part பரிமாற்றங்களுக்கான ஒருங்கிணைந்த வரிசை</string>
     <string name="settings_transfers_queue_search_sub">நேரலை வேகம், தாமத காரணங்கள், பகுதி .1337part கோப்புகள் மற்றும் மீண்டும் தொடங்கும் கட்டுப்பாடுகளைப் பார்க்கவும்</string>
     <string name="thumbs_db_settings_card_sub">பிரதிபலித்த பேக் செய்யப்பட்ட பைனரி சிறுபடங்களைச் சேமிக்கும் உள்ளூர் கோப்புறை.1337db தரவுத்தளங்கள் (படங்களையோ அல்லது ரிமோட் ஷேர் பேக்குகளையோ ஒருபோதும் இழக்காதீர்கள்)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">முரண்படும் கோப்புகளைத் தவிர்</string>
     <string name="settings_network_history_retention_title">பரிமாற்றம் &amp; பணி வரலாற்றைத் தக்கவைத்தல்</string>
     <string name="settings_network_history_retention_sub">பரிமாற்ற வரிசை வரலாற்றில் முடிந்த மற்றும் தோல்வியுற்ற உருப்படிகள் எவ்வளவு காலம் இருக்க வேண்டும்.</string>
+    <string name="settings_history_save_title">பரிமாற்றம் &amp; வேலை வரலாற்றைச் சேமி</string>
+    <string name="settings_history_save_sub">பூர்த்தியான மற்றும் தோல்வியுற்ற பரிமாற்றங்கள், திருத்தங்கள் மற்றும் மாற்றங்களின் பதிவை வைத்திருக்கவும். இதை முடக்குவது கோப்புகளை நீக்காமல் சேமிக்கப்பட்ட பதிவுகளை உடனடியாக அழிக்கும்.</string>
+    <string name="settings_history_exclude_private_title">மறைக்கப்பட்ட மற்றும் வால்ட் உருப்படிகளைத் தவிர்க்கவும்</string>
+    <string name="settings_history_exclude_private_sub">.nomedia கோப்புறைகள், மறைக்கப்பட்ட LAN பகிர்வுகள், Cryptomator வால்ட்கள் மற்றும் பூட்டப்பட்ட கோப்புறைகளை வரலாற்றிலிருந்து மறைக்கவும்.</string>
     <string name="settings_history_retention_1d">24 மணிநேரம்</string>
     <string name="settings_history_retention_7d">7 நாட்கள்</string>
     <string name="settings_history_retention_30d">30 நாட்கள் (இயல்புநிலை)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">16 MiB வரை முழு SHA-256</string>
     <string name="thumb_hash_threshold_64mb">64 MiB வரை முழு SHA-256</string>
     <string name="thumb_hash_threshold_always_full">எப்போதும் முழு SHA-256 ஐ வாசிக்கவும்</string>
+    <string name="feature_volume_booster_title">வால்யூம் பூஸ்டர் &amp; ஆன்டி-கிளிப் கார்ட்</string>
+    <string name="feature_volume_booster_desc">ஆப்-க்குள் மற்றும் வெளிப்புற ஆப் லவுட்னஸ் என்ஹான்சர் பூஸ்டர் +15 dB வரை, சாஃப்ட்-நீ லிமிட்டர், ஹெட்ஸெட் பாதுகாப்பு ரீசெட் மற்றும் குயிக் செட்டிங்ஸ் டைலுடன்</string>
+    <string name="drawer_item_volume_booster">வால்யூம் பூஸ்டர்</string>
+    <string name="drawer_sub_volume_booster">ஆப்-க்குள் &amp; சிஸ்டம் பூஸ்ட் (+15 dB)</string>
+    <string name="booster_qs_tile_label">வால்யூம் பூஸ்ட்</string>
+    <string name="booster_qs_tile_off">ஆஃப்</string>
+    <string name="booster_qs_tile_disabled">மறைக்கப்பட்டது</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW கேமரா</string>
+    <string name="feature_pro_raw_camera_desc">மேனுவல் Camera2 DNG RAW கேப்சர், அன்பின்டு 50/200 MP, Log/HLG 10-பிட் .cube LUT வீடியோ, மற்றும் OEM 200 MP ஆட்டோ-இன்ஜெஸ்ட் பிரிட்ஜ்</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW கேமரா</string>
+    <string name="drawer_sub_pro_raw_camera">மேனுவல் DNG, 50/200 MP, Log/HLG LUT வீடியோ</string>
+    <string name="shortcut_pro_camera_short">Pro கேமரா</string>
+    <string name="shortcut_pro_camera_long">Pro RAW கேமராவைத் திறக்கவும்</string>
+    <string name="leveler_qs_tile_label">மீடியா லெவலர்</string>
+    <string name="leveler_qs_tile_off">ஆஃப்</string>
+    <string name="leveler_qs_tile_disabled">மறைக்கப்பட்டது</string>
+    <string name="leveler_qs_tile_card_title">மீடியா லெவலர் டைல்</string>
+    <string name="leveler_qs_tile_card_sub">ஆண்ட்ராய்டு விரைவு அமைப்புகளிலிருந்து நேரடியாக உங்கள் கடைசி ஆக்டிவ் லைவ் லெவலர் முன்னமைவை மாற்றவும்</string>
+    <string name="settings_opened_brightness_title">மீடியாவைத் திறக்கும்போது பிரகாசம்</string>
+    <string name="settings_opened_brightness_sub">எந்தவொரு புகைப்படம், RAW அல்லது வீடியோவைப் பார்க்கும்போது விண்டோ பிரகாசம் பயன்படுத்தப்படும் (வெளியேறும்போது தானாகவே மீட்டமைக்கப்படும்)</string>
+    <string name="settings_opened_brightness_system_label">சிஸ்டம் இயல்புநிலை</string>
+    <string name="settings_opened_brightness_system_sub">இடது-விளிம்பு டிராக் மூலம் சரிசெய்யப்படும் வரை சாதனத்தின் பிரகாசத்தைப் பின்பற்றவும்</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">எப்போதும் 100%</string>
+    <string name="settings_opened_brightness_100_sub">ஒவ்வொரு புகைப்படம், RAW மற்றும் வீடியோவை அதிகபட்ச பிரகாசத்தில் திறக்கவும்</string>
+    <string name="settings_opened_brightness_custom_label">தனிப்பயன் நிலையான அளவு</string>
+    <string name="settings_opened_brightness_custom_sub">ஒவ்வொரு மீடியா உருப்படியையும் நிலையான பிரகாச சதவீதத்தில் திறக்கவும்</string>
+    <string name="settings_opened_brightness_remember_label">கடைசியாகப் பார்த்த நிலையை நினைவில் கொள்க</string>
+    <string name="settings_opened_brightness_remember_sub">வியூவருக்குள் கடைசியாக டிராக் செய்யப்பட்ட பிரகாசத்தை மீண்டும் பயன்படுத்தவும்</string>
+    <string name="settings_opened_brightness_custom_slider">தனிப்பயன் பிரகாசம்: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">கிடைமட்ட டிராக் ஃபைன்-சீக்</string>
+    <string name="settings_video_drag_seek_sub">அடுத்த/முந்தைய மீடியாவுக்கு ஸ்வைப் செய்வதற்குப் பதிலாக, பிளே ஆகும் வீடியோக்களில் இடது/வலதுபுறம் டிராக் செய்து நிலையை மாற்றவும்</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">வால்யூம்-அப் கீ பூஸ்ட் 100%-க்கு மேல்</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">ஹார்டுவேர் வால்யூம்-அப் விசையை வியூவரில் 100%-க்கு மேல் 200% வரை +10% அதிகரிப்புகளில் பூஸ்ட் செய்ய அனுமதிக்கவும்</string>
 </resources>

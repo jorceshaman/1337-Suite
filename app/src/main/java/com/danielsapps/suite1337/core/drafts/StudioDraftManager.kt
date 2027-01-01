@@ -248,6 +248,11 @@ class StudioDraftManager(
                 refs += sanitizeSidecarFileName(it)
             }
         }
+        envelope.parameters["maskSidecars"]
+            ?.split(',')
+            ?.map { it.trim() }
+            ?.filter { it.isNotBlank() }
+            ?.forEach { refs += sanitizeSidecarFileName(it) }
         return refs
     }
 

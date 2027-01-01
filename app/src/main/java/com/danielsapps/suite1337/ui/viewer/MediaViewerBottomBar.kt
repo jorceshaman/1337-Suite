@@ -93,7 +93,7 @@ internal fun BoxScope.MediaViewerBottomOverlayBar(
     launchExternalEditor: (GalleryMediaItem) -> Unit
 ) {
     AnimatedVisibility(
-        visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay && currentItem != null,
+        visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay && currentItem != null && !currentItem.isVideo,
         enter = fadeIn(animationSpec = tween(180)),
         exit = fadeOut(animationSpec = tween(180)),
         modifier = Modifier

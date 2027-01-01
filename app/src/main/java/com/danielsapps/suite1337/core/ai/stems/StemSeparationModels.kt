@@ -60,7 +60,8 @@ data class StemSeparationResult(
     val exportedUriStrings: List<String>,
     val stemLabels: List<String>,
     val engineLabel: String,
-    val durationMs: Long
+    val durationMs: Long,
+    val previewStemWavPaths: Map<AudioStemKind, String> = emptyMap()
 )
 
 sealed interface StemSeparationProgress {

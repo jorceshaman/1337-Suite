@@ -63,7 +63,9 @@ class RawDevelopEngine(
     private val context: Context,
     private val transcoder: ImageFormatTranscoder,
     private val storage: ScopedMediaStorage,
-    private val lutRepository: LutRepository
+    private val lutRepository: LutRepository,
+    private val mountRegistryProvider: (() -> com.danielsapps.suite1337.core.explorer.fs.MountRegistry?)? = null,
+    private val remoteStorageCoordinatorProvider: (() -> com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator?)? = null
 ) {
     private val cacheLock = Any()
     private var cachedUriString: String? = null
@@ -118,8 +120,9 @@ class RawDevelopEngine(
     }
 
     /**
-     * Renders the cached preview buffer with [params] applied in 128-row tiles, returning an
-     * `ARGB_8888` [Bitmap] for on-screen display. Pass `bypassAdjustments = true` for Hold-to-Compare.
+     * Renders the cached preview buffer with [params] applied via [RawGradingPipelineCoordinator],
+     * returning an `ARGB_8888` [Bitmap] for on-screen display. Pass `bypassAdjustments = true` for
+     * Hold-to-Compare.
      */
     suspend fun renderPreviewBitmap(
         params: RawDevelopParams,
@@ -135,50 +138,39 @@ class RawDevelopEngine(
         val lutTable: Lut3dTable? = if (!bypassAdjustments && params.hasActiveLut) {
             lutRepository.loadTable(params.lutFilePath)
         } else null
-        val outBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val rowArgb = IntArray(w)
-        val tileRgb = FloatArray(w * TILE_ROWS * 3)
+        val workRgb = baseRgb.copyOf()
+        val effectiveParams = if (bypassAdjustments) RawDevelopParams() else params
         val toneLut = if (!bypassAdjustments && params.hasNonDefaultCurve) {
             RawTileMathProcessor.buildMonotoneCubicToneCurveLut(params.toneCurveAnchors)
-        } else {
-            FloatArray(0)
-        }
-        val wbMul = FloatArray(3)
-        val tmpLut = FloatArray(3)
-
-        var y = 0
-        while (y < h) {
-            val rows = min(TILE_ROWS, h - y)
-            val pixels = w * rows
-            val floats = pixels * 3
-            System.arraycopy(baseRgb, y * w * 3, tileRgb, 0, floats)
-            if (isLinearSensor || (!bypassAdjustments && !params.isIdentity)) {
-                val effectiveParams = if (bypassAdjustments) RawDevelopParams() else params
-                RawTileMathProcessor.processFloatRgbTile(
-                    rgbTile = tileRgb,
-                    pixelCount = pixels,
-                    params = effectiveParams,
-                    toneLut = if (bypassAdjustments) FloatArray(0) else toneLut,
-                    lut3d = if (bypassAdjustments) null else lutTable,
-                    wbMul = wbMul,
-                    tmpLutRgb = tmpLut,
-                    isLinearSensorInput = isLinearSensor
-                )
+        } else FloatArray(0)
+        RawGradingPipelineCoordinator.applyFullFloatPipeline(
+            rgbFloat = workRgb, width = w, height = h, params = effectiveParams,
+            toneLut = toneLut, lutTable = lutTable, isLinearSensorInput = isLinearSensor, tileRows = TILE_ROWS
+        )
+        val outBitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val rowArgb = IntArray(w)
+        var src = 0
+        for (y in 0 until h) {
+            for (x in 0 until w) {
+                val ri = (workRgb[src].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
+                val gi = (workRgb[src + 1].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
+                val bi = (workRgb[src + 2].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
+                rowArgb[x] = Color.rgb(ri, gi, bi)
+                src += 3
             }
-            var src = 0
-            for (r in 0 until rows) {
-                for (x in 0 until w) {
-                    val ri = (tileRgb[src].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
-                    val gi = (tileRgb[src + 1].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
-                    val bi = (tileRgb[src + 2].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
-                    rowArgb[x] = Color.rgb(ri, gi, bi)
-                    src += 3
-                }
-                outBitmap.setPixels(rowArgb, 0, w, 0, y + r, w, 1)
-            }
-            y += rows
+            outBitmap.setPixels(rowArgb, 0, w, 0, y, w, 1)
         }
         outBitmap
+    }
+
+    /** Returns a copy of the cached preview buffer dimensions & float RGB for Point Color sampling. */
+    fun samplePreviewRgbAt(normX: Float, normY: Float): Triple<Float, Float, Float>? = synchronized(cacheLock) {
+        val m = cachedMeta ?: return null
+        val rgb = cachedPreviewRgb ?: return null
+        val x = (normX.coerceIn(0f, 1f) * (m.width - 1)).roundToInt().coerceIn(0, m.width - 1)
+        val y = (normY.coerceIn(0f, 1f) * (m.height - 1)).roundToInt().coerceIn(0, m.height - 1)
+        val idx = (y * m.width + x) * 3
+        Triple(rgb[idx].coerceIn(0f, 1f), rgb[idx + 1].coerceIn(0f, 1f), rgb[idx + 2].coerceIn(0f, 1f))
     }
 
     /**
@@ -254,10 +246,10 @@ class RawDevelopEngine(
             val outH: Int
             val nativeRawPair = if (isRawExt && localOrTempExif.file != null) {
                 val wbMode = mapWbMode(params.wbMode)
-                val highlightMode = if (params.highlightRecovery > 0.01f) {
-                    LibRawSensorDecoder.HIGHLIGHT_BLEND
-                } else {
-                    LibRawSensorDecoder.HIGHLIGHT_CLIP
+                val highlightMode = when {
+                    format == RawExportFormat.ULTRA_HDR_JPEG -> LibRawSensorDecoder.HIGHLIGHT_UNCLIP
+                    params.highlightRecovery > 0.01f -> LibRawSensorDecoder.HIGHLIGHT_BLEND
+                    else -> LibRawSensorDecoder.HIGHLIGHT_CLIP
                 }
                 LibRawSensorDecoder.decodeLinear16(
                     rawFile = localOrTempExif.file,
@@ -292,7 +284,8 @@ class RawDevelopEngine(
                     params = params,
                     toneLut = toneLut,
                     lutTable = lutTable,
-                    isLinearSensorInput = true
+                    isLinearSensorInput = true,
+                    ultraHdrSource = if (format == RawExportFormat.ULTRA_HDR_JPEG) nativeDecoded else null
                 ) { y, outRowRgb ->
                     LibRawSensorDecoder.copyLinear16RowToFloat(nativeDecoded, y, outRowRgb)
                 }
@@ -436,8 +429,19 @@ class RawDevelopEngine(
         toneLut: FloatArray,
         lutTable: Lut3dTable?,
         isLinearSensorInput: Boolean = false,
+        ultraHdrSource: DecodedLinear16Raw? = null,
         fillRow: (y: Int, rowRgb: FloatArray) -> Unit
     ) {
+        val needsFullFrame = params.grading.optics.hasSpatialPresence ||
+            params.grading.optics.hasOptics ||
+            params.grading.localMasks.isNotEmpty()
+        if (needsFullFrame) {
+            RawGradingPipelineCoordinator.exportFullFrameWithGrading(
+                width, height, format, quality, scratch, params, toneLut, lutTable, transcoder, isLinearSensorInput, fillRow, ultraHdrSource
+            )
+            return
+        }
+        val curveLuts = if (params.grading.rgbCurves.isIdentity) null else RawLightroomGradingEngine.RgbCurvesLutSet.fromParams(params.grading.rgbCurves)
         val wbMul = FloatArray(3)
         val tmpLut = FloatArray(3)
         if (format == RawExportFormat.PNG_16BIT) {
@@ -458,7 +462,9 @@ class RawDevelopEngine(
                             lut3d = lutTable,
                             wbMul = wbMul,
                             tmpLutRgb = tmpLut,
-                            isLinearSensorInput = isLinearSensorInput
+                            isLinearSensorInput = isLinearSensorInput,
+                            grading = params.grading,
+                            rgbCurveLuts = curveLuts
                         )
                     }
                 }
@@ -481,7 +487,9 @@ class RawDevelopEngine(
                         lut3d = lutTable,
                         wbMul = wbMul,
                         tmpLutRgb = tmpLut,
-                        isLinearSensorInput = isLinearSensorInput
+                        isLinearSensorInput = isLinearSensorInput,
+                        grading = params.grading,
+                        rgbCurveLuts = curveLuts
                     )
                 }
                 var src = 0
@@ -494,13 +502,31 @@ class RawDevelopEngine(
                 }
                 outBitmap.setPixels(rowArgb, 0, width, 0, y, width, 1)
             }
-            val imageFmt = when (format) {
-                RawExportFormat.WEBP_LOSSLESS -> ImageOutputFormat.WEBP_LOSSLESS
-                RawExportFormat.WEBP_LOSSY -> ImageOutputFormat.WEBP
-                RawExportFormat.JPEG -> ImageOutputFormat.JPEG
-                RawExportFormat.PNG_16BIT -> ImageOutputFormat.PNG
+            if (format == RawExportFormat.ULTRA_HDR_JPEG &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+                ultraHdrSource != null
+            ) {
+                val hdrBmp = UltraHdrGainmapSynthesizer.synthesizeUltraHdrBitmap(
+                    decoded = ultraHdrSource,
+                    sdrBitmap = outBitmap,
+                    exposureBoostEv = params.exposureEv
+                )
+                try {
+                    scratch.outputStream().use { out ->
+                        hdrBmp.compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(10, 100), out)
+                    }
+                } finally {
+                    if (hdrBmp !== outBitmap && !hdrBmp.isRecycled) hdrBmp.recycle()
+                }
+            } else {
+                val imageFmt = when (format) {
+                    RawExportFormat.WEBP_LOSSLESS -> ImageOutputFormat.WEBP_LOSSLESS
+                    RawExportFormat.WEBP_LOSSY -> ImageOutputFormat.WEBP
+                    RawExportFormat.JPEG, RawExportFormat.ULTRA_HDR_JPEG -> ImageOutputFormat.JPEG
+                    RawExportFormat.PNG_16BIT -> ImageOutputFormat.PNG
+                }
+                transcoder.encodeBitmapToFile(outBitmap, imageFmt, quality.coerceIn(10, 100), scratch)
             }
-            transcoder.encodeBitmapToFile(outBitmap, imageFmt, quality.coerceIn(10, 100), scratch)
         } finally {
             if (!outBitmap.isRecycled) outBitmap.recycle()
         }
@@ -515,33 +541,23 @@ class RawDevelopEngine(
         isLinearSensorInput: Boolean = false
     ): Bitmap {
         val outBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        val rowRgb = FloatArray(width * 3)
-        val rowArgb = IntArray(width)
+        val workRgb = rgbFloat.copyOf()
         val toneLut = if (params.hasNonDefaultCurve) {
             RawTileMathProcessor.buildMonotoneCubicToneCurveLut(params.toneCurveAnchors)
         } else FloatArray(0)
-        val wbMul = FloatArray(3)
-        val tmpLut = FloatArray(3)
-
+        if (isLinearSensorInput || !params.isIdentity) {
+            RawGradingPipelineCoordinator.applyFullFloatPipeline(
+                rgbFloat = workRgb, width = width, height = height, params = params,
+                toneLut = toneLut, lutTable = lutTable, isLinearSensorInput = isLinearSensorInput, tileRows = TILE_ROWS
+            )
+        }
+        val rowArgb = IntArray(width)
+        var src = 0
         for (y in 0 until height) {
-            System.arraycopy(rgbFloat, y * width * 3, rowRgb, 0, width * 3)
-            if (isLinearSensorInput || !params.isIdentity) {
-                RawTileMathProcessor.processFloatRgbTile(
-                    rgbTile = rowRgb,
-                    pixelCount = width,
-                    params = params,
-                    toneLut = toneLut,
-                    lut3d = lutTable,
-                    wbMul = wbMul,
-                    tmpLutRgb = tmpLut,
-                    isLinearSensorInput = isLinearSensorInput
-                )
-            }
-            var src = 0
             for (x in 0 until width) {
-                val ri = (rowRgb[src].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
-                val gi = (rowRgb[src + 1].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
-                val bi = (rowRgb[src + 2].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
+                val ri = (workRgb[src].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
+                val gi = (workRgb[src + 1].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
+                val bi = (workRgb[src + 2].coerceIn(0f, 1f) * 255f).roundToInt().coerceIn(0, 255)
                 rowArgb[x] = Color.rgb(ri, gi, bi)
                 src += 3
             }
@@ -693,52 +709,8 @@ class RawDevelopEngine(
         (image as? BitmapImage)?.bitmap ?: image.toBitmap()
     }.getOrNull()
 
-    private fun bitmapToFloatRgb(bitmap: Bitmap, isF16: Boolean): FloatArray {
-        val w = bitmap.width
-        val h = bitmap.height
-        val out = FloatArray(w * h * 3)
-        if (isF16 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val rowBytes = bitmap.rowBytes
-            val direct = ByteBuffer.allocateDirect(rowBytes * h).order(ByteOrder.nativeOrder())
-            bitmap.copyPixelsToBuffer(direct)
-            direct.rewind()
-            val shorts = direct.asShortBuffer()
-            val stride = rowBytes / 2
-            var dst = 0
-            for (y in 0 until h) {
-                var src = y * stride
-                for (x in 0 until w) {
-                    out[dst++] = RawTileMathProcessor.halfBitsToFloat(shorts.get(src))
-                    out[dst++] = RawTileMathProcessor.halfBitsToFloat(shorts.get(src + 1))
-                    out[dst++] = RawTileMathProcessor.halfBitsToFloat(shorts.get(src + 2))
-                    src += 4
-                }
-            }
-            return out
-        }
-
-        val argbBitmap = if (bitmap.config == Bitmap.Config.ARGB_8888) {
-            bitmap
-        } else {
-            bitmap.copy(Bitmap.Config.ARGB_8888, false) ?: bitmap
-        }
-        try {
-            val row = IntArray(w)
-            var dst = 0
-            for (y in 0 until h) {
-                argbBitmap.getPixels(row, 0, w, 0, y, w, 1)
-                for (x in 0 until w) {
-                    val px = row[x]
-                    out[dst++] = ((px ushr 16) and 0xFF) / 255f
-                    out[dst++] = ((px ushr 8) and 0xFF) / 255f
-                    out[dst++] = (px and 0xFF) / 255f
-                }
-            }
-        } finally {
-            if (argbBitmap !== bitmap && !argbBitmap.isRecycled) argbBitmap.recycle()
-        }
-        return out
-    }
+    private fun bitmapToFloatRgb(bitmap: Bitmap, isF16: Boolean): FloatArray =
+        RawGradingPipelineCoordinator.bitmapToFloatRgb(bitmap, isF16)
 
     private data class StagedFile(val file: File?, val deleteOnFinish: Boolean)
 
@@ -746,6 +718,25 @@ class RawDevelopEngine(
         val local = storage.resolveLocalFileOrNull(uri)
         if (local != null && local.isFile) {
             return StagedFile(local, deleteOnFinish = false)
+        }
+        val uriStr = uri.toString()
+        if (com.danielsapps.suite1337.core.studio.photo.UniversalPhotoStreamResolver.isRemoteExplorerUri(uriStr)) {
+            val remote = com.danielsapps.suite1337.core.studio.photo.UniversalPhotoStreamResolver.resolveRemoteLocation(
+                uriString = uriStr,
+                mountRegistry = mountRegistryProvider?.invoke(),
+                remoteStorageCoordinator = remoteStorageCoordinatorProvider?.invoke()
+            )
+            if (remote != null) {
+                val scratch = storage.createScratchFile("raw_remote", ext.ifBlank { "dng" })
+                val ok = runCatching {
+                    remote.fileSystem.openInputStream(remote.normalizedPath).use { input ->
+                        scratch.outputStream().use { out -> input.copyTo(out, 64 * 1024) }
+                    }
+                    scratch.length() > 0L
+                }.getOrDefault(false)
+                if (ok) return StagedFile(scratch, deleteOnFinish = true)
+                scratch.delete()
+            }
         }
         val scratch = runCatching {
             storage.copyUriToScratchFile(uri, "raw_src", ext.ifBlank { "dng" })

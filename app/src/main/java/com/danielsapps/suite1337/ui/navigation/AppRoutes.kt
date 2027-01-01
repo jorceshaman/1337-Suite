@@ -37,6 +37,7 @@ object AppRoutes {
     const val FOLDER_SYNC = "folder_sync"
     const val HOME = "home"
     const val BATCH_QUEUE = "batch_queue"
+    const val EDIT_HISTORY = "edit_history"
     const val TRANSFERS_QUEUE = "transfers_queue"
     const val TRANSFERS_QUEUE_PATTERN = "transfers_queue?tab={tab}"
 
@@ -73,6 +74,7 @@ object AppRoutes {
     const val PODCASTS = "podcasts?tab={tab}"
     const val LISTENING_STATS = "listening_stats?range={range}"
     const val INTERNET_RADIO = "internet_radio?tab={tab}"
+    const val VOLUME_BOOSTER = "volume_booster"
     const val INSPECTOR = "inspector?uri={uri}"
     const val MEDIA_PLAYER = "media_player?uri={uri}"
     const val MEDIA_REPAIR = "media_repair?uri={uri}"
@@ -86,6 +88,11 @@ object AppRoutes {
     const val COLOR_QR_TOOLS = "color_qr_tools"
     const val LAYER_PHOTO_STUDIO = "layer_photo_studio"
     const val RAW_LUT_STUDIO = "raw_lut_studio?uri={uri}"
+    const val PRO_RAW_CAMERA = "pro_raw_camera"
+    const val PHOTO_SCAN = "photo_scan"
+    const val PHOTO_EDIT_STACK = "photo_edit_stack?uri={uri}&look={look}"
+    const val PORTRAIT_STUDIO = "portrait_studio?uri={uri}"
+    const val BEST_TAKE_STUDIO = "best_take_studio"
     const val COLLAGE_MAKER = "collage_maker"
     const val MEDIA_STUDIO =
         "media_studio?uri={uri}&panel={panel}&leveling={leveling}&voiceFocus={voiceFocus}&extractAudio={extractAudio}"
@@ -145,6 +152,12 @@ object AppRoutes {
     fun rawLutStudioRoute(uri: Uri? = null): String {
         val encodedUri = uri?.let { NavArgCodec.encode(it.toString()) } ?: ""
         return "raw_lut_studio?uri=$encodedUri"
+    }
+
+    fun photoEditStackRoute(uri: Uri? = null, lookPayload: String? = null): String {
+        val encodedUri = uri?.let { NavArgCodec.encode(it.toString()) } ?: ""
+        val encodedLook = lookPayload?.takeIf { it.isNotBlank() }?.let(NavArgCodec::encode) ?: ""
+        return "photo_edit_stack?uri=$encodedUri&look=$encodedLook"
     }
 
     fun visionAiStudioRoute(
@@ -215,6 +228,11 @@ object AppRoutes {
 
     fun inspectorRoute(uri: Uri? = null): String {
         return if (uri == null) "inspector" else "inspector?uri=${NavArgCodec.encode(uri.toString())}"
+    }
+
+    fun portraitStudioRoute(uri: Uri? = null): String {
+        val u = uri?.let { NavArgCodec.encode(it.toString()) }.orEmpty()
+        return "portrait_studio?uri=$u"
     }
 
     fun musicSurfaceRoute(mode: MusicSurfaceMode = MusicSurfaceMode.SURFACE_2D): String =

@@ -11,6 +11,7 @@ import com.danielsapps.suite1337.core.explorer.viewer.ExplorerMediaGalleryBridge
 import com.danielsapps.suite1337.core.gallery.GalleryFolder
 import com.danielsapps.suite1337.core.gallery.GalleryMediaFilter
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
 import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.gallery.lan.LanGalleryMappers.toGalleryFolder
 import com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator
@@ -135,6 +136,13 @@ class LanGalleryRepository(
     }
 
     fun observeIncludedFolders(): Flow<List<IncludedNetworkGalleryFolderEntity>> = dao.observeAll()
+
+    fun currentHiddenTiedRoots(): Set<String> =
+        latestRegistrations.asSequence()
+            .filter { it.tieToHiddenToggle }
+            .flatMap { sequenceOf(it.rootUri, it.remotePath) }
+            .filter { it.isNotBlank() }
+            .toSet()
 
     fun observeRegistration(mountId: String, remotePath: String): Flow<IncludedNetworkGalleryFolderEntity?> {
         val normPath = ExplorerPathUtils.normalizePath(remotePath)
@@ -514,7 +522,8 @@ class LanGalleryRepository(
             isOffline = reg.folderId in offlineSet,
             mirroredThumbDbStore = mirroredThumbDbStoreProvider?.invoke(),
             canonicalServerLabel = cleanServer,
-            uriParser = uriParser
+            uriParser = uriParser,
+            sortOption = settings.sortOption
         )
     }.flowOn(ioDispatcher)
 
@@ -663,16 +672,48 @@ class LanGalleryRepository(
         return true
     }
 
-    fun createViewerSessionForLanAlbum(bucketId: String, tappedItemId: String): Pair<String, String>? {
+    fun createViewerSessionForLanAlbum(
+        bucketId: String,
+        tappedItemId: String,
+        sortedMediaItems: List<GalleryMediaItem>? = null,
+        sortOption: GallerySortOption = latestSettings.sortOption,
+        filter: GalleryMediaFilter = GalleryMediaFilter.ALL,
+        searchQuery: String = ""
+    ): Pair<String, String>? {
         val regId = LanGalleryIds.parseRegistrationFolderId(bucketId) ?: return null
         val reg = latestRegistrations.firstOrNull { it.folderId == regId } ?: return null
         if (!isEntityCurrentlyVisible(reg, latestSettings, latestPrivacyUnlocked)) return null
-        val nodes = albumNodesCache[bucketId].orEmpty()
-        if (nodes.isEmpty()) return null
-        val tappedNode = nodes.firstOrNull { ExplorerMediaGalleryBridge.nodeItemId(it) == tappedItemId }
-            ?: nodes.firstOrNull { ExplorerMediaGalleryBridge.isVisualMedia(it) }
-            ?: return null
+        val cachedNodes = albumNodesCache[bucketId].orEmpty()
         val albumPath = LanGalleryMappers.resolveAlbumRemotePath(reg, bucketId)
+        val orderedNodes: List<ExplorerNode> = if (!sortedMediaItems.isNullOrEmpty()) {
+            val cachedById = cachedNodes.associateBy { ExplorerMediaGalleryBridge.nodeItemId(it) }
+            sortedMediaItems.mapNotNull { item ->
+                (cachedById[item.id] ?: item.explorerThumbRequest?.node)
+                    ?.takeIf(ExplorerMediaGalleryBridge::isVisualMedia)
+            }
+        } else {
+            if (cachedNodes.isEmpty()) return null
+            val queryLower = searchQuery.trim().lowercase(Locale.US)
+            val visualCandidates = cachedNodes.filter(ExplorerMediaGalleryBridge::isVisualMedia)
+            val filtered = if (filter == GalleryMediaFilter.ALL && queryLower.isEmpty()) {
+                visualCandidates
+            } else {
+                val mappedItems = LanGalleryMappers.nodesToMediaItems(
+                    reg, bucketId, albumPath, visualCandidates, reg.folderId !in _offlineFolderIds.value, uriParser
+                )
+                val keptIds = mappedItems
+                    .filter { LanGalleryMappers.matchesFilterAndQuery(it, filter, queryLower) }
+                    .mapTo(HashSet()) { it.id }
+                visualCandidates.filter { ExplorerMediaGalleryBridge.nodeItemId(it) in keptIds }
+            }
+            GallerySortComparators.sortExplorerNodes(filtered, sortOption)
+        }
+        if (orderedNodes.isEmpty()) return null
+        val tappedNode = orderedNodes.firstOrNull {
+            ExplorerMediaGalleryBridge.nodeItemId(it) == tappedItemId ||
+                ExplorerMediaGalleryBridge.canonicalStreamUriFor(it) == tappedItemId
+        } ?: orderedNodes.firstOrNull()
+            ?: return null
         val isGated = LanGalleryVisibilityEvaluator.isFolderGatedByHiddenToggle(
             tieToHiddenToggle = reg.tieToHiddenToggle,
             policy = latestSettings.lanGalleryVisibilityPolicy
@@ -681,9 +722,11 @@ class LanGalleryRepository(
             sourceTabId = "gallery:$bucketId",
             mountId = reg.mountId,
             folderPath = albumPath,
-            folderNodes = nodes,
+            folderNodes = orderedNodes,
             tappedNode = tappedNode,
-            hasNomediaSentinel = isGated
+            hasNomediaSentinel = isGated,
+            sortComparator = GallerySortComparators.nodeComparator(sortOption),
+            alreadySorted = true
         ) ?: return null
         ViewerReturnScrollCoordinator.Default.setActiveScopeAlias(
             aliasKey = session.sessionId,

@@ -257,6 +257,51 @@ fun GalleryMultiSelectBar(
                         }
                     )
                 }
+                val batchLookLauncher = com.danielsapps.suite1337.ui.studio.photo.stack.LocalBatchApplyLookLauncher.current
+                if (hasPhotos && batchLookLauncher != null && settings.isFeatureVisible(AppFeature.PHOTO_EDIT_STACK)) {
+                    MoreActionSheetRow(
+                        icon = Icons.Default.AutoFixHigh,
+                        label = stringResource(R.string.pstack_batch_look_action),
+                        tint = MaterialTheme.colorScheme.primary,
+                        onClick = {
+                            showMoreActionsSheet = false
+                            val targets = selectedItems.filter { it.isImage }.map { item ->
+                                com.danielsapps.suite1337.core.studio.photo.stack.BatchLookTarget(
+                                    uriString = item.uri.toString(),
+                                    displayName = item.displayName,
+                                    extension = item.extension,
+                                    mimeType = item.mimeType,
+                                    sizeBytes = item.sizeBytes
+                                )
+                            }
+                            batchLookLauncher(targets)
+                        }
+                    )
+                }
+                val portraitStudioLauncher = com.danielsapps.suite1337.ui.studio.portrait.LocalPortraitStudioLauncher.current
+                if (photoCount == 1 && portraitStudioLauncher != null && settings.isFeatureVisible(AppFeature.PORTRAIT_RELIGHT_STUDIO)) {
+                    MoreActionSheetRow(
+                        icon = Icons.Default.AutoFixHigh,
+                        label = stringResource(R.string.viewer_action_portrait_studio),
+                        tint = MaterialTheme.colorScheme.primary,
+                        onClick = {
+                            showMoreActionsSheet = false
+                            selectedItems.firstOrNull { it.isImage }?.let { portraitStudioLauncher(it.uri) }
+                        }
+                    )
+                }
+                val bestTakeLauncher = com.danielsapps.suite1337.ui.studio.portrait.LocalBestTakeLauncher.current
+                if (photoCount in 2..8 && bestTakeLauncher != null && settings.isFeatureVisible(AppFeature.BEST_TAKE_SWAP)) {
+                    MoreActionSheetRow(
+                        icon = Icons.Default.AutoAwesomeMosaic,
+                        label = stringResource(R.string.viewer_action_best_take),
+                        tint = MaterialTheme.colorScheme.primary,
+                        onClick = {
+                            showMoreActionsSheet = false
+                            bestTakeLauncher(selectedItems.filter { it.isImage }.map { it.uri })
+                        }
+                    )
+                }
                 if (onBatchRename != null && settings.isFeatureVisible(AppFeature.BATCH_RENAME)) {
                     MoreActionSheetRow(
                         icon = Icons.Default.DriveFileRenameOutline,

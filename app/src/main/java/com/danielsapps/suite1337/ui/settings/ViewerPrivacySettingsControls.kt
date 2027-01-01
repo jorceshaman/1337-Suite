@@ -78,3 +78,42 @@ internal fun HiddenFoldersAutoHidePolicyCard(
         )
     }
 }
+
+@Composable
+internal fun OpenedMediaBrightnessCard(
+    mode: com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode,
+    customPercent: Int,
+    onSelectMode: (com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) -> Unit,
+    onSelectCustomPercent: (Int) -> Unit
+) {
+    val titles = com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.entries
+        .associateWith { stringResource(it.labelRes) }
+    val descs = com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.entries
+        .associateWith { stringResource(it.subtitleRes) }
+    SettingsSectionCard(title = stringResource(R.string.settings_opened_brightness_title)) {
+        SettingsDropdownRow(
+            title = stringResource(R.string.settings_opened_brightness_title),
+            subtitle = stringResource(R.string.settings_opened_brightness_sub),
+            options = com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.entries,
+            selectedOption = mode,
+            optionLabel = { titles[it] ?: it.name },
+            optionSubtitle = { descs[it] },
+            onOptionSelected = onSelectMode
+        )
+        if (mode == com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.CUSTOM_FIXED_LEVEL) {
+            androidx.compose.material3.Text(
+                text = stringResource(R.string.settings_opened_brightness_custom_slider, customPercent.coerceIn(5, 100)),
+                style = androidx.compose.material3.MaterialTheme.typography.labelMedium
+            )
+            androidx.compose.runtime.CompositionLocalProvider(
+                androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr
+            ) {
+                com.danielsapps.suite1337.ui.components.SuiteSlider(
+                    value = customPercent.coerceIn(5, 100).toFloat(),
+                    onValueChange = { onSelectCustomPercent(kotlin.math.round(it).toInt().coerceIn(5, 100)) },
+                    valueRange = 5f..100f
+                )
+            }
+        }
+    }
+}

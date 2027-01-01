@@ -1013,7 +1013,9 @@
     <string name="licenses_lib_maplibre_summary">Offline vektorové mapy bez Play-Services s podporou regionálních archivů PMTiles v3 a shlukováním bodů.</string>
     <string name="licenses_lib_mapdata_summary">Kompaktní přibalené offline vektorové mapy světa a geokodér GeoNames pro 34 302 měst.</string>
     <string name="drawer_item_transfers_queue">Nahrávání a stahování</string>
-    <string name="feature_transfers_queue_title">Nahrávání a stahování</string>
+    <string name="drawer_item_transfers_activity_quotas">Přenosy, aktivita a kvóty</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktivní nahrávání/stahování, úpravy a konverze, sjednocená historie a limity využití serveru</string>
+    <string name="feature_transfers_queue_title">Přenosy, aktivita a kvóty</string>
     <string name="feature_transfers_queue_desc">Jednotná fronta pro aktivní, pozastavené, zpožděné a obnovitelné .1337part přenosy napříč všemi moduly</string>
     <string name="settings_transfers_queue_search_sub">Zobrazit živé rychlosti, důvody zpoždění, částečné .1337part soubory a ovládací prvky obnovení</string>
     <string name="thumbs_db_settings_card_sub">Místní složka ukládající zrcadlené databáze packed binary thumbs.1337db (nikdy nevolné obrázky nebo balíčky vzdálených sdílení)</string>
@@ -1075,6 +1077,10 @@
     <string name="settings_sync_conflict_skip">Přeskočit konfliktní soubory</string>
     <string name="settings_network_history_retention_title">Uchovávání historie přenosů a úloh</string>
     <string name="settings_network_history_retention_sub">Jak dlouho zůstávají dokončené a neúspěšné položky v historii fronty přenosů.</string>
+    <string name="settings_history_save_title">Ukládat historii přenosů a úloh</string>
+    <string name="settings_history_save_sub">Uchovávat záznam o dokončených a neúspěšných přenosech, úpravách a konverzích. Vypnutí okamžitě vymaže uložené záznamy, aniž by smazalo soubory.</string>
+    <string name="settings_history_exclude_private_title">Vyloučit skryté položky a trezory</string>
+    <string name="settings_history_exclude_private_sub">Skrýt složky .nomedia, sdílené položky LAN svázané se skrytými, trezory Cryptomator a zamčené složky z historie.</string>
     <string name="settings_history_retention_1d">24 hodin</string>
     <string name="settings_history_retention_7d">7 dní</string>
     <string name="settings_history_retention_30d">30 dní (výchozí)</string>
@@ -1151,4 +1157,38 @@
     <string name="thumb_hash_threshold_16mb">Kompletní SHA-256 do 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Kompletní SHA-256 do 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Vždy číst kompletní SHA-256</string>
+    <string name="feature_volume_booster_title">Zesilovač hlasitosti a ochrana proti ořezu</string>
+    <string name="feature_volume_booster_desc">Zesilovač hlasitosti v aplikacích i mimo ně až o +15 dB s omezovačem měkkého kolena, bezpečnostním resetem sluchátek a dlaždicí Rychlého nastavení</string>
+    <string name="drawer_item_volume_booster">Zesilovač hlasitosti</string>
+    <string name="drawer_sub_volume_booster">Zesílení v aplikaci a systému (+15 dB)</string>
+    <string name="booster_qs_tile_label">Zesílení hlasitosti</string>
+    <string name="booster_qs_tile_off">Vypnuto</string>
+    <string name="booster_qs_tile_disabled">Skryté</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW fotoaparát</string>
+    <string name="feature_pro_raw_camera_desc">Manuální snímání DNG RAW, nebinnované 50/200 MP, Log/HLG 10bitové .cube LUT video a OEM 200 MP most pro automatické načítání</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW fotoaparát</string>
+    <string name="drawer_sub_pro_raw_camera">Manuální DNG, 50/200 MP, Log/HLG LUT video</string>
+    <string name="shortcut_pro_camera_short">Pro fotoaparát</string>
+    <string name="shortcut_pro_camera_long">Otevřít Pro RAW fotoaparát</string>
+    <string name="leveler_qs_tile_label">Vyrovnávač médií</string>
+    <string name="leveler_qs_tile_off">Vypnuto</string>
+    <string name="leveler_qs_tile_disabled">Skryté</string>
+    <string name="leveler_qs_tile_card_title">Dlaždice vyrovnávače médií</string>
+    <string name="leveler_qs_tile_card_sub">Přepněte svou poslední aktivní předvolbu živého vyrovnávače přímo z Rychlého nastavení Androidu</string>
+    <string name="settings_opened_brightness_title">Jas při otevření média</string>
+    <string name="settings_opened_brightness_sub">Jas okna použitý při prohlížení jakékoli fotografie, RAW souboru nebo videa (po ukončení se automaticky obnoví)</string>
+    <string name="settings_opened_brightness_system_label">Výchozí systémový</string>
+    <string name="settings_opened_brightness_system_sub">Sledovat jas zařízení, dokud není upraven tažením u levého okraje</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Vždy 100 %</string>
+    <string name="settings_opened_brightness_100_sub">Otevírat každou fotografii, RAW a video při maximálním jasu</string>
+    <string name="settings_opened_brightness_custom_label">Vlastní pevná úroveň</string>
+    <string name="settings_opened_brightness_custom_sub">Otevírat každou položku média při pevné úrovni jasu</string>
+    <string name="settings_opened_brightness_remember_label">Pamatovat poslední úroveň prohlížeče</string>
+    <string name="settings_opened_brightness_remember_sub">Znovu použít poslední jas nastavený tažením v prohlížeči</string>
+    <string name="settings_opened_brightness_custom_slider">Vlastní jas: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Přesné hledání vodorovným tažením</string>
+    <string name="settings_video_drag_seek_sub">Tažením vlevo/vpravo u přehrávaných videí posunete pozici místo přejíždění na další/předchozí médium</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Zesílení nad 100 % klávesou pro zvýšení hlasitosti</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Umožnit hardwarovému tlačítku zvýšení hlasitosti navýšit zesílení v prohlížeči v krocích po +10 % nad 100 % až do 200 %</string>
 </resources>

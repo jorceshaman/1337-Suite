@@ -106,6 +106,14 @@ internal suspend fun AppSettingsPreferences.setAutoTagNewPhotosWhenChargingImpl(
         context.appSettingsDataStore.edit { it[AppSettingsKeys.keyAutoTagNewPhotosWhenCharging] = enabled }
     }
 
+internal suspend fun AppSettingsPreferences.setIdleScreenshotOcrIndexingEnabledImpl(enabled: Boolean) {
+        context.appSettingsDataStore.edit { it[AppSettingsKeys.keyIdleScreenshotOcrIndexing] = enabled }
+    }
+
+internal suspend fun AppSettingsPreferences.setAutoStripGpsSerialsOnShareImpl(enabled: Boolean) {
+        context.appSettingsDataStore.edit { it[AppSettingsKeys.keyAutoStripGpsSerialsOnShare] = enabled }
+    }
+
 internal suspend fun AppSettingsPreferences.setAllowByokCloudAiImpl(allow: Boolean) {
         context.appSettingsDataStore.edit { it[AppSettingsKeys.keyAllowByokCloudAi] = allow }
     }
@@ -236,6 +244,37 @@ internal suspend fun AppSettingsPreferences.setCollapseSystemAudioFoldersImpl(co
 
 internal suspend fun AppSettingsPreferences.setCollapseNestedFolderTreesImpl(collapse: Boolean) {
         context.appSettingsDataStore.edit { it[AppSettingsKeys.keyCollapseNestedFolderTrees] = collapse }
+    }
+
+internal suspend fun AppSettingsPreferences.setSubfolderGroupingMaxDepthImpl(depth: Int) {
+        val clamped = depth.coerceIn(AppSettings.MIN_SUBFOLDER_GROUPING_DEPTH, AppSettings.MAX_SUBFOLDER_GROUPING_DEPTH)
+        context.appSettingsDataStore.edit { it[AppSettingsKeys.keySubfolderGroupingMaxDepth] = clamped }
+    }
+
+internal suspend fun AppSettingsPreferences.setFolderDetailSubfolderLayoutImpl(
+    layout: com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout
+) {
+        context.appSettingsDataStore.edit { it[AppSettingsKeys.keyFolderDetailSubfolderLayout] = layout.name }
+    }
+
+internal suspend fun AppSettingsPreferences.setProCameraPresetsJsonImpl(json: String) {
+        context.appSettingsDataStore.edit {
+            it[AppSettingsKeys.keyProCameraPresetsJson] = json.ifBlank { "{}" }
+        }
+    }
+
+internal suspend fun AppSettingsPreferences.setPhotoScanStickyDateIsoImpl(dateIso: String) {
+        context.appSettingsDataStore.edit {
+            it[AppSettingsKeys.keyPhotoScanStickyDateIso] = dateIso.trim()
+        }
+    }
+
+internal suspend fun AppSettingsPreferences.setSaveTransferConversionHistoryImpl(enabled: Boolean) {
+        context.appSettingsDataStore.edit { it[AppSettingsKeys.keySaveTransferConversionHistory] = enabled }
+    }
+
+internal suspend fun AppSettingsPreferences.setExcludePrivateHiddenFromHistoryImpl(exclude: Boolean) {
+        context.appSettingsDataStore.edit { it[AppSettingsKeys.keyExcludePrivateHiddenFromHistory] = exclude }
     }
 
 internal suspend fun AppSettingsPreferences.groupFoldersUnderParentImpl(name: String, bucketIds: Collection<String>) {
@@ -504,6 +543,37 @@ internal suspend fun AppSettingsPreferences.setShowUnlockedLanFoldersImpl(show: 
 internal suspend fun AppSettingsPreferences.setVideoControlsAutoHideSecondsImpl(seconds: Int) {
         context.appSettingsDataStore.edit { prefs ->
             prefs[AppSettingsKeys.keyVideoControlsAutoHideSeconds] = seconds.coerceIn(0, 60)
+        }
+    }
+
+internal suspend fun AppSettingsPreferences.setOpenedMediaBrightnessModeImpl(mode: OpenedMediaBrightnessMode) {
+        context.appSettingsDataStore.edit { prefs ->
+            prefs[AppSettingsKeys.keyOpenedMediaBrightnessMode] = mode.name
+        }
+    }
+
+internal suspend fun AppSettingsPreferences.setOpenedMediaCustomBrightnessPercentImpl(percent: Int) {
+        context.appSettingsDataStore.edit { prefs ->
+            prefs[AppSettingsKeys.keyOpenedMediaCustomBrightnessPercent] = percent.coerceIn(5, 100)
+        }
+    }
+
+internal suspend fun AppSettingsPreferences.setRememberedViewerBrightnessPercentImpl(percent: Int) {
+        context.appSettingsDataStore.edit { prefs ->
+            prefs[AppSettingsKeys.keyRememberedViewerBrightnessPercent] =
+                if (percent < 0) -1 else percent.coerceIn(5, 100)
+        }
+    }
+
+internal suspend fun AppSettingsPreferences.setVideoHorizontalDragSeekEnabledImpl(enabled: Boolean) {
+        context.appSettingsDataStore.edit { prefs ->
+            prefs[AppSettingsKeys.keyVideoHorizontalDragSeekEnabled] = enabled
+        }
+    }
+
+internal suspend fun AppSettingsPreferences.setAllowVolumeKeyBoostOver100Impl(enabled: Boolean) {
+        context.appSettingsDataStore.edit { prefs ->
+            prefs[AppSettingsKeys.keyAllowVolumeKeyBoostOver100] = enabled
         }
     }
 

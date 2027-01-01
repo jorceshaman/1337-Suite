@@ -192,14 +192,15 @@ internal object MediaStoreScanHelpers {
     fun fileToMediaItem(file: File, bucketId: String, bucketName: String, relativePath: String, isHidden: Boolean): GalleryMediaItem? {
         val ext = file.extension.lowercase(Locale.US)
         val spec = MediaFormatRegistry.fromExtension(ext) ?: return null
-        val modMs = file.lastModified().coerceAtLeast(0L)
+        val modMs = GallerySortComparators.normalizeEpochMs(file.lastModified())
         return GalleryMediaItem(
             id = "${if (isHidden) "hidden:" else "disk:"}${file.absolutePath}",
             mediaStoreId = null, uri = Uri.fromFile(file), displayName = file.name,
             mimeType = spec.canonicalMime, extension = ext, sizeBytes = file.length(),
-            width = 0, height = 0, durationMs = 0L, dateModifiedSec = modMs / 1000L, dateTakenMs = modMs,
+            width = 0, height = 0, durationMs = 0L, dateModifiedSec = modMs / 1_000L, dateTakenMs = modMs,
             bucketId = bucketId, bucketName = bucketName, relativePath = relativePath,
-            isVideo = spec.family == MediaFamily.VIDEO, isHiddenFile = isHidden, mediaFamily = spec.family
+            isVideo = spec.family == MediaFamily.VIDEO, isHiddenFile = isHidden, mediaFamily = spec.family,
+            dateModifiedMs = modMs
         )
     }
 

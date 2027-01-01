@@ -30,12 +30,16 @@ class ViewerReturnScrollCoordinator {
 
     private val snapshots = ConcurrentHashMap<String, GridScrollSnapshot>()
     private val lastViewedItemByScope = ConcurrentHashMap<String, String>()
+    private val lastViewedUriByScope = ConcurrentHashMap<String, String>()
     private val removedItemsByScope = ConcurrentHashMap<String, MutableSet<String>>()
     private val deletedFormerIndexHintByScope = ConcurrentHashMap<String, Int>()
     private val scopeAliases = ConcurrentHashMap<String, String>()
 
     private fun resolveScopeKey(scopeKey: String): String =
         scopeAliases[scopeKey] ?: scopeKey
+
+    fun hasActiveAlias(aliasKey: String): Boolean =
+        scopeAliases.containsKey(aliasKey)
 
     fun setActiveScopeAlias(aliasKey: String, realScopeKey: String) {
         if (aliasKey.isBlank() || realScopeKey.isBlank()) return
@@ -67,6 +71,7 @@ class ViewerReturnScrollCoordinator {
             openedItemId = openedItemId
         )
         lastViewedItemByScope[scopeKey] = openedItemId
+        lastViewedUriByScope.remove(scopeKey)
         removedItemsByScope.remove(scopeKey)
         deletedFormerIndexHintByScope.remove(scopeKey)
     }
@@ -101,17 +106,23 @@ class ViewerReturnScrollCoordinator {
         )
     }
 
-    fun onViewerItemSettled(scopeKey: String, itemId: String) {
+    fun onViewerItemSettled(scopeKey: String, itemId: String, itemUri: String? = null) {
         if (scopeKey.isBlank() || itemId.isBlank()) return
         val target = resolveScopeKey(scopeKey)
         lastViewedItemByScope[target] = itemId
+        if (!itemUri.isNullOrBlank()) {
+            lastViewedUriByScope[target] = itemUri
+        }
     }
 
-    fun onViewerClosing(scopeKey: String, finalItemId: String?) {
+    fun onViewerClosing(scopeKey: String, finalItemId: String?, finalItemUri: String? = null) {
         if (scopeKey.isBlank()) return
         val target = resolveScopeKey(scopeKey)
         if (!finalItemId.isNullOrBlank()) {
             lastViewedItemByScope[target] = finalItemId
+        }
+        if (!finalItemUri.isNullOrBlank()) {
+            lastViewedUriByScope[target] = finalItemUri
         }
         scopeAliases.remove(scopeKey)
     }
@@ -143,7 +154,8 @@ class ViewerReturnScrollCoordinator {
         scopeKey: String,
         currentItemIds: List<String>,
         maxGridSlotIndex: Int = (currentItemIds.size - 1).coerceAtLeast(0),
-        itemIndexToGridSlot: (Int) -> Int = { it }
+        itemIndexToGridSlot: (Int) -> Int = { it },
+        currentItemUris: List<String> = emptyList()
     ): ResolvedReturnScroll? {
         if (currentItemIds.isEmpty()) return null
         val saved = snapshots[scopeKey] ?: return null
@@ -151,6 +163,7 @@ class ViewerReturnScrollCoordinator {
 
         val opened = saved.openedItemId
         val lastViewed = lastViewedItemByScope.remove(scopeKey) ?: opened
+        val lastViewedUri = lastViewedUriByScope.remove(scopeKey)
         val removed = removedItemsByScope.remove(scopeKey).orEmpty()
         val formerIdxHint = deletedFormerIndexHintByScope.remove(scopeKey)
 
@@ -168,7 +181,10 @@ class ViewerReturnScrollCoordinator {
 
         val targetId = lastViewed ?: opened
         if (targetId != null && targetId !in removed) {
-            val idxInItems = currentItemIds.indexOf(targetId)
+            val idxInItems = currentItemIds.indexOf(targetId).let { found ->
+                if (found >= 0 || lastViewedUri.isNullOrBlank() || currentItemUris.isEmpty()) found
+                else currentItemUris.indexOf(lastViewedUri)
+            }
             if (idxInItems >= 0) {
                 // Rule 1: Same or still-visible item -> restore exact (index, offsetPx).
                 if (targetId == opened || targetId in saved.visibleItemIds) {
@@ -241,13 +257,25 @@ class ViewerReturnScrollCoordinator {
     fun clearScope(scopeKey: String) {
         snapshots.remove(scopeKey)
         lastViewedItemByScope.remove(scopeKey)
+        lastViewedUriByScope.remove(scopeKey)
         removedItemsByScope.remove(scopeKey)
         deletedFormerIndexHintByScope.remove(scopeKey)
+    }
+
+    fun clearScopesWithPrefix(prefix: String) {
+        if (prefix.isBlank()) return
+        snapshots.keys.filter { it.startsWith(prefix) }.forEach { snapshots.remove(it) }
+        lastViewedItemByScope.keys.filter { it.startsWith(prefix) }.forEach { lastViewedItemByScope.remove(it) }
+        lastViewedUriByScope.keys.filter { it.startsWith(prefix) }.forEach { lastViewedUriByScope.remove(it) }
+        removedItemsByScope.keys.filter { it.startsWith(prefix) }.forEach { removedItemsByScope.remove(it) }
+        deletedFormerIndexHintByScope.keys.filter { it.startsWith(prefix) }.forEach { deletedFormerIndexHintByScope.remove(it) }
+        scopeAliases.entries.removeIf { (k, v) -> k.startsWith(prefix) || v.startsWith(prefix) }
     }
 
     fun clearAll() {
         snapshots.clear()
         lastViewedItemByScope.clear()
+        lastViewedUriByScope.clear()
         removedItemsByScope.clear()
         deletedFormerIndexHintByScope.clear()
         scopeAliases.clear()

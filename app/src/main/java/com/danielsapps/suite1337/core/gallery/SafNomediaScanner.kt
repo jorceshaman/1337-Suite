@@ -139,6 +139,7 @@ internal class SafNomediaScanner(private val context: Context) {
         if (child.name.startsWith(".") || child.size <= 0L) return null
         val ext = child.name.substringAfterLast('.', "").lowercase(Locale.US)
         val spec = MediaFormatRegistry.fromExtension(ext) ?: return null
+        val modMs = GallerySortComparators.normalizeEpochMs(child.modifiedMs)
         return GalleryMediaItem(
             id = "hidden:saf:$tree:${child.documentId}",
             mediaStoreId = null,
@@ -150,14 +151,15 @@ internal class SafNomediaScanner(private val context: Context) {
             width = 0,
             height = 0,
             durationMs = 0L,
-            dateModifiedSec = child.modifiedMs / 1000L,
-            dateTakenMs = child.modifiedMs,
+            dateModifiedSec = modMs / 1_000L,
+            dateTakenMs = modMs,
             bucketId = bucketId,
             bucketName = bucketName,
             relativePath = relPath,
             isVideo = spec.family == MediaFamily.VIDEO,
             isHiddenFile = true,
-            mediaFamily = spec.family
+            mediaFamily = spec.family,
+            dateModifiedMs = modMs
         )
     }
 

@@ -342,7 +342,7 @@ private fun OnnxDownloadCard(status: ModelDownloadStatus, onCancel: () -> Unit, 
 }
 
 @Composable
-private fun AutoTagActiveCard(work: ActiveAutoTagWorkSummary) {
+internal fun AutoTagActiveCard(work: ActiveAutoTagWorkSummary) {
     Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(work.bucketName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
@@ -355,7 +355,7 @@ private fun AutoTagActiveCard(work: ActiveAutoTagWorkSummary) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FolderSyncActiveCard(work: ActiveFolderSyncWorkSummary, onCancel: () -> Unit, onOverrideCellular: () -> Unit) {
+internal fun FolderSyncActiveCard(work: ActiveFolderSyncWorkSummary, onCancel: () -> Unit, onOverrideCellular: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

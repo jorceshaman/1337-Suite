@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.danielsapps.suite1337.core.gallery.GalleryGridSizing
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
+import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.OfflineMediaSearchEngine
 import com.danielsapps.suite1337.core.gallery.SearchMatchResult
@@ -34,12 +36,21 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import java.util.Locale
 
+enum class SearchModeFilter {
+    ALL,
+    SEMANTIC_AI,
+    SCREENSHOT_OCR,
+    SPOKEN_VIDEO
+}
+
 data class SearchUiState(
     val query: String = "",
     val scopedBucketId: String? = null,
     val scopedFolderName: String? = null,
     val selectedTags: Set<String> = emptySet(),
     val selectedExtension: String? = null,
+    val modeFilter: SearchModeFilter = SearchModeFilter.ALL,
+    val semanticModelInstalled: Boolean = false,
     val suggestedTags: List<TagCountRow> = emptyList(),
     val results: List<SearchMatchResult> = emptyList(),
     val totalLibraryCount: Int = 0,
@@ -48,7 +59,8 @@ data class SearchUiState(
     val isIndexingExif: Boolean = false,
     val selectedItemIds: Set<String> = emptySet(),
     val mediaGridColumns: Int = GalleryGridSizing.DEFAULT_MEDIA_GRID_COLUMNS,
-    val thumbnailFitMode: ThumbnailFitMode = ThumbnailFitMode.SQUARED_CROP
+    val thumbnailFitMode: ThumbnailFitMode = ThumbnailFitMode.SQUARED_CROP,
+    val sortOption: GallerySortOption = GallerySortOption.DATE_DESC
 ) {
     val untaggedPhotoCount: Int
         get() = (totalPhotoCount - taggedPhotoCount).coerceAtLeast(0)
@@ -69,7 +81,10 @@ class SearchViewModel(
     private val settingsPreferences: AppSettingsPreferences? = null,
     initialQuery: String = "",
     initialBucketId: String? = null,
-    private val lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null
+    private val lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null,
+    private val clipTextEncoderEngine: com.danielsapps.suite1337.core.ai.local.ClipTextEncoderEngine? = null,
+    private val mediaClipEmbeddingDao: com.danielsapps.suite1337.data.local.MediaClipEmbeddingDao? = null,
+    private val videoTranscriptIndexDao: com.danielsapps.suite1337.data.local.VideoTranscriptIndexDao? = null
 ) : ViewModel() {
 
     private val queryFlow = MutableStateFlow(initialQuery)
@@ -77,6 +92,7 @@ class SearchViewModel(
     private val scopedBucketIdFlow = MutableStateFlow(initialBucketId?.takeIf { it.isNotBlank() })
     private val selectedTagsFlow = MutableStateFlow<Set<String>>(emptySet())
     private val selectedExtensionFlow = MutableStateFlow<String?>(null)
+    private val modeFilterFlow = MutableStateFlow(SearchModeFilter.ALL)
     private val isIndexingFlow = MutableStateFlow(false)
     private val selectedItemIdsFlow = MutableStateFlow<Set<String>>(emptySet())
 
@@ -116,9 +132,9 @@ class SearchViewModel(
         debouncedQueryFlow,
         scopedBucketIdFlow,
         selectedTagsFlow,
-        selectedExtensionFlow
-    ) { library, debouncedQuery, bucketId, selTags, ext ->
-        SearchExecutionInput(library, debouncedQuery, bucketId, selTags, ext)
+        combine(selectedExtensionFlow, modeFilterFlow) { ext, mode -> ext to mode }
+    ) { library, debouncedQuery, bucketId, selTags, (ext, mode) ->
+        SearchExecutionInput(library, debouncedQuery, bucketId, selTags, ext, mode)
     }.flatMapLatest { input ->
         flow {
             val computed = executeSearchOnIo(input)
@@ -140,6 +156,8 @@ class SearchViewModel(
             scopedFolderName = computed.scopedFolderName,
             selectedTags = computed.selectedTags,
             selectedExtension = computed.selectedExtension,
+            modeFilter = computed.modeFilter,
+            semanticModelInstalled = clipTextEncoderEngine?.isSemanticTextModelInstalled() == true,
             suggestedTags = computed.suggestedTags,
             results = computed.results,
             totalLibraryCount = computed.totalLibraryCount,
@@ -148,7 +166,8 @@ class SearchViewModel(
             isIndexingExif = indexing,
             selectedItemIds = validSelection,
             mediaGridColumns = computed.mediaGridColumns,
-            thumbnailFitMode = computed.thumbnailFitMode
+            thumbnailFitMode = computed.thumbnailFitMode,
+            sortOption = computed.sortOption
         )
     }
         .catch { err ->
@@ -223,7 +242,7 @@ class SearchViewModel(
                     mediaTagDao.getTagsForUrisChunked(candidateUris).groupBy { it.uri }
                 } else emptyMap()
 
-                OfflineMediaSearchEngine.search(
+                val rawMatches = OfflineMediaSearchEngine.search(
                     items = scopedItems,
                     rawQuery = rawQuery,
                     selectedTags = input.selectedTags,
@@ -233,6 +252,94 @@ class SearchViewModel(
                     includeHiddenFolders = includeHidden,
                     scopedBucketId = scopedBucketId
                 )
+                val itemComparator = GallerySortComparators.mediaComparator(settings.sortOption)
+                val baseMatches = when (input.modeFilter) {
+                    SearchModeFilter.SCREENSHOT_OCR -> rawMatches.filter {
+                        it.item.bucketName.contains("screenshot", ignoreCase = true) ||
+                            metadataByUri[it.item.uri.toString()]?.aiOcrText.isNullOrBlank().not()
+                    }
+                    SearchModeFilter.SPOKEN_VIDEO -> emptyList()
+                    else -> rawMatches
+                }.sortedWith { a, b -> itemComparator.compare(a.item, b.item) }
+
+                val merged = LinkedHashMap<String, SearchMatchResult>(baseMatches.size + 32)
+                baseMatches.forEach { merged[it.item.id] = it }
+
+                // Semantic natural-language CLIP text-to-image search
+                if ((input.modeFilter == SearchModeFilter.ALL || input.modeFilter == SearchModeFilter.SEMANTIC_AI) &&
+                    rawQuery.trim().length >= 3 &&
+                    clipTextEncoderEngine?.isSemanticTextModelInstalled() == true &&
+                    mediaClipEmbeddingDao != null
+                ) {
+                    val queryVec = clipTextEncoderEngine.encodeTextQuery(rawQuery).getOrNull()
+                    if (queryVec != null && queryVec.isNotEmpty()) {
+                        val itemByUri = scopedItems.associateBy { it.uri.toString() }
+                        val candidates = mediaClipEmbeddingDao.getAll()
+                            .filter { it.uri in itemByUri }
+                            .map { it.uri to it.embeddingFp16 }
+                        val semMatches = com.danielsapps.suite1337.core.ai.local.ClipSemanticSearchMath
+                            .rankByCosineSimilarity(
+                                queryVector = queryVec,
+                                candidates = candidates,
+                                dim = queryVec.size,
+                                minSimilarity = 0.21f,
+                                topK = 60
+                            )
+                        for (sm in semMatches) {
+                            val item = itemByUri[sm.uri] ?: continue
+                            val badge = com.danielsapps.suite1337.core.ui.UiText.StringResource(
+                                com.danielsapps.suite1337.R.string.ai_semantic_match_badge,
+                                sm.percentMatch
+                            )
+                            val existing = merged[item.id]
+                            merged[item.id] = if (existing != null) {
+                                existing.copy(matchBadges = existing.matchBadges + badge)
+                            } else {
+                                SearchMatchResult(item = item, matchBadges = listOf(badge))
+                            }
+                        }
+                    }
+                }
+
+                // Video spoken-word (.srt / transcript index) timestamp search
+                if ((input.modeFilter == SearchModeFilter.ALL || input.modeFilter == SearchModeFilter.SPOKEN_VIDEO) &&
+                    rawQuery.trim().length >= 2 &&
+                    videoTranscriptIndexDao != null
+                ) {
+                    val itemByUri = scopedItems.associateBy { it.uri.toString() }
+                    val cues = videoTranscriptIndexDao.searchSpokenCues(rawQuery.trim(), limit = 200)
+                    val firstCueByUri = LinkedHashMap<String, com.danielsapps.suite1337.data.local.VideoTranscriptIndexEntity>()
+                    for (cue in cues) {
+                        if (cue.uri in itemByUri && cue.uri !in firstCueByUri) {
+                            firstCueByUri[cue.uri] = cue
+                        }
+                    }
+                    firstCueByUri.forEach { (uri, cue) ->
+                        val item = itemByUri[uri] ?: return@forEach
+                        val totalSec = (cue.startMs / 1000L).coerceAtLeast(0L)
+                        val stamp = String.format(Locale.US, "%02d:%02d", totalSec / 60L, totalSec % 60L)
+                        val badge = com.danielsapps.suite1337.core.ui.UiText.StringResource(
+                            com.danielsapps.suite1337.R.string.ai_spoken_match_badge,
+                            stamp
+                        )
+                        val existing = merged[item.id]
+                        merged[item.id] = if (existing != null) {
+                            existing.copy(
+                                matchBadges = existing.matchBadges + badge,
+                                matchedSpokenTimestampMs = cue.startMs,
+                                matchedSpokenSnippet = cue.text
+                            )
+                        } else {
+                            SearchMatchResult(
+                                item = item,
+                                matchBadges = listOf(badge),
+                                matchedSpokenTimestampMs = cue.startMs,
+                                matchedSpokenSnippet = cue.text
+                            )
+                        }
+                    }
+                }
+                merged.values.toList()
             } catch (ce: CancellationException) {
                 throw ce
             } catch (_: Throwable) {
@@ -248,13 +355,15 @@ class SearchViewModel(
             scopedFolderName = scopedFolderName,
             selectedTags = input.selectedTags,
             selectedExtension = input.selectedExtension,
+            modeFilter = input.modeFilter,
             suggestedTags = deduplicatedTags,
             results = matches,
             totalLibraryCount = scopedItems.size,
             totalPhotoCount = photoCount,
             taggedPhotoCount = library.aiTaggedCount.coerceIn(0, photoCount),
             mediaGridColumns = GalleryGridSizing.clampMediaColumns(settings.mediaGridColumns),
-            thumbnailFitMode = settings.thumbnailFitMode
+            thumbnailFitMode = settings.thumbnailFitMode,
+            sortOption = settings.sortOption
         )
     }
 
@@ -301,10 +410,15 @@ class SearchViewModel(
         selectedExtensionFlow.value = if (selectedExtensionFlow.value == ext) null else ext
     }
 
+    fun selectModeFilter(mode: SearchModeFilter) {
+        modeFilterFlow.value = mode
+    }
+
     fun clearAllFilters() {
         queryFlow.value = ""
         selectedTagsFlow.value = emptySet()
         selectedExtensionFlow.value = null
+        modeFilterFlow.value = SearchModeFilter.ALL
     }
 
     fun toggleSelectItem(itemId: String) {
@@ -342,7 +456,8 @@ class SearchViewModel(
         val debouncedQuery: String,
         val scopedBucketId: String?,
         val selectedTags: Set<String>,
-        val selectedExtension: String?
+        val selectedExtension: String?,
+        val modeFilter: SearchModeFilter = SearchModeFilter.ALL
     )
 
     private data class ComputedSearchResults(
@@ -350,13 +465,15 @@ class SearchViewModel(
         val scopedFolderName: String?,
         val selectedTags: Set<String>,
         val selectedExtension: String?,
+        val modeFilter: SearchModeFilter = SearchModeFilter.ALL,
         val suggestedTags: List<TagCountRow>,
         val results: List<SearchMatchResult>,
         val totalLibraryCount: Int,
         val totalPhotoCount: Int,
         val taggedPhotoCount: Int,
         val mediaGridColumns: Int,
-        val thumbnailFitMode: ThumbnailFitMode
+        val thumbnailFitMode: ThumbnailFitMode,
+        val sortOption: GallerySortOption
     )
 
     companion object {
@@ -368,7 +485,10 @@ class SearchViewModel(
             settingsPreferences: AppSettingsPreferences? = null,
             initialQuery: String = "",
             initialBucketId: String? = null,
-            lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null
+            lanGalleryRepository: com.danielsapps.suite1337.core.gallery.lan.LanGalleryRepository? = null,
+            clipTextEncoderEngine: com.danielsapps.suite1337.core.ai.local.ClipTextEncoderEngine? = null,
+            mediaClipEmbeddingDao: com.danielsapps.suite1337.data.local.MediaClipEmbeddingDao? = null,
+            videoTranscriptIndexDao: com.danielsapps.suite1337.data.local.VideoTranscriptIndexDao? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -380,7 +500,10 @@ class SearchViewModel(
                     settingsPreferences = settingsPreferences,
                     initialQuery = initialQuery,
                     initialBucketId = initialBucketId,
-                    lanGalleryRepository = lanGalleryRepository
+                    lanGalleryRepository = lanGalleryRepository,
+                    clipTextEncoderEngine = clipTextEncoderEngine,
+                    mediaClipEmbeddingDao = mediaClipEmbeddingDao,
+                    videoTranscriptIndexDao = videoTranscriptIndexDao
                 ) as T
             }
         }

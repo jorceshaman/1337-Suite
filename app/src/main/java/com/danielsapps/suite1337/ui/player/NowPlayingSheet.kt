@@ -126,6 +126,11 @@ fun NowPlayingSheet(
     onReshuffle: () -> Unit,
     onCycleRepeat: () -> Unit,
     onSelectSpeed: (Float) -> Unit,
+    onSetPitchSemitones: (Float) -> Unit = {},
+    onSetTune432Hz: (Boolean) -> Unit = {},
+    audioSpectrogramAnalyzer: com.danielsapps.suite1337.core.media.AudioSpectrogramAnalyzer? = null,
+    audioRingtoneSetter: com.danielsapps.suite1337.core.media.AudioRingtoneSetter? = null,
+    mediaChapterEditorService: com.danielsapps.suite1337.core.studio.video.MediaChapterEditorService? = null,
     onSetSleepTimerMinutes: (Int?) -> Unit,
     onSelectLevelingMode: (AudioLevelingMode) -> Unit,
     onSelectVoiceFocusMode: (VoiceFocusMode) -> Unit,
@@ -171,7 +176,9 @@ fun NowPlayingSheet(
     lyricsRefreshTrigger: Int = 0,
     companionTitle: String? = null,
     onFollowAlong: (() -> Unit)? = null,
-    onOpenLinkCompanionPicker: (() -> Unit)? = null
+    onOpenLinkCompanionPicker: (() -> Unit)? = null,
+    volumeBoostPercent: Int = 0,
+    onOpenVolumeBooster: (() -> Unit)? = null
 ) {
     val sheetState = rememberSuiteModalBottomSheetState(skipPartiallyExpanded = true)
     var skinTheme by remember(initialSkinTheme) { mutableStateOf(initialSkinTheme) }
@@ -186,6 +193,9 @@ fun NowPlayingSheet(
     val palette = rememberPlayerSkinPalette(skin = skinTheme, coverUri = coverUri)
     var showTagEditor by remember { mutableStateOf(false) }
     var showCastSheet by remember { mutableStateOf(false) }
+    var showSpectrogramSheet by remember { mutableStateOf(false) }
+    var showRingtoneDialog by remember { mutableStateOf(false) }
+    var showChapterEditorSheet by remember { mutableStateOf(false) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -216,6 +226,11 @@ fun NowPlayingSheet(
                 onReshuffle = onReshuffle,
                 onCycleRepeat = onCycleRepeat,
                 onSelectSpeed = onSelectSpeed,
+                onSetPitchSemitones = onSetPitchSemitones,
+                onSetTune432Hz = onSetTune432Hz,
+                onOpenSpectrogram = audioSpectrogramAnalyzer?.let { { showSpectrogramSheet = true } },
+                onOpenRingtone = audioRingtoneSetter?.let { { showRingtoneDialog = true } },
+                onOpenChapterEditor = mediaChapterEditorService?.let { { showChapterEditorSheet = true } },
                 onSetSleepTimerMinutes = onSetSleepTimerMinutes,
                 onSelectLevelingMode = onSelectLevelingMode,
                 onSelectVoiceFocusMode = onSelectVoiceFocusMode,
@@ -262,7 +277,9 @@ fun NowPlayingSheet(
                 lyricsRefreshTrigger = lyricsRefreshTrigger,
                 companionTitle = companionTitle,
                 onFollowAlong = onFollowAlong,
-                onOpenLinkCompanionPicker = onOpenLinkCompanionPicker
+                onOpenLinkCompanionPicker = onOpenLinkCompanionPicker,
+                volumeBoostPercent = volumeBoostPercent,
+                onOpenVolumeBooster = onOpenVolumeBooster
             )
         }
     }
@@ -284,6 +301,37 @@ fun NowPlayingSheet(
             onCastStartedPauseLocal = { onPauseLocalForCast?.invoke() }
         )
     }
+    val curTrack = session.currentTrack
+    if (showSpectrogramSheet && audioSpectrogramAnalyzer != null && curTrack != null) {
+        com.danielsapps.suite1337.ui.music.AudioSpectrogramSheet(
+            uri = curTrack.uri,
+            displayName = curTrack.displayName,
+            analyzer = audioSpectrogramAnalyzer,
+            onDismiss = { showSpectrogramSheet = false }
+        )
+    }
+    if (showRingtoneDialog && audioRingtoneSetter != null && curTrack != null) {
+        val rtCtx = LocalContext.current
+        com.danielsapps.suite1337.ui.music.SetRingtoneDialog(
+            uri = curTrack.uri,
+            displayName = curTrack.displayName,
+            ringtoneSetter = audioRingtoneSetter,
+            onResultMessage = { msg ->
+                android.widget.Toast.makeText(rtCtx, msg, android.widget.Toast.LENGTH_SHORT).show()
+            },
+            onDismiss = { showRingtoneDialog = false }
+        )
+    }
+    if (showChapterEditorSheet && mediaChapterEditorService != null && curTrack != null) {
+        com.danielsapps.suite1337.ui.studio.ChapterEditorSheet(
+            sourceUri = curTrack.uri,
+            displayName = curTrack.displayName,
+            durationMs = session.durationMs,
+            currentPlayheadMs = session.positionMs,
+            service = mediaChapterEditorService,
+            onDismiss = { showChapterEditorSheet = false }
+        )
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -300,6 +348,11 @@ internal fun NowPlayingSheetContent(
     onReshuffle: () -> Unit,
     onCycleRepeat: () -> Unit,
     onSelectSpeed: (Float) -> Unit,
+    onSetPitchSemitones: (Float) -> Unit = {},
+    onSetTune432Hz: (Boolean) -> Unit = {},
+    onOpenSpectrogram: (() -> Unit)? = null,
+    onOpenRingtone: (() -> Unit)? = null,
+    onOpenChapterEditor: (() -> Unit)? = null,
     onSetSleepTimerMinutes: (Int?) -> Unit,
     onSelectLevelingMode: (AudioLevelingMode) -> Unit,
     onSelectVoiceFocusMode: (VoiceFocusMode) -> Unit,
@@ -342,7 +395,9 @@ internal fun NowPlayingSheetContent(
     lyricsRefreshTrigger: Int = 0,
     companionTitle: String? = null,
     onFollowAlong: (() -> Unit)? = null,
-    onOpenLinkCompanionPicker: (() -> Unit)? = null
+    onOpenLinkCompanionPicker: (() -> Unit)? = null,
+    volumeBoostPercent: Int = 0,
+    onOpenVolumeBooster: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -614,6 +669,104 @@ internal fun NowPlayingSheetContent(
                     },
                     modifier = Modifier.heightIn(min = 48.dp)
                 )
+                if (onOpenVolumeBooster != null) {
+                    com.danielsapps.suite1337.ui.music.booster.VolumeBoosterQuickChip(
+                        boostPercent = volumeBoostPercent,
+                        onClick = onOpenVolumeBooster
+                    )
+                }
+            }
+        }
+
+        if (track != null) {
+            item {
+                val convLauncher = com.danielsapps.suite1337.ui.conversion.LocalFormatConversionLauncher.current
+                val isSynthOrTracker = track.extension.lowercase(java.util.Locale.US) in
+                    com.danielsapps.suite1337.core.conversion.FormatConversionRegistry.SYNTH_TRACKER_MIDI_EXTS
+                val supportsChapters = track.extension.lowercase(java.util.Locale.US) in setOf("m4b", "m4a", "mp4", "mkv")
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.player_pitch_semitones_fmt,
+                                session.pitchSemitones
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            FilterChip(
+                                selected = session.tune432Hz,
+                                onClick = { onSetTune432Hz(!session.tune432Hz) },
+                                label = { Text(stringResource(R.string.player_pitch_432hz_chip)) },
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            )
+                            if (kotlin.math.abs(session.pitchSemitones) > 0.05f || session.tune432Hz) {
+                                TextButton(
+                                    onClick = {
+                                        onSetPitchSemitones(0f)
+                                        onSetTune432Hz(false)
+                                    },
+                                    modifier = Modifier.heightIn(min = 48.dp)
+                                ) {
+                                    Text(stringResource(R.string.common_reset))
+                                }
+                            }
+                        }
+                    }
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        SuiteSlider(
+                            value = session.pitchSemitones,
+                            onValueChange = onSetPitchSemitones,
+                            valueRange = -12f..12f,
+                            steps = 23,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        if (onOpenSpectrogram != null) {
+                            OutlinedButton(onClick = onOpenSpectrogram, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Text(stringResource(R.string.music_spectrogram_btn))
+                            }
+                        }
+                        if (onOpenRingtone != null) {
+                            OutlinedButton(onClick = onOpenRingtone, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Text(stringResource(R.string.ringtone_btn_set))
+                            }
+                        }
+                        if (onOpenChapterEditor != null && supportsChapters) {
+                            OutlinedButton(onClick = onOpenChapterEditor, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Text(stringResource(R.string.chapter_editor_title))
+                            }
+                        }
+                        if (isSynthOrTracker && convLauncher != null) {
+                            OutlinedButton(
+                                onClick = {
+                                    convLauncher(
+                                        listOf(
+                                            com.danielsapps.suite1337.core.conversion.ConversionSourceRef(
+                                                path = track.uri.path?.takeIf { track.uri.scheme == "file" },
+                                                uriString = track.uri.toString(),
+                                                displayName = track.displayName,
+                                                mimeType = track.mimeType
+                                            )
+                                        )
+                                    )
+                                },
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            ) {
+                                Text(stringResource(R.string.music_export_synth_btn))
+                            }
+                        }
+                    }
+                }
             }
         }
 

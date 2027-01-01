@@ -556,6 +556,14 @@ fun MediaInfoSheetContent(
                 )
             }
         }
+
+        if (!item.isVideo && !item.isAudio) {
+            MediaForensicsCard(
+                localFile = item.uri.path?.takeIf { item.uri.scheme == "file" }?.let { java.io.File(it) },
+                contentUri = item.uri.takeIf { item.uri.scheme != "file" },
+                extensionHint = item.displayName.substringAfterLast('.', "")
+            )
+        }
     }
 
     // Step 1: Date Picker Dialog

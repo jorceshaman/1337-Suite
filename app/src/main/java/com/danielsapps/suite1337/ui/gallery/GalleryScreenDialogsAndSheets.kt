@@ -165,6 +165,12 @@ internal fun GalleryScreenDialogsAndSheets(
             onSetCollapseSystemAudioFolders = viewModel::setCollapseSystemAudioFolders,
             collapseNestedFolderTrees = state.preferences.collapseNestedFolderTrees,
             onSetCollapseNestedFolderTrees = viewModel::setCollapseNestedFolderTrees,
+            subfolderGroupingMaxDepth = state.preferences.subfolderGroupingMaxDepth,
+            onSetSubfolderGroupingMaxDepth = viewModel::setSubfolderGroupingMaxDepth,
+            folderDetailSubfolderLayout = state.preferences.folderDetailSubfolderLayout,
+            onSetFolderDetailSubfolderLayout = viewModel::setFolderDetailSubfolderLayout,
+            openedMediaBrightnessMode = settings.openedMediaBrightnessMode,
+            onSetOpenedMediaBrightnessMode = viewModel::setOpenedMediaBrightnessMode,
             eligibleFoldersOnly = state.eligibleFoldersOnly,
             onSetEligibleFoldersOnly = viewModel::setGalleryEligibleFoldersOnly,
             onOpenFolderCategoryAndVisibility = {

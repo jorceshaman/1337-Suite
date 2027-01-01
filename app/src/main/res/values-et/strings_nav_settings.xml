@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-vabad võrguühenduseta vektorkaardid koos PMTiles v3 piirkondliku arhiivi toe ja punktide rühmitamisega.</string>
     <string name="licenses_lib_mapdata_summary">Kompaktsed komplektsed võrguühenduseta maailma riikide vektorid ja 34,302 linnaga GeoNamesi pöördkodeerija.</string>
     <string name="drawer_item_transfers_queue">Üleslaadimised ja allalaadimised</string>
-    <string name="feature_transfers_queue_title">Üleslaadimised ja allalaadimised</string>
+    <string name="drawer_item_transfers_activity_quotas">Ülekanded, tegevus ja kvoodid</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktiivsed üles- ja allalaadimised, muudatused ja teisendused, ühtne ajalugu ja serveri kasutuspiirangud</string>
+    <string name="feature_transfers_queue_title">Ülekanded, tegevus ja kvoodid</string>
     <string name="feature_transfers_queue_desc">Ühtne järjekord aktiivsetele, peatatud, viivitatud ja jätkatavatele .1337part edastustele kõigis moodulites</string>
     <string name="settings_transfers_queue_search_sub">Vaata reaalajas kiirusi, viivituse põhjuseid, osalisi .1337part faile ja jätkamise juhtnuppe</string>
     <string name="thumbs_db_settings_card_sub">Kohalik kaust, mis salvestab peegeldatud pakitud binaarsed pisipiltide ⟦X1337DB⟧ andmebaasid (mitte kunagi üksikuid pilte ega kaugjagamispakette)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Jäta konfliktiga failid vahele</string>
     <string name="settings_network_history_retention_title">Edastus- ja tööajaloo säilitamine</string>
     <string name="settings_network_history_retention_sub">Kui kaua lõpetatud ja ebaõnnestunud üksused edastusjärjekorra ajaloos säilivad.</string>
+    <string name="settings_history_save_title">Salvesta ülekannete ja tööde ajalugu</string>
+    <string name="settings_history_save_sub">Pida logi lõpetatud ja ebaõnnestunud ülekannete, muudatuste ja teisenduste kohta. Väljalülitamine tühjendab salvestatud logid viivitamatult faile kustutamata.</string>
+    <string name="settings_history_exclude_private_title">Välista peidetud ja varamu üksused</string>
+    <string name="settings_history_exclude_private_sub">Peida .nomedia kaustad, peidetud LAN-i jagamised, Cryptomator varamud ja lukustatud kaustad ajaloost.</string>
     <string name="settings_history_retention_1d">24 tundi</string>
     <string name="settings_history_retention_7d">7 päeva</string>
     <string name="settings_history_retention_30d">30 päeva (vaikimisi)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Täielik SHA-256 kuni 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Täielik SHA-256 kuni 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Loe alati täielik SHA-256</string>
+    <string name="feature_volume_booster_title">Helitugevuse võimendi ja kõlarikaitse</string>
+    <string name="feature_volume_booster_desc">Rakendusesisene ja väliste rakenduste LoudnessEnhancer võimendus kuni +15 dB koos soft-knee piirajaga, peakomplekti ohutuslähtestamise ja kiirseadete paaniga</string>
+    <string name="drawer_item_volume_booster">Helivõimendi</string>
+    <string name="drawer_sub_volume_booster">Rakendusesisene ja süsteemne võimendus (+15 dB)</string>
+    <string name="booster_qs_tile_label">Helitugevuse võimendus</string>
+    <string name="booster_qs_tile_off">Väljas</string>
+    <string name="booster_qs_tile_disabled">Peidetud</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW-kaamera</string>
+    <string name="feature_pro_raw_camera_desc">Manual Camera2 DNG RAW-jäädvustus, lahutamata 50/200 MP, Log/HLG 10-bitine .cube LUT-video ja OEM 200 MP automaatne sild</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW-kaamera</string>
+    <string name="drawer_sub_pro_raw_camera">Manuaalne DNG, 50/200 MP, Log/HLG LUT-video</string>
+    <string name="shortcut_pro_camera_short">Pro-kaamera</string>
+    <string name="shortcut_pro_camera_long">Ava Pro RAW-kaamera</string>
+    <string name="leveler_qs_tile_label">Meedia nivelleerija</string>
+    <string name="leveler_qs_tile_off">Väljas</string>
+    <string name="leveler_qs_tile_disabled">Peidetud</string>
+    <string name="leveler_qs_tile_card_title">Meedia nivelleerija paan</string>
+    <string name="leveler_qs_tile_card_sub">Lülita oma viimati aktiivne otse nivelleerija eelseadistus otse Androidi kiirseadete kaudu</string>
+    <string name="settings_opened_brightness_title">Heledus meedia avamisel</string>
+    <string name="settings_opened_brightness_sub">Akna heledus, mida rakendatakse mis tahes foto, RAW-faili või video vaatamisel (taastub väljumisel automaatselt)</string>
+    <string name="settings_opened_brightness_system_label">Süsteemi vaikeväärtus</string>
+    <string name="settings_opened_brightness_system_sub">Järgi seadme heledust, kuni seda reguleeritakse vasakust servast lohistades</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Alati 100%</string>
+    <string name="settings_opened_brightness_100_sub">Ava iga foto, RAW-fail ja video maksimaalse heledusega</string>
+    <string name="settings_opened_brightness_custom_label">Kohandatud fikseeritud tase</string>
+    <string name="settings_opened_brightness_custom_sub">Ava iga meediumifail fikseeritud heleduse protsendiga</string>
+    <string name="settings_opened_brightness_remember_label">Jäta meelde viimane vaataja tase</string>
+    <string name="settings_opened_brightness_remember_sub">Rakenda uuesti viimane vaatajas lohistatud heledus</string>
+    <string name="settings_opened_brightness_custom_slider">Kohandatud heledus: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horisontaalne täppisotsimine</string>
+    <string name="settings_video_drag_seek_sub">Lohista esitataval videol vasakule/paremale, et liikuda ajaskaalal, selle asemel et pühkida järgmisele/eelmisele meediale</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Helitugevuse suurendamise nupu võimendus üle 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Luba riistvaralise helitugevuse suurendamise nupul vaatajas võimendust +10% sammudega üle 100% kuni 200%-ni</string>
 </resources>

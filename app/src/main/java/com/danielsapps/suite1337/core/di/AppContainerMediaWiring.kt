@@ -202,7 +202,9 @@ internal class AppContainerMediaWiring(
             mediaTagDao = host.appDatabase.mediaTagDao(),
             metadataCacheDao = host.appDatabase.mediaMetadataCacheDao(),
             playbackProgressDao = host.appDatabase.playbackProgressDao(),
-            audiobookBookmarkDao = host.appDatabase.audiobookBookmarkDao()
+            audiobookBookmarkDao = host.appDatabase.audiobookBookmarkDao(),
+            mediaClipEmbeddingDao = host.appDatabase.mediaClipEmbeddingDao(),
+            videoTranscriptIndexDao = host.appDatabase.videoTranscriptIndexDao()
         )
     }
 
@@ -283,6 +285,9 @@ internal class AppContainerMediaWiring(
                         )
                     }
                 }
+            },
+            onSessionPlaybackChanged = { sessionId, isPlaying ->
+                host.radioAndCast.onPlaybackAudioSessionChanged(sessionId, isPlaying)
             }
         ).also { ctrl ->
             maintenanceScope.launch {
@@ -644,10 +649,47 @@ internal class AppContainerMediaWiring(
             mountRegistryProvider = { host.mountRegistry },
             remoteCoordinatorProvider = { host.remoteStorageCoordinator },
             settingsProvider = { host.appSettingsPreferences.settingsState.value },
+            mediaClipEmbeddingDaoProvider = { host.appDatabase.mediaClipEmbeddingDao() },
         )
     }
     val batchRenameDateFixer: BatchRenameDateFixer by lazy { BatchRenameDateFixer(appContext, host.scopedMediaStorage) }
     val motionPhotoExtractor: MotionPhotoExtractor by lazy { MotionPhotoExtractor(storage = host.scopedMediaStorage) }
+    val motionPhotoOperations: com.danielsapps.suite1337.core.media.MotionPhotoOperations by lazy {
+        com.danielsapps.suite1337.core.media.MotionPhotoOperations(appContext, host.scopedMediaStorage, motionPhotoExtractor)
+    }
+    val audioSpectrogramAnalyzer: com.danielsapps.suite1337.core.media.AudioSpectrogramAnalyzer by lazy {
+        com.danielsapps.suite1337.core.media.AudioSpectrogramAnalyzer(appContext, host.scopedMediaStorage, host.exportDestinationManager)
+    }
+    val audioRingtoneSetter: com.danielsapps.suite1337.core.media.AudioRingtoneSetter by lazy {
+        com.danielsapps.suite1337.core.media.AudioRingtoneSetter(appContext, host.scopedMediaStorage)
+    }
+    val videoAdvancedToolsEngine: com.danielsapps.suite1337.core.studio.video.VideoAdvancedToolsEngine by lazy {
+        com.danielsapps.suite1337.core.studio.video.VideoAdvancedToolsEngine(
+            context = appContext,
+            storage = host.scopedMediaStorage,
+            inspector = mediaInspector,
+            exportDestinationManager = host.exportDestinationManager,
+            editConversionRegistry = host.unifiedEditConversionRegistry,
+            modelRepository = host.localAiModelRepository,
+            sessionPool = host.onnxSessionPool
+        )
+    }
+    val mediaChapterEditorService: com.danielsapps.suite1337.core.studio.video.MediaChapterEditorService by lazy {
+        com.danielsapps.suite1337.core.studio.video.MediaChapterEditorService(
+            context = appContext,
+            storage = host.scopedMediaStorage,
+            exportDestinationManager = host.exportDestinationManager,
+            editConversionRegistry = host.unifiedEditConversionRegistry
+        )
+    }
+    val stickerAndIdPhotoEngine: com.danielsapps.suite1337.core.media.photo.StickerAndIdPhotoEngine by lazy {
+        com.danielsapps.suite1337.core.media.photo.StickerAndIdPhotoEngine(
+            context = appContext,
+            storage = host.scopedMediaStorage,
+            localAiImageEngine = host.localAiImageEngine,
+            exportDestinationManager = host.exportDestinationManager
+        )
+    }
     val unfinalizedMp4Recoverer: UnfinalizedMp4Recoverer by lazy { UnfinalizedMp4Recoverer(appContext, host.scopedMediaStorage) }
     val mediaInspector: MediaInspector by lazy { MediaInspector(appContext) }
     val mediaStreamInspector: MediaStreamInspector by lazy { MediaStreamInspector(appContext, mediaInspector) }
@@ -732,7 +774,16 @@ internal class AppContainerMediaWiring(
 
     val lutRepositoryLazy = lazy { LutRepository(appContext, host.scopedMediaStorage) }
     val lutRepository: LutRepository get() = lutRepositoryLazy.value
-    val rawDevelopEngineLazy = lazy { RawDevelopEngine(appContext, imageFormatTranscoder, host.scopedMediaStorage, lutRepository) }
+    val rawDevelopEngineLazy = lazy {
+        RawDevelopEngine(
+            appContext,
+            imageFormatTranscoder,
+            host.scopedMediaStorage,
+            lutRepository,
+            mountRegistryProvider = { host.mountRegistry },
+            remoteStorageCoordinatorProvider = { host.remoteStorageCoordinator }
+        )
+    }
     val rawDevelopEngine: RawDevelopEngine get() = rawDevelopEngineLazy.value
     val imageFormatTranscoder: ImageFormatTranscoder by lazy { ImageFormatTranscoder(appContext, host.scopedMediaStorage, wideFormatImageLoader) }
     val photoStitchSplitProcessor: PhotoStitchSplitProcessor by lazy { PhotoStitchSplitProcessor(imageFormatTranscoder, mediaInspector, host.scopedMediaStorage) }

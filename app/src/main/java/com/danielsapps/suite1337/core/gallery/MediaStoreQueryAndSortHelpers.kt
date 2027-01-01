@@ -96,7 +96,8 @@ internal object MediaStoreQueryAndSortHelpers {
                     if (NomediaCrawler.isSkippedDirectory(relPath, dataPath, normalizedExclusions)) {
                         continue
                     }
-                    val modSec = cursor.getLong(modCol)
+                    val modMs = GallerySortComparators.normalizeEpochMs(cursor.getLong(modCol))
+                    val modSec = modMs / 1_000L
                     val name = cursor.getString(nameCol) ?: when (mediaType) {
                         MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO -> "video_$id"
                         MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO -> "audio_$id"
@@ -134,11 +135,12 @@ internal object MediaStoreQueryAndSortHelpers {
                     val durationMs = if (durCol >= 0 && !cursor.isNull(durCol) && mediaType != MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE) {
                         cursor.getLong(durCol).coerceAtLeast(0L)
                     } else 0L
-                    val takenMs = if (takenCol >= 0 && !cursor.isNull(takenCol) && mediaType != MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO) {
+                    val rawTaken = if (takenCol >= 0 && !cursor.isNull(takenCol) && mediaType != MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO) {
                         cursor.getLong(takenCol)
                     } else {
-                        modSec * 1000L
+                        0L
                     }
+                    val takenMs = GallerySortComparators.normalizeEpochMs(rawTaken)
                     results.add(
                         GalleryMediaItem(
                             id = "$idPrefix$id",
@@ -158,7 +160,8 @@ internal object MediaStoreQueryAndSortHelpers {
                             relativePath = relPath,
                             isVideo = isVideo,
                             isHiddenFile = false,
-                            mediaFamily = family
+                            mediaFamily = family,
+                            dateModifiedMs = modMs
                         )
                     )
                 }
@@ -218,15 +221,18 @@ internal object MediaStoreQueryAndSortHelpers {
                     val bucketId = cursor.getString(bucketIdCol) ?: "default_images"
                     val bucketName = cursor.getString(bucketNameCol)?.takeIf { it.isNotBlank() }
                         ?: context.getString(R.string.gallery_fallback_pictures)
+                    val modMs = GallerySortComparators.normalizeEpochMs(cursor.getLong(modCol))
+                    val takenMs = GallerySortComparators.normalizeEpochMs(cursor.getLong(takenCol))
                     results.add(
                         GalleryMediaItem(
                             id = "img_$id", mediaStoreId = id, uri = contentUri, displayName = name,
                             mimeType = mime, extension = ext, sizeBytes = size,
                             width = cursor.getInt(wCol), height = cursor.getInt(hCol), durationMs = 0L,
-                            dateModifiedSec = cursor.getLong(modCol), dateTakenMs = cursor.getLong(takenCol),
+                            dateModifiedSec = modMs / 1_000L, dateTakenMs = takenMs,
                             bucketId = bucketId, bucketName = bucketName,
                             relativePath = cursor.getString(relPathCol) ?: "",
-                            isVideo = false, isHiddenFile = false, mediaFamily = MediaFamily.IMAGE
+                            isVideo = false, isHiddenFile = false, mediaFamily = MediaFamily.IMAGE,
+                            dateModifiedMs = modMs
                         )
                     )
                 }
@@ -280,16 +286,19 @@ internal object MediaStoreQueryAndSortHelpers {
                     val bucketId = cursor.getString(bucketIdCol) ?: "default_videos"
                     val bucketName = cursor.getString(bucketNameCol)?.takeIf { it.isNotBlank() }
                         ?: context.getString(R.string.gallery_fallback_movies)
+                    val modMs = GallerySortComparators.normalizeEpochMs(cursor.getLong(modCol))
+                    val takenMs = GallerySortComparators.normalizeEpochMs(cursor.getLong(takenCol))
                     results.add(
                         GalleryMediaItem(
                             id = "vid_$id", mediaStoreId = id, uri = contentUri, displayName = name,
                             mimeType = mime, extension = ext, sizeBytes = size,
                             width = cursor.getInt(wCol), height = cursor.getInt(hCol),
                             durationMs = cursor.getLong(durCol).coerceAtLeast(0L),
-                            dateModifiedSec = cursor.getLong(modCol), dateTakenMs = cursor.getLong(takenCol),
+                            dateModifiedSec = modMs / 1_000L, dateTakenMs = takenMs,
                             bucketId = bucketId, bucketName = bucketName,
                             relativePath = cursor.getString(relPathCol) ?: "",
-                            isVideo = true, isHiddenFile = false, mediaFamily = MediaFamily.VIDEO
+                            isVideo = true, isHiddenFile = false, mediaFamily = MediaFamily.VIDEO,
+                            dateModifiedMs = modMs
                         )
                     )
                 }
@@ -341,16 +350,18 @@ internal object MediaStoreQueryAndSortHelpers {
                     val bucketId = cursor.getString(bucketIdCol) ?: "default_audio"
                     val bucketName = cursor.getString(bucketNameCol)?.takeIf { it.isNotBlank() }
                         ?: context.getString(R.string.gallery_fallback_music)
-                    val modSec = cursor.getLong(modCol)
+                    val modMs = GallerySortComparators.normalizeEpochMs(cursor.getLong(modCol))
+                    val modSec = modMs / 1_000L
                     results.add(
                         GalleryMediaItem(
                             id = "aud_$id", mediaStoreId = id, uri = contentUri, displayName = name,
                             mimeType = mime, extension = ext, sizeBytes = size,
                             width = 0, height = 0, durationMs = cursor.getLong(durCol).coerceAtLeast(0L),
-                            dateModifiedSec = modSec, dateTakenMs = modSec * 1000L,
+                            dateModifiedSec = modSec, dateTakenMs = 0L,
                             bucketId = bucketId, bucketName = bucketName,
                             relativePath = cursor.getString(relPathCol) ?: "",
-                            isVideo = false, isHiddenFile = false, mediaFamily = family
+                            isVideo = false, isHiddenFile = false, mediaFamily = family,
+                            dateModifiedMs = modMs
                         )
                     )
                 }
@@ -365,15 +376,18 @@ internal object MediaStoreQueryAndSortHelpers {
     ): List<GalleryFolder> = items.groupBy { it.bucketId }.mapNotNull { (bucketId, bucketItems) ->
         val validItems = bucketItems.filter(isItemValid)
         if (validItems.isEmpty()) return@mapNotNull null
-        val sortedNewest = validItems.sortedByDescending { it.dateModifiedSec }
+        val sortedNewest = validItems.sortedWith(GallerySortComparators.mediaComparator(GallerySortOption.DATE_DESC))
         val cover = sortedNewest.firstOrNull { !it.isAudio } ?: sortedNewest.first()
         val latest = sortedNewest.first()
+        val latestModMs = GallerySortComparators.effectiveDateModifiedMs(latest)
+        val totalSize = validItems.sumOf { it.sizeBytes.coerceAtLeast(0L) }
         val classified = FolderMediaClassifier.classifyItems(validItems)
         GalleryFolder(
             bucketId = bucketId, displayName = latest.bucketName, relativePath = latest.relativePath,
             coverUri = cover.uri, coverIsVideo = cover.isVideo, itemCount = validItems.size,
-            latestModifiedSec = latest.dateModifiedSec, isHiddenFolder = validItems.any { it.isHiddenFile },
-            mediaTag = classified.tag, isManualTag = false, mediaTags = classified.tags
+            latestModifiedSec = latestModMs / 1_000L, isHiddenFolder = validItems.any { it.isHiddenFile },
+            mediaTag = classified.tag, isManualTag = false, mediaTags = classified.tags,
+            totalSizeBytes = totalSize, latestModifiedMs = latestModMs
         )
     }
 
@@ -400,23 +414,8 @@ internal object MediaStoreQueryAndSortHelpers {
         return sortFolders(filtered, sortOption)
     }
 
-    fun sortFolders(filtered: List<GalleryFolder>, sortOption: GallerySortOption): List<GalleryFolder> {
-        val baseComparator = when (sortOption) {
-            GallerySortOption.NAME_ASC -> compareBy<GalleryFolder> { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.NAME_DESC -> compareByDescending<GalleryFolder> { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.DATE_ASC, GallerySortOption.DATE_TAKEN_ASC -> compareBy<GalleryFolder> { it.latestModifiedSec }
-            GallerySortOption.SIZE_DESC, GallerySortOption.RESOLUTION_DESC -> compareByDescending<GalleryFolder> { it.itemCount }
-            GallerySortOption.SIZE_ASC, GallerySortOption.RESOLUTION_ASC -> compareBy<GalleryFolder> { it.itemCount }
-            GallerySortOption.FOLDER_TYPE -> compareBy<GalleryFolder> { it.categoryType.ordinal }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.displayName }
-            GallerySortOption.DATE_DESC, GallerySortOption.DATE_TAKEN_DESC, GallerySortOption.MIME_TYPE ->
-                compareByDescending<GalleryFolder> { it.latestModifiedSec }
-        }
-        return filtered.sortedWith(
-            compareByDescending<GalleryFolder> { it.isVirtualFavorites }
-                .thenByDescending<GalleryFolder> { it.isPinned }
-                .then(baseComparator)
-        )
-    }
+    fun sortFolders(filtered: List<GalleryFolder>, sortOption: GallerySortOption): List<GalleryFolder> =
+        GallerySortComparators.sortFolders(filtered, sortOption, keepPinnedFirst = true)
 
     fun filterAndSortItems(
         items: List<GalleryMediaItem>,
@@ -441,19 +440,6 @@ internal object MediaStoreQueryAndSortHelpers {
                 item.extension.lowercase(Locale.US).contains(q)
             matchesFilter && matchesQuery
         }
-        return when (sortOption) {
-            GallerySortOption.DATE_TAKEN_DESC -> filtered.sortedByDescending { it.effectiveDateTakenMs }
-            GallerySortOption.DATE_TAKEN_ASC -> filtered.sortedBy { it.effectiveDateTakenMs }
-            GallerySortOption.DATE_DESC -> filtered.sortedByDescending { it.dateModifiedSec }
-            GallerySortOption.DATE_ASC -> filtered.sortedBy { it.dateModifiedSec }
-            GallerySortOption.NAME_ASC -> filtered.sortedBy { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.NAME_DESC -> filtered.sortedByDescending { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.SIZE_DESC -> filtered.sortedByDescending { it.sizeBytes }
-            GallerySortOption.SIZE_ASC -> filtered.sortedBy { it.sizeBytes }
-            GallerySortOption.RESOLUTION_DESC -> filtered.sortedWith(compareByDescending<GalleryMediaItem> { it.pixelCount }.thenByDescending { it.dateModifiedSec })
-            GallerySortOption.RESOLUTION_ASC -> filtered.sortedWith(compareBy<GalleryMediaItem> { it.pixelCount }.thenByDescending { it.dateModifiedSec })
-            GallerySortOption.MIME_TYPE -> filtered.sortedWith(compareBy<GalleryMediaItem> { it.mimeType.lowercase(Locale.US) }.thenByDescending { it.dateModifiedSec })
-            GallerySortOption.FOLDER_TYPE -> filtered.sortedWith(compareBy<GalleryMediaItem> { it.bucketName.lowercase(Locale.US) }.thenBy { it.mediaFamily.ordinal }.thenByDescending { it.dateModifiedSec })
-        }
+        return GallerySortComparators.sortMediaItems(filtered, sortOption)
     }
 }

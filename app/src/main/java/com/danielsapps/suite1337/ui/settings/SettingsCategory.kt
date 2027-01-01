@@ -135,7 +135,7 @@ object SettingsSearchCatalog {
             category = SettingsCategory.GALLERY_VIEWER_PRIVACY,
             title = resolve(R.string.settings_gallery_collapse_audio_title),
             subtitle = resolve(R.string.settings_gallery_collapse_nested_title),
-            keywords = listOf("collapse", "system", "audio", "ringtones", "nested", "subfolder", "folder")
+            keywords = listOf("collapse", "system", "audio", "ringtones", "nested", "subfolder", "folder", "depth", "nesting depth", "grid tiles", "horizontal strip", "subfolder display")
         ),
         SettingsSearchEntry(
             id = "video_auto_hide_gallery",
@@ -143,6 +143,13 @@ object SettingsSearchCatalog {
             title = resolve(R.string.settings_video_autohide_title),
             subtitle = resolve(R.string.settings_video_autohide_sub),
             keywords = listOf("video", "controls", "auto-hide", "autohide", "delay", "seconds", "viewer", "never", "3s")
+        ),
+        SettingsSearchEntry(
+            id = "opened_media_brightness_gallery",
+            category = SettingsCategory.GALLERY_VIEWER_PRIVACY,
+            title = resolve(R.string.settings_opened_brightness_title),
+            subtitle = resolve(R.string.settings_opened_brightness_sub),
+            keywords = listOf("brightness", "100%", "custom", "remember", "viewer", "photo", "raw", "video", "screen")
         ),
         SettingsSearchEntry(
             id = "nomedia_auto_hide_policy",
@@ -236,6 +243,13 @@ object SettingsSearchCatalog {
             keywords = listOf("video", "controls", "auto-hide", "autohide", "delay", "playback", "overlay", "3s")
         ),
         SettingsSearchEntry(
+            id = "opened_media_brightness_playback",
+            category = SettingsCategory.PLAYBACK_AUDIO_CASTING,
+            title = resolve(R.string.settings_opened_brightness_title),
+            subtitle = resolve(R.string.settings_opened_brightness_sub),
+            keywords = listOf("brightness", "100%", "custom", "remember", "viewer", "video", "seek", "volume key", "boost", "200%")
+        ),
+        SettingsSearchEntry(
             id = "player_decoder_pip",
             category = SettingsCategory.PLAYBACK_AUDIO_CASTING,
             title = resolve(R.string.settings_playback_section_title),
@@ -299,6 +313,13 @@ object SettingsSearchCatalog {
             keywords = listOf("radio", "radiobrowser", "internet radio", "headset pause", "save data", "timeshift", "logos", "favicon", "dvr", "alarm", "icy", "chromecast", "cast")
         ),
         SettingsSearchEntry(
+            id = "volume_booster",
+            category = SettingsCategory.PLAYBACK_AUDIO_CASTING,
+            title = resolve(R.string.feature_volume_booster_title),
+            subtitle = resolve(R.string.feature_volume_booster_desc),
+            keywords = listOf("volume", "booster", "loudness", "loudnessenhancer", "gain", "db", "anti-clip", "limiter", "speaker", "headset", "goodev", "external", "tile", "leveler", "movie night", "dialogue", "ads", "whisper", "excluded")
+        ),
+        SettingsSearchEntry(
             id = "android_auto_car_playback",
             category = SettingsCategory.PLAYBACK_AUDIO_CASTING,
             title = resolve(R.string.settings_auto_card_title),
@@ -312,7 +333,7 @@ object SettingsSearchCatalog {
             category = SettingsCategory.NETWORK_SERVERS_SYNC,
             title = resolve(R.string.feature_transfers_queue_title),
             subtitle = resolve(R.string.settings_transfers_queue_search_sub),
-            keywords = listOf("upload", "download", "transfer", "queue", "partial", "1337part", "resume", "pause", "wifi", "delay")
+            keywords = listOf("upload", "download", "transfer", "activity", "quotas", "limits", "history", "queue", "partial", "1337part", "resume", "pause", "wifi", "delay")
         ),
         SettingsSearchEntry(
             id = "wifi_only_transfers",

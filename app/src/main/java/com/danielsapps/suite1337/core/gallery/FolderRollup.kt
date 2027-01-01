@@ -78,7 +78,8 @@ object FolderRollup {
 
     fun userGroupId(name: String): String = GROUP_PREFIX + name.trim()
 
-    fun isRollupId(bucketId: String): Boolean = bucketId.startsWith(VIRTUAL_PREFIX)
+    fun isRollupId(bucketId: String): Boolean =
+        bucketId.startsWith(VIRTUAL_PREFIX) || bucketId.startsWith("hidden:$VIRTUAL_PREFIX")
 
     fun normalizedSegments(relativePath: String): List<String> =
         relativePath.replace('\\', '/')
@@ -300,15 +301,23 @@ object FolderRollup {
             if (own != null) add(own)
             addAll(descendants)
         }
-        val newest = everyone.maxByOrNull { it.latestModifiedSec } ?: descendants.first()
+        val newest = everyone.maxWithOrNull(
+            compareBy<GalleryFolder> { it.effectiveLatestModifiedMs }
+                .thenBy(GallerySortComparators::compareNaturalCaseInsensitive) { it.displayName }
+        ) ?: descendants.first()
         val coverSource = everyone
             .filter { !(it.mediaTag == FolderMediaTag.MUSIC || it.mediaTag == FolderMediaTag.KEYGEN_TRACKERS || it.mediaTag == FolderMediaTag.AUDIOBOOKS) }
-            .maxByOrNull { it.latestModifiedSec }
+            .maxWithOrNull(
+                compareBy<GalleryFolder> { it.effectiveLatestModifiedMs }
+                    .thenBy(GallerySortComparators::compareNaturalCaseInsensitive) { it.displayName }
+            )
             ?: newest
         val tags = everyone.flatMapTo(LinkedHashSet()) { it.effectiveTags }
         val allHidden = everyone.all { it.isHiddenFolder }
         val anyNomedia = everyone.any { it.hasNomedia || it.isHiddenFolder }
         val count = everyone.sumOf { it.itemCount }
+        val totalSize = everyone.sumOf { it.totalSizeBytes.coerceAtLeast(0L) }
+        val latestModMs = newest.effectiveLatestModifiedMs
         return GalleryFolder(
             bucketId = id,
             displayName = name,
@@ -316,7 +325,7 @@ object FolderRollup {
             coverUri = if (base != null && base.hasCustomCover) base.coverUri else coverSource.coverUri,
             coverIsVideo = if (base != null && base.hasCustomCover) base.coverIsVideo else coverSource.coverIsVideo,
             itemCount = count,
-            latestModifiedSec = newest.latestModifiedSec,
+            latestModifiedSec = latestModMs / 1_000L,
             isHiddenFolder = allHidden,
             mediaTag = FolderMediaClassifier.resolvePrimaryTag(tags),
             isManualTag = false,
@@ -327,7 +336,9 @@ object FolderRollup {
             hasCustomCover = base?.hasCustomCover ?: false,
             rollupKind = kind,
             memberBucketIds = memberIds.distinct(),
-            hasNomedia = anyNomedia
+            hasNomedia = anyNomedia,
+            totalSizeBytes = totalSize,
+            latestModifiedMs = latestModMs
         )
     }
 

@@ -100,6 +100,8 @@ fun CaptionLrcReviewSheet(
     trackTitle: String? = null,
     trackArtist: String? = null,
     trackAlbum: String? = null,
+    aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine? = null,
+    onIndexCompletedCues: ((List<TranscriptCue>) -> Unit)? = null,
     onOpenModelManager: (LocalAiCapability) -> Unit,
     onAttachSubtitleFile: ((Uri, String) -> Unit)? = null,
     onSaveSyncedLyrics: ((lrcRaw: String, cues: List<TranscriptCue>) -> Unit)? = null,
@@ -155,6 +157,8 @@ fun CaptionLrcReviewSheet(
                 trackTitle = trackTitle,
                 trackArtist = trackArtist,
                 trackAlbum = trackAlbum,
+                aiTextAssistantEngine = aiTextAssistantEngine,
+                onIndexCompletedCues = onIndexCompletedCues,
                 onOpenModelManager = {
                     onDismiss()
                     onOpenModelManager(it)
@@ -192,6 +196,8 @@ fun CaptionLrcReviewContent(
     trackTitle: String? = null,
     trackArtist: String? = null,
     trackAlbum: String? = null,
+    aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine? = null,
+    onIndexCompletedCues: ((List<TranscriptCue>) -> Unit)? = null,
     onOpenModelManager: (LocalAiCapability) -> Unit,
     onAttachSubtitleFile: ((Uri, String) -> Unit)? = null,
     onSaveSyncedLyrics: ((lrcRaw: String, cues: List<TranscriptCue>) -> Unit)? = null,
@@ -224,6 +230,9 @@ fun CaptionLrcReviewContent(
         )
     }
     var skipSilentPauses by remember { mutableStateOf(true) }
+    var translateToEnglish by remember { mutableStateOf(false) }
+    var srtTargetLanguage by remember { mutableStateOf("") }
+    var isTranslatingSrt by remember { mutableStateOf(false) }
     var languageInput by remember { mutableStateOf("") }
     var cues by remember(sourceUri) { mutableStateOf<List<TranscriptCue>>(emptyList()) }
     var isRunning by remember { mutableStateOf(false) }
@@ -328,12 +337,38 @@ fun CaptionLrcReviewContent(
         OutlinedTextField(
             value = languageInput,
             onValueChange = { languageInput = it.take(8) },
-            enabled = !isRunning,
+            enabled = !isRunning && !translateToEnglish,
             label = { Text(stringResource(R.string.ai_speech_language_label)) },
             placeholder = { Text(stringResource(R.string.ai_speech_language_auto)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text(
+                    text = stringResource(R.string.ai_speech_translate_en_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium
+                )
+                Text(
+                    text = stringResource(R.string.ai_speech_translate_en_sub),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            SuiteSwitch(
+                checked = translateToEnglish,
+                enabled = !isRunning,
+                onCheckedChange = { translateToEnglish = it }
+            )
+        }
 
         // Start / Cancel transcription actions
         Row(
@@ -358,7 +393,8 @@ fun CaptionLrcReviewContent(
                                     displayName = displayName,
                                     backend = selectedBackend,
                                     skipSilentPauses = skipSilentPauses,
-                                    languageCode = languageInput.trim().takeIf { it.isNotEmpty() },
+                                    languageCode = if (translateToEnglish) null else languageInput.trim().takeIf { it.isNotEmpty() },
+                                    translateToEnglish = translateToEnglish,
                                     isHiddenNomedia = isHiddenNomedia
                                 ),
                                 cancellationToken = token
@@ -377,6 +413,9 @@ fun CaptionLrcReviewContent(
                                     is SpeechTranscriptionProgress.Completed -> {
                                         cues = progress.result.cues
                                         progressPercent = 100
+                                        if (progress.result.cues.isNotEmpty()) {
+                                            onIndexCompletedCues?.invoke(progress.result.cues)
+                                        }
                                         statusText = if (progress.result.cues.isEmpty()) {
                                             resources.getString(R.string.ai_speech_no_speech_detected)
                                         } else {
@@ -518,6 +557,65 @@ fun CaptionLrcReviewContent(
                         label = { Text(stringResource(labelRes)) },
                         modifier = Modifier.heightIn(min = 48.dp)
                     )
+                }
+            }
+
+            if (aiTextAssistantEngine != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = srtTargetLanguage,
+                        onValueChange = { srtTargetLanguage = it.take(32) },
+                        enabled = !isTranslatingSrt && !isRunning,
+                        label = { Text(stringResource(R.string.ai_speech_batch_translate_label)) },
+                        placeholder = { Text(stringResource(R.string.ai_speech_batch_translate_hint)) },
+                        singleLine = true,
+                        modifier = Modifier.weight(1f)
+                    )
+                    OutlinedButton(
+                        enabled = !isTranslatingSrt && !isRunning && srtTargetLanguage.isNotBlank(),
+                        onClick = {
+                            val lang = srtTargetLanguage.trim()
+                            isTranslatingSrt = true
+                            errorText = null
+                            scope.launch {
+                                try {
+                                    val targets = aiTextAssistantEngine.getAvailableTextTargets()
+                                    val target = targets.firstOrNull { it == com.danielsapps.suite1337.core.ai.providers.AiExecutionTarget.SELF_HOSTED_LLM }
+                                        ?: targets.firstOrNull()
+                                    if (target == null) {
+                                        errorText = resources.getString(R.string.doc_ai_no_provider_configured)
+                                    } else {
+                                        val translated = aiTextAssistantEngine.translateSubtitleCuesTimestampLocked(
+                                            target = target,
+                                            cues = cues,
+                                            targetLanguage = lang,
+                                            sourcePathOrUri = sourceUri.toString(),
+                                            onBatchProgress = { done, total ->
+                                                statusText = resources.getString(R.string.ai_speech_batch_translate_progress, done, total)
+                                            }
+                                        )
+                                        cues = translated
+                                        statusText = resources.getString(R.string.ai_speech_batch_translate_done, lang)
+                                    }
+                                } catch (_: RemoteAiPrivacyBlockedException) {
+                                    errorText = resources.getString(R.string.ai_speech_privacy_blocked)
+                                } catch (ce: kotlinx.coroutines.CancellationException) {
+                                    throw ce
+                                } catch (err: Throwable) {
+                                    errorText = UserFriendlyErrorMapper.map(err).asString(context)
+                                } finally {
+                                    isTranslatingSrt = false
+                                }
+                            }
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    ) {
+                        Text(stringResource(R.string.ai_speech_batch_translate_btn))
+                    }
                 }
             }
 

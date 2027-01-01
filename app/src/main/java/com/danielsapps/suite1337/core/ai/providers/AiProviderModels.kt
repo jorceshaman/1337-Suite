@@ -77,6 +77,14 @@ data class AiVisionAnalysisResult(
     val resolvedTier: TwoTierConnectionState
 )
 
+data class AiTextCompletionResult(
+    val text: String,
+    val modelUsed: String,
+    val badge: AiProviderBadgeInfo,
+    val tokenUsage: AiTokenUsage,
+    val resolvedTier: TwoTierConnectionState
+)
+
 data class AiImageGenerationResult(
     val imageBytes: ByteArray,
     val mimeType: String,

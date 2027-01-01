@@ -171,7 +171,10 @@ fun ExplorerNodeActionSheet(
     onGenerateRecursiveThumbnails: (() -> Unit)? = null,
     onSelectNode: (() -> Unit)? = null,
     onIncludeInGallery: (() -> Unit)? = null,
-    isIncludedInGallery: Boolean = false
+    isIncludedInGallery: Boolean = false,
+    onOpenSpectrogram: (() -> Unit)? = null,
+    onSetRingtone: (() -> Unit)? = null,
+    onOpenChapterEditor: (() -> Unit)? = null
 ) {
     val sheetState = rememberSuiteModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
@@ -228,6 +231,42 @@ fun ExplorerNodeActionSheet(
                         conversionLauncher(listOf(nodeConversionRef))
                     }
                 )
+            }
+            val photoStackLauncher = com.danielsapps.suite1337.ui.studio.photo.stack.LocalPhotoStackLauncher.current
+            val batchLookLauncher = com.danielsapps.suite1337.ui.studio.photo.stack.LocalBatchApplyLookLauncher.current
+            val isImageNode = !node.isDirectory &&
+                com.danielsapps.suite1337.core.media.MediaFormatRegistry.resolve(extension = node.extension, mimeType = node.mimeType)?.isImage == true
+            if (isImageNode && settings.isFeatureVisible(AppFeature.PHOTO_EDIT_STACK)) {
+                if (photoStackLauncher != null) {
+                    SheetActionRow(
+                        Icons.Rounded.AutoAwesome,
+                        stringResource(R.string.viewer_action_photo_edit_stack),
+                        onClick = {
+                            onDismiss()
+                            photoStackLauncher(android.net.Uri.parse(node.uriString), null)
+                        }
+                    )
+                }
+                if (batchLookLauncher != null) {
+                    SheetActionRow(
+                        Icons.Rounded.PhotoLibrary,
+                        stringResource(R.string.pstack_apply_look_action),
+                        onClick = {
+                            onDismiss()
+                            batchLookLauncher(
+                                listOf(
+                                    com.danielsapps.suite1337.core.studio.photo.stack.BatchLookTarget(
+                                        uriString = node.uriString,
+                                        displayName = node.name,
+                                        extension = node.extension,
+                                        mimeType = node.mimeType,
+                                        sizeBytes = node.sizeBytes
+                                    )
+                                )
+                            )
+                        }
+                    )
+                }
             }
             if (node.isDirectory) {
                 SheetActionRow(Icons.Rounded.Tab, stringResource(R.string.explorer_dlg_open_folder), onClick = { onDismiss(); onOpenFolder() })
@@ -431,6 +470,27 @@ fun ExplorerNodeActionSheet(
                         Icons.Rounded.GraphicEq,
                         stringResource(R.string.explorer_dlg_open_audio_lab),
                         onClick = { onDismiss(); onOpenInMediaStudio(StudioPanel.AUDIO_FX) }
+                    )
+                }
+                if (node.isAudioLike && onOpenSpectrogram != null) {
+                    SheetActionRow(
+                        Icons.Rounded.GraphicEq,
+                        stringResource(R.string.music_spectrogram_btn),
+                        onClick = { onDismiss(); onOpenSpectrogram() }
+                    )
+                }
+                if (node.isAudioLike && onSetRingtone != null) {
+                    SheetActionRow(
+                        Icons.Rounded.PlayCircle,
+                        stringResource(R.string.ringtone_dialog_title),
+                        onClick = { onDismiss(); onSetRingtone() }
+                    )
+                }
+                if (onOpenChapterEditor != null && node.extension.lowercase(java.util.Locale.US) in setOf("m4b", "m4a", "mp4", "mkv")) {
+                    SheetActionRow(
+                        Icons.Rounded.EditNote,
+                        stringResource(R.string.chapter_editor_title),
+                        onClick = { onDismiss(); onOpenChapterEditor() }
                     )
                 }
                 if (node.providerType == ExplorerProviderType.NEXTCLOUD) {

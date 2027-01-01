@@ -9,6 +9,8 @@ import com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbDbStore
 import com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbFolderSpec
 import com.danielsapps.suite1337.core.gallery.FolderMediaTag
 import com.danielsapps.suite1337.core.gallery.GalleryFolder
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
+import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.remote.auth.RemoteServiceConfig
 import com.danielsapps.suite1337.core.remote.auth.RemoteServiceId
 import com.danielsapps.suite1337.core.remote.auth.SavedRemoteServerProfile
@@ -202,7 +204,8 @@ internal object LanGalleryRepairAndSubfolders {
         isOffline: Boolean,
         mirroredThumbDbStore: MirroredThumbDbStore?,
         canonicalServerLabel: String,
-        uriParser: (String) -> Uri
+        uriParser: (String) -> Uri,
+        sortOption: GallerySortOption = GallerySortOption.DATE_DESC
     ): List<GalleryFolder> {
         val currentSubPath = LanGalleryIds.parseSubPath(currentBucketId).trim('/')
         val currentRemotePath = if (currentSubPath.isBlank()) {
@@ -298,6 +301,11 @@ internal object LanGalleryRepairAndSubfolders {
                 )
             }
 
+            val descendantLatestMs = descendants.maxOfOrNull {
+                if (it.latestModifiedMs > 0L) it.latestModifiedMs
+                else GallerySortComparators.normalizeEpochMs(it.latestModifiedSec)
+            } ?: 0L
+            val descendantTotalSize = descendants.sumOf { it.totalSizeBytes.coerceAtLeast(0L) }
             cardsByChildName[childName.lowercase(Locale.US)] = GalleryFolder(
                 bucketId = childBucketId,
                 displayName = childName,
@@ -305,7 +313,7 @@ internal object LanGalleryRepairAndSubfolders {
                 coverUri = uriParser(RemoteStreamUri.build(provider, reg.mountId, childPath)),
                 coverIsVideo = descendantCover?.coverIsVideo ?: false,
                 itemCount = descendantItemCount,
-                latestModifiedSec = descendants.maxOfOrNull { it.latestModifiedSec } ?: 0L,
+                latestModifiedSec = descendantLatestMs / 1_000L,
                 isHiddenFolder = childName.startsWith("."),
                 mediaTag = FolderMediaTag.MIXED,
                 lanMeta = LanGalleryFolderMeta(
@@ -321,10 +329,12 @@ internal object LanGalleryRepairAndSubfolders {
                     isOfflineCached = isOffline,
                     childSubfolderCount = descendants.size
                 ),
-                explorerThumbRequest = coverReq
+                explorerThumbRequest = coverReq,
+                totalSizeBytes = descendantTotalSize,
+                latestModifiedMs = descendantLatestMs
             )
         }
-        return cardsByChildName.values.sortedBy { it.displayName.lowercase(Locale.US) }
+        return GallerySortComparators.sortFolders(cardsByChildName.values.toList(), sortOption, keepPinnedFirst = true)
     }
 
     internal fun lookupLocalThumbsDbCoverRequest(

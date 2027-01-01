@@ -70,7 +70,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import com.danielsapps.suite1337.core.camera.photoscan.PhotoScanSessionState
+import com.danielsapps.suite1337.ui.camera.photoscan.PhotoScanReviewSheet
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -105,11 +111,20 @@ fun DocumentScannerScreen(
     isPaperlessConfigured: Boolean = false,
     onOpenExportedPdf: (Uri) -> Unit = {},
     onArchiveToPaperless: ((File, String) -> Unit)? = null,
+    onOpenAiEnhancer: ((Uri) -> Unit)? = null,
     onBack: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val photoScanState = viewModel.photoScanCoordinator?.state?.collectAsStateWithLifecycle()?.value
     val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
     val resources = LocalResources.current
+    LaunchedEffect(photoScanState?.dotCompletedTick) {
+        if ((photoScanState?.dotCompletedTick ?: 0L) > 0L) {
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        }
+    }
     val markTransientLaunch = LocalMarkTransientSystemLaunch.current
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -206,7 +221,26 @@ fun DocumentScannerScreen(
                             viewModel.setCameraOpen(false)
                             viewModel.showError(UiText.StringResource(R.string.doc_scan_camera_error))
                         },
-                        onClose = { viewModel.setCameraOpen(false) },
+                        onClose = {
+                            viewModel.photoScanCoordinator?.resetSession()
+                            viewModel.setCameraOpen(false)
+                        },
+                        isPhotoScanEnabled = state.isPhotoScanEnabled,
+                        photoScanState = photoScanState,
+                        onTogglePhotoScanGlareRemoval = { viewModel.photoScanCoordinator?.toggleGlareRemoval() },
+                        onPhotoScanPreviewLuma = { l, w, h, ts, p, r ->
+                            viewModel.photoScanCoordinator?.onPreviewLuma(l, w, h, ts, p, r)
+                        },
+                        onPhotoScanOrientationChanged = { p, r ->
+                            viewModel.photoScanCoordinator?.updateLatestOrientation(p, r)
+                        },
+                        onPhotoScanAutoCaptureDispatched = { dotIdx ->
+                            viewModel.photoScanCoordinator?.markAutoCaptureDispatched(dotIdx)
+                        },
+                        onPhotoScanBitmapCaptured = { bmp ->
+                            viewModel.photoScanCoordinator?.onBitmapFrameCaptured(bmp)
+                        },
+                        onCancelPhotoScan = { viewModel.photoScanCoordinator?.resetSession() },
                         modifier = Modifier.fillMaxSize()
                     )
                 }
@@ -221,7 +255,9 @@ fun DocumentScannerScreen(
                         Text(stringResource(R.string.doc_scan_camera_perm_body), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         SettingsDropdownRow(
                             title = stringResource(R.string.doc_scan_preset_label),
-                            options = ScannerCapturePreset.entries.toList(),
+                            options = ScannerCapturePreset.entries.filter {
+                                it != ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE || state.isPhotoScanEnabled
+                            },
                             selectedOption = state.capturePreset,
                             optionLabel = { resources.getString(presetLabelRes(it)) },
                             onOptionSelected = viewModel::selectCapturePreset
@@ -270,7 +306,9 @@ fun DocumentScannerScreen(
                     ) {
                         SettingsDropdownRow(
                             title = stringResource(R.string.doc_scan_preset_label),
-                            options = ScannerCapturePreset.entries.toList(),
+                            options = ScannerCapturePreset.entries.filter {
+                                it != ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE || state.isPhotoScanEnabled
+                            },
                             selectedOption = state.capturePreset,
                             optionLabel = { resources.getString(presetLabelRes(it)) },
                             onOptionSelected = viewModel::selectCapturePreset
@@ -594,6 +632,51 @@ fun DocumentScannerScreen(
             isScanning = state.isScanningGalleryDocs,
             onImportSelected = { uris -> showGalleryFinderSheet = false; viewModel.importImageUris(uris) },
             onDismiss = { showGalleryFinderSheet = false }
+        )
+    }
+    val psCoordinator = viewModel.photoScanCoordinator
+    val psReview = photoScanState?.reviewSession
+    if (psCoordinator != null && psReview != null) {
+        val activeTarget = state.photoScanSaveTargets.firstOrNull { it.id == state.selectedPhotoScanSaveTargetId }
+            ?: state.photoScanSaveTargets.firstOrNull()
+        PhotoScanReviewSheet(
+            review = psReview,
+            stickyArchivalDate = photoScanState.stickyArchivalDate,
+            saveTargets = state.photoScanSaveTargets,
+            selectedSaveTargetId = state.selectedPhotoScanSaveTargetId,
+            isSaving = photoScanState.isSaving,
+            onSelectSaveTarget = viewModel::setPhotoScanSaveTarget,
+            onToggleCropToPhoto = psCoordinator::setCropToInnerPhoto,
+            onToggleAdjustCorners = psCoordinator::setAdjustingCorners,
+            onCornerChanged = psCoordinator::updateReviewCorner,
+            onCommitCorners = psCoordinator::commitCornerAdjustment,
+            onRotate90 = psCoordinator::rotateReview90Clockwise,
+            onToggleRestoreVintageColors = psCoordinator::toggleRestoreVintageColors,
+            onStickyDateChange = psCoordinator::setStickyArchivalDate,
+            onSaveAndScanNext = {
+                if (activeTarget != null) psCoordinator.saveReviewedPrint(activeTarget, scanAnother = true)
+            },
+            onSaveAndDone = {
+                if (activeTarget != null) {
+                    psCoordinator.saveReviewedPrint(activeTarget, scanAnother = false) {
+                        viewModel.setCameraOpen(false)
+                    }
+                }
+            },
+            onRetake = { psCoordinator.resetSession() },
+            onDismiss = { psCoordinator.resetSession() },
+            onAddToPdfBatch = { viewModel.addReviewedPhotoScanToPdfBatch() },
+            onHandoffToAiEnhancer = onOpenAiEnhancer?.let { openAi ->
+                { preset ->
+                    scope.launch {
+                        val uri = psCoordinator.stageForAiHandoff(preset)
+                        if (uri != null) {
+                            psCoordinator.resetSession()
+                            openAi(uri)
+                        }
+                    }
+                }
+            }
         )
     }
 }

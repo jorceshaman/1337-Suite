@@ -210,7 +210,7 @@ internal fun HybridMediaPlayer.switchToExoPlayerExt(uri: Uri, resumePositionMs: 
         } else {
             player.setMediaItem(MediaItem.fromUri(uri))
         }
-        player.setPlaybackSpeed(_state.value.playbackSpeed)
+        applyExoPlaybackParametersExt()
         player.prepare()
         if (resumePositionMs > 0L) {
             player.seekTo(resumePositionMs)
@@ -377,6 +377,12 @@ internal fun HybridMediaPlayer.switchToVlcExt(uri: Uri, resumePositionMs: Long, 
                 AudioOnlyTrackPolicy.computeVlcMediaOptions(isAudioOnlyModeFlag, soundFontPath).forEach { opt ->
                     media.addOption(opt)
                 }
+                com.danielsapps.suite1337.core.media.booster.LiveAudioLevelerProfiles
+                    .computeVlcCompressorParams(
+                        liveLevelerConfig.mode,
+                        liveLevelerConfig.strengthPercent,
+                        liveLevelerConfig.voiceClarityLift
+                    ).toMediaOptions().forEach { opt -> media.addOption(opt) }
                 player.media = media
             } finally {
                 runCatching { media.release() }
@@ -433,7 +439,7 @@ internal fun HybridMediaPlayer.buildExoPlayerInstanceExt(): ExoPlayer {
             .build()
         val processors = buildList {
             if (peqAndBs2bProcessor != null) add(peqAndBs2bProcessor)
-            if (channelProcessor != null) add(channelProcessor)
+            add(effectiveChannelProcessor)
             if (fftSpectrumTap != null) add(TeeAudioProcessor(fftSpectrumTap))
         }.toTypedArray()
         val renderersFactory = object : DefaultRenderersFactory(appContext) {
@@ -618,6 +624,12 @@ internal fun HybridMediaPlayer.ensureVlcPlayerExt(): VlcMediaPlayer {
             "--file-caching=600",
             "--network-caching=$netCachingMs"
         )
+        com.danielsapps.suite1337.core.media.booster.LiveAudioLevelerProfiles
+            .computeVlcCompressorParams(
+                liveLevelerConfig.mode,
+                liveLevelerConfig.strengthPercent,
+                liveLevelerConfig.voiceClarityLift
+            ).toLibVlcArgs().let { options.addAll(it) }
         val vlc = LibVLC(appContext, options)
         libVlc = vlc
         return VlcMediaPlayer(vlc).apply {
@@ -750,40 +762,6 @@ internal fun HybridMediaPlayer.updateExoTracksExt(tracks: Tracks) {
                 }
             }
         }
-        _state.update { it.copy(audioTracks = audio, subtitleTracks = subs) }
-    }
-
-internal fun HybridMediaPlayer.refreshVlcTracksExt() {
-        val player = vlcPlayer ?: return
-        val currentAudioId = runCatching { player.audioTrack }.getOrDefault(-1)
-        val currentSpuId = runCatching { player.spuTrack }.getOrDefault(-1)
-
-        val audio = runCatching { player.audioTracks }.getOrNull()
-            ?.filter { it.id >= 0 }
-            ?.map { td ->
-                PlayerTrackOption(
-                    id = "vlc_a_${td.id}",
-                    label = td.name?.takeIf { it.isNotBlank() }
-                        ?: appContext.getString(R.string.player_track_audio_numbered, td.id),
-                    isSelected = td.id == currentAudioId,
-                    vlcTrackId = td.id
-                )
-            }
-            .orEmpty()
-
-        val subs = runCatching { player.spuTracks }.getOrNull()
-            ?.filter { it.id >= 0 }
-            ?.map { td ->
-                PlayerTrackOption(
-                    id = "vlc_s_${td.id}",
-                    label = td.name?.takeIf { it.isNotBlank() }
-                        ?: appContext.getString(R.string.player_track_subtitle_numbered, td.id),
-                    isSelected = td.id == currentSpuId,
-                    vlcTrackId = td.id
-                )
-            }
-            .orEmpty()
-
         _state.update { it.copy(audioTracks = audio, subtitleTracks = subs) }
     }
 

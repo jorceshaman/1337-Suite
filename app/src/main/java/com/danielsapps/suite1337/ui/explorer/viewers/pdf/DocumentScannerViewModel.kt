@@ -9,6 +9,9 @@ import androidx.lifecycle.viewModelScope
 import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.ai.local.LocalAiImageEngine
 import com.danielsapps.suite1337.core.ai.local.OcrScript
+import com.danielsapps.suite1337.core.camera.photoscan.PhotoScanSessionCoordinator
+import com.danielsapps.suite1337.core.camera.pro.ProCameraExportHelper
+import com.danielsapps.suite1337.core.camera.pro.ProSaveTarget
 import com.danielsapps.suite1337.core.documents.pdf.PdfPageSizePreset
 import com.danielsapps.suite1337.core.documents.pdf.PdfPageToolkitEngine
 import com.danielsapps.suite1337.core.documents.scanner.DocumentQuad
@@ -47,12 +50,17 @@ import com.danielsapps.suite1337.core.worker.EditConversionJobItem
 import com.danielsapps.suite1337.core.worker.EditConversionJobState
 import com.danielsapps.suite1337.core.worker.EditConversionKind
 import com.danielsapps.suite1337.core.worker.UnifiedEditConversionRegistry
+import com.danielsapps.suite1337.core.settings.AppFeature
+import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
+import com.danielsapps.suite1337.core.settings.PrivacyLockManager
+import com.danielsapps.suite1337.data.local.FolderSyncDao
 import com.danielsapps.suite1337.data.local.MediaTagDao
 import com.danielsapps.suite1337.ui.scanner.ScannerCanvasEditMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -102,7 +110,10 @@ data class DocumentScannerUiState(
     val isExtractingBusinessCard: Boolean = false,
     val isScanningGalleryDocs: Boolean = false,
     val galleryDocumentCandidates: List<GalleryDocumentCandidate> = emptyList(),
-    val statusMessage: UiText? = null
+    val statusMessage: UiText? = null,
+    val isPhotoScanEnabled: Boolean = true,
+    val photoScanSaveTargets: List<ProSaveTarget> = emptyList(),
+    val selectedPhotoScanSaveTargetId: String = PhotoScanSessionCoordinator.DEFAULT_SAVE_TARGET_ID
 ) {
     val activePage: ScannedPageDraft? get() = pages.getOrNull(activePageIndex)
     val isPreviewMode: Boolean get() = canvasEditMode == ScannerCanvasEditMode.PREVIEW
@@ -114,7 +125,10 @@ class DocumentScannerViewModel(
     private val localAiImageEngine: LocalAiImageEngine?,
     private val mediaStoreRepository: MediaStoreRepository? = null,
     private val mediaTagDao: MediaTagDao? = null,
-    private val editConversionRegistry: UnifiedEditConversionRegistry? = null
+    private val editConversionRegistry: UnifiedEditConversionRegistry? = null,
+    private val settingsPreferences: AppSettingsPreferences? = null,
+    private val folderSyncDao: FolderSyncDao? = null,
+    private val privacyLockManager: PrivacyLockManager? = null
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -128,6 +142,50 @@ class DocumentScannerViewModel(
     private val exportHelper = DocumentScannerExportHelper(
         appContext, viewModelScope, _uiState, exportDestinationManager, localAiImageEngine, editConversionRegistry
     ) { stagingDir }
+    val photoScanCoordinator: PhotoScanSessionCoordinator? = settingsPreferences?.let { prefs ->
+        PhotoScanSessionCoordinator(
+            context = appContext,
+            scope = viewModelScope,
+            settingsPreferences = prefs,
+            exportHelper = ProCameraExportHelper(appContext, exportDestinationManager),
+            editConversionRegistry = editConversionRegistry,
+            onCaptureSaved = { mediaStoreRepository?.refresh() },
+            onMessage = { msg -> _uiState.update { it.copy(statusMessage = msg) } }
+        )
+    }
+
+    init {
+        if (settingsPreferences != null && folderSyncDao != null && privacyLockManager != null && mediaStoreRepository != null) {
+            viewModelScope.launch {
+                combine(
+                    settingsPreferences.settingsFlow,
+                    folderSyncDao.observeProfiles(),
+                    privacyLockManager.isUnlocked,
+                    mediaStoreRepository.observeAllDiscoveredFolders()
+                ) { settings, profiles, unlocked, folders ->
+                    settings.isFeatureVisible(AppFeature.PHOTO_SCAN) to PhotoScanSessionCoordinator.buildSaveTargets(
+                        appContext, settings, profiles, exportDestinationManager, unlocked, folders
+                    )
+                }.collect { (enabled, targets) ->
+                    _uiState.update { st ->
+                        val nextId = if (targets.any { it.id == st.selectedPhotoScanSaveTargetId }) {
+                            st.selectedPhotoScanSaveTargetId
+                        } else PhotoScanSessionCoordinator.DEFAULT_SAVE_TARGET_ID
+                        st.copy(isPhotoScanEnabled = enabled, photoScanSaveTargets = targets, selectedPhotoScanSaveTargetId = nextId)
+                    }
+                }
+            }
+        }
+    }
+
+    fun setPhotoScanSaveTarget(id: String) = _uiState.update { it.copy(selectedPhotoScanSaveTargetId = id) }
+
+    fun addReviewedPhotoScanToPdfBatch() {
+        val bmp = photoScanCoordinator?.buildReviewedBitmapForBatch() ?: return
+        addCapturedBitmap(bmp, keepCameraOpen = false)
+        photoScanCoordinator?.resetSession()
+        _uiState.update { it.copy(isCameraOpen = false, statusMessage = UiText.StringResource(R.string.photoscan_added_to_pdf_snack)) }
+    }
 
     fun setCameraOpen(open: Boolean, retakePageIndex: Int? = null) {
         pendingRetakeIndex = retakePageIndex
@@ -673,6 +731,7 @@ class DocumentScannerViewModel(
     private suspend fun detectQuadForBitmap(bitmap: Bitmap): DocumentQuad = exportHelper.detectQuadForBitmap(bitmap)
 
     override fun onCleared() {
+        photoScanCoordinator?.close()
         val state = _uiState.value
         state.previewBitmap?.let { if (!it.isRecycled) it.recycle() }
         state.pages.forEach { if (!it.sourceBitmap.isRecycled) it.sourceBitmap.recycle() }
@@ -686,7 +745,10 @@ class DocumentScannerViewModel(
             localAiImageEngine: LocalAiImageEngine?,
             mediaStoreRepository: MediaStoreRepository? = null,
             mediaTagDao: MediaTagDao? = null,
-            editConversionRegistry: UnifiedEditConversionRegistry? = null
+            editConversionRegistry: UnifiedEditConversionRegistry? = null,
+            settingsPreferences: AppSettingsPreferences? = null,
+            folderSyncDao: FolderSyncDao? = null,
+            privacyLockManager: PrivacyLockManager? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
@@ -696,7 +758,10 @@ class DocumentScannerViewModel(
                     localAiImageEngine = localAiImageEngine,
                     mediaStoreRepository = mediaStoreRepository,
                     mediaTagDao = mediaTagDao,
-                    editConversionRegistry = editConversionRegistry
+                    editConversionRegistry = editConversionRegistry,
+                    settingsPreferences = settingsPreferences,
+                    folderSyncDao = folderSyncDao,
+                    privacyLockManager = privacyLockManager
                 ) as T
         }
     }

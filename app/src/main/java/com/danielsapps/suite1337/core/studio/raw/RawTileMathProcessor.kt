@@ -157,7 +157,9 @@ object RawTileMathProcessor {
         lut3d: Lut3dTable? = null,
         wbMul: FloatArray = FloatArray(3),
         tmpLutRgb: FloatArray = FloatArray(3),
-        isLinearSensorInput: Boolean = false
+        isLinearSensorInput: Boolean = false,
+        grading: LightroomGradingBundle? = null,
+        rgbCurveLuts: RawLightroomGradingEngine.RgbCurvesLutSet? = null
     ) {
         val safeParams = params.sanitized()
         val expMul = 2.0.pow(safeParams.exposureEv.toDouble()).toFloat()
@@ -265,6 +267,17 @@ object RawTileMathProcessor {
             rgbTile[idx + 2] = b
             idx += 3
             p++
+        }
+
+        // 8. Lightroom RGB Spline Curves, 8-Channel HSL + Point Color & 3-Way Color Wheels
+        if (grading != null && (!grading.hsl.isIdentity || !grading.colorWheels.isIdentity || rgbCurveLuts != null)) {
+            RawLightroomGradingEngine.applyGradingToFloatRgbTile(
+                rgbTile = rgbTile,
+                pixelCount = pixelCount,
+                hsl = grading.hsl,
+                wheels = grading.colorWheels,
+                curveLuts = rgbCurveLuts
+            )
         }
     }
 

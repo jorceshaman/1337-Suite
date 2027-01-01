@@ -258,13 +258,21 @@ fun SettingsScreen(
             onSetSkipSilenceThresholdMode = viewModel::setSkipSilenceThresholdMode,
             onSetDefaultSyncConflictPolicy = viewModel::setDefaultSyncConflictPolicy,
             onSetTransferHistoryRetentionDays = viewModel::setTransferHistoryRetentionDays,
+            onSetSaveTransferConversionHistory = viewModel::setSaveTransferConversionHistory,
+            onSetExcludePrivateHiddenFromHistory = viewModel::setExcludePrivateHiddenFromHistory,
+            onSetSubfolderGroupingMaxDepth = viewModel::setSubfolderGroupingMaxDepth,
+            onSetFolderDetailSubfolderLayout = viewModel::setFolderDetailSubfolderLayout,
             onSetRemoteAiReadTimeoutSec = viewModel::setRemoteAiReadTimeoutSec,
             onSetRemoteAiTierPreference = viewModel::setRemoteAiTierPreference,
             onSetRadioHeadsetPauseBehavior = viewModel::setRadioHeadsetPauseBehavior,
             onSetRadioHideStationLogos = viewModel::setRadioHideStationLogos,
             onSetShowVideosInAndroidAuto = viewModel::setShowVideosInAndroidAuto,
             onSetAutoVoiceFocusInCar = viewModel::setAutoVoiceFocusInCar,
-            onSetIncludeUnlockedHiddenInAndroidAuto = viewModel::setIncludeUnlockedHiddenInAndroidAuto
+            onSetIncludeUnlockedHiddenInAndroidAuto = viewModel::setIncludeUnlockedHiddenInAndroidAuto,
+            onSetOpenedMediaBrightnessMode = viewModel::setOpenedMediaBrightnessMode,
+            onSetOpenedMediaCustomBrightnessPercent = viewModel::setOpenedMediaCustomBrightnessPercent,
+            onSetVideoHorizontalDragSeekEnabled = viewModel::setVideoHorizontalDragSeekEnabled,
+            onSetAllowVolumeKeyBoostOver100 = viewModel::setAllowVolumeKeyBoostOver100
         )
     }
 

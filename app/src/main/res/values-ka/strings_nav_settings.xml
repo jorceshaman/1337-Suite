@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-ის გარეშე, ოფლაინ ვექტორული რუკები PMTiles v3 რეგიონალური არქივის მხარდაჭერითა და ქინძისთავების კლასტერინგით.</string>
     <string name="licenses_lib_mapdata_summary">კომპაქტური შეკრული ოფლაინ მსოფლიოს ქვეყნების ვექტორები და 34,302-ქალაქიანი GeoNames რევერს-ჯეოკოდერი.</string>
     <string name="drawer_item_transfers_queue">ატვირთვები და ჩამოტვირთვები</string>
-    <string name="feature_transfers_queue_title">ატვირთვები და ჩამოტვირთვები</string>
+    <string name="drawer_item_transfers_activity_quotas">გადარიცხვები, აქტივობა და კვოტები</string>
+    <string name="drawer_sub_transfers_activity_quotas">აქტიური ატვირთვები/ჩამოტვირთვები, რედაქტირებები და კონვერტაციები, გაერთიანებული ისტორია და სერვერის გამოყენების ლიმიტები</string>
+    <string name="feature_transfers_queue_title">გადარიცხვები, აქტივობა და კვოტები</string>
     <string name="feature_transfers_queue_desc">ერთიანი რიგი აქტიური, შეჩერებული, დაყოვნებული და გასაგრძელებელი .1337part გადაცემებისთვის ყველა მოდულში</string>
     <string name="settings_transfers_queue_search_sub">ნახეთ პირდაპირი სიჩქარეები, დაყოვნების მიზეზები, ნაწილობრივი .1337part ფაილები და განახლების კონტროლი</string>
     <string name="thumbs_db_settings_card_sub">ლოკალური საქაღალდე, რომელიც ინახავს ⟦X1337T0⟧ სარკულ შეფუთულ ორობით მინიატურებს.1337db მონაცემთა ბაზებს (არასოდეს დაკარგოთ სურათები ან დისტანციური გაზიარების პაკეტები)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">კონფლიქტური ფაილების გამოტოვება</string>
     <string name="settings_network_history_retention_title">გადაცემისა და დავალებების ისტორიის შენახვა</string>
     <string name="settings_network_history_retention_sub">რამდენ ხანს დარჩება დასრულებული და წარუმატებელი ელემენტები გადაცემების რიგის ისტორიაში.</string>
+    <string name="settings_history_save_title">გადარიცხვებისა და დავალებების ისტორიის შენახვა</string>
+    <string name="settings_history_save_sub">შეინახეთ დასრულებული და წარუმატებელი გადარიცხვების, რედაქტირებებისა და კონვერტაციების ჟურნალი. გამორთვა დაუყოვნებლივ ასუფთავებს შენახულ ჟურნალებს ფაილების წაშლის გარეშე.</string>
+    <string name="settings_history_exclude_private_title">დამალული და დაცული ელემენტების გამორიცხვა</string>
+    <string name="settings_history_exclude_private_sub">ისტორიიდან .nomedia საქაღალდეების, დამალულ LAN გაზიარებების, Cryptomator საცავებისა და დაბლოკილი საქაღალდეების დამალვა.</string>
     <string name="settings_history_retention_1d">24 საათი</string>
     <string name="settings_history_retention_7d">7 დღე</string>
     <string name="settings_history_retention_30d">30 დღე (ნაგულისხმევი)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">სრული SHA-256 16 MiB-მდე</string>
     <string name="thumb_hash_threshold_64mb">სრული SHA-256 64 MiB-მდე</string>
     <string name="thumb_hash_threshold_always_full">ყოველთვის სრული SHA-256-ის წაკითხვა</string>
+    <string name="feature_volume_booster_title">ხმის გამაძლიერებელი და Anti-Clip დამცავი</string>
+    <string name="feature_volume_booster_desc">აპლიკაციის შიდა და გარე აპლიკაციის LoudnessEnhancer გამაძლიერებელი +15 dB-მდე soft-knee შემზღუდველით, ყურსასმენის უსაფრთხოების გადატვირთვით და სწრაფი პარამეტრების ფილით</string>
+    <string name="drawer_item_volume_booster">ხმის გამაძლიერებელი</string>
+    <string name="drawer_sub_volume_booster">აპლიკაციის შიდა და სისტემური გაძლიერება (+15 dB)</string>
+    <string name="booster_qs_tile_label">ხმის გაძლიერება</string>
+    <string name="booster_qs_tile_off">გამორთულია</string>
+    <string name="booster_qs_tile_disabled">დამალული</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW კამერა</string>
+    <string name="feature_pro_raw_camera_desc">Manual Camera2 DNG RAW გადაღება, unbinned 50/200 MP, Log/HLG 10-bit .cube LUT ვიდეო და OEM 200 MP ავტომატური ინგესტის ხიდი</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW კამერა</string>
+    <string name="drawer_sub_pro_raw_camera">Manual DNG, 50/200 MP, Log/HLG LUT ვიდეო</string>
+    <string name="shortcut_pro_camera_short">Pro კამერა</string>
+    <string name="shortcut_pro_camera_long">Pro RAW კამერის გახსნა</string>
+    <string name="leveler_qs_tile_label">მედიის გამათანაბრებელი</string>
+    <string name="leveler_qs_tile_off">გამორთულია</string>
+    <string name="leveler_qs_tile_disabled">დამალული</string>
+    <string name="leveler_qs_tile_card_title">მედიის გამათანაბრებლის ფილა</string>
+    <string name="leveler_qs_tile_card_sub">გადართეთ თქვენი ბოლო აქტიური Live Leveler წინასწარი პარამეტრი პირდაპირ Android-ის სწრაფი პარამეტრებიდან</string>
+    <string name="settings_opened_brightness_title">სიკაშკაშე მედიის გახსნისას</string>
+    <string name="settings_opened_brightness_sub">ფანჯრის სიკაშკაშე გამოიყენება ნებისმიერი ფოტოს, RAW-ის ან ვიდეოს ყურებისას (გასვლისას ავტომატურად აღდგება)</string>
+    <string name="settings_opened_brightness_system_label">სისტემის ნაგულისხმევი</string>
+    <string name="settings_opened_brightness_system_sub">მიჰყევით მოწყობილობის სიკაშკაშეს, სანამ არ დარეგულირდება მარცხენა კიდეზე გადათრევით</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">ყოველთვის 100%</string>
+    <string name="settings_opened_brightness_100_sub">გახსენით ყველა ფოტო, RAW და ვიდეო მაქსიმალური სიკაშკაშით</string>
+    <string name="settings_opened_brightness_custom_label">მორგებული ფიქსირებული დონე</string>
+    <string name="settings_opened_brightness_custom_sub">გახსენით ყველა მედია ფაილი ფიქსირებული სიკაშკაშის პროცენტით</string>
+    <string name="settings_opened_brightness_remember_label">ბოლო მაყურებლის დონის დამახსოვრება</string>
+    <string name="settings_opened_brightness_remember_sub">ხელახლა გამოიყენეთ ბოლო სიკაშკაშე, რომელიც გადაათრიეთ დამთვალიერებელში</string>
+    <string name="settings_opened_brightness_custom_slider">მორგებული სიკაშკაშე: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">ჰორიზონტალური გადათრევა ზუსტი ძიებისთვის</string>
+    <string name="settings_video_drag_seek_sub">გადაათრიეთ მარცხნივ/მარჯვნივ ვიდეოების დაკვრისას პოზიციის გადასახვევად, ნაცვლად შემდეგ/წინა მედიაზე სრიალისა</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">ხმის აწევის ღილაკის გაძლიერება 100%-ზე მეტად</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">ნება დართეთ აპარატურულ ხმის აწევას, გააძლიეროს მედიის ხმა 10%-იანი ნაბიჯებით 100%-ის ზემოთ 200%-მდე</string>
 </resources>

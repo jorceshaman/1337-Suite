@@ -108,6 +108,9 @@ interface SuiteBackupDataSource {
 
     suspend fun exportPdfVectorSignaturesJson(): String = ""
     suspend fun restorePdfVectorSignaturesJson(rawJson: String, merge: Boolean): Int = 0
+
+    suspend fun exportPhotoLooksJson(): String = ""
+    suspend fun restorePhotoLooksJson(rawJson: String, merge: Boolean): Int = 0
 }
 
 class AndroidSuiteBackupDataSource(
@@ -127,6 +130,7 @@ class AndroidSuiteBackupDataSource(
     private val includedNetworkGalleryFolderDao: IncludedNetworkGalleryFolderDao? = null,
     private val readAlongDao: ReadAlongDao? = null,
     private val pdfSignatureStampVault: com.danielsapps.suite1337.core.pdf.security.PdfSignatureStampVault? = null,
+    private val photoLookRepository: com.danielsapps.suite1337.core.studio.photo.stack.PhotoLookRepository? = null,
 ) : SuiteBackupDataSource {
 
     override suspend fun readAppSettings(): AppSettings =
@@ -388,6 +392,12 @@ class AndroidSuiteBackupDataSource(
 
     override suspend fun restorePdfVectorSignaturesJson(rawJson: String, merge: Boolean): Int =
         pdfSignatureStampVault?.importBackupJson(rawJson, merge = merge) ?: 0
+
+    override suspend fun exportPhotoLooksJson(): String =
+        photoLookRepository?.exportBackupJson().orEmpty()
+
+    override suspend fun restorePhotoLooksJson(rawJson: String, merge: Boolean): Int =
+        photoLookRepository?.importBackupJson(rawJson, merge = merge) ?: 0
 }
 
 /**
@@ -427,6 +437,7 @@ class SuiteBackupManager(
             audiobookCompanionLinks = dataSource.readAudiobookCompanionLinks(),
             includedNetworkGalleryFolders = dataSource.exportIncludedNetworkGalleryFolders(),
             pdfVectorSignaturesJson = dataSource.exportPdfVectorSignaturesJson(),
+            photoLooksJson = dataSource.exportPhotoLooksJson(),
         )
 
     private suspend fun applyPayload(
@@ -460,6 +471,10 @@ class SuiteBackupManager(
         )
         val pdfSigsCount = dataSource.restorePdfVectorSignaturesJson(
             payload.pdfVectorSignaturesJson,
+            merge = merge
+        )
+        val photoLooksCount = dataSource.restorePhotoLooksJson(
+            payload.photoLooksJson,
             merge = merge
         )
         if (radioAlarmsCount > 0 || radioSchedulesCount > 0) {
@@ -506,6 +521,7 @@ class SuiteBackupManager(
             audiobookCompanionLinksRestoredCount = audiobookLinksCount,
             includedNetworkGalleryFoldersRestoredCount = includedLanFoldersCount,
             pdfVectorSignaturesRestoredCount = pdfSigsCount,
+            photoLooksRestoredCount = photoLooksCount,
         )
     }
 

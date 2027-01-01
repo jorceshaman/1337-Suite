@@ -42,6 +42,7 @@ import com.danielsapps.suite1337.ui.ai.vision.VisionAndCloudAiStudioViewModel
 import com.danielsapps.suite1337.ui.workflow.WorkflowBuilderScreen
 import com.danielsapps.suite1337.ui.workflow.WorkflowBuilderViewModel
 import com.danielsapps.suite1337.ui.navigation.*
+import kotlinx.coroutines.launch
 
 /**
  * On-device and self-hosted AI studios, model manager, subtitles/stems and the workflow builder.
@@ -204,7 +205,7 @@ internal fun NavGraphBuilder.aiAndWorkflowRoutes(
             onOpenOnnxModelManager = if (settings.isFeatureVisible(AppFeature.LOCAL_AI_MODEL_MANAGER)) {
                 { cap -> navController.navigate(AppRoutes.onnxModelManagerRoute(cap)) }
             } else null,
-            onOpenActivityHub = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenActivityHub = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
             onInsertResultIntoLayerEditor = if (settings.isFeatureVisible(AppFeature.LAYER_COLLAGE_STUDIO)) {
                 { resultUri, sourcePhotoUri ->
                     container.gallerySelectionHolder.setPendingLayerOverlayUri(resultUri)
@@ -278,7 +279,7 @@ internal fun NavGraphBuilder.aiAndWorkflowRoutes(
             initialBucketId = bucketArg,
             onBack = { navController.popBackStack() },
             onOpenAiSettings = { navController.navigate(AppRoutes.SETTINGS) },
-            onOpenActivityQuotas = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenActivityQuotas = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.QUOTAS_LIMITS)) { launchSingleTop = true } },
             onOpenSecurityVault = {
                 requestPrivacyUnlock(resources.getString(R.string.nav_privacy_unlock_cloud_override)) {}
             },
@@ -325,6 +326,15 @@ internal fun NavGraphBuilder.aiAndWorkflowRoutes(
                 onnxSessionPool = container.onnxSessionPool
             )
         )
+        LaunchedEffect(combinedInitialUris) {
+            when (com.danielsapps.suite1337.core.camera.photoscan.PhotoScanAiHandoffBus.consumePending()) {
+                com.danielsapps.suite1337.core.camera.photoscan.PhotoScanAiHandoffPreset.GFPGAN_FACE_RESTORE ->
+                    vm.updateEnablePortraitEnhance(true)
+                com.danielsapps.suite1337.core.camera.photoscan.PhotoScanAiHandoffPreset.DDCOLOR_BW_COLORIZE ->
+                    vm.updateEnableBwColorize(true)
+                null -> Unit
+            }
+        }
         AiEnhancerStudioScreen(
             viewModel = vm,
             initialUris = combinedInitialUris,
@@ -335,7 +345,7 @@ internal fun NavGraphBuilder.aiAndWorkflowRoutes(
                     )
                 }
             } else null,
-            onOpenActivityHub = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenActivityHub = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
             onOpenOutputFolder = if (settings.isFeatureVisible(AppFeature.FILE_EXPLORER)) {
                 { localPath, externalTreeUri ->
                     if (!localPath.isNullOrBlank()) {
@@ -453,7 +463,7 @@ internal fun NavGraphBuilder.aiAndWorkflowRoutes(
         WorkflowBuilderScreen(
             viewModel = vm,
             onBack = { navController.popBackStack() },
-            onOpenActivityHub = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenActivityHub = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
             onInspectOutput = if (settings.isFeatureVisible(AppFeature.INSPECTOR)) {
                 { outUri -> navController.navigate(AppRoutes.inspectorRoute(outUri)) }
             } else null
@@ -484,6 +494,7 @@ internal fun NavGraphBuilder.aiAndWorkflowRoutes(
             )
             val speechConfigs by container.serverConfigRepository.configsFlow.collectAsStateWithLifecycle()
             val speechUsesLan = LocalNetworkPermissionCoordinator.configUsesLocalLan(speechConfigs[RemoteServiceId.FASTER_WHISPER])
+            val routeScope = androidx.compose.runtime.rememberCoroutineScope()
             LocalNetworkAutoGateEffect(requiresLan = speechUsesLan, key = AppRoutes.AI_SUBTITLES_STEMS, onGranted = {})
             AiSubtitlesAndStemsScreen(
                 viewModel = vm,
@@ -494,10 +505,18 @@ internal fun NavGraphBuilder.aiAndWorkflowRoutes(
                 configuredRemoteServices = activeConfiguredRemoteServices,
                 initialUri = initialUri,
                 initialTab = initialTab,
+                aiTextAssistantEngine = container.aiTextAssistantEngine,
+                onIndexCompletedCues = { srcUri, cues ->
+                    routeScope.launch {
+                        container.videoSpokenSearchIndexer.indexCuesForVideo(srcUri.toString(), cues)
+                    }
+                },
+                lyricsRepository = container.lyricsRepository,
+                editConversionRegistry = container.unifiedEditConversionRegistry,
                 onOpenModelManager = { cap ->
                     navController.navigate(AppRoutes.onnxModelManagerRoute(cap))
                 },
-                onOpenActivityHub = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+                onOpenActivityHub = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
                 onLocalSendOutputs = if (settings.isFeatureVisible(AppFeature.LOCALSEND_LAN_DROP)) openLocalSend else null,
                 onBack = { navController.popBackStack() }
             )

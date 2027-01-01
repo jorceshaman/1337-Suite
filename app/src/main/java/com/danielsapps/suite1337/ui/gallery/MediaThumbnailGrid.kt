@@ -39,7 +39,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CropSquare
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FitScreen
 import androidx.compose.material.icons.filled.UnfoldMore
 import androidx.compose.material3.Icon
@@ -63,7 +62,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -71,25 +69,23 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.danielsapps.suite1337.R
+import com.danielsapps.suite1337.core.gallery.FolderDetailGridIndexMapper
+import com.danielsapps.suite1337.core.gallery.GalleryFastScrollFormatter
+import com.danielsapps.suite1337.core.gallery.GalleryFolder
 import com.danielsapps.suite1337.core.gallery.GalleryGridSizing
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
 import com.danielsapps.suite1337.core.gallery.GallerySortOption
+import com.danielsapps.suite1337.core.gallery.GallerySortScrollResetTracker
 import com.danielsapps.suite1337.core.gallery.ThumbnailFitMode
-import com.danielsapps.suite1337.core.media.MediaFamily
 import com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator
-import com.danielsapps.suite1337.ui.theme._1337VideoEditorTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -190,7 +186,10 @@ fun MediaThumbnailGrid(
     modifier: Modifier = Modifier,
     scrollScopeKey: String? = null,
     explorerThumbnailImageLoader: coil3.ImageLoader? = null,
-    bottomContentPadding: Dp = 0.dp
+    bottomContentPadding: Dp = 0.dp,
+    leadingSubfolders: List<GalleryFolder> = emptyList(),
+    onSubfolderClick: ((GalleryFolder) -> Unit)? = null,
+    onSubfolderLongClick: ((GalleryFolder) -> Unit)? = null
 ) {
     val initialScroll = remember(scrollScopeKey) {
         if (scrollScopeKey != null) ViewerReturnScrollCoordinator.Default.peekInitialScroll(scrollScopeKey)
@@ -207,7 +206,10 @@ fun MediaThumbnailGrid(
         rememberLazyStaggeredGridState()
     }
 
-    if (items.isEmpty()) {
+    val uniqueSubfolders = remember(leadingSubfolders) { leadingSubfolders.distinctBy { it.bucketId } }
+    val uniqueItems = remember(items) { items.distinctBy { it.id } }
+
+    if (uniqueItems.isEmpty() && uniqueSubfolders.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
                 text = emptyMessage ?: stringResource(R.string.gallery_empty_media_files),
@@ -223,16 +225,21 @@ fun MediaThumbnailGrid(
     val clampedColumns = GalleryGridSizing.clampMediaColumns(gridColumns)
     val scope = rememberCoroutineScope()
     val isNoCrop = thumbnailFitMode == ThumbnailFitMode.NO_CROP
+    val leadingCount = uniqueSubfolders.size
+    val effectiveGroupedByDay = groupedByDay && GallerySortComparators.isDateSort(sortOption)
+    val unknownPillLabel = stringResource(R.string.common_unknown)
 
-    val grouped = remember(items, groupedByDay) {
-        if (groupedByDay) items.groupBy { formatMediaDayHeader(context, it) } else emptyMap()
+    val grouped = remember(uniqueItems, effectiveGroupedByDay, sortOption) {
+        if (effectiveGroupedByDay) uniqueItems.groupBy { formatMediaDayHeader(context, it, sortOption) }
+        else emptyMap()
     }
-    val itemIds = remember(items) { items.map { it.id } }
-    val itemIdxToSlot = remember(items, groupedByDay, grouped) {
-        if (!groupedByDay) {
+    val itemIds = remember(uniqueItems) { uniqueItems.map { it.id } }
+    val itemUris = remember(uniqueItems) { uniqueItems.map { it.uri.toString() } }
+    val itemIdxToSlot = remember(uniqueItems, effectiveGroupedByDay, grouped) {
+        if (!effectiveGroupedByDay) {
             null
         } else {
-            val map = IntArray(items.size)
+            val map = IntArray(uniqueItems.size)
             var slot = 0
             var itemPos = 0
             grouped.forEach { (_, dayItems) ->
@@ -245,28 +252,44 @@ fun MediaThumbnailGrid(
             map
         }
     }
+    val visibleMediaKeyFilter: (Any?) -> String? = { raw ->
+        (raw as? String)?.takeUnless {
+            it.startsWith("hdr_") || FolderDetailGridIndexMapper.isSubfolderGridKey(it)
+        }
+    }
+    val wrapSubfolderClick: (GalleryFolder) -> Unit = { folder ->
+        if (scrollScopeKey != null) {
+            val idx = if (isNoCrop) staggeredGridState.firstVisibleItemIndex else gridState.firstVisibleItemIndex
+            val off = if (isNoCrop) staggeredGridState.firstVisibleItemScrollOffset else gridState.firstVisibleItemScrollOffset
+            val visIds = if (isNoCrop) {
+                staggeredGridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
+            } else {
+                gridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
+            }
+            ViewerReturnScrollCoordinator.Default.recordLiveScroll(
+                scrollScopeKey, idx, off, visIds, FolderDetailGridIndexMapper.totalGridSlotCount(uniqueItems.size, leadingCount)
+            )
+        }
+        onSubfolderClick?.invoke(folder)
+    }
     val wrapItemClick: (GalleryMediaItem) -> Unit = { item ->
         if (scrollScopeKey != null && !selectionMode) {
             val idx = if (isNoCrop) staggeredGridState.firstVisibleItemIndex else gridState.firstVisibleItemIndex
             val off = if (isNoCrop) staggeredGridState.firstVisibleItemScrollOffset else gridState.firstVisibleItemScrollOffset
             val visIds = if (isNoCrop) {
-                staggeredGridState.layoutInfo.visibleItemsInfo.mapNotNull { info ->
-                    (info.key as? String)?.takeUnless { it.startsWith("hdr_") }
-                }
+                staggeredGridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
             } else {
-                gridState.layoutInfo.visibleItemsInfo.mapNotNull { info ->
-                    (info.key as? String)?.takeUnless { it.startsWith("hdr_") }
-                }
+                gridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
             }
             ViewerReturnScrollCoordinator.Default.recordViewerOpen(scrollScopeKey, idx, off, visIds, item.id)
         }
         onItemClick(item)
     }
-    val indexToItem = remember(items, groupedByDay, grouped) {
-        if (!groupedByDay) {
-            items
+    val indexToItem = remember(uniqueItems, effectiveGroupedByDay, grouped) {
+        if (!effectiveGroupedByDay) {
+            uniqueItems
         } else {
-            buildList(items.size + grouped.size) {
+            buildList(uniqueItems.size + grouped.size) {
                 grouped.forEach { (_, dayItems) ->
                     add(dayItems.first())
                     addAll(dayItems)
@@ -275,14 +298,50 @@ fun MediaThumbnailGrid(
         }
     }
 
-    LaunchedEffect(scrollScopeKey, items.size, isNoCrop) {
-        if (scrollScopeKey == null || items.isEmpty()) return@LaunchedEffect
-        val maxSlot = (indexToItem.size - 1).coerceAtLeast(0)
+    val sortResetTracker = remember(scrollScopeKey) { GallerySortScrollResetTracker(sortOption) }
+    LaunchedEffect(sortOption) {
+        if (sortResetTracker.onSortOptionObserved(sortOption)) {
+            if (scrollScopeKey != null) {
+                ViewerReturnScrollCoordinator.Default.clearScope(scrollScopeKey)
+            }
+            gridState.scrollToItem(0, 0)
+            staggeredGridState.scrollToItem(0, 0)
+        }
+    }
+    LaunchedEffect(
+        uniqueItems.firstOrNull()?.id,
+        uniqueItems.lastOrNull()?.id,
+        uniqueSubfolders.firstOrNull()?.bucketId,
+        uniqueItems.size,
+        leadingCount
+    ) {
+        if (sortResetTracker.onListOrderChanged()) {
+            gridState.scrollToItem(0, 0)
+            staggeredGridState.scrollToItem(0, 0)
+        }
+    }
+
+    LaunchedEffect(
+        scrollScopeKey,
+        uniqueItems.size,
+        uniqueItems.firstOrNull()?.id,
+        uniqueItems.lastOrNull()?.id,
+        leadingCount,
+        isNoCrop
+    ) {
+        if (scrollScopeKey == null || (uniqueItems.isEmpty() && leadingCount == 0)) return@LaunchedEffect
+        val maxSlot = (FolderDetailGridIndexMapper.totalGridSlotCount(indexToItem.size, leadingCount) - 1).coerceAtLeast(0)
         val resolved = ViewerReturnScrollCoordinator.Default.resolveAndConsumeViewerReturn(
             scopeKey = scrollScopeKey,
             currentItemIds = itemIds,
             maxGridSlotIndex = maxSlot,
-            itemIndexToGridSlot = { itemIdx -> itemIdxToSlot?.getOrNull(itemIdx) ?: itemIdx }
+            itemIndexToGridSlot = { itemIdx ->
+                FolderDetailGridIndexMapper.mediaIndexToGridIndex(
+                    mediaIndex = itemIdxToSlot?.getOrNull(itemIdx) ?: itemIdx,
+                    leadingSubfolderCount = leadingCount
+                )
+            },
+            currentItemUris = itemUris
         )
         if (resolved != null && resolved.hasPendingViewerReturn) {
             val curIdx = if (isNoCrop) staggeredGridState.firstVisibleItemIndex else gridState.firstVisibleItemIndex
@@ -293,39 +352,33 @@ fun MediaThumbnailGrid(
             }
         }
     }
-    LaunchedEffect(scrollScopeKey, gridState, staggeredGridState, isNoCrop, items.size) {
-        if (scrollScopeKey == null || items.isEmpty()) return@LaunchedEffect
+    LaunchedEffect(scrollScopeKey, gridState, staggeredGridState, isNoCrop, uniqueItems.size, leadingCount) {
+        val totalSlots = FolderDetailGridIndexMapper.totalGridSlotCount(uniqueItems.size, leadingCount)
+        if (scrollScopeKey == null || totalSlots <= 0) return@LaunchedEffect
         snapshotFlow {
             if (isNoCrop) staggeredGridState.firstVisibleItemIndex to staggeredGridState.firstVisibleItemScrollOffset
             else gridState.firstVisibleItemIndex to gridState.firstVisibleItemScrollOffset
         }.distinctUntilChanged().collect { (idx, off) ->
             val visIds = if (isNoCrop) {
-                staggeredGridState.layoutInfo.visibleItemsInfo.mapNotNull { info ->
-                    (info.key as? String)?.takeUnless { it.startsWith("hdr_") }
-                }
+                staggeredGridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
             } else {
-                gridState.layoutInfo.visibleItemsInfo.mapNotNull { info ->
-                    (info.key as? String)?.takeUnless { it.startsWith("hdr_") }
-                }
+                gridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
             }
-            ViewerReturnScrollCoordinator.Default.recordLiveScroll(scrollScopeKey, idx, off, visIds, items.size)
+            ViewerReturnScrollCoordinator.Default.recordLiveScroll(scrollScopeKey, idx, off, visIds, totalSlots)
         }
     }
-    DisposableEffect(scrollScopeKey, isNoCrop) {
+    DisposableEffect(scrollScopeKey, isNoCrop, leadingCount) {
         onDispose {
-            if (scrollScopeKey != null && items.isNotEmpty()) {
+            val totalSlots = FolderDetailGridIndexMapper.totalGridSlotCount(uniqueItems.size, leadingCount)
+            if (scrollScopeKey != null && totalSlots > 0) {
                 val idx = if (isNoCrop) staggeredGridState.firstVisibleItemIndex else gridState.firstVisibleItemIndex
                 val off = if (isNoCrop) staggeredGridState.firstVisibleItemScrollOffset else gridState.firstVisibleItemScrollOffset
                 val visIds = if (isNoCrop) {
-                    staggeredGridState.layoutInfo.visibleItemsInfo.mapNotNull { info ->
-                        (info.key as? String)?.takeUnless { it.startsWith("hdr_") }
-                    }
+                    staggeredGridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
                 } else {
-                    gridState.layoutInfo.visibleItemsInfo.mapNotNull { info ->
-                        (info.key as? String)?.takeUnless { it.startsWith("hdr_") }
-                    }
+                    gridState.layoutInfo.visibleItemsInfo.mapNotNull { visibleMediaKeyFilter(it.key) }
                 }
-                ViewerReturnScrollCoordinator.Default.recordLiveScroll(scrollScopeKey, idx, off, visIds, items.size)
+                ViewerReturnScrollCoordinator.Default.recordLiveScroll(scrollScopeKey, idx, off, visIds, totalSlots)
             }
         }
     }
@@ -335,7 +388,7 @@ fun MediaThumbnailGrid(
     var dragFraction by remember { mutableFloatStateOf(0f) }
     var trackHeightPx by remember { mutableIntStateOf(1) }
 
-    val totalEntries = indexToItem.size.coerceAtLeast(1)
+    val totalEntries = FolderDetailGridIndexMapper.totalGridSlotCount(indexToItem.size, leadingCount).coerceAtLeast(1)
     val isScrolling by remember(isNoCrop) {
         derivedStateOf {
             if (isNoCrop) staggeredGridState.isScrollInProgress else gridState.isScrollInProgress
@@ -343,12 +396,35 @@ fun MediaThumbnailGrid(
     }
 
     LaunchedEffect(isScrolling, isDraggingThumb) {
+        if (isScrolling && !isDraggingThumb) {
+            sortResetTracker.onUserScrollStarted()
+        }
         if (isScrolling || isDraggingThumb) {
             showThumbOverlay = true
         } else {
             delay(1_400L)
             showThumbOverlay = false
         }
+    }
+
+    LaunchedEffect(isDraggingThumb, isNoCrop, totalEntries) {
+        if (!isDraggingThumb) return@LaunchedEffect
+        snapshotFlow { dragFraction }
+            .distinctUntilChanged()
+            .collect { frac ->
+                val visibleCount = (if (isNoCrop) {
+                    staggeredGridState.layoutInfo.visibleItemsInfo.size
+                } else {
+                    gridState.layoutInfo.visibleItemsInfo.size
+                }).coerceAtLeast(1)
+                val targetIndex = GalleryFastScrollFormatter.targetScrollIndexForDrag(
+                    fraction = frac,
+                    visibleItemCount = visibleCount,
+                    totalSlots = totalEntries
+                )
+                if (isNoCrop) staggeredGridState.scrollToItem(targetIndex, 0)
+                else gridState.scrollToItem(targetIndex, 0)
+            }
     }
 
     val scrollFraction by remember(totalEntries, isNoCrop) {
@@ -359,26 +435,32 @@ fun MediaThumbnailGrid(
             } else {
                 gridState.layoutInfo.visibleItemsInfo.size
             }).coerceAtLeast(1)
-            val maxFirst = (totalEntries - visibleCount).coerceAtLeast(1)
-            (first.toFloat() / maxFirst.toFloat()).coerceIn(0f, 1f)
+            GalleryFastScrollFormatter.scrollFractionForViewport(first, visibleCount, totalEntries)
         }
     }
 
     val activeFraction = if (isDraggingThumb) dragFraction else scrollFraction
-    val currentAnchorItem by remember(indexToItem, activeFraction, isNoCrop) {
+    val currentAnchorSlot by remember(totalEntries, activeFraction, isNoCrop, isDraggingThumb) {
         derivedStateOf {
-            val firstVisible = if (isNoCrop) staggeredGridState.firstVisibleItemIndex else gridState.firstVisibleItemIndex
-            val idx = if (isDraggingThumb) {
-                (activeFraction * (indexToItem.lastIndex)).roundToInt()
-                    .coerceIn(0, indexToItem.lastIndex)
+            if (isDraggingThumb) {
+                GalleryFastScrollFormatter.anchorSlotForDrag(activeFraction, totalEntries)
             } else {
-                firstVisible.coerceIn(0, indexToItem.lastIndex)
+                val firstVisible = if (isNoCrop) staggeredGridState.firstVisibleItemIndex else gridState.firstVisibleItemIndex
+                firstVisible.coerceIn(0, totalEntries - 1)
             }
-            indexToItem.getOrNull(idx)
         }
     }
-    val fastScrollPillLabel = remember(currentAnchorItem, sortOption) {
-        currentAnchorItem?.let { formatFastScrollPillLabel(context, it, sortOption) }.orEmpty()
+    val fastScrollPillLabel = remember(currentAnchorSlot, uniqueSubfolders, indexToItem, leadingCount, sortOption, unknownPillLabel) {
+        if (currentAnchorSlot < leadingCount) {
+            uniqueSubfolders.getOrNull(currentAnchorSlot)?.let { folder ->
+                GalleryFastScrollFormatter.formatFolderPillLabel(folder, sortOption, unknownPillLabel)
+            }.orEmpty()
+        } else {
+            val mediaSlot = (currentAnchorSlot - leadingCount).coerceIn(0, (indexToItem.size - 1).coerceAtLeast(0))
+            indexToItem.getOrNull(mediaSlot)?.let { item ->
+                GalleryFastScrollFormatter.formatMediaPillLabel(item, sortOption, unknownPillLabel)
+            }.orEmpty()
+        }
     }
 
     BoxWithConstraints(
@@ -416,7 +498,22 @@ fun MediaThumbnailGrid(
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalItemSpacing = 3.dp
             ) {
-                if (groupedByDay) {
+                if (uniqueSubfolders.isNotEmpty()) {
+                    staggeredItems(
+                        items = uniqueSubfolders,
+                        key = { FolderDetailGridIndexMapper.subfolderGridKey(it.bucketId) }
+                    ) { folder ->
+                        FolderDetailSubfolderGridTile(
+                            folder = folder,
+                            thumbnailFitMode = thumbnailFitMode,
+                            targetThumbnailPx = targetThumbnailPx,
+                            onClick = { wrapSubfolderClick(folder) },
+                            onLongClick = { onSubfolderLongClick?.invoke(folder) },
+                            explorerThumbnailImageLoader = explorerThumbnailImageLoader
+                        )
+                    }
+                }
+                if (effectiveGroupedByDay) {
                     grouped.forEach { (dateLabel, dayItems) ->
                         item(
                             key = "hdr_$dateLabel",
@@ -447,7 +544,7 @@ fun MediaThumbnailGrid(
                         }
                     }
                 } else {
-                    staggeredItems(items, key = { it.id }) { item ->
+                    staggeredItems(uniqueItems, key = { it.id }) { item ->
                         MediaTileWithFavoriteOverlay(
                             item = item,
                             isSelected = item.id in selectedIds,
@@ -473,7 +570,22 @@ fun MediaThumbnailGrid(
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
                 verticalArrangement = Arrangement.spacedBy(3.dp)
             ) {
-                if (groupedByDay) {
+                if (uniqueSubfolders.isNotEmpty()) {
+                    items(
+                        items = uniqueSubfolders,
+                        key = { FolderDetailGridIndexMapper.subfolderGridKey(it.bucketId) }
+                    ) { folder ->
+                        FolderDetailSubfolderGridTile(
+                            folder = folder,
+                            thumbnailFitMode = thumbnailFitMode,
+                            targetThumbnailPx = targetThumbnailPx,
+                            onClick = { wrapSubfolderClick(folder) },
+                            onLongClick = { onSubfolderLongClick?.invoke(folder) },
+                            explorerThumbnailImageLoader = explorerThumbnailImageLoader
+                        )
+                    }
+                }
+                if (effectiveGroupedByDay) {
                     grouped.forEach { (dateLabel, dayItems) ->
                         item(
                             key = "hdr_$dateLabel",
@@ -504,7 +616,7 @@ fun MediaThumbnailGrid(
                         }
                     }
                 } else {
-                    items(items, key = { it.id }) { item ->
+                    items(uniqueItems, key = { it.id }) { item ->
                         MediaTileWithFavoriteOverlay(
                             item = item,
                             isSelected = item.id in selectedIds,
@@ -521,8 +633,8 @@ fun MediaThumbnailGrid(
             }
         }
 
-        // Edge Fast-Scroll Track + Draggable Thumb + Floating Month & Year / Starting Letter Pill
-        if (items.size >= 12) {
+        // Edge Fast-Scroll Track + Draggable Thumb + Sort-Aware Floating Pill
+        if (totalEntries >= 12) {
             val thumbHeightPx = with(density) { 48.dp.roundToPx() }
 
             Box(
@@ -532,33 +644,20 @@ fun MediaThumbnailGrid(
                     .width(44.dp)
                     .padding(vertical = 12.dp)
                     .onSizeChanged { trackHeightPx = it.height.coerceAtLeast(1) }
-                    .pointerInput(totalEntries, trackHeightPx, isNoCrop) {
+                    .pointerInput(totalEntries, trackHeightPx) {
                         detectVerticalDragGestures(
                             onDragStart = { offset ->
+                                sortResetTracker.onUserScrollStarted()
                                 isDraggingThumb = true
                                 val usable = (trackHeightPx - thumbHeightPx).coerceAtLeast(1)
-                                val frac = ((offset.y - thumbHeightPx / 2f) / usable).coerceIn(0f, 1f)
-                                dragFraction = frac
-                                val targetIndex = (frac * (totalEntries - 1)).roundToInt()
-                                    .coerceIn(0, totalEntries - 1)
-                                scope.launch {
-                                    if (isNoCrop) staggeredGridState.scrollToItem(targetIndex)
-                                    else gridState.scrollToItem(targetIndex)
-                                }
+                                dragFraction = ((offset.y - thumbHeightPx / 2f) / usable).coerceIn(0f, 1f)
                             },
                             onDragEnd = { isDraggingThumb = false },
                             onDragCancel = { isDraggingThumb = false },
                             onVerticalDrag = { change, _ ->
                                 change.consume()
                                 val usable = (trackHeightPx - thumbHeightPx).coerceAtLeast(1)
-                                val frac = ((change.position.y - thumbHeightPx / 2f) / usable).coerceIn(0f, 1f)
-                                dragFraction = frac
-                                val targetIndex = (frac * (totalEntries - 1)).roundToInt()
-                                    .coerceIn(0, totalEntries - 1)
-                                scope.launch {
-                                    if (isNoCrop) staggeredGridState.scrollToItem(targetIndex)
-                                    else gridState.scrollToItem(targetIndex)
-                                }
+                                dragFraction = ((change.position.y - thumbHeightPx / 2f) / usable).coerceIn(0f, 1f)
                             }
                         )
                     }
@@ -629,166 +728,5 @@ fun MediaThumbnailGrid(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun MediaTileWithFavoriteOverlay(
-    item: GalleryMediaItem,
-    isSelected: Boolean,
-    isFavorite: Boolean,
-    selectionMode: Boolean,
-    thumbnailFitMode: ThumbnailFitMode,
-    targetThumbnailPx: Int,
-    onClick: () -> Unit,
-    onLongClick: () -> Unit,
-    explorerThumbnailImageLoader: coil3.ImageLoader? = null
-) {
-    Box {
-        GalleryMediaTile(
-            item = item,
-            isSelected = isSelected,
-            selectionMode = selectionMode,
-            thumbnailFitMode = thumbnailFitMode,
-            targetThumbnailPx = targetThumbnailPx,
-            onClick = onClick,
-            onLongClick = onLongClick,
-            explorerThumbnailImageLoader = explorerThumbnailImageLoader
-        )
-        if (isFavorite) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(4.dp)
-                    .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                    .padding(3.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Favorite,
-                    contentDescription = stringResource(R.string.gallery_action_favorite),
-                    tint = Color(0xFFFF5252),
-                    modifier = Modifier.size(13.dp)
-                )
-            }
-        }
-    }
-}
-
-internal fun formatFastScrollPillLabel(
-    context: Context,
-    item: GalleryMediaItem,
-    sortOption: GallerySortOption
-): String {
-    return when (sortOption) {
-        GallerySortOption.NAME_ASC, GallerySortOption.NAME_DESC -> {
-            val ch = item.displayName.trim().firstOrNull()?.uppercaseChar()
-            if (ch != null && ch.isLetterOrDigit()) ch.toString() else "#"
-        }
-        else -> {
-            val epochMs = item.effectiveDateTakenMs
-            if (epochMs <= 0L) {
-                context.getString(R.string.common_unknown)
-            } else {
-                SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(Date(epochMs))
-            }
-        }
-    }
-}
-
-private fun formatMediaDayHeader(context: Context, item: GalleryMediaItem): String {
-    val epochMs = item.effectiveDateTakenMs
-    if (epochMs <= 0L) return context.getString(R.string.gallery_date_unknown)
-
-    val todayCal = Calendar.getInstance()
-    val itemCal = Calendar.getInstance().apply { timeInMillis = epochMs }
-
-    val sameYear = todayCal.get(Calendar.YEAR) == itemCal.get(Calendar.YEAR)
-    val dayDiff = todayCal.get(Calendar.DAY_OF_YEAR) - itemCal.get(Calendar.DAY_OF_YEAR)
-
-    return when {
-        sameYear && dayDiff == 0 -> context.getString(R.string.gallery_date_today)
-        sameYear && dayDiff == 1 -> context.getString(R.string.gallery_date_yesterday)
-        sameYear -> SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(epochMs))
-        else -> SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date(epochMs))
-    }
-}
-
-@Preview(showBackground = true, widthDp = 360, fontScale = 2.0f)
-@Composable
-private fun MediaThumbnailGridPreview() {
-    val nowSec = System.currentTimeMillis() / 1000L
-    val sampleItems = listOf(
-        GalleryMediaItem(
-            id = "v1",
-            mediaStoreId = 1L,
-            uri = Uri.EMPTY,
-            displayName = "vacation_4k.mp4",
-            mimeType = "video/mp4",
-            extension = "mp4",
-            sizeBytes = 64_200_000L,
-            width = 3840,
-            height = 2160,
-            durationMs = 95_000L,
-            dateModifiedSec = nowSec,
-            dateTakenMs = nowSec * 1000L,
-            bucketId = "b1",
-            bucketName = "Camera",
-            relativePath = "DCIM/Camera/",
-            isVideo = true,
-            isHiddenFile = false,
-            mediaFamily = MediaFamily.VIDEO
-        ),
-        GalleryMediaItem(
-            id = "p1",
-            mediaStoreId = 2L,
-            uri = Uri.EMPTY,
-            displayName = "raw_shot.dng",
-            mimeType = "image/x-adobe-dng",
-            extension = "dng",
-            sizeBytes = 24_000_000L,
-            width = 4000,
-            height = 3000,
-            durationMs = 0L,
-            dateModifiedSec = nowSec,
-            dateTakenMs = nowSec * 1000L,
-            bucketId = "b1",
-            bucketName = "Camera",
-            relativePath = "DCIM/Camera/",
-            isVideo = false,
-            isHiddenFile = false,
-            mediaFamily = MediaFamily.IMAGE
-        ),
-        GalleryMediaItem(
-            id = "a1",
-            mediaStoreId = 3L,
-            uri = Uri.EMPTY,
-            displayName = "keygen.xm",
-            mimeType = "audio/x-xm",
-            extension = "xm",
-            sizeBytes = 240_000L,
-            width = 0,
-            height = 0,
-            durationMs = 180_000L,
-            dateModifiedSec = nowSec,
-            dateTakenMs = nowSec * 1000L,
-            bucketId = "b2",
-            bucketName = "Trackers",
-            relativePath = "Music/Trackers/",
-            isVideo = false,
-            isHiddenFile = false,
-            mediaFamily = MediaFamily.TRACKER
-        )
-    )
-    _1337VideoEditorTheme {
-        MediaThumbnailGrid(
-            items = sampleItems,
-            gridColumns = 3,
-            selectedIds = setOf("v1"),
-            selectionMode = true,
-            groupedByDay = true,
-            onPinchColumns = {},
-            onItemClick = {},
-            onItemLongClick = {}
-        )
     }
 }

@@ -141,6 +141,7 @@ fun PdfViewerScreen(
     readAlongSyncController: ReadAlongSyncController? = null,
     folderAudioSessionController: FolderAudioSessionController? = null,
     aiVisionAndCloudCoordinator: AiVisionAndCloudCoordinator? = null,
+    aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine? = null,
     onOpenScanner: () -> Unit = {},
     onOpenOcrModelManager: () -> Unit = {},
     onOpenTtsModelManager: () -> Unit = {},
@@ -169,6 +170,7 @@ fun PdfViewerScreen(
         ?: remember { mutableStateOf(FolderAudioSessionState()) })
     val lifecycleOwner = LocalLifecycleOwner.current
     var availableAiTargets by remember { mutableStateOf<List<AiExecutionTarget>>(emptyList()) }
+    var showDocAiSheet by remember { mutableStateOf(false) }
 
     PdfReadAlongVisibilityEffect(context, lifecycleOwner, readAlongSyncController)
     LaunchedEffect(readAlongSyncController) {
@@ -378,6 +380,13 @@ fun PdfViewerScreen(
                                     text = { Text(stringResource(R.string.pdf_wet_ink_menu_item)) },
                                     onClick = { showOverflow = false; viewModel.loadSavedSignatures(); showWetInkSheet = true }
                                 )
+                                if (aiTextAssistantEngine != null && !state.needsPassword && state.pageCount > 0) {
+                                    DropdownMenuItem(
+                                        leadingIcon = { Icon(Icons.Rounded.TextFields, contentDescription = null) },
+                                        text = { Text(stringResource(R.string.doc_ai_menu_item)) },
+                                        onClick = { showOverflow = false; showDocAiSheet = true }
+                                    )
+                                }
                                 DropdownMenuItem(
                                     leadingIcon = { Icon(Icons.Rounded.HideSource, contentDescription = null) },
                                     text = { Text(stringResource(R.string.pdf_redact_menu_item)) },
@@ -784,6 +793,17 @@ fun PdfViewerScreen(
                     scope.launch { snackbarHostState.showSnackbar(resources.getString(R.string.reader_m4b_no_text_error)) }
                 }
             }
+        )
+    }
+    if (showDocAiSheet && aiTextAssistantEngine != null) {
+        com.danielsapps.suite1337.ui.explorer.viewers.DocumentAiAssistantSheet(
+            documentTitle = state.displayName.ifBlank { initialName ?: "document.pdf" },
+            excerptLoader = {
+                viewModel.extractPageParagraphsForAloud(state.currentPageIndex).joinToString("\n\n")
+            },
+            assistantEngine = aiTextAssistantEngine,
+            sourcePathOrUri = state.documentKey.ifBlank { initialUri?.toString() },
+            onDismiss = { showDocAiSheet = false }
         )
     }
 }

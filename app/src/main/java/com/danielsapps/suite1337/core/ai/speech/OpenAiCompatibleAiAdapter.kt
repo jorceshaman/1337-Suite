@@ -30,6 +30,7 @@ class OpenAiCompatibleAiAdapter(
         languageCode: String? = null,
         initialPrompt: String? = null,
         includeWordTimestamps: Boolean = false,
+        translateToEnglish: Boolean = false,
         sourcePathOrUri: String? = null,
         bucketId: String? = null,
         protectedBucketIds: Set<String> = emptySet(),
@@ -86,10 +87,11 @@ class OpenAiCompatibleAiAdapter(
                 protectedBucketIds = protectedBucketIds,
                 cancellationToken = cancellationToken,
                 payloadBuilder = { endpoint ->
+                    val leaf = if (translateToEnglish) "/audio/translations" else "/audio/transcriptions"
                     val path = if (endpoint.baseUrl.trimEnd('/').endsWith("/v1")) {
-                        "/audio/transcriptions"
+                        leaf
                     } else {
-                        "/v1/audio/transcriptions"
+                        "/v1$leaf"
                     }
                     val parts = buildList<MultipartPart> {
                         add(
@@ -109,7 +111,7 @@ class OpenAiCompatibleAiAdapter(
                         if (!initialPrompt.isNullOrBlank()) {
                             add(MultipartPart.TextField("prompt", initialPrompt.trim()))
                         }
-                        if (!languageCode.isNullOrBlank()) {
+                        if (!translateToEnglish && !languageCode.isNullOrBlank()) {
                             add(MultipartPart.TextField("language", languageCode.trim().lowercase()))
                         }
                     }

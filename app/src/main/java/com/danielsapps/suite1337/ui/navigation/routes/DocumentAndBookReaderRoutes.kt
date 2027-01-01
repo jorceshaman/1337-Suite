@@ -101,6 +101,7 @@ internal fun NavGraphBuilder.documentAndBookReaderRoutes(
                 readAlongSyncController = container.readAlongSyncController,
                 folderAudioSessionController = container.folderAudioSessionController,
                 aiVisionAndCloudCoordinator = container.aiVisionAndCloudCoordinator,
+                aiTextAssistantEngine = container.aiTextAssistantEngine,
                 onOpenScanner = { navController.navigate(AppRoutes.DOCUMENT_SCANNER) },
                 onOpenOcrModelManager = {
                     navController.navigate(AppRoutes.onnxModelManagerRoute(LocalAiCapability.LOCAL_OCR))
@@ -128,7 +129,10 @@ internal fun NavGraphBuilder.documentAndBookReaderRoutes(
                     localAiImageEngine = container.localAiImageEngine,
                     mediaStoreRepository = container.mediaStoreRepository,
                     mediaTagDao = container.appDatabase.mediaTagDao(),
-                    editConversionRegistry = container.unifiedEditConversionRegistry
+                    editConversionRegistry = container.unifiedEditConversionRegistry,
+                    settingsPreferences = container.appSettingsPreferences,
+                    folderSyncDao = container.appDatabase.folderSyncDao(),
+                    privacyLockManager = container.privacyLockManager
                 )
             )
             val pendingScanUris = remember { container.gallerySelectionHolder.consumePendingScannerUris() }
@@ -142,6 +146,9 @@ internal fun NavGraphBuilder.documentAndBookReaderRoutes(
                 onOpenExportedPdf = { uri -> openClassifiedUri(uri, null) },
                 onArchiveToPaperless = if (paperlessConfigured) {
                     { file, name -> activePaperlessUpload = Triple(file, name, "application/pdf") }
+                } else null,
+                onOpenAiEnhancer = if (settings.isFeatureVisible(AppFeature.AI_IMAGE_ENHANCER)) {
+                    { uri -> navController.navigate(AppRoutes.aiEnhancerStudioRoute(uri)) { launchSingleTop = true } }
                 } else null,
                 onBack = { navController.popBackStack() }
             )
@@ -224,6 +231,7 @@ internal fun NavGraphBuilder.documentAndBookReaderRoutes(
                 readAlongSyncController = container.readAlongSyncController,
                 readAlongBookSyncManager = container.readAlongBookSyncManager,
                 folderAudioSessionController = container.folderAudioSessionController,
+                aiTextAssistantEngine = container.aiTextAssistantEngine,
                 onOpenTransfersQueue = {
                     navController.navigate(AppRoutes.TRANSFERS_QUEUE) { launchSingleTop = true }
                 },

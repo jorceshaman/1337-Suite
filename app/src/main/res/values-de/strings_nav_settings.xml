@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-freie Offline-Vektorkarten mit PMTiles v3 regionaler Archivunterstützung und Pin-Clustering.</string>
     <string name="licenses_lib_mapdata_summary">Kompakt gebündelte Offline-Welt-Ländervektoren und 34.302-Städte GeoNames Reverse-Geocoder.</string>
     <string name="drawer_item_transfers_queue">Uploads &amp; Downloads</string>
-    <string name="feature_transfers_queue_title">Uploads &amp; Downloads</string>
+    <string name="drawer_item_transfers_activity_quotas">Übertragungen, Aktivitäten &amp; Kontingente</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktive Uploads/Downloads, Bearbeitungen &amp; Konvertierungen, vereinigter Verlauf und Servernutzungslimits</string>
+    <string name="feature_transfers_queue_title">Übertragungen, Aktivitäten &amp; Kontingente</string>
     <string name="feature_transfers_queue_desc">Vereinheitlichte Warteschlange für aktive, pausierte, verzögerte und fortsetzbare .1337part-Übertragungen über alle Module hinweg</string>
     <string name="settings_transfers_queue_search_sub">Live-Geschwindigkeiten, Verzögerungsgründe, teilweise .1337part-Dateien und Fortsetzungssteuerungen anzeigen</string>
     <string name="thumbs_db_settings_card_sub">Lokaler Ordner zum Speichern von gespiegelten gepackten Binär-Thumbnail-Datenbanken .1337db (niemals einzelne Bilder oder Remote-Freigabepakete)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Konfliktbehaftete Dateien überspringen</string>
     <string name="settings_network_history_retention_title">Aufbewahrung von Übertragungs- und Auftragsverlauf</string>
     <string name="settings_network_history_retention_sub">Wie lange abgeschlossene und fehlgeschlagene Elemente im Übertragungsverlauf verbleiben.</string>
+    <string name="settings_history_save_title">Übertragungs- &amp; Jobverlauf speichern</string>
+    <string name="settings_history_save_sub">Protokollieren Sie abgeschlossene und fehlgeschlagene Übertragungen, Bearbeitungen und Konvertierungen. Das Ausschalten löscht gespeicherte Protokolle sofort, ohne Dateien zu löschen.</string>
+    <string name="settings_history_exclude_private_title">Versteckte &amp; Tresor-Elemente ausschließen</string>
+    <string name="settings_history_exclude_private_sub">Verstecken Sie .nomedia-Ordner, versteckte LAN-Freigaben, Cryptomator-Tresore und gesperrte Ordner aus dem Verlauf.</string>
     <string name="settings_history_retention_1d">24 Stunden</string>
     <string name="settings_history_retention_7d">7 Tage</string>
     <string name="settings_history_retention_30d">30 Tage (Standard)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Vollständiger SHA-256 bis zu 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Vollständiger SHA-256 bis zu 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Immer vollständigen SHA-256 lesen</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-Clip-Schutz</string>
+    <string name="feature_volume_booster_desc">In-App- und externer LoudnessEnhancer-Boost bis zu +15 dB mit Soft-Knee-Limiter, Headset-Sicherheitsreset und Schnelleinstellungen-Kachel</string>
+    <string name="drawer_item_volume_booster">Lautstärkeverstärker</string>
+    <string name="drawer_sub_volume_booster">In-App- &amp; System-Boost (+15 dB)</string>
+    <string name="booster_qs_tile_label">Lautstärkeverstärkung</string>
+    <string name="booster_qs_tile_off">Aus</string>
+    <string name="booster_qs_tile_disabled">Versteckt</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW-Kamera</string>
+    <string name="feature_pro_raw_camera_desc">Manuelle Camera2 DNG RAW-Aufnahme, unbinned 50/200 MP, Log/HLG 10-Bit .cube LUT-Video und OEM 200 MP Auto-Ingest-Bridge</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW-Kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Manuelles DNG, 50/200 MP, Log/HLG LUT-Video</string>
+    <string name="shortcut_pro_camera_short">Pro-Kamera</string>
+    <string name="shortcut_pro_camera_long">Pro RAW-Kamera öffnen</string>
+    <string name="leveler_qs_tile_label">Medien-Leveler</string>
+    <string name="leveler_qs_tile_off">Aus</string>
+    <string name="leveler_qs_tile_disabled">Versteckt</string>
+    <string name="leveler_qs_tile_card_title">Medien-Leveler-Kachel</string>
+    <string name="leveler_qs_tile_card_sub">Schalte dein letztes aktives Live-Leveler-Preset direkt über die Android-Schnelleinstellungen um</string>
+    <string name="settings_opened_brightness_title">Helligkeit beim Öffnen von Medien</string>
+    <string name="settings_opened_brightness_sub">Fensterhelligkeit beim Betrachten von Fotos, RAW oder Videos angewendet (wird beim Beenden automatisch wiederhergestellt)</string>
+    <string name="settings_opened_brightness_system_label">Systemstandard</string>
+    <string name="settings_opened_brightness_system_sub">Gerätehelligkeit folgen, bis sie durch Ziehen am linken Rand angepasst wird</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Immer 100 %</string>
+    <string name="settings_opened_brightness_100_sub">Jedes Foto, RAW und Video bei maximaler Helligkeit öffnen</string>
+    <string name="settings_opened_brightness_custom_label">Benutzerdefinierte feste Stufe</string>
+    <string name="settings_opened_brightness_custom_sub">Jedes Medienelement mit einem festen Helligkeitsprozentsatz öffnen</string>
+    <string name="settings_opened_brightness_remember_label">Letzte Viewer-Stufe merken</string>
+    <string name="settings_opened_brightness_remember_sub">Die letzte im Viewer durch Ziehen eingestellte Helligkeit erneut anwenden</string>
+    <string name="settings_opened_brightness_custom_slider">Benutzerdefinierte Helligkeit: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontales Ziehen für feines Suchen</string>
+    <string name="settings_video_drag_seek_sub">Ziehe bei laufenden Videos nach links/rechts, um die Position zu ändern, anstatt zum nächsten/vorherigen Medium zu wischen</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Lauter-Taste Boost über 100 %</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Erlaube der Hardware-Lauter-Taste, den Boost im Viewer in 10 %-Schritten über 100 % bis zu 200 % zu erhöhen</string>
 </resources>

@@ -60,6 +60,8 @@ fun AudioStemsPanel(
     onRunNow: () -> Unit,
     onCancelRun: () -> Unit,
     onQueueBatch: () -> Unit,
+    canOpenKaraokeMixer: Boolean = false,
+    onOpenKaraokeMixer: (() -> Unit)? = null,
     onLocalSendOutputs: ((List<Uri>) -> Unit)? = null,
     onDismissProgress: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -232,5 +234,20 @@ fun AudioStemsPanel(
             onDismiss = onDismissProgress,
             onLocalSendOutput = onLocalSendOutputs
         )
+
+        if (canOpenKaraokeMixer && onOpenKaraokeMixer != null) {
+            Button(
+                onClick = onOpenKaraokeMixer,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+            ) {
+                Icon(Icons.Rounded.GraphicEq, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(
+                    text = stringResource(R.string.stems_open_karaoke_mixer_btn),
+                    modifier = Modifier.padding(start = 6.dp)
+                )
+            }
+        }
     }
 }

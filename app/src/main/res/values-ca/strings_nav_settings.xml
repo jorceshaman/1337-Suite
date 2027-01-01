@@ -1012,7 +1012,9 @@
     <string name="licenses_lib_maplibre_summary">Mapes vectorials fora de línia sense Play-Services amb suport per a arxius regionals PMTiles v3 i agrupació de marcadors.</string>
     <string name="licenses_lib_mapdata_summary">Vectors de països del món fora de línia inclosos i geocodificador invers GeoNames de 34.302 ciutats.</string>
     <string name="drawer_item_transfers_queue">Càrregues i descàrregues</string>
-    <string name="feature_transfers_queue_title">Càrregues i descàrregues</string>
+    <string name="drawer_item_transfers_activity_quotas">Transferències, activitat i quotes</string>
+    <string name="drawer_sub_transfers_activity_quotas">Càrregues/descàrregues actives, edicions i conversions, historial unificat i límits d\'ús del servidor</string>
+    <string name="feature_transfers_queue_title">Transferències, activitat i quotes</string>
     <string name="feature_transfers_queue_desc">Cua unificada per a transferències actives, en pausa, ajornades i reprenibles .1337part a tots els mòduls</string>
     <string name="settings_transfers_queue_search_sub">Visualitza velocitats en directe, motius de retard, fitxers parcials .1337part i controls de represa</string>
     <string name="thumbs_db_settings_card_sub">Carpeta local que emmagatzema les bases de dades de miniatures binàries empaquetades mirall 1337db (mai imatges soltes ni paquets compartits remots)</string>
@@ -1074,6 +1076,10 @@
     <string name="settings_sync_conflict_skip">Omet els fitxers en conflicte</string>
     <string name="settings_network_history_retention_title">Retenció de l\'historial de transferències i tasques</string>
     <string name="settings_network_history_retention_sub">Quant de temps romanen els elements completats i fallits a l\'historial de la cua de transferències.</string>
+    <string name="settings_history_save_title">Desa l\'historial de transferències i tasques</string>
+    <string name="settings_history_save_sub">Manteniu un registre de les transferències, edicions i conversions completades i fallides. Desactivar-ho esborra els registres desats immediatament sense suprimir els fitxers.</string>
+    <string name="settings_history_exclude_private_title">Exclou els elements ocults i del magatzem</string>
+    <string name="settings_history_exclude_private_sub">Oculta les carpetes .nomedia, els recursos compartits LAN vinculats a ocults, els magatzems Cryptomator i les carpetes bloquejades de l\'historial.</string>
     <string name="settings_history_retention_1d">24 hores</string>
     <string name="settings_history_retention_7d">7 dies</string>
     <string name="settings_history_retention_30d">30 dies (per defecte)</string>
@@ -1150,4 +1156,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 complet fins a 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 complet fins a 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Llegeix sempre el SHA-256 complet</string>
+    <string name="feature_volume_booster_title">Amplificador de volum i protecció anti-clipping</string>
+    <string name="feature_volume_booster_desc">Amplificador LoudnessEnhancer a l\'aplicació i a aplicacions externes fins a +15 dB amb limitador de genoll suau, restabliment de seguretat dels auriculars i mosaic de configuració ràpida</string>
+    <string name="drawer_item_volume_booster">Amplificador de volum</string>
+    <string name="drawer_sub_volume_booster">Augmentació de volum a l\'aplicació i al sistema (+15 dB)</string>
+    <string name="booster_qs_tile_label">Augment de volum</string>
+    <string name="booster_qs_tile_off">Desactivat</string>
+    <string name="booster_qs_tile_disabled">Ocult</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Càmera Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Captura DNG RAW manual Camera2, 50/200 MP sense agrupació, vídeo Log/HLG de 10 bits .cube LUT i pont d\'ingestió automàtica OEM de 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Càmera Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG manual, 50/200 MP, vídeo LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Càmera Pro</string>
+    <string name="shortcut_pro_camera_long">Obre la càmera Pro RAW</string>
+    <string name="leveler_qs_tile_label">Anivellador multimèdia</string>
+    <string name="leveler_qs_tile_off">Desactivat</string>
+    <string name="leveler_qs_tile_disabled">Ocult</string>
+    <string name="leveler_qs_tile_card_title">Mosaic de l\'anivellador multimèdia</string>
+    <string name="leveler_qs_tile_card_sub">Canvia el teu darrer preajust d\'anivellador actiu directament des de la configuració ràpida d\'Android</string>
+    <string name="settings_opened_brightness_title">Brillantor en obrir fitxers multimèdia</string>
+    <string name="settings_opened_brightness_sub">S\'aplica la brillantor de la finestra en visualitzar fotos, fitxers RAW o vídeos (es restaura automàticament en sortir)</string>
+    <string name="settings_opened_brightness_system_label">Predeterminat del sistema</string>
+    <string name="settings_opened_brightness_system_sub">Segueix la brillantor del dispositiu fins que s\'ajusti arrossegant la vora esquerra</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Sempre 100%</string>
+    <string name="settings_opened_brightness_100_sub">Obre totes les fotos, fitxers RAW i vídeos a la brillantor màxima</string>
+    <string name="settings_opened_brightness_custom_label">Nivell fix personalitzat</string>
+    <string name="settings_opened_brightness_custom_sub">Obre tots els elements multimèdia a un percentatge de brillantor fix</string>
+    <string name="settings_opened_brightness_remember_label">Recorda el darrer nivell del visor</string>
+    <string name="settings_opened_brightness_remember_sub">Torna a aplicar la darrera brillantor arrossegada dins del visor</string>
+    <string name="settings_opened_brightness_custom_slider">Brillantor personalitzada: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Cerca precisa arrossegant horitzontalment</string>
+    <string name="settings_video_drag_seek_sub">Arrossega a l\'esquerra/dreta en vídeos en reproducció per moure la posició en lloc de lliscar cap al fitxer següent/anterior</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Augment de la tecla de volum amunt per sobre del 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Permet que la tecla de volum amunt del dispositiu augmenti el so dins del visor en increments de +10% per sobre del 100% fins al 200%</string>
 </resources>

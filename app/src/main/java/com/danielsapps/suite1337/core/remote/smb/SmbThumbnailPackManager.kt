@@ -714,6 +714,7 @@ class SmbThumbnailPackManager(
             ) {
                 return null
             }
+            if (lowerName.endsWith(".1337layers")) return ThumbnailLane.PHOTO
             val spec = MediaFormatRegistry.resolve(
                 fileName = fileName,
                 extension = extension,

@@ -687,6 +687,21 @@ class ResumableTransferLedger(
 
     suspend fun clearCompleted(): Int = dao.clearCompleted()
 
+    /** Deletes a finalized (`COMPLETED`/`FAILED`) history row from Room without touching files. */
+    suspend fun deleteFinalizedRecordLogOnly(transferId: String): Boolean {
+        val st = dao.getById(transferId)?.stateEnum ?: return false
+        if (st != ResumableTransferState.COMPLETED && st != ResumableTransferState.FAILED) return false
+        lastFlushedBytes.remove(transferId); dao.deleteById(transferId); return true
+    }
+
+    suspend fun deleteFinalizedRecordsLogOnly(transferIds: Collection<String>): Int {
+        val ids = transferIds.distinct().filter { id ->
+            val st = dao.getById(id)?.stateEnum
+            (st == ResumableTransferState.COMPLETED || st == ResumableTransferState.FAILED).also { if (it) lastFlushedBytes.remove(id) }
+        }
+        return if (ids.isEmpty()) 0 else dao.deleteByIdsChunked(ids)
+    }
+
     suspend fun cleanAbandonedPartials(
         maxAgeMs: Long = ABANDONED_PARTIAL_MAX_AGE_MS,
         nowMs: Long = clockMs()

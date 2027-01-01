@@ -5,6 +5,7 @@ import com.danielsapps.suite1337.core.explorer.fs.ExplorerNode
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils
 import com.danielsapps.suite1337.core.explorer.fs.ExplorerProviderType
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
 import com.danielsapps.suite1337.core.media.MediaFamily
 import com.danielsapps.suite1337.core.media.MediaFormatRegistry
 import com.danielsapps.suite1337.core.remote.smb.SmbUriAndHostResolver
@@ -53,10 +54,14 @@ object ExplorerMediaGalleryBridge {
         val folderPath: String,
         val folderEntries: List<ExplorerNode>,
         val visualIndices: IntArray,
-        val initialIndex: Int,
+        initialIndex: Int,
         val hasNomediaSentinel: Boolean,
-        val createdAtMs: Long = System.currentTimeMillis()
+        val createdAtMs: Long = System.currentTimeMillis(),
+        @Volatile var activeSortComparator: Comparator<ExplorerNode>? = null
     ) {
+        @Volatile
+        var initialIndex: Int = initialIndex
+
         @Volatile
         var lastViewedEntryName: String? = if (visualIndices.isNotEmpty()) {
             folderEntries[visualIndices[initialIndex.coerceIn(0, visualIndices.lastIndex)]].name
@@ -89,6 +94,47 @@ object ExplorerMediaGalleryBridge {
                 return nodeItemId(currentEntries[entryIdx])
             }
 
+        internal fun reindexVisualIndices(
+            newComparator: Comparator<ExplorerNode>,
+            anchorEntryName: String? = null
+        ) {
+            synchronized(mutationLock) {
+                activeSortComparator = newComparator
+                val anchor = anchorEntryName ?: lastViewedEntryName
+                val entries = currentEntries
+                val copy = currentVisualIndices.copyOf()
+                sortIntArrayByComparator(copy, entries, newComparator)
+                currentVisualIndices = copy
+                if (!anchor.isNullOrBlank() && copy.isNotEmpty()) {
+                    val found = copy.indexOfFirst { entries[it].name == anchor }
+                    if (found >= 0) initialIndex = found
+                } else {
+                    initialIndex = initialIndex.coerceIn(0, (copy.size - 1).coerceAtLeast(0))
+                }
+            }
+        }
+
+        internal fun applyEntryRemoval(entryName: String): Boolean {
+            synchronized(mutationLock) {
+                val entries = currentEntries
+                val idxs = currentVisualIndices
+                var keepCount = 0
+                for (i in idxs.indices) {
+                    if (entries[idxs[i]].name != entryName) keepCount++
+                }
+                if (keepCount == idxs.size) return false
+                val next = IntArray(keepCount)
+                var out = 0
+                for (i in idxs.indices) {
+                    val entryIdx = idxs[i]
+                    if (entries[entryIdx].name != entryName) next[out++] = entryIdx
+                }
+                currentVisualIndices = next
+                initialIndex = initialIndex.coerceIn(0, (next.size - 1).coerceAtLeast(0))
+                return true
+            }
+        }
+
         internal fun applyEntryMutation(replacedName: String?, updatedNode: ExplorerNode) {
             synchronized(mutationLock) {
                 val mutable = ArrayList(currentEntries)
@@ -108,6 +154,12 @@ object ExplorerMediaGalleryBridge {
                         copy[idxs.size] = newEntryIdx
                         idxs = copy
                     }
+                }
+                val comparator = activeSortComparator
+                if (comparator != null && idxs.size > 1) {
+                    val sortedCopy = idxs.copyOf()
+                    sortIntArrayByComparator(sortedCopy, mutable, comparator)
+                    idxs = sortedCopy
                 }
                 currentEntries = mutable
                 currentVisualIndices = idxs
@@ -148,6 +200,7 @@ object ExplorerMediaGalleryBridge {
             val ext = node.extension
             val isVid = isVisualVideo(node)
             val family = node.mediaFamily ?: if (isVid) MediaFamily.VIDEO else MediaFamily.IMAGE
+            val modMs = GallerySortComparators.normalizeEpochMs(node.modifiedMs)
             return GalleryMediaItem(
                 id = nodeItemId(node),
                 mediaStoreId = null,
@@ -159,14 +212,15 @@ object ExplorerMediaGalleryBridge {
                 width = 0,
                 height = 0,
                 durationMs = 0L,
-                dateModifiedSec = (node.modifiedMs / 1000L).coerceAtLeast(0L),
-                dateTakenMs = node.modifiedMs,
+                dateModifiedSec = modMs / 1_000L,
+                dateTakenMs = modMs,
                 bucketId = mountId,
                 bucketName = folderPath.trimEnd('/').substringAfterLast('/').ifBlank { mountId },
                 relativePath = folderPath,
                 isVideo = isVid,
                 isHiddenFile = node.isHidden || hasNomedia,
-                mediaFamily = family
+                mediaFamily = family,
+                dateModifiedMs = modMs
             )
         }
     }
@@ -228,7 +282,20 @@ object ExplorerMediaGalleryBridge {
         if (entryName.isNullOrBlank()) return
         val session = getSession(sessionId) ?: return
         session.removedEntryNames.add(entryName)
+        session.applyEntryRemoval(entryName)
         syncOutcome(session)
+        _sessionRevisions.value = _sessionRevisions.value + 1L
+    }
+
+    fun reindexSession(
+        sessionId: String?,
+        newComparator: Comparator<ExplorerNode>,
+        anchorEntryName: String? = null
+    ) {
+        val session = getSession(sessionId) ?: return
+        session.reindexVisualIndices(newComparator, anchorEntryName)
+        syncOutcome(session)
+        _sessionRevisions.value = _sessionRevisions.value + 1L
     }
 
     fun consumeReturnOutcome(
@@ -270,7 +337,8 @@ object ExplorerMediaGalleryBridge {
         }
     }
 
-    fun isVisualMedia(node: ExplorerNode): Boolean = !node.isDirectory && node.isVisualMedia
+    fun isVisualMedia(node: ExplorerNode): Boolean =
+        !node.isDirectory && node.isVisualMedia && !node.name.endsWith(".1337layers", ignoreCase = true)
 
     fun isVisualImage(node: ExplorerNode): Boolean = !node.isDirectory && node.isVisualMedia && !node.isVideo
 
@@ -357,7 +425,9 @@ object ExplorerMediaGalleryBridge {
         folderPath: String,
         folderNodes: List<ExplorerNode>,
         tappedNode: ExplorerNode,
-        hasNomediaSentinel: Boolean
+        hasNomediaSentinel: Boolean,
+        sortComparator: Comparator<ExplorerNode>? = null,
+        alreadySorted: Boolean = true
     ): ExplorerViewerSession? {
         if (!isVisualMedia(tappedNode)) return null
         var count = 0
@@ -367,17 +437,27 @@ object ExplorerMediaGalleryBridge {
         if (count == 0) return null
         val indices = IntArray(count)
         var out = 0
+        for (i in folderNodes.indices) {
+            if (isVisualMedia(folderNodes[i])) {
+                indices[out++] = i
+            }
+        }
+        if (sortComparator != null && !alreadySorted && indices.size > 1) {
+            sortIntArrayByComparator(indices, folderNodes, sortComparator)
+        }
         var initialIdx = 0
         val tappedName = tappedNode.name
         val tappedMount = tappedNode.mountId
         val tappedParent = tappedNode.parentPath
-        for (i in folderNodes.indices) {
-            val n = folderNodes[i]
-            if (isVisualMedia(n)) {
-                if (n === tappedNode || (n.name == tappedName && n.mountId == tappedMount && n.parentPath == tappedParent)) {
-                    initialIdx = out
-                }
-                indices[out++] = i
+        val tappedStreamUri = canonicalStreamUriFor(tappedNode)
+        for (i in indices.indices) {
+            val n = folderNodes[indices[i]]
+            if (n === tappedNode ||
+                (n.name == tappedName && n.mountId == tappedMount && n.parentPath == tappedParent) ||
+                canonicalStreamUriFor(n) == tappedStreamUri
+            ) {
+                initialIdx = i
+                break
             }
         }
         val sessionId = "$SESSION_SCHEME_PREFIX${UUID.randomUUID()}"
@@ -389,7 +469,8 @@ object ExplorerMediaGalleryBridge {
             folderEntries = folderNodes,
             visualIndices = indices,
             initialIndex = initialIdx,
-            hasNomediaSentinel = hasNomediaSentinel
+            hasNomediaSentinel = hasNomediaSentinel,
+            activeSortComparator = sortComparator
         )
         synchronized(orderLock) {
             sessions[sessionId] = session
@@ -401,6 +482,42 @@ object ExplorerMediaGalleryBridge {
             }
         }
         return session
+    }
+
+    /** Zero-boxing stable bottom-up merge sort over primitive [IntArray] indices. */
+    private fun sortIntArrayByComparator(
+        indices: IntArray,
+        entries: List<ExplorerNode>,
+        comparator: Comparator<ExplorerNode>
+    ) {
+        val n = indices.size
+        if (n <= 1) return
+        val aux = IntArray(n)
+        var width = 1
+        while (width < n) {
+            var left = 0
+            while (left < n) {
+                val mid = minOf(left + width, n)
+                val right = minOf(left + 2 * width, n)
+                if (mid < right) {
+                    var i = left
+                    var j = mid
+                    var k = left
+                    while (i < mid && j < right) {
+                        if (comparator.compare(entries[indices[i]], entries[indices[j]]) <= 0) {
+                            aux[k++] = indices[i++]
+                        } else {
+                            aux[k++] = indices[j++]
+                        }
+                    }
+                    while (i < mid) aux[k++] = indices[i++]
+                    while (j < right) aux[k++] = indices[j++]
+                    System.arraycopy(aux, left, indices, left, right - left)
+                }
+                left += 2 * width
+            }
+            width *= 2
+        }
     }
 
     fun getSession(sessionId: String?): ExplorerViewerSession? {

@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Memory
 import androidx.compose.material.icons.rounded.MovieFilter
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.PhotoFilter
 import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.PieChart
@@ -34,6 +35,7 @@ import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Podcasts
 import androidx.compose.material.icons.rounded.QrCode2
 import androidx.compose.material.icons.rounded.Radio
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.RawOn
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Slideshow
@@ -108,6 +110,28 @@ internal fun buildMediaAndExplorerDrawerItems(): List<DrawerItemSpec> = listOf(
         defaultOrder = 5,
         featureId = AppFeature.RECYCLE_BIN.id,
         requiresPrivacyUnlock = true
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_PRO_RAW_CAMERA_GALLERY,
+        route = DrawerDestinationRegistry.PATTERN_PRO_RAW_CAMERA,
+        titleRes = R.string.drawer_item_pro_raw_camera,
+        subtitleRes = R.string.drawer_sub_pro_raw_camera,
+        icon = Icons.Rounded.PhotoCamera,
+        parentGroupId = DrawerDestinationRegistry.GROUP_GALLERY,
+        defaultOrder = 6,
+        featureId = AppFeature.PRO_RAW_CAMERA.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_PRO_RAW_CAMERA
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_PHOTO_SCAN_GALLERY,
+        route = DrawerDestinationRegistry.PATTERN_PHOTO_SCAN,
+        titleRes = R.string.drawer_item_photo_scan,
+        subtitleRes = R.string.drawer_sub_photo_scan,
+        icon = Icons.Rounded.DocumentScanner,
+        parentGroupId = DrawerDestinationRegistry.GROUP_GALLERY,
+        defaultOrder = 7,
+        featureId = AppFeature.PHOTO_SCAN.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_PHOTO_SCAN
     ),
 
     // ---- File Explorer ----
@@ -264,6 +288,61 @@ internal fun buildMediaAndExplorerDrawerItems(): List<DrawerItemSpec> = listOf(
         defaultOrder = 4,
         featureId = AppFeature.RAW_LUT_STUDIO.id,
         navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_RAW_LUT_STUDIO
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_PRO_RAW_CAMERA_STUDIO,
+        route = DrawerDestinationRegistry.PATTERN_PRO_RAW_CAMERA,
+        titleRes = R.string.drawer_item_pro_raw_camera,
+        subtitleRes = R.string.drawer_sub_pro_raw_camera,
+        icon = Icons.Rounded.PhotoCamera,
+        parentGroupId = DrawerDestinationRegistry.GROUP_MEDIA_STUDIO,
+        defaultOrder = 4,
+        featureId = AppFeature.PRO_RAW_CAMERA.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_PRO_RAW_CAMERA
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_PHOTO_SCAN_STUDIO,
+        route = DrawerDestinationRegistry.PATTERN_PHOTO_SCAN,
+        titleRes = R.string.drawer_item_photo_scan,
+        subtitleRes = R.string.drawer_sub_photo_scan,
+        icon = Icons.Rounded.DocumentScanner,
+        parentGroupId = DrawerDestinationRegistry.GROUP_MEDIA_STUDIO,
+        defaultOrder = 4,
+        featureId = AppFeature.PHOTO_SCAN.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_PHOTO_SCAN
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_PHOTO_EDIT_STACK,
+        route = "photo_edit_stack?uri=&look=",
+        titleRes = R.string.drawer_item_photo_edit_stack,
+        subtitleRes = R.string.drawer_sub_photo_edit_stack,
+        icon = Icons.Rounded.PhotoFilter,
+        parentGroupId = DrawerDestinationRegistry.GROUP_MEDIA_STUDIO,
+        defaultOrder = 4,
+        featureId = AppFeature.PHOTO_EDIT_STACK.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_PHOTO_EDIT_STACK
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_PORTRAIT_STUDIO,
+        route = "portrait_studio?uri=",
+        titleRes = R.string.drawer_item_portrait_studio,
+        subtitleRes = R.string.feature_portrait_relight_desc,
+        icon = Icons.Rounded.PhotoFilter,
+        parentGroupId = DrawerDestinationRegistry.GROUP_MEDIA_STUDIO,
+        defaultOrder = 4,
+        featureId = AppFeature.PORTRAIT_RELIGHT_STUDIO.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_PORTRAIT_STUDIO
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_BEST_TAKE,
+        route = "best_take_studio",
+        titleRes = R.string.drawer_item_best_take,
+        subtitleRes = R.string.feature_best_take_desc,
+        icon = Icons.Rounded.BurstMode,
+        parentGroupId = DrawerDestinationRegistry.GROUP_MEDIA_STUDIO,
+        defaultOrder = 4,
+        featureId = AppFeature.BEST_TAKE_SWAP.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_BEST_TAKE
     ),
     DrawerItemSpec(
         id = "layer_photo_studio",
@@ -519,5 +598,16 @@ internal fun buildMediaAndExplorerDrawerItems(): List<DrawerItemSpec> = listOf(
         defaultOrder = 10,
         featureId = AppFeature.INTERNET_RADIO.id,
         navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_INTERNET_RADIO
+    ),
+    DrawerItemSpec(
+        id = DrawerDestinationRegistry.ITEM_VOLUME_BOOSTER,
+        route = "volume_booster",
+        titleRes = R.string.drawer_item_volume_booster,
+        subtitleRes = R.string.drawer_sub_volume_booster,
+        icon = Icons.AutoMirrored.Rounded.VolumeUp,
+        parentGroupId = DrawerDestinationRegistry.GROUP_MUSIC_AUDIOBOOKS,
+        defaultOrder = 11,
+        featureId = AppFeature.VOLUME_BOOSTER.id,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_VOLUME_BOOSTER
     )
 )

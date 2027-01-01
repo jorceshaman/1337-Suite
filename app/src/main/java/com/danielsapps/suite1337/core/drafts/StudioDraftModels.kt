@@ -40,6 +40,11 @@ enum class StudioDraftDomain(
         id = "layer_photo_studio",
         displayName = "Layer Photo Studio",
         displayNameRes = R.string.draft_domain_layer_photo,
+    ),
+    PHOTO_EDIT_STACK(
+        id = "photo_edit_stack",
+        displayName = "Photo Edit Stack",
+        displayNameRes = R.string.draft_domain_photo_edit_stack,
     );
 
     companion object {
@@ -148,6 +153,7 @@ data class StudioDraftEnvelope(
     val parameters: Map<String, String> = emptyMap(),
     val maskSnapshot: StudioDraftMaskSnapshot? = null,
     val layerProjectSnapshot: DraftLayerProjectSnapshot? = null,
+    val photoStackJson: String? = null,
     val undoDepth: Int = 0,
     val redoDepth: Int = 0,
 ) {
@@ -191,6 +197,7 @@ object StudioDraftCodec {
             "parameters" to paramsElement,
             "maskSnapshot" to envelope.maskSnapshot?.let(::encodeMaskSnapshot),
             "layerProjectSnapshot" to envelope.layerProjectSnapshot?.let(::encodeLayerProjectSnapshot),
+            "photoStackJson" to envelope.photoStackJson,
             "undoDepth" to envelope.undoDepth,
             "redoDepth" to envelope.redoDepth,
         )
@@ -234,6 +241,7 @@ object StudioDraftCodec {
             parameters = parameters,
             maskSnapshot = maskSnapshot,
             layerProjectSnapshot = layerProjectSnapshot,
+            photoStackJson = root.string("photoStackJson"),
             undoDepth = root.int("undoDepth") ?: 0,
             redoDepth = root.int("redoDepth") ?: 0,
         )

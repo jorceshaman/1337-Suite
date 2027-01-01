@@ -59,6 +59,7 @@ internal fun MediaViewerViewModel.saveQuickCroppedPhotoExt(
                     )
                 }
                 repository.refresh()
+                refreshActiveGallerySessionAfterMutation()
                 statusMessageFlow.value = when {
                     result.fellBackToExportCopy -> UiText.StringResource(
                         R.string.viewer_status_crop_readonly_copy,
@@ -116,12 +117,12 @@ internal fun MediaViewerViewModel.renameCurrentItemExt(
         isTransferringFlow.value = true
         val uriStr = item.uri.toString()
         val isRemoteExplorer = ExplorerMediaGalleryBridge.isExplorerCustomStreamUri(uriStr)
-        val okPair: Pair<Boolean, String?> = withContext(Dispatchers.IO) {
+        val okTriple: Triple<Boolean, String?, com.danielsapps.suite1337.core.explorer.fs.ExplorerNode?> = withContext(Dispatchers.IO) {
             if (isRemoteExplorer) {
                 val parsed = ExplorerMediaGalleryBridge.parseCustomStreamUri(uriStr)
                 val fs = parsed?.let { mountRegistryProvider?.invoke()?.getFileSystem(it.first) }
                 if (parsed == null || fs == null) {
-                    false to "Remote storage mount unavailable."
+                    Triple(false, "Remote storage mount unavailable.", null)
                 } else {
                     runCatching {
                         val renamed = fs.rename(parsed.second, trimmed)
@@ -144,10 +145,10 @@ internal fun MediaViewerViewModel.renameCurrentItemExt(
                                 isDirectory = false
                             )
                         }
-                        renamed.name
+                        renamed
                     }.fold(
-                        onSuccess = { true to it },
-                        onFailure = { false to (it.message ?: "Rename failed.") }
+                        onSuccess = { Triple(true, it.name, it) },
+                        onFailure = { Triple(false, it.message ?: "Rename failed.", null) }
                     )
                 }
             } else {
@@ -159,26 +160,36 @@ internal fun MediaViewerViewModel.renameCurrentItemExt(
                     listOf(BatchRenamePreviewRow(item = item, newDisplayName = trimmed))
                 )
                 if (res.succeededCount > 0) {
-                    true to trimmed
+                    Triple(true, trimmed, null)
                 } else {
-                    false to (res.failures.firstOrNull()?.second ?: "Rename failed.")
+                    Triple(false, res.failures.firstOrNull()?.second ?: "Rename failed.", null)
                 }
             }
         }
         isTransferringFlow.value = false
-        if (okPair.first) {
+        if (okTriple.first) {
             if (isExplorerSession) {
-                ExplorerMediaGalleryBridge.recordEntryRemoved(bucketId, item.displayName)
+                val renamedNode = okTriple.third
+                if (renamedNode != null) {
+                    ExplorerMediaGalleryBridge.recordEntryMutated(
+                        sessionId = bucketId,
+                        replacedName = item.displayName,
+                        updatedNode = renamedNode
+                    )
+                } else {
+                    ExplorerMediaGalleryBridge.recordEntryRemoved(bucketId, item.displayName)
+                }
             }
             repository.refresh()
+            refreshActiveGallerySessionAfterMutation()
             statusMessageFlow.value = UiText.StringResource(
                 R.string.viewer_status_renamed,
-                okPair.second ?: trimmed
+                okTriple.second ?: trimmed
             )
         } else {
             statusMessageFlow.value = UiText.StringResource(
                 R.string.viewer_status_rename_failed,
-                okPair.second ?: appContext.getString(R.string.common_unknown)
+                okTriple.second ?: appContext.getString(R.string.common_unknown)
             )
         }
     }

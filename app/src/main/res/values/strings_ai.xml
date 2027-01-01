@@ -1241,4 +1241,92 @@
     <string name="neural_tts_m4b_job_detail_failed">Failed: %1$s</string>
     <string name="neural_tts_m4b_codec_aac">AAC-LC (.m4b)</string>
     <string name="neural_tts_m4b_codec_opus">Opus (.m4b)</string>
+
+    <!-- Video Audio Magic Eraser -->
+    <string name="audio_magic_eraser_title">Audio Magic Eraser</string>
+    <string name="audio_magic_eraser_subtitle">Adjust Speech, Music, and Ambient noise independently and remux cleanly.</string>
+    <string name="audio_magic_eraser_open_btn">Audio Magic Eraser</string>
+    <string name="audio_magic_eraser_analyze_btn">Analyze Audio</string>
+    <string name="audio_magic_eraser_reanalyze_btn">Re-Analyze</string>
+    <string name="audio_magic_eraser_export_btn">Export Mix</string>
+    <string name="audio_magic_eraser_stem_speech">Speech / Dialogue</string>
+    <string name="audio_magic_eraser_stem_music">Music</string>
+    <string name="audio_magic_eraser_stem_ambient">Ambient / Wind / Crowd</string>
+    <string name="audio_magic_eraser_mute_label">-∞ dB</string>
+    <string name="audio_magic_eraser_db_fmt">%1$s dB</string>
+    <string name="audio_magic_eraser_preset_original">Original</string>
+    <string name="audio_magic_eraser_preset_isolate_voices">Isolate Voices</string>
+    <string name="audio_magic_eraser_preset_remove_wind">Remove Wind &amp; Hum</string>
+    <string name="audio_magic_eraser_preset_dialogue_clarity">Dialogue Clarity</string>
+    <string name="audio_magic_eraser_remux_badge">Lossless video copy (-c:v copy)</string>
+    <string name="audio_magic_eraser_codec_label">Output Audio Codec</string>
+    <string name="audio_magic_eraser_codec_aac">AAC (.mp4 / .m4a)</string>
+    <string name="audio_magic_eraser_codec_opus">Opus (.mkv / .opus)</string>
+    <string name="audio_magic_eraser_preview_play">Preview Mix</string>
+    <string name="audio_magic_eraser_preview_stop">Stop Preview</string>
+    <string name="audio_magic_eraser_download_models">Download Models</string>
+    <string name="audio_magic_eraser_model_gtcrn">GTCRN Denoiser</string>
+    <string name="audio_magic_eraser_model_stems">MDX-Net / HTDemucs</string>
+    <string name="audio_magic_eraser_status_extracting">Extracting audio track…</string>
+    <string name="audio_magic_eraser_status_separating">Separating stems…</string>
+    <string name="audio_magic_eraser_status_denoising">Denoising speech (GTCRN)…</string>
+    <string name="audio_magic_eraser_status_ready">Ready — preview live or export mix</string>
+    <string name="audio_magic_eraser_status_remuxing">Mixing &amp; remuxing…</string>
+    <string name="audio_magic_eraser_status_saved">Saved %1$s</string>
+    <string name="audio_magic_eraser_job_title">Audio Magic Eraser: %1$s</string>
+    <string name="audio_magic_eraser_err_failed">Audio Magic Eraser failed: %1$s</string>
+    <string name="audio_magic_eraser_engine_fmt">Engine: %1$s</string>
+
+    <!-- Portrait & Best Take ONNX Model Status Badges -->
+    <string name="ai_badge_depth_v2">Depth Anything V2</string>
+    <string name="ai_badge_modnet">MODNet Hair Matte</string>
+    <string name="ai_badge_yunet">YuNet 5-Point Landmarks</string>
+    <string name="ai_badge_gfpgan">GFPGAN v1.4</string>
+    <string name="ai_badge_offline_fallback">Offline Fallback</string>
+    <string name="ai_action_download_model">Download Model</string>
+
+    <!-- CLIP Semantic & Similar Photo Search -->
+    <string name="ai_semantic_match_badge">Semantic %1$d%%</string>
+    <string name="ai_spoken_match_badge">Spoken at %1$s</string>
+    <string name="ai_similar_searching">Searching visual CLIP embeddings…</string>
+    <string name="ai_similar_empty">No visually similar photos found yet. Auto-tag more photos to build CLIP embeddings.</string>
+    <string name="ai_similar_model_missing">Download the CLIP Vision model in Model Manager to find visually similar photos.</string>
+
+    <!-- Whisper Foreign-to-English & Timestamp-Locked SRT Translation -->
+    <string name="ai_speech_translate_en_title">Translate Speech to English</string>
+    <string name="ai_speech_translate_en_sub">Uses Whisper &lt;|translate|&gt; / translations endpoint</string>
+    <string name="ai_speech_batch_translate_label">Target language</string>
+    <string name="ai_speech_batch_translate_hint">e.g. Spanish, French, Japanese</string>
+    <string name="ai_speech_batch_translate_btn">Translate Cues</string>
+    <string name="ai_speech_batch_translate_progress">Translating cues: %1$d / %2$d…</string>
+    <string name="ai_speech_batch_translate_done">Translated cues to %1$s (timestamps preserved).</string>
+
+    <!-- 4-Stem Karaoke & Practice Mixer -->
+    <string name="stems_open_karaoke_mixer_btn">Open 4-Stem Karaoke Mixer</string>
+    <string name="stems_mixer_title">4-Stem Karaoke &amp; Practice Mixer</string>
+    <string name="stems_preset_karaoke">Karaoke</string>
+    <string name="stems_preset_vocals_only">Vocals Only</string>
+    <string name="stems_preset_rhythm">Drums + Bass</string>
+    <string name="stems_preset_reset">All Flat</string>
+    <string name="stems_label_vocals">Vocals</string>
+    <string name="stems_label_drums">Drums</string>
+    <string name="stems_label_bass">Bass</string>
+    <string name="stems_label_other">Other</string>
+    <string name="stems_btn_set_a">Set A</string>
+    <string name="stems_btn_set_b">Set B</string>
+    <string name="stems_btn_export_mix">Export Mixdown</string>
+    <string name="stems_mix_exported">Mixdown saved to your export folder.</string>
+
+    <!-- Sticker 512x512 WebP & Passport / ID Photo Multi-Up Sheet -->
+    <string name="sticker_tab_label">Sticker (512×512)</string>
+    <string name="id_photo_tab_label">ID / Passport Sheet</string>
+    <string name="sticker_white_border">Add white sticker outline</string>
+    <string name="sticker_include_tray_icon">Include 96×96 tray icon</string>
+    <string name="sticker_btn_export">Export WebP Sticker (&lt;100 KB)</string>
+    <string name="sticker_export_done_fmt">Sticker saved (%1$d KB WebP).</string>
+    <string name="id_bg_white">White</string>
+    <string name="id_bg_light_gray">Light Gray</string>
+    <string name="id_bg_light_blue">Light Blue</string>
+    <string name="id_photo_btn_export_sheet">Export 4×6 in Sheet</string>
+    <string name="id_photo_export_done_fmt">ID sheet saved (%1$d copies on 4×6 in).</string>
 </resources>

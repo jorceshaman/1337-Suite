@@ -74,6 +74,8 @@ data class FolderAudioSessionState(
     val positionMs: Long = 0L,
     val durationMs: Long = 0L,
     val playbackSpeed: Float = 1.0f,
+    val pitchSemitones: Float = 0f,
+    val tune432Hz: Boolean = false,
     val skipSilenceEnabled: Boolean = false,
     val shuffleEnabled: Boolean = false,
     val repeatMode: String = PlaylistEntity.REPEAT_ALL,
@@ -646,6 +648,17 @@ class FolderAudioSessionController(
         player?.setPlaybackSpeed(clamped)
         _state.update { it.copy(playbackSpeed = clamped) }
         scope.launch(Dispatchers.IO) { persistCurrentStateSnapshot(markPausedNow = !_state.value.isPlaying) }
+    }
+
+    fun setPitchSemitones(semitones: Float) {
+        val clamped = semitones.coerceIn(PlaybackPitchMath.MIN_SEMITONES, PlaybackPitchMath.MAX_SEMITONES)
+        player?.setPitchSemitones(clamped)
+        _state.update { it.copy(pitchSemitones = clamped) }
+    }
+
+    fun setTune432Hz(enabled: Boolean) {
+        player?.setTune432Hz(enabled)
+        _state.update { it.copy(tune432Hz = enabled) }
     }
 
     fun setSkipSilenceEnabled(enabled: Boolean) {

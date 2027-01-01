@@ -305,8 +305,11 @@ internal fun SettingsScreenContent(
                         GalleryViewerPrivacySettingsSection(
                             settings, folders, onSetViewMode, onSetFolderGridColumns, onSetMediaGridColumns, onSetThumbnailFitMode,
                             onAddNomediaSafTree, onRefreshGalleryMedia, onSetSortOption, onSetShowHiddenFolders,
-                            onSetHiddenFoldersAutoHidePolicy, onSetLanGalleryVisibilityPolicy, onSetVideoControlsAutoHideSeconds, onSetCollapseSystemAudioFolders,
-                            onSetCollapseNestedFolderTrees, onSetRecycleBinEnabled, onSetRecycleBinRetentionDays,
+                            onSetHiddenFoldersAutoHidePolicy, onSetLanGalleryVisibilityPolicy, onSetVideoControlsAutoHideSeconds,
+                            dropdownCallbacks.onSetOpenedMediaBrightnessMode, dropdownCallbacks.onSetOpenedMediaCustomBrightnessPercent,
+                            onSetCollapseSystemAudioFolders,
+                            onSetCollapseNestedFolderTrees, dropdownCallbacks.onSetSubfolderGroupingMaxDepth,
+                            dropdownCallbacks.onSetFolderDetailSubfolderLayout, onSetRecycleBinEnabled, onSetRecycleBinRetentionDays,
                             onSetProtectedFolder, onResetFolderFilters, onSetRequirePrivacyAuth, filterQ
                         )
                     }
@@ -359,6 +362,8 @@ internal fun SettingsScreenContent(
                             onSetExplorerShowThumbnails = dropdownCallbacks.onSetExplorerShowThumbnails,
                             onSetDefaultSyncConflictPolicy = dropdownCallbacks.onSetDefaultSyncConflictPolicy,
                             onSetTransferHistoryRetentionDays = dropdownCallbacks.onSetTransferHistoryRetentionDays,
+                            onSetSaveTransferConversionHistory = dropdownCallbacks.onSetSaveTransferConversionHistory,
+                            onSetExcludePrivateHiddenFromHistory = dropdownCallbacks.onSetExcludePrivateHiddenFromHistory,
                             onSetGenerateHashesWithThumbnails = dropdownCallbacks.onSetGenerateHashesWithThumbnails,
                             onSetThumbHashScopeMode = dropdownCallbacks.onSetThumbHashScopeMode,
                             onSetThumbHashFullReadThreshold = dropdownCallbacks.onSetThumbHashFullReadThreshold,

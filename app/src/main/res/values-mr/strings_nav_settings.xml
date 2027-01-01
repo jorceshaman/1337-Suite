@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">PMTiles v3 प्रादेशिक संग्रह समर्थन आणि पिन क्लस्टरिंगसह प्ले-सर्व्हिसेस-मुक्त ऑफलाइन वेक्टर नकाशे.</string>
     <string name="licenses_lib_mapdata_summary">कॉम्पॅक्ट बंडल केलेले ऑफलाइन जागतिक देश वेक्टर आणि 34,302-शहरांचे जिओनेम्स रिव्हर्स-जियोकोडर.</string>
     <string name="drawer_item_transfers_queue">अपलोड आणि डाउनलोड</string>
-    <string name="feature_transfers_queue_title">अपलोड आणि डाउनलोड</string>
+    <string name="drawer_item_transfers_activity_quotas">ट्रान्सफर, ॲक्टिव्हिटी आणि कोटा</string>
+    <string name="drawer_sub_transfers_activity_quotas">सक्रिय अपलोड/डाउनलोड, संपादने आणि रूपांतरणे, एकत्रित इतिहास आणि सर्व्हर वापर मर्यादा</string>
+    <string name="feature_transfers_queue_title">ट्रान्सफर, ॲक्टिव्हिटी आणि कोटा</string>
     <string name="feature_transfers_queue_desc">प्रत्येक मॉड्यूलमध्ये सक्रिय, थांबलेले, विलंबित आणि पुन्हा सुरू करण्यायोग्य .1337part ट्रान्सफरसाठी एकत्रित रांग</string>
     <string name="settings_transfers_queue_search_sub">थेट गती, विलंब होण्याची कारणे, अर्धवट .1337part फाईल्स आणि रेझ्युमे नियंत्रणे पहा</string>
     <string name="thumbs_db_settings_card_sub">मिरर केलेले पॅक केलेले बायनरी थंब्स साठवणारे स्थानिक फोल्डर.1337db डेटाबेस (कधीही प्रतिमा किंवा रिमोट शेअर पॅक गमावू नका)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">विरोध असलेल्या फाइल्स वगळा</string>
     <string name="settings_network_history_retention_title">ट्रान्सफर आणि जॉब हिस्टरी रिटेन्शन</string>
     <string name="settings_network_history_retention_sub">पूर्ण झालेली आणि अयशस्वी झालेली आयटम्स ट्रान्सफर क्यु हिस्टरीमध्ये किती काळ राहतील.</string>
+    <string name="settings_history_save_title">ट्रान्सफर आणि जॉब इतिहास सेव्ह करा</string>
+    <string name="settings_history_save_sub">पूर्ण झालेले आणि अयशस्वी झालेले ट्रान्सफर, संपादने आणि रूपांतरणांचा लॉग ठेवा. बंद केल्याने फाइल्स न हटवता सेव्ह केलेले लॉग त्वरित साफ होतात.</string>
+    <string name="settings_history_exclude_private_title">लपवलेले आणि वॉल्ट आयटम वगळा</string>
+    <string name="settings_history_exclude_private_sub">इतिहासातून .nomedia फोल्डर्स, लपवलेले LAN शेअर्स, Cryptomator वॉल्ट्स आणि लॉक केलेली फोल्डर्स लपवा.</string>
     <string name="settings_history_retention_1d">२४ तास</string>
     <string name="settings_history_retention_7d">७ दिवस</string>
     <string name="settings_history_retention_30d">३० दिवस (डीफॉल्ट)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">16 MiB पर्यंत पूर्ण SHA-256</string>
     <string name="thumb_hash_threshold_64mb">64 MiB पर्यंत पूर्ण SHA-256</string>
     <string name="thumb_hash_threshold_always_full">नेहमी पूर्ण SHA-256 वाचा</string>
+    <string name="feature_volume_booster_title">व्हॉल्यूम बूस्टर आणि अँटी-क्लिप गार्ड</string>
+    <string name="feature_volume_booster_desc">सॉफ्ट-नी लिमिटर, हेडसेट सुरक्षा रीसेट आणि क्विक सेटिंग्ज टाइलसह १५ dB पर्यंत इन-ॲप आणि बाह्य-ॲप लाउडनेस एन्हांसर बूस्टर</string>
+    <string name="drawer_item_volume_booster">व्हॉल्यूम बूस्टर</string>
+    <string name="drawer_sub_volume_booster">इन-ॲप आणि सिस्टम बूस्ट (+१५ dB)</string>
+    <string name="booster_qs_tile_label">व्हॉल्यूम बूस्ट</string>
+    <string name="booster_qs_tile_off">बंद</string>
+    <string name="booster_qs_tile_disabled">लपवलेले</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">प्रो RAW कॅमेरा</string>
+    <string name="feature_pro_raw_camera_desc">मॅन्युअल Camera2 DNG RAW कॅप्चर, अनबिन्ड 50/200 MP, Log/HLG 10-बिट .cube LUT व्हिडिओ, आणि OEM 200 MP ऑटो-इंजेस्ट ब्रिज</string>
+    <string name="drawer_item_pro_raw_camera">प्रो RAW कॅमेरा</string>
+    <string name="drawer_sub_pro_raw_camera">मॅन्युअल DNG, 50/200 MP, Log/HLG LUT व्हिडिओ</string>
+    <string name="shortcut_pro_camera_short">प्रो कॅमेरा</string>
+    <string name="shortcut_pro_camera_long">प्रो RAW कॅमेरा उघडा</string>
+    <string name="leveler_qs_tile_label">मीडिया लेव्हलर</string>
+    <string name="leveler_qs_tile_off">बंद</string>
+    <string name="leveler_qs_tile_disabled">लपवलेले</string>
+    <string name="leveler_qs_tile_card_title">मीडिया लेव्हलर टाइल</string>
+    <string name="leveler_qs_tile_card_sub">तुमचा शेवटचा सक्रिय लाइव्ह लेव्हलर प्रीसेट थेट अँड्रॉइड क्विक सेटिंग्समधून टॉगल करा</string>
+    <string name="settings_opened_brightness_title">मीडिया उघडताना ब्राइटनेस</string>
+    <string name="settings_opened_brightness_sub">कोणताही फोटो, RAW किंवा व्हिडिओ पाहताना विंडो ब्राइटनेस लागू केला जातो (बाहेर पडल्यावर आपोआप रिस्टोअर होतो)</string>
+    <string name="settings_opened_brightness_system_label">सिस्टम डीफॉल्ट</string>
+    <string name="settings_opened_brightness_system_sub">डाव्या बाजूने ड्रॅग करून ॲडजस्ट करेपर्यंत उपकरणाचा ब्राइटनेस फॉलो करा</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">नेहमी १००%</string>
+    <string name="settings_opened_brightness_100_sub">प्रत्येक फोटो, RAW आणि व्हिडिओ कमाल ब्राइटनेसवर उघडा</string>
+    <string name="settings_opened_brightness_custom_label">कस्टम फिक्स्ड लेव्हल</string>
+    <string name="settings_opened_brightness_custom_sub">प्रत्येक मीडिया आयटम निश्चित ब्राइटनेस टक्केवारीवर उघडा</string>
+    <string name="settings_opened_brightness_remember_label">शेवटची व्ह्यूअर लेव्हल लक्षात ठेवा</string>
+    <string name="settings_opened_brightness_remember_sub">व्ह्यूअरमध्ये ड्रॅग केलेली शेवटची ब्राइटनेस पुन्हा लागू करा</string>
+    <string name="settings_opened_brightness_custom_slider">कस्टम ब्राइटनेस: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">हॉरिजॉन्टल ड्रॅग फाइन-सीक</string>
+    <string name="settings_video_drag_seek_sub">पुढील/मागील मीडियावर स्वाइप करण्याऐवजी व्हिडिओची पोझिशन बदलण्यासाठी डावीकडे/उजवीकडे ड्रॅग करा</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">व्हॉल्यूम-अप की बूस्ट १००% पेक्षा जास्त</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">हार्डवेअर व्हॉल्यूम-अप बटणाला १००% च्या पुढे २००% पर्यंत +१०% ने बूस्ट करण्याची परवानगी द्या</string>
 </resources>

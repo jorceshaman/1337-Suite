@@ -142,7 +142,19 @@ fun PlacesScreen(
             if (state.selectedItemIds.isNotEmpty()) {
                 viewModel.toggleSelectItem(item.id)
             } else {
-                onOpenViewer(item.bucketId, item.id)
+                val activeCluster = state.activeCluster
+                if (activeCluster != null && activeCluster.items.isNotEmpty()) {
+                    val session = com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.createCustomCollectionSession(
+                        sourceScopeKey = "gallery:places:cluster:${activeCluster.id}",
+                        items = activeCluster.items,
+                        tappedItemUri = item.uri.toString(),
+                        tappedItemId = item.id,
+                        sortOption = state.sortOption
+                    )
+                    onOpenViewer(session.sessionKey, item.id)
+                } else {
+                    onOpenViewer(item.bucketId, item.id)
+                }
             }
         },
         onItemLongClick = { item ->
@@ -326,11 +338,29 @@ fun PlacesScreenContent(
                 LazyGridState(initialClusterScroll.first, initialClusterScroll.second)
             }
             val clusterItemIds = remember(activeCluster.items) { activeCluster.items.map { it.id } }
+            val clusterItemUris = remember(activeCluster.items) { activeCluster.items.map { it.uri.toString() } }
+            val clusterSortResetTracker = remember(clusterScopeKey) {
+                com.danielsapps.suite1337.core.gallery.GallerySortScrollResetTracker(state.sortOption)
+            }
+            LaunchedEffect(state.sortOption) {
+                if (clusterSortResetTracker.onSortOptionObserved(state.sortOption)) {
+                    ViewerReturnScrollCoordinator.Default.clearScope(clusterScopeKey)
+                    clusterGridState.scrollToItem(0, 0)
+                }
+            }
+            LaunchedEffect(activeCluster.items.firstOrNull()?.id, activeCluster.items.lastOrNull()?.id, activeCluster.items.size) {
+                if (clusterSortResetTracker.onListOrderChanged()) {
+                    clusterGridState.scrollToItem(0, 0)
+                }
+            }
+            LaunchedEffect(clusterGridState.isScrollInProgress) {
+                if (clusterGridState.isScrollInProgress) clusterSortResetTracker.onUserScrollStarted()
+            }
             LaunchedEffect(clusterScopeKey, activeCluster.items.size) {
                 if (activeCluster.items.isEmpty()) return@LaunchedEffect
                 val maxSlot = (activeCluster.items.size - 1).coerceAtLeast(0)
                 val resolved = ViewerReturnScrollCoordinator.Default.resolveAndConsumeViewerReturn(
-                    clusterScopeKey, clusterItemIds, maxSlot
+                    clusterScopeKey, clusterItemIds, maxSlot, currentItemUris = clusterItemUris
                 )
                 if (resolved != null && resolved.hasPendingViewerReturn &&
                     (resolved.jumpedToOffScreenItem || clusterGridState.firstVisibleItemIndex != resolved.index ||
@@ -375,9 +405,6 @@ fun PlacesScreenContent(
                                 ViewerReturnScrollCoordinator.Default.recordViewerOpen(
                                     clusterScopeKey, clusterGridState.firstVisibleItemIndex,
                                     clusterGridState.firstVisibleItemScrollOffset, vis, item.id
-                                )
-                                ViewerReturnScrollCoordinator.Default.setActiveScopeAlias(
-                                    "gallery:folder:${item.bucketId}", clusterScopeKey
                                 )
                             }
                             onItemClick(item)

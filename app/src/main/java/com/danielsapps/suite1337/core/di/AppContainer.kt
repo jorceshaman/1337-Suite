@@ -331,7 +331,8 @@ class AppContainer(context: Context) {
         val hiddenFeatureIds: Set<String>,
         val allowByokCloudAi: Boolean,
         val hardBlockCloudAi: Boolean,
-        val allowMobileDataTransfers: Boolean
+        val allowMobileDataTransfers: Boolean,
+        val idleScreenshotOcrIndexingEnabled: Boolean
     )
 
     private fun reconcileFolderSyncSchedules(
@@ -437,7 +438,7 @@ class AppContainer(context: Context) {
 
             appSettingsPreferences.settingsFlow
                 .map { s ->
-                    SettingsTriggerSlice(s.autoTagNewPhotosWhenCharging, s.showAllFeatures, s.hiddenFeatureIds, s.allowByokCloudAi, s.hardBlockCloudAi, s.allowMobileDataTransfers) to s
+                    SettingsTriggerSlice(s.autoTagNewPhotosWhenCharging, s.showAllFeatures, s.hiddenFeatureIds, s.allowByokCloudAi, s.hardBlockCloudAi, s.allowMobileDataTransfers, s.idleScreenshotOcrIndexingEnabled) to s
                 }
                 .distinctUntilChangedBy { (slice, _) -> slice }
                 .collect { (_, settings) ->
@@ -446,8 +447,13 @@ class AppContainer(context: Context) {
                             appContext, settings.autoTagNewPhotosWhenCharging && settings.isFeatureVisible(AppFeature.LOCAL_AI_AUTO_TAGGING)
                         )
                     }
+                    runCatching {
+                        com.danielsapps.suite1337.core.ai.local.ScreenshotOcrWorkScheduler.syncIdleWorker(
+                            appContext, settings.idleScreenshotOcrIndexingEnabled && settings.isFeatureVisible(AppFeature.LOCAL_AI_OCR)
+                        )
+                    }
                     if (!settings.isFeatureVisible(AppFeature.PODCASTS)) PodcastWorkScheduler.cancel(appContext)
-                    if (!settings.isFeatureVisible(AppFeature.INTERNET_RADIO)) radioAndCast.cancelDisabledRadioFeatures()
+                    if (!settings.isFeatureVisible(AppFeature.INTERNET_RADIO)) radioAndCast.cancelDisabledRadioFeatures(); radioAndCast.syncVolumeBoosterFeatureVisibility(settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER))
                     if (!settings.isFeatureVisible(AppFeature.LOCALSEND_LAN_DROP) && isLocalSendControllerInitialized) localSendController.stopAll()
                     runCatching {
                         SuiteMusicWidgetUpdater.syncWidgetReceiverVisibility(
@@ -651,6 +657,12 @@ class AppContainer(context: Context) {
     val mediaHealthScanner: MediaHealthScanner get() = media.mediaHealthScanner
     val batchRenameDateFixer: BatchRenameDateFixer get() = media.batchRenameDateFixer
     val motionPhotoExtractor: MotionPhotoExtractor get() = media.motionPhotoExtractor
+    val motionPhotoOperations: com.danielsapps.suite1337.core.media.MotionPhotoOperations get() = media.motionPhotoOperations
+    val audioSpectrogramAnalyzer: com.danielsapps.suite1337.core.media.AudioSpectrogramAnalyzer get() = media.audioSpectrogramAnalyzer
+    val audioRingtoneSetter: com.danielsapps.suite1337.core.media.AudioRingtoneSetter get() = media.audioRingtoneSetter
+    val videoAdvancedToolsEngine: com.danielsapps.suite1337.core.studio.video.VideoAdvancedToolsEngine get() = media.videoAdvancedToolsEngine
+    val mediaChapterEditorService: com.danielsapps.suite1337.core.studio.video.MediaChapterEditorService get() = media.mediaChapterEditorService
+    val stickerAndIdPhotoEngine: com.danielsapps.suite1337.core.media.photo.StickerAndIdPhotoEngine get() = media.stickerAndIdPhotoEngine
     val unfinalizedMp4Recoverer: UnfinalizedMp4Recoverer get() = media.unfinalizedMp4Recoverer
     val mediaInspector: MediaInspector get() = media.mediaInspector
     val mediaStreamInspector: MediaStreamInspector get() = media.mediaStreamInspector
@@ -730,7 +742,7 @@ class AppContainer(context: Context) {
     val paperlessNgxApiClient: PaperlessNgxApiClient get() = remote.paperlessNgxApiClient
     val opdsCatalogClient: OpdsCatalogClient get() = remote.opdsCatalogClient
     val opdsTransferExecutor: OpdsTransferExecutor get() = remote.opdsTransferExecutor
-    val remoteTransferQueue: RemoteTransferQueue get() = remote.remoteTransferQueue
+    val remoteTransferQueue: RemoteTransferQueue get() = remote.remoteTransferQueue; val transferConversionHistoryManager get() = remote.transferConversionHistoryManager
 
     val onnxSessionLeaseManager: OnnxSessionLeaseManager get() = aiAndSync.onnxSessionLeaseManager
     val isOnnxSessionLeaseManagerInitialized: Boolean get() = aiAndSync.isOnnxSessionLeaseManagerInitialized
@@ -743,6 +755,10 @@ class AppContainer(context: Context) {
     val localAiModelRepository: LocalAiModelRepository get() = aiAndSync.localAiModelRepository
     val isLocalAiModelRepositoryInitialized: Boolean get() = aiAndSync.isLocalAiModelRepositoryInitialized
     val localAiImageEngine: LocalAiImageEngine get() = aiAndSync.localAiImageEngine
+    val clipTextEncoderEngine: com.danielsapps.suite1337.core.ai.local.ClipTextEncoderEngine get() = aiAndSync.clipTextEncoderEngine
+    val videoSpokenSearchIndexer: com.danielsapps.suite1337.core.ai.speech.VideoSpokenSearchIndexer get() = aiAndSync.videoSpokenSearchIndexer
+    val voiceMemoEncoder: com.danielsapps.suite1337.core.studio.audio.VoiceMemoEncoder get() = aiAndSync.voiceMemoEncoder
+    val offlineVoiceDictationEngine: com.danielsapps.suite1337.core.studio.audio.OfflineVoiceDictationEngine get() = aiAndSync.offlineVoiceDictationEngine
     val aiImageEnhancerEngine: AiImageEnhancerEngine get() = aiAndSync.aiImageEnhancerEngine
     val cloudAiPrivacyGuard: CloudAiPrivacyGuard get() = aiAndSync.cloudAiPrivacyGuard
     val remoteAiClient: RemoteAiClient get() = aiAndSync.remoteAiClient
@@ -764,6 +780,7 @@ class AppContainer(context: Context) {
     val geminiCloudByokAdapter: GeminiCloudByokAdapter get() = aiAndSync.geminiCloudByokAdapter
     val openAiCompatibleByokAdapter: OpenAiCompatibleByokAdapter get() = aiAndSync.openAiCompatibleByokAdapter
     val aiVisionAndCloudCoordinator: AiVisionAndCloudCoordinator get() = aiAndSync.aiVisionAndCloudCoordinator
+    val aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine get() = aiAndSync.aiTextAssistantEngine
     val secretVault: SecretVault get() = aiAndSync.secretVault
     val shizukuPrivilegeManager: ShizukuPrivilegeManager get() = aiAndSync.shizukuPrivilegeManager
     val isShizukuPrivilegeManagerInitialized: Boolean get() = aiAndSync.isShizukuPrivilegeManagerInitialized
@@ -784,7 +801,7 @@ class AppContainer(context: Context) {
     val explorerTransferQueueManager: ExplorerTransferQueueManager get() = aiAndSync.explorerTransferQueueManager
     val blockedAppPrivatePaths: Set<String> get() = aiAndSync.blockedAppPrivatePaths; val folderSyncEngine: FolderSyncEngine get() = aiAndSync.folderSyncEngine
     val jobQueueRepository: JobQueueRepository get() = aiAndSync.jobQueueRepository; val libraryAutoTagCoordinator: LibraryAutoTagCoordinator get() = aiAndSync.libraryAutoTagCoordinator
-    val workflowPresetRepository: WorkflowPresetRepository get() = aiAndSync.workflowPresetRepository; val workflowExecutionEngine: WorkflowExecutionEngine get() = aiAndSync.workflowExecutionEngine; val suiteBackupManager: SuiteBackupManager get() = aiAndSync.suiteBackupManager
+    val photoLookRepository get() = aiAndSync.photoLookRepository; val photoStackSidecarStore get() = aiAndSync.photoStackSidecarStore; val photoStackExportManager get() = aiAndSync.photoStackExportManager; val photoStackBatchApplier get() = aiAndSync.photoStackBatchApplier; val workflowPresetRepository: WorkflowPresetRepository get() = aiAndSync.workflowPresetRepository; val workflowExecutionEngine: WorkflowExecutionEngine get() = aiAndSync.workflowExecutionEngine; val suiteBackupManager: SuiteBackupManager get() = aiAndSync.suiteBackupManager
     val readAlongPersistenceStore get() = aiAndSync.readAlongPersistenceStore; val readAlongCompanionScanner get() = aiAndSync.readAlongCompanionScanner
     val pdfOcrPageCacheStore get() = aiAndSync.pdfOcrPageCacheStore; val scannedPdfPreOcrAndSyncManager get() = aiAndSync.scannedPdfPreOcrAndSyncManager; val documentTranslationCoordinator get() = aiAndSync.documentTranslationCoordinator
     val readAlongSyncController get() = aiAndSync.readAlongSyncController; val isReadAlongSyncControllerInitialized get() = aiAndSync.isReadAlongSyncControllerInitialized
@@ -793,6 +810,6 @@ class AppContainer(context: Context) {
     val radioDataUsageTracker: com.danielsapps.suite1337.core.radio.RadioDataUsageTracker get() = radioAndCast.radioDataUsageTracker; val internetRadioRepository: com.danielsapps.suite1337.core.radio.InternetRadioRepository get() = radioAndCast.internetRadioRepository
     val liveStreamDvrManager: com.danielsapps.suite1337.core.radio.dvr.LiveStreamDvrManager get() = radioAndCast.liveStreamDvrManager; val isLiveStreamDvrManagerInitialized: Boolean get() = radioAndCast.isLiveStreamDvrManagerInitialized
     val radioScheduleCoordinator: com.danielsapps.suite1337.core.radio.schedule.RadioScheduleCoordinator get() = radioAndCast.radioScheduleCoordinator; val isRadioScheduleCoordinatorInitialized: Boolean get() = radioAndCast.isRadioScheduleCoordinatorInitialized
-    val radioAlarmCoordinator: com.danielsapps.suite1337.core.radio.alarm.RadioAlarmCoordinator get() = radioAndCast.radioAlarmCoordinator; val isRadioAlarmCoordinatorInitialized: Boolean get() = radioAndCast.isRadioAlarmCoordinatorInitialized
+    val radioAlarmCoordinator: com.danielsapps.suite1337.core.radio.alarm.RadioAlarmCoordinator get() = radioAndCast.radioAlarmCoordinator; val isRadioAlarmCoordinatorInitialized: Boolean get() = radioAndCast.isRadioAlarmCoordinatorInitialized; val volumeBoosterEngine: com.danielsapps.suite1337.core.media.booster.VolumeBoosterEngine get() = radioAndCast.volumeBoosterEngine; val isVolumeBoosterEngineInitialized: Boolean get() = radioAndCast.isVolumeBoosterEngineInitialized
     val unifiedCastSessionController: com.danielsapps.suite1337.core.cast.UnifiedCastSessionController get() = radioAndCast.unifiedCastSessionController; val isUnifiedCastSessionControllerInitialized: Boolean get() = radioAndCast.isUnifiedCastSessionControllerInitialized
 }

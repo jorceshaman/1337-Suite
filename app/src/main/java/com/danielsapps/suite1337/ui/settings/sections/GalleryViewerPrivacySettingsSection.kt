@@ -56,8 +56,12 @@ internal fun GalleryViewerPrivacySettingsSection(
     onSetHiddenFoldersAutoHidePolicy: (HiddenFoldersAutoHidePolicy) -> Unit,
     onSetLanGalleryVisibilityPolicy: (com.danielsapps.suite1337.core.settings.LanGalleryVisibilityPolicy) -> Unit = {},
     onSetVideoControlsAutoHideSeconds: (Int) -> Unit,
+    onSetOpenedMediaBrightnessMode: (com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) -> Unit = {},
+    onSetOpenedMediaCustomBrightnessPercent: (Int) -> Unit = {},
     onSetCollapseSystemAudioFolders: (Boolean) -> Unit,
     onSetCollapseNestedFolderTrees: (Boolean) -> Unit,
+    onSetSubfolderGroupingMaxDepth: (Int) -> Unit = {},
+    onSetFolderDetailSubfolderLayout: (com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout) -> Unit = {},
     onSetRecycleBinEnabled: (Boolean) -> Unit,
     onSetRecycleBinRetentionDays: (Int) -> Unit,
     onSetProtectedFolder: (String, Boolean) -> Unit,
@@ -65,7 +69,7 @@ internal fun GalleryViewerPrivacySettingsSection(
     onSetRequirePrivacyAuth: (Boolean) -> Unit,
     q: String
 ) {
-    if (settingsQueryMatches(q, "gallery", "recycle bin", "trash", "hidden", "nomedia", "lan", "network", "smb", "nas", "grid", "sort", "protected", "folder", "auto-hide", "autohide", "delay", "controls", "thumbnail", "fit", "crop")) {
+    if (settingsQueryMatches(q, "gallery", "recycle bin", "trash", "hidden", "nomedia", "lan", "network", "smb", "nas", "grid", "sort", "protected", "folder", "auto-hide", "autohide", "delay", "controls", "thumbnail", "fit", "crop", "brightness", "zoom", "vlc")) {
         val viewLabels = GalleryViewMode.entries.associateWith { stringResource(it.labelRes) }
         val fitLabels = ThumbnailFitMode.entries.associateWith { stringResource(it.labelRes) }
         val sortLabels = GallerySortOption.entries.associateWith { stringResource(it.labelRes) }
@@ -136,6 +140,31 @@ internal fun GalleryViewerPrivacySettingsSection(
                 subtitle = stringResource(R.string.settings_gallery_collapse_nested_sub),
                 checked = settings.collapseNestedFolderTrees,
                 onCheckedChange = onSetCollapseNestedFolderTrees
+            )
+            val depthLabels = mapOf(
+                0 to stringResource(R.string.gallery_subfolder_depth_0),
+                1 to stringResource(R.string.gallery_subfolder_depth_1),
+                2 to stringResource(R.string.gallery_subfolder_depth_2),
+                3 to stringResource(R.string.gallery_subfolder_depth_3)
+            )
+            SettingsDropdownRow(
+                title = stringResource(R.string.gallery_subfolder_depth_title),
+                subtitle = stringResource(R.string.gallery_subfolder_depth_sub),
+                options = listOf(0, 1, 2, 3),
+                selectedOption = settings.subfolderGroupingMaxDepth.coerceIn(0, 3),
+                optionLabel = { depthLabels[it] ?: "$it" },
+                onOptionSelected = onSetSubfolderGroupingMaxDepth,
+                enabled = settings.collapseNestedFolderTrees
+            )
+            val subfolderLayoutLabels = com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout.entries
+                .associateWith { stringResource(it.labelRes) }
+            SettingsDropdownRow(
+                title = stringResource(R.string.gallery_subfolder_layout_title),
+                subtitle = stringResource(R.string.gallery_subfolder_layout_sub),
+                options = com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout.entries,
+                selectedOption = settings.folderDetailSubfolderLayout,
+                optionLabel = { subfolderLayoutLabels[it] ?: it.name },
+                onOptionSelected = onSetFolderDetailSubfolderLayout
             )
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
@@ -213,6 +242,12 @@ internal fun GalleryViewerPrivacySettingsSection(
         VideoControlsAutoHideDelayCard(
             currentSeconds = settings.videoControlsAutoHideSeconds,
             onSelectSeconds = onSetVideoControlsAutoHideSeconds
+        )
+        com.danielsapps.suite1337.ui.settings.OpenedMediaBrightnessCard(
+            mode = settings.openedMediaBrightnessMode,
+            customPercent = settings.openedMediaCustomBrightnessPercent,
+            onSelectMode = onSetOpenedMediaBrightnessMode,
+            onSelectCustomPercent = onSetOpenedMediaCustomBrightnessPercent
         )
     }
 

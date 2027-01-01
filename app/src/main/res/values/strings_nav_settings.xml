@@ -1090,7 +1090,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-free offline vector maps with PMTiles v3 regional archive support and pin clustering.</string>
     <string name="licenses_lib_mapdata_summary">Compact bundled offline world country vectors and 34,302-city GeoNames reverse-geocoder.</string>
     <string name="drawer_item_transfers_queue">Uploads &amp; Downloads</string>
-    <string name="feature_transfers_queue_title">Uploads &amp; Downloads</string>
+    <string name="drawer_item_transfers_activity_quotas">Transfers, Activity &amp; Quotas</string>
+    <string name="drawer_sub_transfers_activity_quotas">Active uploads/downloads, edits &amp; conversions, unified history, and server usage limits</string>
+    <string name="feature_transfers_queue_title">Transfers, Activity &amp; Quotas</string>
     <string name="feature_transfers_queue_desc">Unified queue for active, paused, delayed, and resumable .1337part transfers across every module</string>
     <string name="settings_transfers_queue_search_sub">View live speeds, delay reasons, partial .1337part files, and resume controls</string>
     <string name="thumbs_db_settings_card_sub">Local folder storing mirrored packed binary thumbs.1337db databases (never loose images or remote share packs)</string>
@@ -1157,6 +1159,10 @@
     <string name="settings_sync_conflict_skip">Skip Conflicting Files</string>
     <string name="settings_network_history_retention_title">Transfer &amp; Job History Retention</string>
     <string name="settings_network_history_retention_sub">How long completed and failed items remain in Transfers Queue History.</string>
+    <string name="settings_history_save_title">Save Transfer &amp; Job History</string>
+    <string name="settings_history_save_sub">Keep a log of completed and failed transfers, edits, and conversions. Turning off clears saved logs immediately without deleting files.</string>
+    <string name="settings_history_exclude_private_title">Exclude Hidden &amp; Vault Items</string>
+    <string name="settings_history_exclude_private_sub">Hide .nomedia folders, hidden-tied LAN shares, Cryptomator vaults, and locked folders from History.</string>
     <string name="settings_history_retention_1d">24 Hours</string>
     <string name="settings_history_retention_7d">7 Days</string>
     <string name="settings_history_retention_30d">30 Days (Default)</string>
@@ -1245,4 +1251,46 @@
     <string name="thumb_hash_threshold_16mb">Full SHA-256 up to 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Full SHA-256 up to 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Always Read Full SHA-256</string>
+
+    <!-- Volume Booster Feature, Drawer & Quick Settings Tile -->
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-Clip Guard</string>
+    <string name="feature_volume_booster_desc">In-app and external-app LoudnessEnhancer booster up to +15 dB with soft-knee limiter, headset safety reset, and Quick Settings tile</string>
+    <string name="drawer_item_volume_booster">Volume Booster</string>
+    <string name="drawer_sub_volume_booster">In-app &amp; system boost (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume Boost</string>
+    <string name="booster_qs_tile_off">Off</string>
+    <string name="booster_qs_tile_disabled">Hidden</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+
+    <!-- Pro RAW Camera Feature, Drawer & Launcher Shortcut -->
+    <string name="feature_pro_raw_camera_title">Pro RAW Camera</string>
+    <string name="feature_pro_raw_camera_desc">Manual Camera2 DNG RAW capture, unbinned 50/200 MP, Log/HLG 10-bit .cube LUT video, and OEM 200 MP auto-ingest bridge</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW Camera</string>
+    <string name="drawer_sub_pro_raw_camera">Manual DNG, 50/200 MP, Log/HLG LUT video</string>
+    <string name="shortcut_pro_camera_short">Pro Camera</string>
+    <string name="shortcut_pro_camera_long">Open Pro RAW Camera</string>
+
+    <!-- Live Media Leveler Quick Settings Tile -->
+    <string name="leveler_qs_tile_label">Media Leveler</string>
+    <string name="leveler_qs_tile_off">Off</string>
+    <string name="leveler_qs_tile_disabled">Hidden</string>
+    <string name="leveler_qs_tile_card_title">Media Leveler Tile</string>
+    <string name="leveler_qs_tile_card_sub">Toggle your last active Live Leveler preset directly from Android Quick Settings</string>
+
+    <!-- Opened-Media Brightness Policy & Video Gesture Settings -->
+    <string name="settings_opened_brightness_title">Brightness When Opening Media</string>
+    <string name="settings_opened_brightness_sub">Window brightness applied while viewing any photo, RAW, or video (restores automatically on exit)</string>
+    <string name="settings_opened_brightness_system_label">System Default</string>
+    <string name="settings_opened_brightness_system_sub">Follow device brightness until adjusted with left-edge drag</string>
+    <string name="settings_opened_brightness_100_label">Always 100%</string>
+    <string name="settings_opened_brightness_100_sub">Open every photo, RAW, and video at maximum brightness</string>
+    <string name="settings_opened_brightness_custom_label">Custom Fixed Level</string>
+    <string name="settings_opened_brightness_custom_sub">Open every media item at a fixed brightness percentage</string>
+    <string name="settings_opened_brightness_remember_label">Remember Last Viewer Level</string>
+    <string name="settings_opened_brightness_remember_sub">Re-apply the last brightness dragged inside the viewer</string>
+    <string name="settings_opened_brightness_custom_slider">Custom Brightness: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontal Drag Fine-Seek</string>
+    <string name="settings_video_drag_seek_sub">Drag left/right on playing videos to scrub position instead of swiping to next/previous media</string>
+    <string name="settings_video_vol_key_boost_title">Volume-Up Key Boost Over 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Let hardware Volume-Up step in-viewer boost in +10% increments past 100% up to 200%</string>
 </resources>

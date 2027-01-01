@@ -1014,7 +1014,9 @@
     <string name="licenses_lib_maplibre_summary">Mapep vettorjali offline mingħajr Play-Services bl-appoġġ ta\' arkivju reġjonali PMTiles v3 u raggruppament ta\' pinnijiet.</string>
     <string name="licenses_lib_mapdata_summary">Vetturi ta\' pajjiżi dinjin offline miġbura f\'pakkett kompatt u reverse-geocoder ta\' GeoNames għal 34,302 belt.</string>
     <string name="drawer_item_transfers_queue">Uploads u Downloads</string>
-    <string name="feature_transfers_queue_title">Uploads u Downloads</string>
+    <string name="drawer_item_transfers_activity_quotas">Trasferimenti, Attività u Kwoti</string>
+    <string name="drawer_sub_transfers_activity_quotas">Uploads/downloads attivi, edizzjonijiet u konverżjonijiet, storja unifikata, u limiti tal-użu tas-server</string>
+    <string name="feature_transfers_queue_title">Trasferimenti, Attività u Kwoti</string>
     <string name="feature_transfers_queue_desc">Kju unifikat għal trasferimenti .1337part attivi, sospiżi, mdewma, u li jistgħu jitkomplew madwar kull modulu</string>
     <string name="settings_transfers_queue_search_sub">Ara veloċitajiet ħajjin, raġunijiet għal dewmien, fajls .1337part parzjali, u kontrolli tat-tkomplija</string>
     <string name="thumbs_db_settings_card_sub">Folder lokali li jaħżen databases ta\' thumbs binarji ppakkjati mirruroti .1337db (qatt stampi sfużi jew pakketti ta\' share remoti)</string>
@@ -1076,6 +1078,10 @@
     <string name="settings_sync_conflict_skip">Aqbeż il-Fajls f\'Konflitt</string>
     <string name="settings_network_history_retention_title">Żamma tal-Istorja tat-Trasferimenti u x-Xogħlijiet</string>
     <string name="settings_network_history_retention_sub">Kemm idumu l-oġġetti kompluti u dawk falluti fl-Istorja tal-Kju tat-Trasferimenti.</string>
+    <string name="settings_history_save_title">Issejvja l-Istorja tat-Trasferiment u l-Impjieg</string>
+    <string name="settings_history_save_sub">Żomm reġistru ta\' trasferimenti, edizzjonijiet u konverżjonijiet kompluti u falluti. Jekk titfih, jitħassru r-reġistri salvati immedjatament mingħajr ma jitħassru l-fajls.</string>
+    <string name="settings_history_exclude_private_title">Eskludi Oġġetti Moħbija u Vault</string>
+    <string name="settings_history_exclude_private_sub">Aħbi folders .nomedia, shares tal-LAN marbuta ma\' moħbi, vaults Cryptomator, u folders imsakkra mill-Istorja.</string>
     <string name="settings_history_retention_1d">24 Siegħa</string>
     <string name="settings_history_retention_7d">7 Ijiem</string>
     <string name="settings_history_retention_30d">30 Jum (Default)</string>
@@ -1152,4 +1158,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 sħiħ sa 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 sħiħ sa 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Dejjem Aqra SHA-256 Sħiħ</string>
+    <string name="feature_volume_booster_title">Spinta tal-Volum &amp; Gwardja Kontra l-Qtugħ</string>
+    <string name="feature_volume_booster_desc">Spinta tal-LoudnessEnhancer fl-app u barra l-app sa +15 dB b\'limiter soft-knee, reset tas-sigurtà tal-headset, u madum tas-Settings ta\' Malajr</string>
+    <string name="drawer_item_volume_booster">Boost tal-Volum</string>
+    <string name="drawer_sub_volume_booster">Spinta fl-app &amp; tas-sistema (+15 dB)</string>
+    <string name="booster_qs_tile_label">Spinta tal-Volum</string>
+    <string name="booster_qs_tile_off">Mitfi</string>
+    <string name="booster_qs_tile_disabled">Moħbi</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Kamera Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Qbid manwali DNG RAW ⟦X1337T0⟧/\n 50/200 MP, vidjo Log/HLG 10-bit .cube LUT, u ponta OEM 200 MP għall-inġestjoni awtomatika</string>
+    <string name="drawer_item_pro_raw_camera">Kamera Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG manwali, 50/200 MP, vidjo Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">Kamera Pro</string>
+    <string name="shortcut_pro_camera_long">Iftaħ il-Kamera Pro RAW</string>
+    <string name="leveler_qs_tile_label">Media Leveler</string>
+    <string name="leveler_qs_tile_off">Mitfi</string>
+    <string name="leveler_qs_tile_disabled">Moħbi</string>
+    <string name="leveler_qs_tile_card_title">Maduma tal-Media Leveler</string>
+    <string name="leveler_qs_tile_card_sub">Ixgħel l-aħħar preset attiv tiegħek ta\' Live Leveler direttament mis-Settings Rapidi ta\' Android</string>
+    <string name="settings_opened_brightness_title">Luminożità Meta Tiftaħ il-Media</string>
+    <string name="settings_opened_brightness_sub">Luminożità tat-tieqa applikata waqt li tara kwalunkwe ritratt, RAW, jew vidjo (terġa\' lura awtomatikament mal-ħruġ)</string>
+    <string name="settings_opened_brightness_system_label">Default tas-Sistema</string>
+    <string name="settings_opened_brightness_system_sub">Segwi l-luminożità tal-apparat sakemm tiġi aġġustata bi ġbid mit-tarf tax-xellug</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Dejjem 100%</string>
+    <string name="settings_opened_brightness_100_sub">Iftaħ kull ritratt, RAW, u vidjo bl-ogħla luminożità</string>
+    <string name="settings_opened_brightness_custom_label">Livell Fiss Personalizzat</string>
+    <string name="settings_opened_brightness_custom_sub">Iftaħ kull oġġett tal-media b\'perċentwal ta\' luminożità fiss</string>
+    <string name="settings_opened_brightness_remember_label">Ftakar l-Aħħar Livell tal-Viżwalizzatur</string>
+    <string name="settings_opened_brightness_remember_sub">Erġa\' applika l-aħħar luminożità li ġiet ġibdet ġewwa l-viżwalizzatur</string>
+    <string name="settings_opened_brightness_custom_slider">Luminożità Personalizzata: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Fittex b\'Preċiżjoni bi Ġbid Orizzontali</string>
+    <string name="settings_video_drag_seek_sub">Iġbed lejn ix-xellug/lemin fuq vidjows li qed jindaqqu biex tiskrollja l-pożizzjoni minflok ma tagħmel swipe għall-media li jmiss/preċedenti</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Spinta ta\' aktar minn 100% biċ-ċavetta ta\' żieda fil-volum</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Ħalli l-pass tal-volum \'il fuq tal-hardware fil-viewer jiżdied b\'inkrementi ta\' +10% lil hinn minn 100% sa 200%</string>
 </resources>

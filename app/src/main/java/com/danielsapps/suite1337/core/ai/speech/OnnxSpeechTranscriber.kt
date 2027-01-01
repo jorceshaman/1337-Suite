@@ -46,6 +46,7 @@ class OnnxSpeechTranscriber(
         preferredModelId: String? = null,
         languageCode: String? = null,
         initialPrompt: String? = null,
+        translateToEnglish: Boolean = false,
         onProgress: suspend (percent: Int, partialCues: List<TranscriptCue>) -> Unit = { _, _ -> }
     ): SpeechTranscriptionResult = withContext(Dispatchers.Default) {
         val model = modelRepository.resolveModelForCapability(
@@ -121,6 +122,7 @@ class OnnxSpeechTranscriber(
                                     window = window,
                                     languageCode = languageCode,
                                     initialPrompt = initialPrompt,
+                                    translateToEnglish = translateToEnglish,
                                     idx = idx
                                 )
                             }
@@ -153,6 +155,7 @@ class OnnxSpeechTranscriber(
         window: SpeechSegmentWindow,
         languageCode: String?,
         initialPrompt: String?,
+        translateToEnglish: Boolean = false,
         idx: Int
     ): List<TranscriptCue> {
         val logMel = WhisperMelSpectrogramExtractor.extractLogMel(samples)
@@ -181,7 +184,11 @@ class OnnxSpeechTranscriber(
                     val langId = cleanLang?.let { tokenizer.languageTokenIds[it] }
                         ?: tokenizer.languageTokenIds["en"]
                     if (langId != null) add(langId)
-                    tokenizer.transcribeTokenId?.let { add(it) }
+                    if (translateToEnglish && tokenizer.translateTokenId != null) {
+                        add(tokenizer.translateTokenId)
+                    } else {
+                        tokenizer.transcribeTokenId?.let { add(it) }
+                    }
                 }
                 val generated = runGreedyAutoregressiveDecoder(
                     env = env,

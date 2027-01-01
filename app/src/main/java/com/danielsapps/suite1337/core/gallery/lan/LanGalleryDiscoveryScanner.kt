@@ -11,6 +11,7 @@ import com.danielsapps.suite1337.core.explorer.thumbs.MirroredThumbFolderSpec
 import com.danielsapps.suite1337.core.explorer.thumbs.ThumbCanonicalKeys
 import com.danielsapps.suite1337.core.gallery.FolderMediaClassifier
 import com.danielsapps.suite1337.core.gallery.FolderMediaTag
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
 import com.danielsapps.suite1337.core.media.MediaFamily
 import com.danielsapps.suite1337.core.media.MediaFormatRegistry
 import com.danielsapps.suite1337.core.remote.smb.RemoteCanonicalIdentity
@@ -333,6 +334,7 @@ object LanGalleryDiscoveryScanner {
     ): LanGalleryAlbumSummary {
         var count = 0
         var latestMs = 0L
+        var totalSizeBytes = 0L
         val mediaExtensions = ArrayList<String>()
         var firstCachedVisualCover: ExplorerNode? = null
         var bestVisualCover: ExplorerNode? = null
@@ -357,22 +359,39 @@ object LanGalleryDiscoveryScanner {
         for (node in entries) {
             val family = resolveMediaFamily(node) ?: continue
             count++
+            totalSizeBytes += node.sizeBytes.coerceAtLeast(0L)
             val ext = node.name.substringAfterLast('.', "").lowercase(Locale.US)
                 .ifBlank { node.extension.lowercase(Locale.US) }
             if (ext.isNotEmpty()) mediaExtensions.add(ext)
-            if (node.modifiedMs > latestMs) latestMs = node.modifiedMs
+            val modMs = GallerySortComparators.normalizeEpochMs(node.modifiedMs)
+            if (modMs > latestMs) latestMs = modMs
             val isVisual = family == MediaFamily.IMAGE || family == MediaFamily.VIDEO
             if (isVisual) {
-                if (firstCachedVisualCover == null && cachedThumbNames.isNotEmpty() &&
-                    ThumbCanonicalKeys.entryName(node.name) in cachedThumbNames
-                ) {
-                    firstCachedVisualCover = node
+                if (cachedThumbNames.isNotEmpty() && ThumbCanonicalKeys.entryName(node.name) in cachedThumbNames) {
+                    val curCached = firstCachedVisualCover
+                    if (curCached == null ||
+                        GallerySortComparators.compareNaturalCaseInsensitive(node.name, curCached.name) < 0
+                    ) {
+                        firstCachedVisualCover = node
+                    }
                 }
-                if (bestVisualCover == null || node.modifiedMs > bestVisualCover.modifiedMs) {
+                val curBestVisual = bestVisualCover
+                val curBestVisualMs = curBestVisual?.let { GallerySortComparators.normalizeEpochMs(it.modifiedMs) } ?: Long.MIN_VALUE
+                if (curBestVisual == null ||
+                    modMs > curBestVisualMs ||
+                    (modMs == curBestVisualMs &&
+                        GallerySortComparators.compareNaturalCaseInsensitive(node.name, curBestVisual.name) < 0)
+                ) {
                     bestVisualCover = node
                 }
             }
-            if (bestAnyCover == null || node.modifiedMs > bestAnyCover.modifiedMs) {
+            val curBestAny = bestAnyCover
+            val curBestAnyMs = curBestAny?.let { GallerySortComparators.normalizeEpochMs(it.modifiedMs) } ?: Long.MIN_VALUE
+            if (curBestAny == null ||
+                modMs > curBestAnyMs ||
+                (modMs == curBestAnyMs &&
+                    GallerySortComparators.compareNaturalCaseInsensitive(node.name, curBestAny.name) < 0)
+            ) {
                 bestAnyCover = node
             }
         }
@@ -406,18 +425,20 @@ object LanGalleryDiscoveryScanner {
             serverDisplayName = cleanServer,
             displayName = albumTitle,
             itemCount = count,
-            latestModifiedSec = (latestMs / 1000L).coerceAtLeast(0L),
+            latestModifiedSec = latestMs / 1_000L,
             coverRelativePath = coverFullPath,
             coverName = cover?.name.orEmpty(),
             coverIsVideo = coverFamily == MediaFamily.VIDEO,
             coverSizeBytes = cover?.sizeBytes?.coerceAtLeast(0L) ?: 0L,
-            coverModifiedMs = cover?.modifiedMs?.coerceAtLeast(0L) ?: 0L,
+            coverModifiedMs = cover?.let { GallerySortComparators.normalizeEpochMs(it.modifiedMs) } ?: 0L,
             includeSubfolders = registration.includeSubfolders,
             tieToHiddenToggle = registration.tieToHiddenToggle,
             isOfflineCached = false,
             parentRelativePath = parentRel,
             mediaTagName = classifiedTag.name,
-            childSubfolderCount = childSubfolderCount
+            childSubfolderCount = childSubfolderCount,
+            totalSizeBytes = totalSizeBytes,
+            latestModifiedMs = latestMs
         )
     }
 

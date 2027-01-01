@@ -114,6 +114,7 @@ fun FolderDetailScreen(
     var activeAlbumAction by remember { mutableStateOf<AlbumTransferAction?>(null) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var showAiTargetChooser by remember { mutableStateOf(false) }
+    var contextSubfolder by remember { mutableStateOf<com.danielsapps.suite1337.core.gallery.GalleryFolder?>(null) }
 
     val isVirtualParent = FolderRollup.isRollupId(state.bucketId)
     val isVirtualFavorites = state.bucketId == MediaStoreRepository.FAVORITES_BUCKET_ID || isVirtualParent
@@ -435,39 +436,49 @@ fun FolderDetailScreen(
                 onOpenFolder = onOpenFolder
             )
 
-            if (isVirtualParent || (state.items.isEmpty() && state.childFolders.isNotEmpty())) {
+            val useTopGridTiles = state.folderDetailSubfolderLayout ==
+                com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout.TOP_GRID_TILES
+            if (isVirtualParent || (!useTopGridTiles && state.items.isEmpty() && state.childFolders.isNotEmpty())) {
                 ChildFolderCardsGrid(
                     children = state.childFolders,
                     folderGridColumns = state.folderGridColumns,
                     thumbnailFitMode = state.thumbnailFitMode,
+                    sortOption = state.sortOption,
                     onPinchColumns = viewModel::setFolderGridColumns,
                     onOpenFolder = onOpenFolder,
+                    onLongPressFolder = { contextSubfolder = it },
+                    scrollScopeKey = "gallery:folder:${state.bucketId}",
                     explorerThumbnailImageLoader = explorerThumbnailImageLoader,
                     bottomContentPadding = outerBottom,
                     modifier = Modifier.weight(1f)
                 )
             } else {
-                ChildFolderCardsStrip(
-                    children = state.childFolders,
-                    thumbnailFitMode = state.thumbnailFitMode,
-                    onOpenFolder = onOpenFolder,
-                    explorerThumbnailImageLoader = explorerThumbnailImageLoader
-                )
+                if (!useTopGridTiles) {
+                    ChildFolderCardsStrip(
+                        children = state.childFolders,
+                        thumbnailFitMode = state.thumbnailFitMode,
+                        onOpenFolder = onOpenFolder,
+                        onLongPressFolder = { contextSubfolder = it },
+                        explorerThumbnailImageLoader = explorerThumbnailImageLoader
+                    )
+                }
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    GalleryMediaFilter.entries.forEach { filter ->
-                        FilterChip(
-                            selected = state.mediaFilter == filter,
-                            onClick = { viewModel.setMediaFilter(filter) },
-                            label = { Text(stringResource(filter.labelRes)) },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        )
+                if (state.items.isNotEmpty() || state.mediaFilter != GalleryMediaFilter.ALL) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        GalleryMediaFilter.entries.forEach { filter ->
+                            FilterChip(
+                                selected = state.mediaFilter == filter,
+                                onClick = { viewModel.setMediaFilter(filter) },
+                                label = { Text(stringResource(filter.labelRes)) },
+                                modifier = Modifier.heightIn(min = 48.dp)
+                            )
+                        }
                     }
                 }
 
@@ -483,15 +494,34 @@ fun FolderDetailScreen(
                     emptyMessage = stringResource(R.string.folder_detail_empty),
                     onPinchColumns = viewModel::setMediaGridColumns,
                     onItemClick = { item ->
-                        if (state.selectionMode) viewModel.toggleSelection(item.id)
-                        else if (showAudioPanels && item.isAudio && state.launchMode != FolderLaunchMode.STANDARD) viewModel.playAudioTrack(item)
-                        else onOpenViewer(state.bucketId, item.id)
+                        if (state.selectionMode) {
+                            viewModel.toggleSelection(item.id)
+                        } else if (showAudioPanels && item.isAudio && state.launchMode != FolderLaunchMode.STANDARD) {
+                            viewModel.playAudioTrack(item)
+                        } else {
+                            if (!state.bucketId.startsWith(com.danielsapps.suite1337.core.gallery.lan.LAN_BUCKET_PREFIX)) {
+                                com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.publishSession(
+                                    sessionKey = state.bucketId,
+                                    sourceScopeKey = "gallery:folder:${state.bucketId}",
+                                    items = state.items,
+                                    tappedItemUri = item.uri.toString(),
+                                    tappedItemId = item.id,
+                                    sortOption = state.sortOption,
+                                    mediaFilter = state.mediaFilter,
+                                    searchQuery = state.searchQuery
+                                )
+                            }
+                            onOpenViewer(state.bucketId, item.id)
+                        }
                     },
                     onItemLongClick = { item -> viewModel.toggleSelection(item.id) },
                     modifier = Modifier.weight(1f),
                     scrollScopeKey = "gallery:folder:${state.bucketId}",
                     explorerThumbnailImageLoader = explorerThumbnailImageLoader,
-                    bottomContentPadding = outerBottom
+                    bottomContentPadding = outerBottom,
+                    leadingSubfolders = if (useTopGridTiles) state.childFolders else emptyList(),
+                    onSubfolderClick = { folder -> onOpenFolder(folder.bucketId, folder.displayName) },
+                    onSubfolderLongClick = { folder -> contextSubfolder = folder }
                 )
             }
         }
@@ -526,6 +556,9 @@ fun FolderDetailScreen(
         onOpenDocumentsSearch = onOpenDocumentsSearch,
         onOpenQuotaSettings = onOpenQuotaSettings,
         onOpenGallerySettings = onOpenGallerySettings,
-        mountRegistry = mountRegistry
+        mountRegistry = mountRegistry,
+        contextSubfolder = contextSubfolder,
+        onDismissContextSubfolder = { contextSubfolder = null },
+        onOpenSubfolder = onOpenFolder
     )
 }

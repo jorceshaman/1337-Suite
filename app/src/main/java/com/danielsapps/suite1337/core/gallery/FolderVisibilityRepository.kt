@@ -285,9 +285,7 @@ class FolderVisibilityRepository(
          * [FolderCategoryType] ordinal, then display name A–Z).
          */
         fun folderTypeComparator(): Comparator<GalleryFolder> =
-            compareByDescending<GalleryFolder> { it.isPinned }
-                .thenBy { it.categoryType.ordinal }
-                .thenBy(String.CASE_INSENSITIVE_ORDER) { it.displayName }
+            GallerySortComparators.folderComparator(GallerySortOption.FOLDER_TYPE, keepPinnedFirst = true)
 
         fun applyCategoryAndVisibilityToFolders(
             folders: List<GalleryFolder>,

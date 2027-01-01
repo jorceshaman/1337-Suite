@@ -1015,7 +1015,9 @@
     <string name="licenses_lib_maplibre_summary">خرائط متجهة غير متصلة بالإنترنت خالية من خدمات Google Play مع دعم أرشيف PMTiles v3 الإقليمي وتجميع الدبابيس.</string>
     <string name="licenses_lib_mapdata_summary">متجهات دول العالم المجمعة وغير المتصلة بالإنترنت ومحول إحداثيات جغرافي لـ 34,302 مدينة من GeoNames.</string>
     <string name="drawer_item_transfers_queue">التحميلات والرفع</string>
-    <string name="feature_transfers_queue_title">التحميلات والرفع</string>
+    <string name="drawer_item_transfers_activity_quotas">عمليات النقل، النشاط والحصص</string>
+    <string name="drawer_sub_transfers_activity_quotas">عمليات الرفع/التنزيل النشطة، التعديلات والتحويلات، السجل الموحد، وحدود استخدام الخادم</string>
+    <string name="feature_transfers_queue_title">عمليات النقل، النشاط والحصص</string>
     <string name="feature_transfers_queue_desc">قائمة انتظار موحدة لعمليات النقل النشطة، والمؤقتة، والمتأخرة، والقابلة للاستئناف .1337part عبر كل وحدة</string>
     <string name="settings_transfers_queue_search_sub">عرض السرعات المباشرة، وأسباب التأخير، وملفات .1337part الجزئية، وعناصر تحكم الاستئناف</string>
     <string name="thumbs_db_settings_card_sub">المجلد المحلي الذي يخزن قواعد بيانات 1337db للصور المصغرة الثنائية المجمعة والمطابقة (لا تقم أبداً بفك حزم الصور أو المشاركات عن بعد)</string>
@@ -1077,6 +1079,10 @@
     <string name="settings_sync_conflict_skip">تخطي الملفات المتعارضة</string>
     <string name="settings_network_history_retention_title">الاحتفاظ بسجل النقل والمهام</string>
     <string name="settings_network_history_retention_sub">مدة بقاء العناصر المكتملة والفاشلة في سجل قائمة النقل.</string>
+    <string name="settings_history_save_title">حفظ سجل النقل والمهام</string>
+    <string name="settings_history_save_sub">احتفظ بسجل لعمليات النقل المكتملة والفاشلة، والتعديلات، والتحويلات. سيؤدي إيقاف التشغيل إلى مسح السجلات المحفوظة فوراً دون حذف الملفات.</string>
+    <string name="settings_history_exclude_private_title">استبعاد العناصر المخفية والخزنة</string>
+    <string name="settings_history_exclude_private_sub">إخفاء مجلدات .nomedia، ومشاركات الشبكة المحلية المخفية، وخزائن Cryptomator، والمجلدات المقفلة من السجل.</string>
     <string name="settings_history_retention_1d">24 ساعة</string>
     <string name="settings_history_retention_7d">7 أيام</string>
     <string name="settings_history_retention_30d">30 يومًا (افتراضي)</string>
@@ -1153,4 +1159,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 كامل حتى 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 كامل حتى 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">قراءة SHA-256 بالكامل دائماً</string>
+    <string name="feature_volume_booster_title">معزز مستوى الصوت وواقي منع التشويش</string>
+    <string name="feature_volume_booster_desc">معزز LoudnessEnhancer داخل التطبيق وخارجه يصل إلى +15 ديسيبل مع محدد soft-knee، وإعادة تعيين أمان سماعة الرأس، وبلاط الإعدادات السريعة</string>
+    <string name="drawer_item_volume_booster">معزز الصوت</string>
+    <string name="drawer_sub_volume_booster">تعزيز داخل التطبيق والنظام (+15 ديسيبل)</string>
+    <string name="booster_qs_tile_label">تعزيز مستوى الصوت</string>
+    <string name="booster_qs_tile_off">معطلة</string>
+    <string name="booster_qs_tile_disabled">مخفي</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">كاميرا Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">التقاط DNG RAW بوضع Manual Camera2، دقة 50/200 ميجابكسل بدون دمج، فيديو 10-بت Log/HLG بترميز .cube LUT، وجسر الاستيعاب التلقائي للكاميرا الأصلية بدقة 200 ميجابكسل</string>
+    <string name="drawer_item_pro_raw_camera">كاميرا Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">تصوير DNG يدوي، 50/200 ميجابكسل، فيديو Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">كاميرا Pro</string>
+    <string name="shortcut_pro_camera_long">فتح كاميرا Pro RAW</string>
+    <string name="leveler_qs_tile_label">مستوى الوسائط</string>
+    <string name="leveler_qs_tile_off">معطلة</string>
+    <string name="leveler_qs_tile_disabled">مخفي</string>
+    <string name="leveler_qs_tile_card_title">لوحة مستوى الوسائط</string>
+    <string name="leveler_qs_tile_card_sub">بدّل آخر إعداد مسبق نشط لـ Live Leveler مباشرة من إعدادات Android السريعة</string>
+    <string name="settings_opened_brightness_title">السطوع عند فتح الوسائط</string>
+    <string name="settings_opened_brightness_sub">تم تطبيق سطوع النافذة أثناء عرض أي صورة أو ملف RAW أو فيديو (يتم استعادته تلقائياً عند الخروج)</string>
+    <string name="settings_opened_brightness_system_label">إعدادات النظام الافتراضية</string>
+    <string name="settings_opened_brightness_system_sub">اتبع سطوع الجهاز حتى يتم تعديله بالسحب من الحافة اليسرى</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">دائماً 100%</string>
+    <string name="settings_opened_brightness_100_sub">افتح كل صورة وملف RAW وفيديو بأقصى سطوع</string>
+    <string name="settings_opened_brightness_custom_label">مستوى ثابت مخصص</string>
+    <string name="settings_opened_brightness_custom_sub">افتح كل عنصر وسائط بنسبة سطوع ثابتة</string>
+    <string name="settings_opened_brightness_remember_label">تذكر آخر مستوى للعرض</string>
+    <string name="settings_opened_brightness_remember_sub">أعد تطبيق آخر سطوع تم سحبه داخل العارض</string>
+    <string name="settings_opened_brightness_custom_slider">سطوع مخصص: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">البحث الدقيق بالسحب الأفقي</string>
+    <string name="settings_video_drag_seek_sub">اسحب لليسار/اليمين على مقاطع الفيديو قيد التشغيل للبحث في الموضع بدلاً من السحب للانتقال إلى الوسائط التالية/السابقة</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">تعزيز مفتاح رفع مستوى الصوت لأكثر من 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">اسمح لخطوة رفع مستوى الصوت في الأجهزة بزيادة التعزيز داخل العارض بمقدار +10% لما بعد 100% وصولاً إلى 200%</string>
 </resources>

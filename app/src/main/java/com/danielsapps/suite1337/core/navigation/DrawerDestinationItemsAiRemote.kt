@@ -430,22 +430,13 @@ internal fun buildAiRemoteAndStandaloneDrawerItems(): List<DrawerItemSpec> = lis
     DrawerItemSpec(
         id = DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE,
         route = "transfers_queue",
-        titleRes = R.string.drawer_item_transfers_queue,
-        subtitleRes = R.string.feature_transfers_queue_desc,
+        navGraphRoutePattern = DrawerDestinationRegistry.PATTERN_TRANSFERS_QUEUE,
+        titleRes = R.string.drawer_item_transfers_activity_quotas,
+        subtitleRes = R.string.drawer_sub_transfers_activity_quotas,
         icon = Icons.Rounded.SwapVert,
         parentGroupId = null,
         defaultOrder = 6,
         featureId = AppFeature.TRANSFERS_QUEUE.id
-    ),
-    DrawerItemSpec(
-        id = DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS,
-        route = "batch_queue",
-        titleRes = R.string.drawer_item_activity_quotas,
-        subtitleRes = R.string.drawer_sub_activity_quotas,
-        icon = Icons.Rounded.Checklist,
-        parentGroupId = null,
-        defaultOrder = 7,
-        featureId = null
     ),
     DrawerItemSpec(
         id = DrawerDestinationRegistry.ITEM_SETTINGS,
@@ -455,7 +446,7 @@ internal fun buildAiRemoteAndStandaloneDrawerItems(): List<DrawerItemSpec> = lis
         subtitleRes = R.string.settings_title,
         icon = Icons.Rounded.Settings,
         parentGroupId = null,
-        defaultOrder = 8,
+        defaultOrder = 7,
         featureId = null
     )
 )

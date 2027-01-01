@@ -85,6 +85,7 @@ class SpeechSubtitleCoordinator(
                     preferredModelId = request.preferredModelId,
                     languageCode = request.languageCode,
                     initialPrompt = request.initialPrompt,
+                    translateToEnglish = request.translateToEnglish,
                     onProgress = { pct, partial ->
                         send(SpeechTranscriptionProgress.Transcribing(percent = pct, partialCues = partial))
                     }
@@ -95,6 +96,7 @@ class SpeechSubtitleCoordinator(
                     serviceId = RemoteServiceId.FASTER_WHISPER,
                     languageCode = request.languageCode,
                     initialPrompt = request.initialPrompt,
+                    translateToEnglish = request.translateToEnglish,
                     sourcePathOrUri = request.sourceUriString,
                     bucketId = request.bucketId,
                     protectedBucketIds = request.protectedBucketIds,
@@ -109,6 +111,7 @@ class SpeechSubtitleCoordinator(
                     serviceId = RemoteServiceId.OPENAI_COMPATIBLE,
                     languageCode = request.languageCode,
                     initialPrompt = request.initialPrompt,
+                    translateToEnglish = request.translateToEnglish,
                     sourcePathOrUri = request.sourceUriString,
                     bucketId = request.bucketId,
                     protectedBucketIds = request.protectedBucketIds,

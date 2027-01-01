@@ -100,6 +100,10 @@ private val QUICK_EXTENSION_FILTERS = listOf("JPG", "PNG", "DNG", "JXL", "AVIF",
 fun SearchScreen(
     viewModel: SearchViewModel,
     isAutoTaggerInstalled: Boolean = true,
+    idleScreenshotOcrEnabled: Boolean = false,
+    onToggleIdleScreenshotOcr: ((Boolean) -> Unit)? = null,
+    onIndexScreenshotsNow: (() -> Unit)? = null,
+    onOpenSemanticModelManager: (() -> Unit)? = null,
     onOpenAutoTaggerModels: (() -> Unit)? = null,
     onOpenAutoTagLibrary: (() -> Unit)? = null,
     onOpenViewer: (bucketId: String, itemId: String) -> Unit,
@@ -111,11 +115,16 @@ fun SearchScreen(
     SearchScreenContent(
         state = state,
         isAutoTaggerInstalled = isAutoTaggerInstalled,
+        idleScreenshotOcrEnabled = idleScreenshotOcrEnabled,
+        onToggleIdleScreenshotOcr = onToggleIdleScreenshotOcr,
+        onIndexScreenshotsNow = onIndexScreenshotsNow,
+        onOpenSemanticModelManager = onOpenSemanticModelManager,
         onOpenAutoTaggerModels = onOpenAutoTaggerModels,
         onOpenAutoTagLibrary = onOpenAutoTagLibrary,
         onQueryChange = viewModel::updateQuery,
         onToggleTagChip = viewModel::toggleTagChip,
         onSelectExtension = viewModel::selectExtensionFilter,
+        onSelectModeFilter = viewModel::selectModeFilter,
         onClearFilters = viewModel::clearAllFilters,
         onClearScopedFolder = viewModel::clearScopedFolder,
         onPinchColumns = viewModel::setMediaGridColumns,
@@ -124,7 +133,22 @@ fun SearchScreen(
             if (state.isSelectionMode) {
                 viewModel.toggleSelectItem(item.id)
             } else {
-                onOpenViewer(item.bucketId, item.id)
+                val tsMs = state.results.firstOrNull { it.item.id == item.id }?.matchedSpokenTimestampMs
+                if (tsMs != null && tsMs > 0L) {
+                    com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge
+                        .postPendingSeekTimestampMs(item.uri.toString(), tsMs)
+                }
+                val visibleItems = state.results.distinctBy { it.item.id }.map { it.item }
+                val searchScopeKey = "gallery:search:${state.scopedBucketId.orEmpty().ifBlank { "all" }}"
+                val session = com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.createCustomCollectionSession(
+                    sourceScopeKey = searchScopeKey,
+                    items = visibleItems,
+                    tappedItemUri = item.uri.toString(),
+                    tappedItemId = item.id,
+                    sortOption = state.sortOption,
+                    searchQuery = state.query
+                )
+                onOpenViewer(session.sessionKey, item.id)
             }
         },
         onItemLongClick = { item ->
@@ -152,11 +176,16 @@ fun SearchScreen(
 fun SearchScreenContent(
     state: SearchUiState,
     isAutoTaggerInstalled: Boolean = true,
+    idleScreenshotOcrEnabled: Boolean = false,
+    onToggleIdleScreenshotOcr: ((Boolean) -> Unit)? = null,
+    onIndexScreenshotsNow: (() -> Unit)? = null,
+    onOpenSemanticModelManager: (() -> Unit)? = null,
     onOpenAutoTaggerModels: (() -> Unit)? = null,
     onOpenAutoTagLibrary: (() -> Unit)? = null,
     onQueryChange: (String) -> Unit,
     onToggleTagChip: (String) -> Unit,
     onSelectExtension: (String?) -> Unit,
+    onSelectModeFilter: (SearchModeFilter) -> Unit = {},
     onClearFilters: () -> Unit,
     onItemClick: (GalleryMediaItem) -> Unit,
     onItemLongClick: (GalleryMediaItem) -> Unit,
@@ -199,6 +228,23 @@ fun SearchScreenContent(
         leadingHeaderSlots = leadingSearchHeaders,
         visibleKeyExtractor = searchKeyExtractor
     )
+    val sortResetTracker = remember(searchScopeKey) {
+        com.danielsapps.suite1337.core.gallery.GallerySortScrollResetTracker(state.sortOption)
+    }
+    LaunchedEffect(state.sortOption) {
+        if (sortResetTracker.onSortOptionObserved(state.sortOption)) {
+            ViewerReturnScrollCoordinator.Default.clearScope(searchScopeKey)
+            searchGridState.scrollToItem(0, 0)
+        }
+    }
+    LaunchedEffect(dedupedResults.firstOrNull()?.item?.id, dedupedResults.lastOrNull()?.item?.id, dedupedResults.size) {
+        if (sortResetTracker.onListOrderChanged()) {
+            searchGridState.scrollToItem(0, 0)
+        }
+    }
+    LaunchedEffect(searchGridState.isScrollInProgress) {
+        if (searchGridState.isScrollInProgress) sortResetTracker.onUserScrollStarted()
+    }
 
     Scaffold(
         topBar = {
@@ -285,6 +331,27 @@ fun SearchScreenContent(
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             )
+            FlowRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                listOf(
+                    SearchModeFilter.ALL to R.string.search_mode_all,
+                    SearchModeFilter.SEMANTIC_AI to R.string.search_mode_semantic_ai,
+                    SearchModeFilter.SCREENSHOT_OCR to R.string.search_mode_screenshots_ocr,
+                    SearchModeFilter.SPOKEN_VIDEO to R.string.search_mode_spoken_video
+                ).forEach { (mode, labelRes) ->
+                    FilterChip(
+                        selected = state.modeFilter == mode,
+                        onClick = { onSelectModeFilter(mode) },
+                        label = { Text(stringResource(labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        modifier = Modifier.heightIn(min = 48.dp)
+                    )
+                }
+            }
             BoxWithConstraints(
                 modifier = Modifier
                     .weight(1f)
@@ -321,6 +388,89 @@ fun SearchScreenContent(
                             onColumnsChanged = { next -> onPinchColumns?.invoke(next) }
                         )
                 ) {
+                    if (state.modeFilter == SearchModeFilter.SCREENSHOT_OCR && (onToggleIdleScreenshotOcr != null || onIndexScreenshotsNow != null)) {
+                        item(span = { GridItemSpan(maxLineSpan) }, key = "screenshot_ocr_header") {
+                            Surface(
+                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    if (onToggleIdleScreenshotOcr != null) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween
+                                        ) {
+                                            Text(
+                                                text = stringResource(R.string.search_screenshot_ocr_idle_toggle),
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                modifier = Modifier.weight(1f).padding(end = 8.dp)
+                                            )
+                                            com.danielsapps.suite1337.ui.components.SuiteSwitch(
+                                                checked = idleScreenshotOcrEnabled,
+                                                onCheckedChange = onToggleIdleScreenshotOcr
+                                            )
+                                        }
+                                    }
+                                    if (onIndexScreenshotsNow != null) {
+                                        OutlinedButton(
+                                            onClick = onIndexScreenshotsNow,
+                                            modifier = Modifier.heightIn(min = 48.dp)
+                                        ) {
+                                            Text(stringResource(R.string.search_screenshot_ocr_index_now))
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (state.modeFilter == SearchModeFilter.SEMANTIC_AI && !state.semanticModelInstalled) {
+                        item(span = { GridItemSpan(maxLineSpan) }, key = "semantic_missing_model_header") {
+                            Surface(
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.search_semantic_model_missing_body),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer
+                                    )
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        if (onOpenSemanticModelManager != null) {
+                                            OutlinedButton(
+                                                onClick = onOpenSemanticModelManager,
+                                                modifier = Modifier.heightIn(min = 48.dp)
+                                            ) {
+                                                Text(stringResource(R.string.search_semantic_download_btn))
+                                            }
+                                        }
+                                        if (onOpenAutoTagLibrary != null) {
+                                            OutlinedButton(
+                                                onClick = onOpenAutoTagLibrary,
+                                                modifier = Modifier.heightIn(min = 48.dp)
+                                            ) {
+                                                Text(stringResource(R.string.search_semantic_autotag_btn))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     if (!state.scopedBucketId.isNullOrBlank() || state.isIndexingExif) {
                         item(span = { GridItemSpan(maxLineSpan) }, key = "search_meta_header") {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -591,7 +741,7 @@ fun SearchScreenContent(
                     compactMode = clampedCols >= 5,
                     onClick = {
                         if (!state.isSelectionMode) {
-                            searchGridState.recordGalleryViewerOpen(searchScopeKey, item.id, item.bucketId, searchKeyExtractor)
+                            searchGridState.recordGalleryViewerOpen(searchScopeKey, item.id, visibleKeyExtractor = searchKeyExtractor)
                         }
                         onItemClick(item)
                     },

@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services içermeyen, PMTiles v3 bölgesel arşiv desteğine ve iğne kümelemeye sahip çevrimdışı vektör haritaları.</string>
     <string name="licenses_lib_mapdata_summary">Kompakt paketlenmiş çevrimdışı dünya ülke vektörleri ve 34,302 şehirli GeoNames ters coğrafi kodlayıcı.</string>
     <string name="drawer_item_transfers_queue">Yüklemeler ve İndirmeler</string>
-    <string name="feature_transfers_queue_title">Yüklemeler ve İndirmeler</string>
+    <string name="drawer_item_transfers_activity_quotas">Transferler, Etkinlik &amp; Kotalar</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktif yüklemeler/indirmeler, düzenlemeler &amp; dönüştürmeler, birleşik geçmiş ve sunucu kullanım sınırları</string>
+    <string name="feature_transfers_queue_title">Transferler, Etkinlik &amp; Kotalar</string>
     <string name="feature_transfers_queue_desc">Tüm modüllerdeki etkin, duraklatılmış, gecikmeli ve devam ettirilebilir .1337part aktarımları için birleşik kuyruk</string>
     <string name="settings_transfers_queue_search_sub">Canlı hızları, gecikme nedenlerini, kısmi .1337part dosyalarını görüntüle ve kontrolleri devam ettir</string>
     <string name="thumbs_db_settings_card_sub">Yansıtılmış paketlenmiş ikili küçük resim veritabanlarını depolayan yerel klasör.1337db (asla gevşek görüntüler veya uzak paylaşım paketleri değil)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Çakışan Dosyaları Atla</string>
     <string name="settings_network_history_retention_title">Aktarım ve İş Geçmişi Saklama</string>
     <string name="settings_network_history_retention_sub">Tamamlanan ve başarısız olan öğelerin Aktarım Sırası Geçmişinde ne kadar süre kalacağı.</string>
+    <string name="settings_history_save_title">Transfer &amp; İş Geçmişini Kaydet</string>
+    <string name="settings_history_save_sub">Tamamlanan ve başarısız olan transferlerin, düzenlemelerin ve dönüştürmelerin günlüğünü tut. Kapatmak, dosyaları silmeden kayıtlı günlükleri hemen temizler.</string>
+    <string name="settings_history_exclude_private_title">Gizli &amp; Kasa Öğelerini Hariç Tut</string>
+    <string name="settings_history_exclude_private_sub">.nomedia klasörlerini, gizli LAN paylaşımlarını, Cryptomator kasalarını ve kilitli klasörleri Geçmiş\'ten gizle.</string>
     <string name="settings_history_retention_1d">24 Saat</string>
     <string name="settings_history_retention_7d">7 Gün</string>
     <string name="settings_history_retention_30d">30 Gün (Varsayılan)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">16 MiB\'a kadar tam SHA-256</string>
     <string name="thumb_hash_threshold_64mb">64 MiB\'a kadar tam SHA-256</string>
     <string name="thumb_hash_threshold_always_full">Her Zaman Tam SHA-256 Oku</string>
+    <string name="feature_volume_booster_title">Ses Artırıcı ve Anti-Kırpma Koruması</string>
+    <string name="feature_volume_booster_desc">Yumuşak dizli sınırlayıcı, kulaklık güvenlik sıfırlaması ve Hızlı Ayarlar kutucuğu ile +15 dB\'ye kadar uygulama içi ve harici uygulama LoudnessEnhancer artırıcı</string>
+    <string name="drawer_item_volume_booster">Ses Yükseltici</string>
+    <string name="drawer_sub_volume_booster">Uygulama içi ve sistem artışı (+15 dB)</string>
+    <string name="booster_qs_tile_label">Ses Artışı</string>
+    <string name="booster_qs_tile_off">Kapalı</string>
+    <string name="booster_qs_tile_disabled">Gizli</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW Kamera</string>
+    <string name="feature_pro_raw_camera_desc">Manuel Camera2 DNG RAW çekimi, gruplandırılmamış 50/200 MP, Log/HLG 10-bit .cube LUT video ve OEM 200 MP otomatik içe aktarma köprüsü</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW Kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Manuel DNG, 50/200 MP, Log/HLG LUT video</string>
+    <string name="shortcut_pro_camera_short">Pro Kamera</string>
+    <string name="shortcut_pro_camera_long">Pro RAW Kamerayı Aç</string>
+    <string name="leveler_qs_tile_label">Medya Dengeleyici</string>
+    <string name="leveler_qs_tile_off">Kapalı</string>
+    <string name="leveler_qs_tile_disabled">Gizli</string>
+    <string name="leveler_qs_tile_card_title">Medya Dengeleyici Kutucuğu</string>
+    <string name="leveler_qs_tile_card_sub">Son aktif Canlı Dengeleyici ön ayarınızı doğrudan Android Hızlı Ayarlar\'dan açıp kapatın</string>
+    <string name="settings_opened_brightness_title">Medya Açılırken Parlaklık</string>
+    <string name="settings_opened_brightness_sub">Herhangi bir fotoğraf, RAW veya video görüntülenirken uygulanan pencere parlaklığı (çıkışta otomatik olarak geri yüklenir)</string>
+    <string name="settings_opened_brightness_system_label">Sistem Varsayılanı</string>
+    <string name="settings_opened_brightness_system_sub">Sol kenardan sürükleyerek ayarlayana kadar cihaz parlaklığını takip et</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Her zaman %100</string>
+    <string name="settings_opened_brightness_100_sub">Her fotoğrafı, RAW dosyasını ve videoyu maksimum parlaklıkta aç</string>
+    <string name="settings_opened_brightness_custom_label">Özel Sabit Seviye</string>
+    <string name="settings_opened_brightness_custom_sub">Her medya öğesini sabit bir parlaklık yüzdesinde aç</string>
+    <string name="settings_opened_brightness_remember_label">Son Görüntüleyici Seviyesini Hatırla</string>
+    <string name="settings_opened_brightness_remember_sub">Görüntüleyici içinde en son sürüklenen parlaklığı yeniden uygula</string>
+    <string name="settings_opened_brightness_custom_slider">Özel Parlaklık: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Yatay Sürüklemeyle Hassas Arama</string>
+    <string name="settings_video_drag_seek_sub">Sonraki/önceki medyaya geçmek yerine konumu değiştirmek için oynatılan videoları sola/sağa sürükleyin</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Ses Açma Tuşu ile %100 Üzeri Artış</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Donanımsal Ses Açma tuşunun, görüntüleyici içinde %100\'ün üzerinde %10\'luk artışlarla %200\'e kadar ses artışı yapmasına izin ver</string>
 </resources>

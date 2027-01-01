@@ -104,7 +104,13 @@ internal fun MediaViewerSheetsHost(
     onTryRepairUri: ((Uri) -> Unit)? = null,
     onPlayAsBackgroundAudio: ((GalleryMediaItem, Long, Float) -> Unit)? = null,
     launchWallpaperPicker: ((GalleryMediaItem) -> Unit)? = null,
-    launchExternalEditor: ((GalleryMediaItem) -> Unit)? = null
+    launchExternalEditor: ((GalleryMediaItem) -> Unit)? = null,
+    localAiImageEngine: com.danielsapps.suite1337.core.ai.local.LocalAiImageEngine? = null,
+    clipEmbeddingDao: com.danielsapps.suite1337.data.local.MediaClipEmbeddingDao? = null,
+    motionPhotoOperations: com.danielsapps.suite1337.core.media.MotionPhotoOperations? = null,
+    stickerAndIdPhotoEngine: com.danielsapps.suite1337.core.media.photo.StickerAndIdPhotoEngine? = null,
+    audioRingtoneSetter: com.danielsapps.suite1337.core.media.AudioRingtoneSetter? = null,
+    onOpenSimilarPhotoUri: ((Uri) -> Unit)? = null
 ) {
     // Root Explorer-style File Properties & Checksums Sheet
     if (ui.showPropertiesSheet && currentItem != null) {
@@ -188,87 +194,43 @@ internal fun MediaViewerSheetsHost(
         )
     }
 
-    // In-Player Audio & Subtitle Track Switcher Sheet
+    // In-Player Audio & Subtitle Track + ±50 ms Delay Sync Sheet
     if (ui.showTrackSheet) {
-        ModalBottomSheet(onDismissRequest = { ui.showTrackSheet = false }) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .imePadding()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 16.dp)
-                    .padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.viewer_tracks_sheet_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
+        com.danielsapps.suite1337.ui.gallery.viewer.VlcTrackAndSyncSheet(
+            playerState = playerState,
+            onSelectAudioTrack = { track ->
+                viewModel.selectAudioTrack(track)
+                ui.showTrackSheet = false
+            },
+            onSelectSubtitleTrack = { track ->
+                viewModel.selectSubtitleTrack(track)
+                ui.showTrackSheet = false
+            },
+            onStepAudioDelayMs = viewModel::stepAudioDelayMs,
+            onResetAudioDelayMs = { viewModel.setAudioDelayMs(0L) },
+            onStepSubtitleDelayMs = viewModel::stepSubtitleDelayMs,
+            onResetSubtitleDelayMs = { viewModel.setSubtitleDelayMs(0L) },
+            onSwitchToLibVlc = {
+                viewModel.setEnginePreference(com.danielsapps.suite1337.core.player.PlayerEnginePreference.LIB_VLC)
+            },
+            onDismiss = { ui.showTrackSheet = false }
+        )
+    }
 
-                Text(
-                    text = stringResource(R.string.viewer_tracks_audio_heading),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                if (playerState.audioTracks.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.viewer_tracks_audio_empty),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    playerState.audioTracks.forEach { track ->
-                        TrackOptionRow(
-                            label = track.label,
-                            selected = track.isSelected,
-                            onClick = {
-                                viewModel.selectAudioTrack(track)
-                                ui.showTrackSheet = false
-                            }
-                        )
-                    }
-                }
-
-                HorizontalDivider()
-
-                Text(
-                    text = stringResource(R.string.viewer_tracks_subtitle_heading),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                val anySubSelected = playerState.subtitleTracks.any { it.isSelected }
-                TrackOptionRow(
-                    label = stringResource(R.string.viewer_tracks_subtitles_off),
-                    selected = !anySubSelected,
-                    onClick = {
-                        viewModel.selectSubtitleTrack(null)
-                        ui.showTrackSheet = false
-                    }
-                )
-                if (playerState.subtitleTracks.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.viewer_tracks_subtitles_empty),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    playerState.subtitleTracks.forEach { track ->
-                        TrackOptionRow(
-                            label = track.label,
-                            selected = track.isSelected,
-                            onClick = {
-                                viewModel.selectSubtitleTrack(track)
-                                ui.showTrackSheet = false
-                            }
-                        )
-                    }
-                }
-            }
-        }
+    if (ui.showSleepTimerDialog) {
+        com.danielsapps.suite1337.ui.gallery.viewer.VlcSleepTimerDialog(
+            remainingSeconds = ui.sleepTimerRemainingSec,
+            sleepAtEndOfVideo = ui.sleepAtEndOfVideo,
+            onSelectMinutes = { min ->
+                ui.sleepAtEndOfVideo = false
+                ui.sleepTimerRemainingSec = min?.times(60)
+            },
+            onSelectEndOfVideo = {
+                ui.sleepTimerRemainingSec = null
+                ui.sleepAtEndOfVideo = true
+            },
+            onDismiss = { ui.showSleepTimerDialog = false }
+        )
     }
 
     // Slideshow Configuration Sheet
@@ -385,137 +347,18 @@ internal fun MediaViewerSheetsHost(
         )
     }
 
-    // Decoded QR / Barcode Result Sheet (ZXing Core offline scan)
+    // Decoded QR / Barcode Result Sheet (ZXing Core offline scan, including 1337LOOK1: QR Look Cards)
     state.qrScanResult?.let { scan ->
-        ModalBottomSheet(onDismissRequest = viewModel::clearQrScanResult) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .imePadding()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 16.dp)
-                    .padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.QrCodeScanner,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = stringResource(R.string.viewer_qr_detected_title, scan.formatName),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        if (scan.isWifi && !scan.wifiSsid.isNullOrBlank()) {
-                            Text(
-                                text = stringResource(R.string.viewer_qr_wifi_network, scan.wifiSsid),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            if (!scan.wifiPassword.isNullOrBlank()) {
-                                Text(
-                                    text = stringResource(R.string.viewer_qr_wifi_password, scan.wifiPassword),
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                            }
-                        }
-                        Text(
-                            text = scan.rawText,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                    }
-                }
-
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Button(
-                        onClick = {
-                            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                            cm?.setPrimaryClip(
-                                ClipData.newPlainText(resources.getString(R.string.viewer_qr_clip_label), scan.rawText)
-                            )
-                            viewModel.clearQrScanResult()
-                            scope.launch {
-                                snackbarHostState.showSnackbar(resources.getString(R.string.viewer_qr_copied_text))
-                            }
-                        },
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    ) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = null)
-                        Text(stringResource(R.string.viewer_qr_copy_text), modifier = Modifier.padding(start = 6.dp))
-                    }
-
-                    if (scan.isUrl) {
-                        OutlinedButton(
-                            onClick = {
-                                val normalized = if (scan.rawText.startsWith("http://", ignoreCase = true) ||
-                                    scan.rawText.startsWith("https://", ignoreCase = true)
-                                ) {
-                                    scan.rawText
-                                } else {
-                                    "https://${scan.rawText}"
-                                }
-                                runCatching {
-                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(normalized)))
-                                }.onFailure {
-                                    scope.launch {
-                                        snackbarHostState.showSnackbar(
-                                            resources.getString(R.string.viewer_qr_open_link_error)
-                                        )
-                                    }
-                                }
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        ) {
-                            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null)
-                            Text(stringResource(R.string.viewer_qr_open_link), modifier = Modifier.padding(start = 6.dp))
-                        }
-                    }
-
-                    if (scan.isWifi && !scan.wifiPassword.isNullOrBlank()) {
-                        OutlinedButton(
-                            onClick = {
-                                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                cm?.setPrimaryClip(
-                                    ClipData.newPlainText(
-                                        resources.getString(R.string.viewer_qr_wifi_clip_label),
-                                        scan.wifiPassword
-                                    )
-                                )
-                                scope.launch {
-                                    snackbarHostState.showSnackbar(
-                                        resources.getString(R.string.viewer_qr_copied_wifi_pw)
-                                    )
-                                }
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        ) {
-                            Text(stringResource(R.string.viewer_qr_copy_wifi_pw))
-                        }
-                    }
-                }
-            }
-        }
+        MediaViewerQrResultSheet(
+            scan = scan,
+            sourcePhotoUri = currentItem?.uri,
+            settings = settings,
+            context = context,
+            resources = resources,
+            scope = scope,
+            snackbarHostState = snackbarHostState,
+            onDismiss = viewModel::clearQrScanResult
+        )
     }
 
     // Unrestricted Move / Copy Folder Picker
@@ -597,6 +440,9 @@ internal fun MediaViewerSheetsHost(
     }
 
     if (ui.showActionsSheet && currentItem != null) {
+        val photoStackLauncher = com.danielsapps.suite1337.ui.studio.photo.stack.LocalPhotoStackLauncher.current
+        val portraitStudioLauncher = com.danielsapps.suite1337.ui.studio.portrait.LocalPortraitStudioLauncher.current
+        val bestTakeLauncher = com.danielsapps.suite1337.ui.studio.portrait.LocalBestTakeLauncher.current
         val convLauncher = com.danielsapps.suite1337.ui.conversion.LocalFormatConversionLauncher.current
         val convRef = androidx.compose.runtime.remember(currentItem) {
             com.danielsapps.suite1337.core.conversion.FormatConversionRegistry.fromGalleryMediaItem(currentItem)
@@ -617,6 +463,9 @@ internal fun MediaViewerSheetsHost(
             canRevealInExplorer = onRevealInExplorer != null && settings.isFeatureVisible(AppFeature.FILE_EXPLORER),
             canConvertFormat = canConvert,
             canOpenRawLutStudio = onOpenRawLutStudio != null && settings.isFeatureVisible(AppFeature.RAW_LUT_STUDIO),
+            canOpenPhotoEditStack = photoStackLauncher != null && settings.isFeatureVisible(AppFeature.PHOTO_EDIT_STACK),
+            canOpenPortraitStudio = portraitStudioLauncher != null && settings.isFeatureVisible(AppFeature.PORTRAIT_RELIGHT_STUDIO),
+            canOpenBestTake = bestTakeLauncher != null && settings.isFeatureVisible(AppFeature.BEST_TAKE_SWAP) && state.items.count { it.isImage } >= 2,
             canOpenLayerStudio = onOpenLayerStudio != null && settings.isFeatureVisible(AppFeature.LAYER_COLLAGE_STUDIO),
             canOpenAiEnhancer = onOpenInAiEnhancer != null && settings.isFeatureVisible(AppFeature.AI_IMAGE_ENHANCER),
             canOpenAiStudio = onOpenLocalAiStudio != null && (
@@ -665,6 +514,13 @@ internal fun MediaViewerSheetsHost(
                         viewModel.pauseVideo(); convLauncher?.invoke(listOf(convRef))
                     }
                     com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.DEVELOP_RAW -> onOpenRawLutStudio?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.PHOTO_EDIT_STACK -> photoStackLauncher?.invoke(currentItem.uri, null)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.PORTRAIT_STUDIO -> portraitStudioLauncher?.invoke(currentItem.uri)
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.BEST_TAKE_SWAP -> {
+                        val burst = com.danielsapps.suite1337.core.studio.portrait.BestTakeMath
+                            .suggestBurstNeighbors(currentItem, state.items, maxCount = 8)
+                        bestTakeLauncher?.invoke(burst.map { it.uri })
+                    }
                     com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.LAYER_STUDIO -> onOpenLayerStudio?.invoke(currentItem.uri)
                     com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.AI_ENHANCER -> onOpenInAiEnhancer?.invoke(currentItem.uri)
                     com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.AI_STUDIO -> onOpenLocalAiStudio?.invoke(currentItem.uri)
@@ -702,6 +558,18 @@ internal fun MediaViewerSheetsHost(
                     com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.MANUAL_DECODER -> ui.showDecoderDialog = true
                     com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.MEDIA_REPAIR -> {
                         viewModel.pauseVideo(); onTryRepairUri?.invoke(currentItem.uri)
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.FIND_VISUALLY_SIMILAR -> {
+                        ui.showVisuallySimilarSheet = true
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.MOTION_PHOTO_TOOLS -> {
+                        ui.showMotionPhotoSheet = true
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.STICKER_ID_MAKER -> {
+                        ui.showStickerIdSheet = true
+                    }
+                    com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.SET_RINGTONE -> {
+                        ui.showRingtoneDialog = true
                     }
                     com.danielsapps.suite1337.ui.gallery.viewer.ViewerSheetActionId.OPEN_EXTERNAL_EDITOR -> launchExternalEditor?.invoke(currentItem)
                 }
@@ -784,6 +652,54 @@ internal fun MediaViewerSheetsHost(
             confirmButton = {
                 TextButton(onClick = { ui.showDecoderDialog = false }) { Text(stringResource(R.string.common_dismiss)) }
             }
+        )
+    }
+
+    if (ui.showVisuallySimilarSheet && currentItem != null) {
+        VisuallySimilarPhotosSheet(
+            anchorUri = currentItem.uri,
+            localAiImageEngine = localAiImageEngine,
+            embeddingDao = clipEmbeddingDao,
+            allowHiddenPrefix = settings.showHiddenFolders,
+            onOpenUri = { targetUri ->
+                ui.showVisuallySimilarSheet = false
+                onOpenSimilarPhotoUri?.invoke(targetUri)
+            },
+            onOpenModelManager = onOpenAutoTaggerModels?.let { open ->
+                {
+                    ui.showVisuallySimilarSheet = false
+                    open()
+                }
+            },
+            onDismiss = { ui.showVisuallySimilarSheet = false }
+        )
+    }
+
+    if (ui.showMotionPhotoSheet && currentItem != null && motionPhotoOperations != null) {
+        MotionPhotoToolsSheet(
+            photoUri = currentItem.uri,
+            operations = motionPhotoOperations,
+            onDismiss = { ui.showMotionPhotoSheet = false }
+        )
+    }
+
+    if (ui.showStickerIdSheet && currentItem != null && stickerAndIdPhotoEngine != null) {
+        com.danielsapps.suite1337.ui.photo.StickerAndIdPhotoSheet(
+            sourceUri = currentItem.uri,
+            engine = stickerAndIdPhotoEngine,
+            onDismiss = { ui.showStickerIdSheet = false }
+        )
+    }
+
+    if (ui.showRingtoneDialog && currentItem != null && audioRingtoneSetter != null) {
+        com.danielsapps.suite1337.ui.music.SetRingtoneDialog(
+            uri = currentItem.uri,
+            displayName = currentItem.displayName,
+            ringtoneSetter = audioRingtoneSetter,
+            onResultMessage = { msg ->
+                scope.launch { snackbarHostState.showSnackbar(msg) }
+            },
+            onDismiss = { ui.showRingtoneDialog = false }
         )
     }
 }

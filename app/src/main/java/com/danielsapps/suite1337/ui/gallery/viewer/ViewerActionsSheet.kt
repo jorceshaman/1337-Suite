@@ -89,6 +89,13 @@ enum class ViewerSheetActionId(val labelRes: Int) {
     FILE_PROPERTIES(R.string.props_sheet_title),
 
     // Advanced tools & studios (collapsed by default)
+    PHOTO_EDIT_STACK(R.string.viewer_action_photo_edit_stack),
+    PORTRAIT_STUDIO(R.string.viewer_action_portrait_studio),
+    BEST_TAKE_SWAP(R.string.viewer_action_best_take),
+    FIND_VISUALLY_SIMILAR(R.string.viewer_action_find_similar),
+    MOTION_PHOTO_TOOLS(R.string.viewer_action_motion_photo_tools),
+    STICKER_ID_MAKER(R.string.viewer_action_sticker_id_maker),
+    SET_RINGTONE(R.string.ringtone_dialog_title),
     CONVERT_FORMAT(R.string.conversion_action_convert_format),
     LAYER_STUDIO(R.string.viewer_action_layer_studio),
     AI_ENHANCER(R.string.viewer_action_ai_enhancer),
@@ -121,6 +128,9 @@ data class ViewerActionCapabilities(
     val canRevealInExplorer: Boolean = true,
     val canConvertFormat: Boolean = false,
     val canOpenRawLutStudio: Boolean = false,
+    val canOpenPhotoEditStack: Boolean = false,
+    val canOpenPortraitStudio: Boolean = false,
+    val canOpenBestTake: Boolean = false,
     val canOpenLayerStudio: Boolean = false,
     val canOpenAiEnhancer: Boolean = false,
     val canOpenAiStudio: Boolean = false,
@@ -197,6 +207,12 @@ object ViewerActionsModelBuilder {
         val advanced = LinkedHashSet<ViewerSheetActionId>()
         if (caps.canConvertFormat) advanced += ViewerSheetActionId.CONVERT_FORMAT
         if (caps.isPhoto) {
+            if (caps.canOpenPhotoEditStack) advanced += ViewerSheetActionId.PHOTO_EDIT_STACK
+            if (caps.canOpenPortraitStudio) advanced += ViewerSheetActionId.PORTRAIT_STUDIO
+            if (caps.canOpenBestTake) advanced += ViewerSheetActionId.BEST_TAKE_SWAP
+            advanced += ViewerSheetActionId.FIND_VISUALLY_SIMILAR
+            advanced += ViewerSheetActionId.MOTION_PHOTO_TOOLS
+            advanced += ViewerSheetActionId.STICKER_ID_MAKER
             if (caps.canOpenLayerStudio) advanced += ViewerSheetActionId.LAYER_STUDIO
             if (!caps.isRaw && caps.canOpenRawLutStudio) advanced += ViewerSheetActionId.DEVELOP_RAW
             if (caps.canOpenAiEnhancer) advanced += ViewerSheetActionId.AI_ENHANCER
@@ -217,6 +233,7 @@ object ViewerActionsModelBuilder {
             advanced += ViewerSheetActionId.AB_LOOP_CONTROLS
         }
         if (caps.isVideo || caps.isAudio) {
+            if (caps.isAudio) advanced += ViewerSheetActionId.SET_RINGTONE
             if (caps.canCastDlna) advanced += ViewerSheetActionId.CAST_DLNA
             if (caps.canManualDecoder) advanced += ViewerSheetActionId.MANUAL_DECODER
         }
@@ -377,6 +394,13 @@ private fun iconForViewerSheetAction(action: ViewerSheetActionId): ImageVector =
     ViewerSheetActionId.FILE_INFO_EXIF -> Icons.Default.Info
     ViewerSheetActionId.FILE_PROPERTIES -> Icons.Default.Info
     ViewerSheetActionId.CONVERT_FORMAT -> Icons.Default.Transform
+    ViewerSheetActionId.PHOTO_EDIT_STACK -> Icons.Default.AutoFixHigh
+    ViewerSheetActionId.PORTRAIT_STUDIO -> Icons.Default.AutoAwesome
+    ViewerSheetActionId.BEST_TAKE_SWAP -> Icons.Default.AutoFixHigh
+    ViewerSheetActionId.FIND_VISUALLY_SIMILAR -> Icons.Default.Image
+    ViewerSheetActionId.MOTION_PHOTO_TOOLS -> Icons.Default.Slideshow
+    ViewerSheetActionId.STICKER_ID_MAKER -> Icons.Default.AutoAwesome
+    ViewerSheetActionId.SET_RINGTONE -> Icons.Default.Headphones
     ViewerSheetActionId.LAYER_STUDIO -> Icons.Default.Layers
     ViewerSheetActionId.AI_ENHANCER -> Icons.Default.AutoFixHigh
     ViewerSheetActionId.AI_STUDIO -> Icons.Default.AutoAwesome

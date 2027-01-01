@@ -390,8 +390,8 @@ fun AppNavigationDrawer(
                                     is DrawerTopLevelEntry.Standalone -> {
                                         val item = entry.item
                                         val badgeCount = when (item.id) {
-                                            DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS -> activeQueueCount + queuedCount
-                                            DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE -> transfersBadgeCount
+                                            DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE ->
+                                                transfersBadgeCount + activeQueueCount + queuedCount
                                             else -> 0
                                         }
                                         DrawerItemRow(

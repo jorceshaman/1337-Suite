@@ -90,7 +90,13 @@ internal class StudioFfmpegExecutor(
                     val inputFile = ensureInputScratch()
                     val renderedWav = storage.createScratchFile("vlc_studio", "wav")
                     tempFiles += renderedWav
-                    val ok = LibVlcAudioRenderer.renderToWav(
+                    val okNative = com.danielsapps.suite1337.core.music.synth.SuiteSynthNativeBridge.renderFileToWav(
+                        context = context,
+                        inputFile = inputFile,
+                        outputWavFile = renderedWav,
+                        soundFontPath = job.soundFontPath
+                    )
+                    val ok = if (okNative) true else LibVlcAudioRenderer.renderToWav(
                         context = context,
                         inputFile = inputFile,
                         outputWavFile = renderedWav,
@@ -175,6 +181,10 @@ internal class StudioFfmpegExecutor(
             }
             val secondaryAudioFile = job.secondaryAudioUri?.let { uri ->
                 storage.copyUriToScratchFile(uri, "mix_aud", storage.resolveExtension(uri, "m4a"))
+                    .also { tempFiles += it }
+            }
+            val voiceoverAudioFile = job.voiceoverAudioUri?.let { uri ->
+                storage.copyUriToScratchFile(uri, "vo_in", storage.resolveExtension(uri, "wav"))
                     .also { tempFiles += it }
             }
             val externalSubFile = job.externalSubtitleUri?.let { uri ->
@@ -293,6 +303,7 @@ internal class StudioFfmpegExecutor(
                     coverToVideoFile = coverToVideoFile,
                     watermarkImageFile = watermarkImageFile,
                     secondaryAudioFile = secondaryAudioFile,
+                    voiceoverAudioFile = voiceoverAudioFile,
                     externalSubFile = externalSubFile,
                     coverArtFile = coverArtFile,
                     transformsFile = transformsFile,
@@ -371,6 +382,7 @@ internal class StudioFfmpegExecutor(
         coverToVideoFile: File?,
         watermarkImageFile: File?,
         secondaryAudioFile: File?,
+        voiceoverAudioFile: File? = null,
         externalSubFile: File?,
         coverArtFile: File?,
         transformsFile: File?,
@@ -384,7 +396,8 @@ internal class StudioFfmpegExecutor(
         val hasMultiCut = segments.size > 1
         val singleCut = segments.singleOrNull()
         val hasVideoInOutput = !isAudioOnlyOutput && (meta.hasVideo || coverToVideoFile != null)
-        val hasAudioInOutput = job.audioCodec != AudioCodecOption.MUTE && (meta.hasAudio || secondaryAudioFile != null)
+        val hasAudioInOutput = job.audioCodec != AudioCodecOption.MUTE &&
+            (meta.hasAudio || secondaryAudioFile != null || voiceoverAudioFile != null)
 
         val copyPlan = StudioStreamCopyPolicy.plan(
             StreamCopyInputs(
@@ -428,6 +441,10 @@ internal class StudioFfmpegExecutor(
         }
         val secondaryAudioIdx = secondaryAudioFile?.let { f ->
             if (job.loopSecondaryAudio) args += listOf("-stream_loop", "-1")
+            args += listOf("-i", f.absolutePath)
+            nextInputIdx++
+        }
+        val voiceoverAudioIdx = voiceoverAudioFile?.let { f ->
             args += listOf("-i", f.absolutePath)
             nextInputIdx++
         }
@@ -502,6 +519,9 @@ internal class StudioFfmpegExecutor(
                 if (job.targetFps != null) {
                     vFilters += "fps=${job.targetFps.coerceIn(10, 120)}"
                 }
+                if (job.timelapseDeflicker) {
+                    vFilters += com.danielsapps.suite1337.core.studio.video.VideoStudioFilterBuilders.buildDeflickerFilter(job.deflickerWindowSize)
+                }
                 if (preparedLutFile != null) {
                     vFilters += "lut3d=file='${escapeFilterPath(preparedLutFile.absolutePath)}':interp=trilinear"
                 }
@@ -551,9 +571,23 @@ internal class StudioFfmpegExecutor(
                         WatermarkPosition.BOTTOM_RIGHT -> "main_w-overlay_w-24:main_h-overlay_h-24"
                         WatermarkPosition.CENTER -> "(main_w-overlay_w)/2:(main_h-overlay_h)/2"
                     }
-                    filterGraph += "[$wmInputIdx:v]format=rgba,colorchannelmixer=aa=${String.format(Locale.US, "%.2f", opacity)}[wmrgba]"
-                    filterGraph += "[wmrgba]${currentV}scale2ref=w=main_w*${String.format(Locale.US, "%.3f", scaleFrac)}:h=-1[wmscaled][vbase]"
-                    filterGraph += "[vbase][wmscaled]overlay=$posExpr[vwm]"
+                    if (job.chromaKeyEnabled) {
+                        filterGraph += com.danielsapps.suite1337.core.studio.video.VideoStudioFilterBuilders.buildChromaKeyOverlayFilter(
+                            wmInputIdx = wmInputIdx,
+                            currentV = currentV,
+                            hexColor = job.chromaKeyHexColor,
+                            similarity = job.chromaKeySimilarity,
+                            blend = job.chromaKeyBlend,
+                            despillType = job.chromaKeyDespillType,
+                            scaleFrac = scaleFrac,
+                            opacity = opacity,
+                            posExpr = posExpr
+                        )
+                    } else {
+                        filterGraph += "[$wmInputIdx:v]format=rgba,colorchannelmixer=aa=${String.format(Locale.US, "%.2f", opacity)}[wmrgba]"
+                        filterGraph += "[wmrgba]${currentV}scale2ref=w=main_w*${String.format(Locale.US, "%.3f", scaleFrac)}:h=-1[wmscaled][vbase]"
+                        filterGraph += "[vbase][wmscaled]overlay=$posExpr[vwm]"
+                    }
                     currentV = "[vwm]"
                 }
 
@@ -767,6 +801,22 @@ internal class StudioFfmpegExecutor(
             } else if (currentA != null) {
                 filterGraph += "${currentA}anull[aout]"
                 audioLabel = "[aout]"
+            }
+            if (voiceoverAudioIdx != null) {
+                val (voClauses, voOut) = com.danielsapps.suite1337.core.studio.audio.VoiceoverDuckingPlanner
+                    .buildVoiceoverMixFilterGraph(
+                        mainAudioLabel = audioLabel,
+                        voiceoverInputIdx = voiceoverAudioIdx,
+                        spec = com.danielsapps.suite1337.core.studio.audio.VoiceoverMixSpec(
+                            offsetMs = job.voiceoverOffsetMs,
+                            autoDuckBackground = job.voiceoverAutoDuckBackground,
+                            neuralDenoisedAlready = false,
+                            useAfftdnFallback = job.voiceoverUseGtcrnDenoise,
+                            normalizeVoiceoverLufs = job.voiceoverNormalizeLufs
+                        )
+                    )
+                filterGraph += voClauses
+                audioLabel = voOut
             }
         }
 
@@ -1121,55 +1171,11 @@ internal class StudioFfmpegExecutor(
         else -> AudioCodecOption.AAC
     }
 
-    private fun buildAtempoChain(speed: Float): String {
-        var remaining = speed.coerceIn(0.25f, 4.0f).toDouble()
-        val filters = mutableListOf<String>()
-        while (remaining > 2.0) {
-            filters += "atempo=2.0"
-            remaining /= 2.0
-        }
-        while (remaining < 0.5) {
-            filters += "atempo=0.5"
-            remaining /= 0.5
-        }
-        filters += String.format(Locale.US, "atempo=%.4f", remaining)
-        return filters.joinToString(",")
-    }
-
-    private fun formatSeconds(ms: Long): String =
-        String.format(Locale.US, "%.3f", ms.coerceAtLeast(0L) / 1000.0)
-
-    private fun escapeFilterPath(path: String): String =
-        path.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+    private fun buildAtempoChain(speed: Float): String = StudioFfmpegHelpers.buildAtempoChain(speed)
+    private fun formatSeconds(ms: Long): String = StudioFfmpegHelpers.formatSeconds(ms)
+    private fun escapeFilterPath(path: String): String = StudioFfmpegHelpers.escapeFilterPath(path)
 
     companion object {
-        fun tokenizeCommandArguments(raw: String): List<String> {
-            val result = mutableListOf<String>()
-            val current = StringBuilder()
-            var inSingle = false
-            var inDouble = false
-            var escaped = false
-
-            for (ch in raw.trim()) {
-                when {
-                    escaped -> {
-                        current.append(ch)
-                        escaped = false
-                    }
-                    ch == '\\' && !inSingle -> escaped = true
-                    ch == '\'' && !inDouble -> inSingle = !inSingle
-                    ch == '"' && !inSingle -> inDouble = !inDouble
-                    ch.isWhitespace() && !inSingle && !inDouble -> {
-                        if (current.isNotEmpty()) {
-                            result += current.toString()
-                            current.clear()
-                        }
-                    }
-                    else -> current.append(ch)
-                }
-            }
-            if (current.isNotEmpty()) result += current.toString()
-            return result
-        }
+        fun tokenizeCommandArguments(raw: String): List<String> = StudioFfmpegHelpers.tokenizeCommandArguments(raw)
     }
 }

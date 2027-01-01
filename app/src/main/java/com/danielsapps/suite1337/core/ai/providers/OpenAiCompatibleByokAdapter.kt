@@ -231,6 +231,78 @@ class OpenAiCompatibleByokAdapter(
         )
     }
 
+    suspend fun completeTextPrompt(
+        systemInstruction: String,
+        userPrompt: String,
+        temperature: Double = 0.2,
+        operationType: String = "TEXT_ASSISTANT",
+        modelOverride: String? = null,
+        sourcePathOrUri: String? = null,
+        bucketId: String? = null,
+        protectedBucketIds: Set<String> = emptySet(),
+        isBatchOrAutoUpload: Boolean = false,
+        cancellationToken: RemoteAiCancellationToken? = null
+    ): AiTextCompletionResult {
+        quotaManager.requireWithinHardCaps(serviceId = serviceId, plannedRequests = 1)
+        val cfg = configRepository.getConfig(serviceId)
+        val model = modelOverride?.trim()?.takeIf { it.isNotEmpty() }
+            ?: cfg.modelName.trim().ifBlank { DEFAULT_OPENAI_VISION_MODEL }
+
+        val safeSystem = if (systemInstruction.isNotBlank()) {
+            remoteAiClient.privacyGuard.sanitizePromptTextForCloud(
+                rawText = systemInstruction,
+                serviceId = serviceId,
+                resolvedUrl = cfg.effectiveTier2Url
+            )
+        } else ""
+        val safeUser = remoteAiClient.privacyGuard.sanitizePromptTextForCloud(
+            rawText = userPrompt,
+            serviceId = serviceId,
+            resolvedUrl = cfg.effectiveTier2Url
+        )
+        val messages = buildList {
+            if (safeSystem.isNotBlank()) {
+                add(ImmichJson.obj("role" to "system", "content" to safeSystem))
+            }
+            add(ImmichJson.obj("role" to "user", "content" to safeUser))
+        }
+        val body = ImmichJson.stringify(
+            ImmichJson.obj(
+                "model" to model,
+                "temperature" to temperature,
+                "messages" to ImmichJson.arr(messages)
+            )
+        )
+        val response = remoteAiClient.postJson(
+            serviceId = serviceId,
+            path = "/v1/chat/completions",
+            jsonBody = body,
+            sourcePathOrUri = sourcePathOrUri,
+            bucketId = bucketId,
+            protectedBucketIds = protectedBucketIds,
+            isBatchOrAutoUpload = isBatchOrAutoUpload,
+            cancellationToken = cancellationToken
+        )
+        val (content, usage) = SelfHostedVisionLlmAdapter.extractChatContentAndUsage(response.bodyText)
+        quotaManager.recordAiCallUsage(
+            serviceId = serviceId,
+            promptTokens = usage.promptTokens,
+            outputTokens = usage.outputTokens,
+            totalTokensOverride = usage.totalTokens,
+            requestCount = 1,
+            imageCallCount = 0,
+            modelName = model,
+            operationType = operationType
+        )
+        return AiTextCompletionResult(
+            text = content,
+            modelUsed = model,
+            badge = CloudAiPrivacyGuard.badgeFor(serviceId, response.resolvedTier, model),
+            tokenUsage = usage,
+            resolvedTier = response.resolvedTier
+        )
+    }
+
     suspend fun generateImage(
         prompt: String,
         modelOverride: String? = null,

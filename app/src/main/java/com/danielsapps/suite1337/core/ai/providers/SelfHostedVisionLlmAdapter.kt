@@ -219,6 +219,88 @@ class SelfHostedVisionLlmAdapter(
         )
     }
 
+    suspend fun completeTextPrompt(
+        systemInstruction: String,
+        userPrompt: String,
+        temperature: Double = 0.2,
+        operationType: String = "TEXT_ASSISTANT",
+        modelOverride: String? = null,
+        sourcePathOrUri: String? = null,
+        bucketId: String? = null,
+        protectedBucketIds: Set<String> = emptySet(),
+        isBatchOrAutoUpload: Boolean = false,
+        cancellationToken: RemoteAiCancellationToken? = null
+    ): AiTextCompletionResult {
+        val cfg = configRepository.getConfig(serviceId)
+        val model = modelOverride?.trim()?.takeIf { it.isNotEmpty() }
+            ?: cfg.modelName.trim().ifBlank { DEFAULT_SELF_HOSTED_TEXT_MODEL }
+        val messages = buildList {
+            if (systemInstruction.isNotBlank()) {
+                add(ImmichJson.obj("role" to "system", "content" to systemInstruction.trim()))
+            }
+            add(ImmichJson.obj("role" to "user", "content" to userPrompt))
+        }
+        val body = ImmichJson.stringify(
+            ImmichJson.obj(
+                "model" to model,
+                "temperature" to temperature,
+                "messages" to ImmichJson.arr(messages)
+            )
+        )
+        val response = try {
+            remoteAiClient.postJson(
+                serviceId = serviceId,
+                path = "/v1/chat/completions",
+                jsonBody = body,
+                sourcePathOrUri = sourcePathOrUri,
+                bucketId = bucketId,
+                protectedBucketIds = protectedBucketIds,
+                isBatchOrAutoUpload = isBatchOrAutoUpload,
+                cancellationToken = cancellationToken
+            )
+        } catch (httpEx: RemoteAiHttpException) {
+            if (httpEx.statusCode == 404) {
+                val ollamaBody = ImmichJson.stringify(
+                    ImmichJson.obj(
+                        "model" to model,
+                        "stream" to false,
+                        "messages" to ImmichJson.arr(messages)
+                    )
+                )
+                remoteAiClient.postJson(
+                    serviceId = serviceId,
+                    path = "/api/chat",
+                    jsonBody = ollamaBody,
+                    sourcePathOrUri = sourcePathOrUri,
+                    bucketId = bucketId,
+                    protectedBucketIds = protectedBucketIds,
+                    isBatchOrAutoUpload = isBatchOrAutoUpload,
+                    cancellationToken = cancellationToken
+                )
+            } else {
+                throw httpEx
+            }
+        }
+        val (content, usage) = extractChatContentAndUsage(response.bodyText)
+        quotaManager.recordAiCallUsage(
+            serviceId = serviceId,
+            promptTokens = usage.promptTokens,
+            outputTokens = usage.outputTokens,
+            totalTokensOverride = usage.totalTokens,
+            requestCount = 1,
+            imageCallCount = 0,
+            modelName = model,
+            operationType = operationType
+        )
+        return AiTextCompletionResult(
+            text = content,
+            modelUsed = model,
+            badge = CloudAiPrivacyGuard.badgeFor(serviceId, response.resolvedTier, model),
+            tokenUsage = usage,
+            resolvedTier = response.resolvedTier
+        )
+    }
+
     private suspend fun executeTextChat(
         model: String,
         prompt: String,

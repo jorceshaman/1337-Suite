@@ -15,6 +15,7 @@ import com.danielsapps.suite1337.core.ai.providers.AiExecutionTarget
 import com.danielsapps.suite1337.core.ai.providers.AiVisionAndCloudCoordinator
 import com.danielsapps.suite1337.core.ai.quota.CloudAiUsageLedgerSummary
 import com.danielsapps.suite1337.core.gallery.FileTransferManager
+import com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout
 import com.danielsapps.suite1337.core.gallery.FolderLaunchMode
 import com.danielsapps.suite1337.core.gallery.FolderMediaTag
 import com.danielsapps.suite1337.core.gallery.FolderRollupResult
@@ -25,12 +26,14 @@ import com.danielsapps.suite1337.core.gallery.GalleryGridSizing
 import com.danielsapps.suite1337.core.gallery.GalleryMediaFilter
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
 import com.danielsapps.suite1337.core.gallery.GalleryPreferencesState
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
 import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.RecycleBinManager
 import com.danielsapps.suite1337.core.gallery.SafBucketId
 import com.danielsapps.suite1337.core.gallery.ThumbnailFitMode
 import com.danielsapps.suite1337.core.gallery.TransferDestination
+import com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator
 import com.danielsapps.suite1337.core.gallery.lan.LAN_BUCKET_PREFIX
 import com.danielsapps.suite1337.core.gallery.lan.LanGalleryDiscoveryScanner
 import com.danielsapps.suite1337.core.gallery.lan.LanGalleryIds
@@ -91,6 +94,7 @@ data class FolderDetailUiState(
     val folderGridColumns: Int = GalleryGridSizing.DEFAULT_FOLDER_GRID_COLUMNS,
     val mediaGridColumns: Int = GalleryGridSizing.DEFAULT_MEDIA_GRID_COLUMNS,
     val thumbnailFitMode: ThumbnailFitMode = ThumbnailFitMode.SQUARED_CROP,
+    val folderDetailSubfolderLayout: FolderDetailSubfolderLayout = FolderDetailSubfolderLayout.TOP_GRID_TILES,
     val searchQuery: String = "",
     val selectedIds: Set<String> = emptySet(),
     val explicitSelectionMode: Boolean = false,
@@ -170,15 +174,16 @@ class FolderDetailViewModel(
                 lanGalleryRepository.observeMediaInLanAlbum(bucketId, filter, query, sortOpt)
             bucketId == MediaStoreRepository.FAVORITES_BUCKET_ID && lanGalleryRepository != null ->
                 combine(
-                    repository.observeMediaInFolder(bucketId, filter, query),
+                    repository.observeMediaInFolder(bucketId, filter, query, sortOpt),
                     lanGalleryRepository.observeVisibleLanMediaItems(filter, query),
                     preferences.preferencesFlow
                 ) { localFavs, visibleLanItems, prefs ->
                     val filteredLocal = localFavs.filter { lanGalleryRepository.isRemoteMediaUriPermitted(it.uri.toString()) }
                     val matchingLanFavs = visibleLanItems.filter { it.uri.toString() in prefs.favoriteUris }
-                    if (matchingLanFavs.isEmpty()) filteredLocal else (filteredLocal + matchingLanFavs).distinctBy { it.id }
+                    val merged = if (matchingLanFavs.isEmpty()) filteredLocal else (filteredLocal + matchingLanFavs).distinctBy { it.id }
+                    GallerySortComparators.sortMediaItems(merged, sortOpt)
                 }
-            else -> repository.observeMediaInFolder(bucketId, filter, query)
+            else -> repository.observeMediaInFolder(bucketId, filter, query, sortOpt)
         }
     }.onStart { if (latestItems.isNotEmpty()) emit(latestItems) }
 
@@ -193,8 +198,9 @@ class FolderDetailViewModel(
                         dir.isDirectory && !LanGalleryDiscoveryScanner.shouldSkipSubfolder(
                             dir.name, dir.absolutePath, showHiddenFolders = true
                         )
-                    }.orEmpty().sortedBy { it.name.lowercase(Locale.US) }.map { dir ->
+                    }.orEmpty().map { dir ->
                         val childBucket = "${MediaStoreRepository.HIDDEN_BUCKET_PREFIX}${dir.absolutePath}"
+                        val modMs = GallerySortComparators.normalizeEpochMs(dir.lastModified())
                         GalleryFolder(
                             bucketId = childBucket,
                             displayName = dir.name,
@@ -202,10 +208,11 @@ class FolderDetailViewModel(
                             coverUri = Uri.EMPTY,
                             coverIsVideo = false,
                             itemCount = 0,
-                            latestModifiedSec = (dir.lastModified() / 1000L).coerceAtLeast(0L),
+                            latestModifiedSec = modMs / 1_000L,
                             isHiddenFolder = true,
                             hasNomedia = true,
-                            mediaTag = FolderMediaTag.MIXED
+                            mediaTag = FolderMediaTag.MIXED,
+                            latestModifiedMs = modMs
                         )
                     }
                 } else emptyList()
@@ -271,12 +278,23 @@ class FolderDetailViewModel(
         } else {
             matchedFolder?.displayName ?: folderName
         }
-        val resolvedChildren = if (isLanBucket) {
+        val resolvedChildrenRaw = if (isLanBucket) {
             primary.extraChildren
         } else {
             val rollupChildren = primary.rollup.childrenByParent[bucketId].orEmpty()
-            if (rollupChildren.isNotEmpty()) rollupChildren else primary.extraChildren
+            if (rollupChildren.isNotEmpty()) {
+                rollupChildren
+            } else if (primary.extraChildren.isNotEmpty()) {
+                primary.extraChildren
+            } else {
+                deriveDirectLocalChildFolders(matchedFolder, primary.folders)
+            }
         }
+        val resolvedChildren = GallerySortComparators.sortFolders(
+            folders = resolvedChildrenRaw,
+            option = primary.prefs.sortOption,
+            keepPinnedFirst = true
+        )
         val breadcrumbs = buildBreadcrumbs(resolvedDisplayName, primary.rollup)
         FolderDetailUiState(
             bucketId = bucketId,
@@ -293,6 +311,7 @@ class FolderDetailViewModel(
             folderGridColumns = primary.prefs.folderGridColumns,
             mediaGridColumns = primary.prefs.mediaGridColumns,
             thumbnailFitMode = primary.prefs.thumbnailFitMode,
+            folderDetailSubfolderLayout = primary.prefs.folderDetailSubfolderLayout,
             searchQuery = controls.query,
             selectedIds = controls.selectedIds,
             explicitSelectionMode = controls.explicitSelectionMode,
@@ -421,13 +440,21 @@ class FolderDetailViewModel(
 
     fun setMediaFilter(filter: GalleryMediaFilter) { mediaFilterFlow.value = filter }
     fun setSearchQuery(query: String) { searchQueryFlow.value = query }
-    fun setSortOption(option: GallerySortOption) { vmScope.launch { preferences.setSortOption(option) } }
+    fun setSortOption(option: GallerySortOption) {
+        if (option != uiState.value.sortOption) {
+            ViewerReturnScrollCoordinator.Default.clearScopesWithPrefix("gallery:")
+        }
+        vmScope.launch { preferences.setSortOption(option) }
+    }
     fun setGridColumns(columns: Int) = setMediaGridColumns(columns)
     fun setMediaGridColumns(columns: Int) { vmScope.launch { preferences.setMediaGridColumns(GalleryGridSizing.clampMediaColumns(columns)) } }
     fun setFolderGridColumns(columns: Int) { vmScope.launch { preferences.setFolderGridColumns(GalleryGridSizing.clampFolderColumns(columns)) } }
     fun cycleGridColumns() = setMediaGridColumns(GalleryGridSizing.cycleMediaColumns(uiState.value.mediaGridColumns))
     fun toggleThumbnailFitMode() { vmScope.launch { preferences.toggleThumbnailFitMode() } }
     fun setThumbnailFitMode(mode: ThumbnailFitMode) { vmScope.launch { preferences.setThumbnailFitMode(mode) } }
+    fun setFolderDetailSubfolderLayout(layout: FolderDetailSubfolderLayout) { vmScope.launch { preferences.setFolderDetailSubfolderLayout(layout) } }
+    fun setOpenedMediaBrightnessMode(mode: com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) { vmScope.launch { preferences.setOpenedMediaBrightnessMode(mode) } }
+    fun togglePinSubfolder(childBucketId: String) { vmScope.launch { preferences.togglePinnedFolder(childBucketId) } }
     fun setShowHiddenFolders(show: Boolean) { vmScope.launch { preferences.setShowHiddenFolders(show) } }
 
     fun enterSelectionMode() { explicitSelectionModeFlow.value = true }
@@ -503,6 +530,35 @@ class FolderDetailViewModel(
     fun dismissCloudBatchPreFlight() { cloudPreFlightFlow.value = null }
     fun dismissQuotaBlockPrompt() { quotaBlockFlow.value = null }
     fun clearStatusMessage() { statusMessageFlow.value = null }
+
+    private fun deriveDirectLocalChildFolders(
+        current: GalleryFolder?,
+        allFolders: List<GalleryFolder>
+    ): List<GalleryFolder> {
+        val basePath = current?.relativePath?.replace('\\', '/')?.trim('/')?.takeIf { it.isNotEmpty() }
+            ?: return emptyList()
+        val prefix = "$basePath/"
+        val seen = LinkedHashMap<String, GalleryFolder>()
+        for (candidate in allFolders) {
+            if (candidate.bucketId == bucketId || candidate.isLanFolder || candidate.isVirtualFavorites) continue
+            val candPath = candidate.relativePath.replace('\\', '/').trim('/')
+            if (!candPath.startsWith(prefix, ignoreCase = true)) continue
+            val remainder = candPath.substring(prefix.length)
+            if (remainder.isEmpty()) continue
+            val directChildSeg = remainder.substringBefore('/')
+            val isDirect = !remainder.contains('/')
+            val key = directChildSeg.lowercase(Locale.US)
+            if (isDirect) {
+                seen[key] = candidate
+            } else if (key !in seen) {
+                seen[key] = candidate.copy(
+                    displayName = directChildSeg,
+                    relativePath = "$basePath/$directChildSeg/"
+                )
+            }
+        }
+        return seen.values.sortedBy { it.displayName.lowercase(Locale.US) }
+    }
 
     private fun joinTagLabels(tags: Set<FolderMediaTag>): UiText {
         val parts = tags.map { UiText.StringResource(it.labelRes) }

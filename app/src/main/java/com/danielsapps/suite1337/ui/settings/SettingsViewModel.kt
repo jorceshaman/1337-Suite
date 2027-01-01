@@ -115,7 +115,8 @@ class SettingsViewModel(
     internal val audiobookshelfOfflineCacheManager: AudiobookshelfOfflineCacheManager? = null,
     internal val onClearAudiobookshelfCaches: (suspend () -> Unit)? = null,
     internal val listenBrainzScrobbleManager: ListenBrainzScrobbleManager? = null,
-    private val externalAutomationManager: ExternalAutomationManager? = null
+    private val externalAutomationManager: ExternalAutomationManager? = null,
+    private val onPurgeFinalizedHistory: (suspend () -> Unit)? = null
 ) : ViewModel() {
 
     private val _automationTokenMasked = MutableStateFlow("••••")
@@ -355,15 +356,27 @@ class SettingsViewModel(
     fun setHiddenFoldersAutoHidePolicy(policy: HiddenFoldersAutoHidePolicy) = viewModelScope.launch { settingsPrefs.setHiddenFoldersAutoHidePolicy(policy) }
     fun setLanGalleryVisibilityPolicy(policy: com.danielsapps.suite1337.core.settings.LanGalleryVisibilityPolicy) = viewModelScope.launch { settingsPrefs.setLanGalleryVisibilityPolicy(policy) }
     fun setVideoControlsAutoHideSeconds(seconds: Int) = viewModelScope.launch { settingsPrefs.setVideoControlsAutoHideSeconds(seconds) }
+    fun setOpenedMediaBrightnessMode(mode: com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) = viewModelScope.launch { settingsPrefs.setOpenedMediaBrightnessMode(mode) }
+    fun setOpenedMediaCustomBrightnessPercent(percent: Int) = viewModelScope.launch { settingsPrefs.setOpenedMediaCustomBrightnessPercent(percent) }
+    fun setVideoHorizontalDragSeekEnabled(enabled: Boolean) = viewModelScope.launch { settingsPrefs.setVideoHorizontalDragSeekEnabled(enabled) }
+    fun setAllowVolumeKeyBoostOver100(enabled: Boolean) = viewModelScope.launch { settingsPrefs.setAllowVolumeKeyBoostOver100(enabled) }
     fun setCollapseSystemAudioFolders(collapse: Boolean) = viewModelScope.launch { settingsPrefs.setCollapseSystemAudioFolders(collapse) }
     fun setCollapseNestedFolderTrees(collapse: Boolean) = viewModelScope.launch { settingsPrefs.setCollapseNestedFolderTrees(collapse) }
+    fun setSubfolderGroupingMaxDepth(depth: Int) = viewModelScope.launch { settingsPrefs.setSubfolderGroupingMaxDepth(depth) }
+    fun setFolderDetailSubfolderLayout(layout: com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout) = viewModelScope.launch { settingsPrefs.setFolderDetailSubfolderLayout(layout) }
     fun setGridColumns(cols: Int) = viewModelScope.launch { settingsPrefs.setMediaGridColumns(cols) }
     fun setFolderGridColumns(cols: Int) = viewModelScope.launch { settingsPrefs.setFolderGridColumns(cols) }
     fun setMediaGridColumns(cols: Int) = viewModelScope.launch { settingsPrefs.setMediaGridColumns(cols) }
     fun setThumbnailFitMode(mode: ThumbnailFitMode) = viewModelScope.launch { settingsPrefs.setThumbnailFitMode(mode) }
     fun addNomediaSafTree(uri: Uri) = viewModelScope.launch { settingsPrefs.addNomediaSafTree(uri.toString()); mediaStoreRepository.refresh() }
     fun refreshGalleryMedia() { mediaStoreRepository.refresh() }
-    fun setSortOption(option: GallerySortOption) = viewModelScope.launch { settingsPrefs.setSortOption(option) }
+    fun setSortOption(option: GallerySortOption) {
+        if (option != settingsPrefs.settingsState.value.sortOption) {
+            com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
+                .clearScopesWithPrefix("gallery:")
+        }
+        viewModelScope.launch { settingsPrefs.setSortOption(option) }
+    }
     fun setRecycleBinEnabled(enabled: Boolean) = viewModelScope.launch { settingsPrefs.setRecycleBinEnabled(enabled) }
     fun setRecycleBinRetentionDays(days: Int) = viewModelScope.launch { settingsPrefs.setRecycleBinRetentionDays(days) }
     fun setProtectedFolder(bucketId: String, isProtected: Boolean) = viewModelScope.launch { settingsPrefs.setProtectedFolder(bucketId, isProtected) }
@@ -396,6 +409,11 @@ class SettingsViewModel(
     fun setSkipSilenceThresholdMode(mode: SkipSilenceThresholdMode) = viewModelScope.launch { settingsPrefs.setSkipSilenceThresholdMode(mode) }
     fun setDefaultSyncConflictPolicy(policyName: String) = viewModelScope.launch { settingsPrefs.setDefaultSyncConflictPolicy(policyName) }
     fun setTransferHistoryRetentionDays(days: Int) = viewModelScope.launch { settingsPrefs.setTransferHistoryRetentionDays(days) }
+    fun setSaveTransferConversionHistory(enabled: Boolean) = viewModelScope.launch {
+        settingsPrefs.setSaveTransferConversionHistory(enabled)
+        if (!enabled) onPurgeFinalizedHistory?.invoke()
+    }
+    fun setExcludePrivateHiddenFromHistory(exclude: Boolean) = viewModelScope.launch { settingsPrefs.setExcludePrivateHiddenFromHistory(exclude) }
     fun setRemoteAiReadTimeoutSec(seconds: Int) = viewModelScope.launch { settingsPrefs.setRemoteAiReadTimeoutSec(seconds) }
     fun setRemoteAiTierPreference(pref: RemoteAiTierPreference) = viewModelScope.launch { settingsPrefs.setRemoteAiTierPreference(pref) }
     fun setRadioHeadsetPauseBehavior(behavior: RadioHeadsetPauseBehavior) = viewModelScope.launch { settingsPrefs.setRadioHeadsetPauseBehavior(behavior) }
@@ -505,7 +523,8 @@ class SettingsViewModel(
             jellyfinApiClient: JellyfinApiClient? = null, jellyfinOfflineDownloadManager: JellyfinOfflineDownloadManager? = null,
             onClearJellyfinCaches: (suspend () -> Unit)? = null, audiobookshelfApiClient: AudiobookshelfApiClient? = null,
             audiobookshelfOfflineCacheManager: AudiobookshelfOfflineCacheManager? = null, onClearAudiobookshelfCaches: (suspend () -> Unit)? = null,
-            listenBrainzScrobbleManager: ListenBrainzScrobbleManager? = null, externalAutomationManager: ExternalAutomationManager? = null
+            listenBrainzScrobbleManager: ListenBrainzScrobbleManager? = null, externalAutomationManager: ExternalAutomationManager? = null,
+            onPurgeFinalizedHistory: (suspend () -> Unit)? = null
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = SettingsViewModel(
@@ -516,7 +535,7 @@ class SettingsViewModel(
                 cloudAiPrivacyGuard, suiteBackupManager, navidromeApiClient, navidromeSyncEngine, navidromeOfflineCacheManager,
                 onClearNavidromeCaches, nextcloudOcsClient, onClearNextcloudCaches, jellyfinApiClient, jellyfinOfflineDownloadManager,
                 onClearJellyfinCaches, audiobookshelfApiClient, audiobookshelfOfflineCacheManager, onClearAudiobookshelfCaches,
-                listenBrainzScrobbleManager, externalAutomationManager
+                listenBrainzScrobbleManager, externalAutomationManager, onPurgeFinalizedHistory
             ) as T
         }
     }

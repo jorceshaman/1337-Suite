@@ -21,6 +21,8 @@ data class GalleryPreferencesState(
     val groupFoldersByMediaType: Boolean = false,
     val collapseSystemAudioFolders: Boolean = true,
     val collapseNestedFolderTrees: Boolean = false,
+    val subfolderGroupingMaxDepth: Int = com.danielsapps.suite1337.core.settings.AppSettings.DEFAULT_SUBFOLDER_GROUPING_MAX_DEPTH,
+    val folderDetailSubfolderLayout: FolderDetailSubfolderLayout = FolderDetailSubfolderLayout.TOP_GRID_TILES,
     val userFolderGroups: List<UserFolderGroup> = emptyList(),
     val nomediaSafTreeUris: Set<String> = emptySet(),
     val manualFolderTagSets: Map<String, Set<FolderMediaTag>> = emptyMap(),
@@ -65,6 +67,8 @@ class GalleryFilterPreferences(private val appSettings: AppSettingsPreferences) 
             groupFoldersByMediaType = s.groupFoldersByMediaType,
             collapseSystemAudioFolders = s.collapseSystemAudioFolders,
             collapseNestedFolderTrees = s.collapseNestedFolderTrees,
+            subfolderGroupingMaxDepth = s.subfolderGroupingMaxDepth,
+            folderDetailSubfolderLayout = s.folderDetailSubfolderLayout,
             userFolderGroups = FolderRollup.parseUserGroups(s.userFolderGroups),
             nomediaSafTreeUris = s.nomediaSafTreeUris,
             manualFolderTagSets = s.manualFolderTagSets,
@@ -108,6 +112,12 @@ class GalleryFilterPreferences(private val appSettings: AppSettingsPreferences) 
         appSettings.setCollapseSystemAudioFolders(collapse)
     suspend fun setCollapseNestedFolderTrees(collapse: Boolean) =
         appSettings.setCollapseNestedFolderTrees(collapse)
+    suspend fun setSubfolderGroupingMaxDepth(depth: Int) =
+        appSettings.setSubfolderGroupingMaxDepth(depth)
+    suspend fun setFolderDetailSubfolderLayout(layout: FolderDetailSubfolderLayout) =
+        appSettings.setFolderDetailSubfolderLayout(layout)
+    suspend fun setOpenedMediaBrightnessMode(mode: com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) =
+        appSettings.setOpenedMediaBrightnessMode(mode)
     suspend fun groupFoldersUnderParent(name: String, bucketIds: Collection<String>) =
         appSettings.groupFoldersUnderParent(name, bucketIds)
     suspend fun ungroupFolders(name: String) = appSettings.ungroupFolders(name)

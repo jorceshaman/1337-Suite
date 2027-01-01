@@ -299,6 +299,13 @@ enum class AppFeature(
         descriptionRes = R.string.feature_media_repair_desc,
         category = FeatureCategory.VIDEO_AUDIO_TOOLS
     ),
+    AUDIO_MAGIC_ERASER(
+        id = "audio_magic_eraser",
+        titleRes = R.string.feature_audio_magic_eraser_title,
+        descriptionRes = R.string.feature_audio_magic_eraser_desc,
+        category = FeatureCategory.VIDEO_AUDIO_TOOLS,
+        isImplemented = true
+    ),
 
     // Photo Tools
     BATCH_IMAGE(
@@ -353,6 +360,41 @@ enum class AppFeature(
         id = "raw_lut_studio",
         titleRes = R.string.studio_feature_raw_lut_title,
         descriptionRes = R.string.studio_feature_raw_lut_desc,
+        category = FeatureCategory.PHOTO_TOOLS,
+        isImplemented = true
+    ),
+    PRO_RAW_CAMERA(
+        id = "pro_raw_camera",
+        titleRes = R.string.feature_pro_raw_camera_title,
+        descriptionRes = R.string.feature_pro_raw_camera_desc,
+        category = FeatureCategory.PHOTO_TOOLS,
+        isImplemented = true
+    ),
+    PHOTO_SCAN(
+        id = "photo_scan",
+        titleRes = R.string.feature_photo_scan_title,
+        descriptionRes = R.string.feature_photo_scan_desc,
+        category = FeatureCategory.PHOTO_TOOLS,
+        isImplemented = true
+    ),
+    PHOTO_EDIT_STACK(
+        id = "photo_edit_stack",
+        titleRes = R.string.feature_photo_edit_stack_title,
+        descriptionRes = R.string.feature_photo_edit_stack_desc,
+        category = FeatureCategory.PHOTO_TOOLS,
+        isImplemented = true
+    ),
+    PORTRAIT_RELIGHT_STUDIO(
+        id = "portrait_relight_studio",
+        titleRes = R.string.feature_portrait_relight_title,
+        descriptionRes = R.string.feature_portrait_relight_desc,
+        category = FeatureCategory.PHOTO_TOOLS,
+        isImplemented = true
+    ),
+    BEST_TAKE_SWAP(
+        id = "best_take_swap",
+        titleRes = R.string.feature_best_take_title,
+        descriptionRes = R.string.feature_best_take_desc,
         category = FeatureCategory.PHOTO_TOOLS,
         isImplemented = true
     ),
@@ -425,6 +467,13 @@ enum class AppFeature(
         id = "internet_radio",
         titleRes = R.string.feature_internet_radio_title,
         descriptionRes = R.string.feature_internet_radio_desc,
+        category = FeatureCategory.PLAYBACK_FEATURES,
+        isImplemented = true
+    ),
+    VOLUME_BOOSTER(
+        id = "volume_booster",
+        titleRes = R.string.feature_volume_booster_title,
+        descriptionRes = R.string.feature_volume_booster_desc,
         category = FeatureCategory.PLAYBACK_FEATURES,
         isImplemented = true
     ),

@@ -45,9 +45,16 @@ import com.danielsapps.suite1337.core.worker.EditConversionJobItem
 import com.danielsapps.suite1337.core.worker.EditConversionJobState
 import com.danielsapps.suite1337.core.worker.EditConversionJobText
 import com.danielsapps.suite1337.core.worker.UnifiedEditConversionRegistry
+import com.danielsapps.suite1337.ui.activity.ActivityHubUiState
+import com.danielsapps.suite1337.ui.activity.ActivityHubViewModel
+import com.danielsapps.suite1337.ui.activity.ActivityLocalBatchJobCard
+import com.danielsapps.suite1337.ui.activity.AutoTagActiveCard
+import com.danielsapps.suite1337.ui.activity.FolderSyncActiveCard
+import com.danielsapps.suite1337.ui.activity.ResourceLanesAndRamGateCard
 import com.danielsapps.suite1337.ui.components.StatusBadgeChip
+import android.net.Uri
 
-/** `TransfersQueueScreen` **Tab 2: Edits & Conversions** — live jobs from [UnifiedEditConversionRegistry]. */
+/** `TransfersQueueScreen` **Tab 2: Edits & Conversions** — live jobs from [UnifiedEditConversionRegistry] and [ActivityHubViewModel]. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EditsConversionsTabContent(
@@ -55,13 +62,25 @@ fun EditsConversionsTabContent(
     modifier: Modifier = Modifier,
     includeTerminal: Boolean = true,
     focusJobId: String? = null,
-    focusNonce: String? = null
+    focusNonce: String? = null,
+    activityState: ActivityHubUiState? = null,
+    activityViewModel: ActivityHubViewModel? = null,
+    onOpenExport: ((Uri) -> Unit)? = null,
+    onShareOutput: ((Uri) -> Unit)? = null,
+    onInspectOutput: ((Uri) -> Unit)? = null
 ) {
     val allItems by registry.items.collectAsStateWithLifecycle()
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val items = remember(allItems, includeTerminal, focusJobId) {
         QueueDeepLinkFocusResolver.filterAndSortEditJobs(allItems, includeTerminal, focusJobId)
     }
+    val incompleteBatchJobs = remember(activityState?.localJobs, includeTerminal) {
+        activityState?.localJobs.orEmpty().filter { includeTerminal || it.status.isActive }
+    }
+    val autoTagWorks = activityState?.autoTagWorks.orEmpty()
+    val folderSyncWorks = activityState?.folderSyncWorks.orEmpty()
+    val hasAnyContent = items.isNotEmpty() || incompleteBatchJobs.isNotEmpty() ||
+        autoTagWorks.isNotEmpty() || folderSyncWorks.isNotEmpty()
     LaunchedEffect(focusJobId, focusNonce, items) {
         if (focusJobId.isNullOrBlank() || focusNonce.isNullOrBlank()) return@LaunchedEffect
         val targetIdx = QueueDeepLinkFocusResolver.resolveEditJobScrollIndex(items, focusJobId)
@@ -75,6 +94,13 @@ fun EditsConversionsTabContent(
         contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
+        if (activityState != null &&
+            (hasAnyContent || activityState.laneTelemetry.totalActiveCount > 0 || activityState.laneTelemetry.ramGate.waitingCount > 0)
+        ) {
+            item(key = "resource_lanes_ram_gate") {
+                ResourceLanesAndRamGateCard(telemetry = activityState.laneTelemetry)
+            }
+        }
         if (items.any { it.state.isTerminal }) {
             item(key = "clear_finished") {
                 TextButton(
@@ -83,7 +109,7 @@ fun EditsConversionsTabContent(
                 ) { Text(stringResource(R.string.edit_conversion_action_clear_finished)) }
             }
         }
-        if (items.isEmpty()) {
+        if (!hasAnyContent) {
             item(key = "empty") {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp, horizontal = 16.dp),
@@ -123,6 +149,36 @@ fun EditsConversionsTabContent(
                         onCancelQueuedForLocation = if (job.locationKeyId.isNotBlank()) {
                             { registry.cancelQueuedForLocation(job.locationKeyId) }
                         } else null
+                    )
+                }
+            }
+            items(items = autoTagWorks, key = { "autotag_${it.workId}" }) { tagWork ->
+                AutoTagActiveCard(tagWork)
+            }
+            items(items = folderSyncWorks, key = { "fsync_${it.workId}" }) { syncWork ->
+                FolderSyncActiveCard(
+                    work = syncWork,
+                    onCancel = { activityViewModel?.cancelFolderSyncWork(syncWork.profileId) },
+                    onOverrideCellular = { activityViewModel?.overrideFolderSyncOnCellular(syncWork.profileId) }
+                )
+            }
+            if (activityViewModel != null) {
+                items(items = incompleteBatchJobs, key = { "batch_${it.id}" }) { record ->
+                    ActivityLocalBatchJobCard(
+                        record = record,
+                        onPause = { activityViewModel.pauseLocalJob(record.id) },
+                        onResume = { activityViewModel.resumeLocalJob(record.id) },
+                        onCancel = { activityViewModel.cancelLocalJob(record.id) },
+                        onRetryFailed = { activityViewModel.retryLocalJob(record.id) },
+                        onRemove = { activityViewModel.removeLocalJob(record.id) },
+                        onSetPriority = { prio -> activityViewModel.setBatchJobPriority(record.id, prio) },
+                        onPauseItem = { itemId -> activityViewModel.pauseBatchItem(record.id, itemId) },
+                        onResumeItem = { itemId -> activityViewModel.resumeBatchItem(record.id, itemId) },
+                        onCancelItem = { itemId -> activityViewModel.cancelBatchItem(record.id, itemId) },
+                        onRetryItem = { itemId -> activityViewModel.retryBatchItem(record.id, itemId) },
+                        onOpenExport = { uri -> onOpenExport?.invoke(uri) },
+                        onShare = { uri -> onShareOutput?.invoke(uri) },
+                        onInspect = onInspectOutput
                     )
                 }
             }

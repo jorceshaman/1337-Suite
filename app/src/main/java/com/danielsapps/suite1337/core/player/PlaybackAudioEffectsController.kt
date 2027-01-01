@@ -30,130 +30,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import java.util.UUID
 
-enum class AudioLevelingMode(
-    @param:StringRes @get:StringRes val labelRes: Int,
-    @param:StringRes @get:StringRes val descriptionRes: Int
-) {
-    OFF(R.string.player_leveling_off_label, R.string.player_leveling_off_desc),
-    GENTLE(R.string.player_leveling_gentle_label, R.string.player_leveling_gentle_desc),
-    NIGHT_MODE(R.string.player_leveling_night_label, R.string.player_leveling_night_desc)
-}
-
-enum class VoiceFocusMode(
-    @param:StringRes @get:StringRes val labelRes: Int,
-    @param:StringRes @get:StringRes val descriptionRes: Int
-) {
-    OFF(R.string.player_voice_off_label, R.string.player_voice_off_desc),
-    VOICE_FOCUS(R.string.player_voice_focus_label, R.string.player_voice_focus_desc),
-    NOISE_ERASER(R.string.player_voice_noise_label, R.string.player_voice_noise_desc)
-}
-
-/**
- * 16 genre presets + FLAT, HEADPHONES, and CUSTOM (keeping existing enum constant names intact).
- */
-enum class GraphicEqPreset(
-    @param:StringRes @get:StringRes val labelRes: Int,
-    val bandGainsDb: List<Float>,
-    val isGenrePreset: Boolean = true
-) {
-    FLAT(R.string.music_eq_preset_flat, listOf(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f), isGenrePreset = false),
-    BASS_BOOST(R.string.music_eq_preset_bass_boost, listOf(7f, 6f, 4f, 1.5f, 0f, 0f, 0f, 0f, 0.5f, 1f)),
-    ROCK(R.string.music_eq_preset_rock, listOf(5f, 4f, 1.5f, -1f, -2f, -0.5f, 2f, 3.5f, 4.5f, 4.5f)),
-    POP(R.string.music_eq_preset_pop, listOf(-1f, 1.5f, 3.5f, 4f, 2f, 0f, -1f, -0.5f, 1.5f, 2.5f)),
-    JAZZ(R.string.music_eq_preset_jazz, listOf(3.5f, 2.5f, 1f, 1.5f, -1.5f, -1.5f, 0f, 1.5f, 3f, 3.5f)),
-    CLASSICAL(R.string.music_eq_preset_classical, listOf(4f, 2.5f, 0f, 0f, 0f, 0f, -1.5f, 1.5f, 3f, 4f)),
-    ELECTRONIC(R.string.music_eq_preset_electronic, listOf(6f, 5f, 2f, 0f, -2.5f, 1.5f, 0.5f, 3f, 4.5f, 5f)),
-    HIP_HOP(R.string.music_eq_preset_hip_hop, listOf(6.5f, 5.5f, 2.5f, 1f, -1f, -1f, 1f, 1.5f, 2.5f, 3f)),
-    METAL(R.string.music_eq_preset_metal, listOf(5.5f, 4f, 0.5f, -2f, -3.5f, 0.5f, 3f, 4.5f, 4.5f, 4f)),
-    ACOUSTIC(R.string.music_eq_preset_acoustic, listOf(3f, 2.5f, 1f, 0.5f, 1.5f, 1.5f, 2.5f, 3f, 2.5f, 1.5f)),
-    VOCAL(R.string.music_eq_preset_vocal, listOf(-2.5f, -1.5f, 0f, 2f, 4.5f, 5f, 3.5f, 1.5f, 0f, -1.5f)),
-    INDIE(R.string.music_eq_preset_indie, listOf(2f, 1.5f, 0f, -1f, -1f, 1f, 2.5f, 3f, 2.5f, 1.5f)),
-    RNB(R.string.music_eq_preset_rnb, listOf(5.5f, 4.5f, 2f, 0.5f, -1f, 0.5f, 1.5f, 2.5f, 2.5f, 3f)),
-    COUNTRY(R.string.music_eq_preset_country, listOf(2.5f, 1.5f, 0f, 0.5f, 1.5f, 2f, 2.5f, 2f, 1.5f, 1f)),
-    BLUES(R.string.music_eq_preset_blues, listOf(3.5f, 3f, 1.5f, 0.5f, 0f, 1f, 2f, 2.5f, 2f, 1.5f)),
-    DANCE(R.string.music_eq_preset_dance, listOf(6.5f, 5.5f, 3f, 0f, -1.5f, 1.5f, 2f, 3.5f, 4f, 4.5f)),
-    LOUDNESS(R.string.music_eq_preset_loudness, listOf(6f, 4.5f, 1.5f, -1f, -2f, -1f, 1f, 3.5f, 5.5f, 6f)),
-    PODCAST(R.string.music_eq_preset_podcast, listOf(-5f, -3.5f, -1f, 1.5f, 4f, 4.5f, 3.5f, 1.5f, -1f, -2.5f)),
-    HEADPHONES(R.string.music_eq_preset_headphones, listOf(3.5f, 2.5f, 1f, 0f, -1f, 0.5f, 2f, 3f, 2f, 1f), isGenrePreset = false),
-    CUSTOM(R.string.music_eq_preset_custom, listOf(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f), isGenrePreset = false)
-}
-
-enum class ReplayGainMode(@param:StringRes @get:StringRes val labelRes: Int) {
-    OFF(R.string.music_eq_rg_off),
-    TRACK(R.string.music_eq_rg_track),
-    ALBUM(R.string.music_eq_rg_album),
-    SMART(R.string.music_eq_rg_smart)
-}
-
-data class AudioEffectsState(
-    val levelingMode: AudioLevelingMode = AudioLevelingMode.OFF,
-    val voiceFocusMode: VoiceFocusMode = VoiceFocusMode.OFF,
-    val eqEnabled: Boolean = false,
-    val eqPreset: GraphicEqPreset = GraphicEqPreset.FLAT,
-    val eqBandGainsDb: List<Float> = GraphicEqPreset.FLAT.bandGainsDb,
-    val preampDb: Float = 0f,
-    val peqEnabled: Boolean = false,
-    val peqBands: List<PeqBand> = emptyList(),
-    val peqPreampDb: Float = 0f,
-    val bs2bPreset: Bs2bCrossfeedPreset = Bs2bCrossfeedPreset.OFF,
-    val bs2bCutoffHz: Int = 700,
-    val bs2bFeedDb: Float = 4.5f,
-    val bitPerfectUsbDacEnabled: Boolean = false,
-    val usbDacStatus: UsbDacBitPerfectStatus = UsbDacBitPerfectStatus(),
-    val softLimiterEnabled: Boolean = true,
-    val bassBoostPercent: Int = 0,
-    val trebleEnhancePercent: Int = 0,
-    val virtualizerPercent: Int = 0,
-    val roomReverbPreset: RoomReverbPreset = RoomReverbPreset.NONE,
-    val channelBalancePercent: Float = 0f,
-    val monoDownmix: Boolean = false,
-    val replayGainMode: ReplayGainMode = ReplayGainMode.OFF,
-    val replayGainPreventClipping: Boolean = true,
-    val activeReplayGainOffsetDb: Float = 0f,
-    val userPresets: List<EqUserPreset> = emptyList(),
-    val activeUserPresetId: String? = null,
-    val autoOutputProfilesEnabled: Boolean = false,
-    val perBluetoothDeviceProfiles: Boolean = true,
-    val activeOutputRoute: AudioOutputRouteKey = AudioOutputRouteKey(AudioOutputProfileType.SPEAKER),
-    val outputProfiles: Map<String, DspOutputProfileSnapshot> = emptyMap(),
-    val crossfadeDurationSec: Int = 0,
-    val smoothPauseResumeFade: Boolean = false,
-    val visualizerEnabled: Boolean = false,
-    val isAttachedToHardwareSession: Boolean = false,
-    val attachedSessionId: Int = AudioManager.AUDIO_SESSION_ID_GENERATE,
-    val statusText: UiText? = null
-) {
-    val hasActiveHardwareEffects: Boolean
-        get() = levelingMode != AudioLevelingMode.OFF ||
-            voiceFocusMode != VoiceFocusMode.OFF ||
-            eqEnabled ||
-            bassBoostPercent > 0 ||
-            trebleEnhancePercent > 0 ||
-            (replayGainMode != ReplayGainMode.OFF && activeReplayGainOffsetDb != 0f)
-
-    val hasActiveEffects: Boolean
-        get() = hasActiveHardwareEffects ||
-            peqEnabled ||
-            bs2bPreset != Bs2bCrossfeedPreset.OFF ||
-            virtualizerPercent > 0 ||
-            roomReverbPreset != RoomReverbPreset.NONE ||
-            channelBalancePercent != 0f ||
-            monoDownmix
-
-    fun toOutputProfileSnapshot(): DspOutputProfileSnapshot = DspOutputProfileSnapshot(
-        eqEnabled = eqEnabled,
-        presetName = eqPreset.name,
-        bandGainsDb = eqBandGainsDb,
-        preampDb = preampDb,
-        bassBoostPercent = bassBoostPercent,
-        trebleEnhancePercent = trebleEnhancePercent,
-        virtualizerPercent = virtualizerPercent,
-        roomReverbPreset = roomReverbPreset,
-        channelBalancePercent = channelBalancePercent,
-        monoDownmix = monoDownmix
-    )
-}
-
 /**
  * Lifecycle-safe real-time audio effects controller managing:
  * - Android API 28+ [DynamicsProcessing] (`PreEq` + 4-band `Mbc` + 10-band `PostEq` with bass/treble
@@ -168,21 +44,23 @@ class PlaybackAudioEffectsController(
     val channelProcessor: ChannelBalanceAndGainAudioProcessor? = null,
     val peqAndBs2bProcessor: ParametricEqAndBs2bAudioProcessor? = null,
     private val usbDacController: UsbDacBitPerfectController? = null,
-    private val onPersistDspState: ((AudioEffectsState) -> Unit)? = null
+    private val onPersistDspState: ((AudioEffectsState) -> Unit)? = null,
+    private val onSessionPlaybackChanged: ((sessionId: Int, isPlaying: Boolean) -> Unit)? = null
 ) {
+    fun currentSessionSnapshot(): Pair<Int, Boolean> = currentSessionId to isPlaybackActive
 
-    private val _state = MutableStateFlow(AudioEffectsState())
+    internal val _state = MutableStateFlow(AudioEffectsState())
     val state: StateFlow<AudioEffectsState> = _state.asStateFlow()
 
-    private val effectLock = Any()
+    internal val effectLock = Any()
     private val mainHandler = android.os.Looper.getMainLooper()?.let { android.os.Handler(it) }
-    private var dynamicsProcessing: DynamicsProcessing? = null
-    private var virtualizer: Virtualizer? = null
-    private var presetReverb: PresetReverb? = null
-    private var currentSessionId: Int = 0
-    private var isPlaybackActive: Boolean = false
+    internal var dynamicsProcessing: DynamicsProcessing? = null
+    internal var virtualizer: Virtualizer? = null
+    internal var presetReverb: PresetReverb? = null
+    internal var currentSessionId: Int = 0
+    internal var isPlaybackActive: Boolean = false
     @Volatile
-    private var isReleased: Boolean = false
+    internal var isReleased: Boolean = false
     private var isAndroidAutoConnected: Boolean = false
     private var preCarOutputRoute: AudioOutputRouteKey? = null
     private var preCarVoiceFocusMode: VoiceFocusMode? = null
@@ -281,6 +159,7 @@ class PlaybackAudioEffectsController(
         if (isReleased) return
         if (isPlaybackActive == active) return
         isPlaybackActive = active
+        onSessionPlaybackChanged?.invoke(currentSessionId, isPlaybackActive)
         if (!active) {
             releaseHardwareEffectsOnly()
             _state.update { it.copy(isAttachedToHardwareSession = false) }
@@ -298,6 +177,7 @@ class PlaybackAudioEffectsController(
             return
         }
         currentSessionId = audioSessionId
+        onSessionPlaybackChanged?.invoke(currentSessionId, isPlaybackActive)
         reconfigureEffect()
     }
 
@@ -305,6 +185,40 @@ class PlaybackAudioEffectsController(
         if (isReleased) return
         _state.update { it.copy(levelingMode = mode) }
         reconfigureEffect()
+    }
+
+    /**
+     * Merges live multi-band media leveler & volume boost into this controller's **single**
+     * `DynamicsProcessing` instance per session (no competing duplicate effect graphs).
+     */
+    fun syncExternalLevelerAndBoost(
+        mode: com.danielsapps.suite1337.core.media.booster.LiveLevelerMode,
+        strengthPercent: Int,
+        voiceClarityLift: Boolean,
+        boostGainMb: Int,
+        antiClipEnabled: Boolean
+    ) {
+        if (isReleased) return
+        val clampedStrength = com.danielsapps.suite1337.core.media.booster.LiveAudioLevelerProfiles
+            .clampStrengthPercent(strengthPercent)
+        val clampedGain = boostGainMb.coerceIn(0, com.danielsapps.suite1337.core.media.booster.VolumeBoosterMath.MAX_GAIN_MILLIBELS)
+        val cur = _state.value
+        if (cur.liveLevelerMode == mode &&
+            cur.liveLevelerStrengthPercent == clampedStrength &&
+            cur.liveVoiceClarityLift == voiceClarityLift &&
+            cur.liveBoostGainMb == clampedGain &&
+            cur.liveAntiClipLimiterEnabled == antiClipEnabled
+        ) return
+        _state.update {
+            it.copy(
+                liveLevelerMode = mode,
+                liveLevelerStrengthPercent = clampedStrength,
+                liveVoiceClarityLift = voiceClarityLift,
+                liveBoostGainMb = clampedGain,
+                liveAntiClipLimiterEnabled = antiClipEnabled
+            )
+        }
+        scheduleReconfigureOnMain()
     }
 
     fun setVoiceFocusMode(mode: VoiceFocusMode) {
@@ -750,6 +664,7 @@ class PlaybackAudioEffectsController(
     fun detachFromAudioSession() {
         isPlaybackActive = false
         currentSessionId = 0
+        onSessionPlaybackChanged?.invoke(0, false)
         channelProcessor?.fadeMultiplier = 1.0f
         scheduleReleaseHardwareEffectsOnly()
         syncChannelProcessor(hardwareDpAttached = false)
@@ -759,6 +674,7 @@ class PlaybackAudioEffectsController(
     fun release() {
         isReleased = true
         isPlaybackActive = false
+        onSessionPlaybackChanged?.invoke(0, false)
         synchronized(effectLock) { releaseHardwareEffectsOnly() }
         usbDacController?.release()
         peqAndBs2bProcessor?.bitPerfectBypass = false
@@ -824,279 +740,12 @@ class PlaybackAudioEffectsController(
         )
     }
 
-    private fun syncChannelProcessor(hardwareDpAttached: Boolean = dynamicsProcessing != null) {
-        val cur = _state.value
-        val bypassForUsbDac = cur.usbDacStatus.bitPerfectActive
-        peqAndBs2bProcessor?.let { p ->
-            p.bitPerfectBypass = bypassForUsbDac
-            p.peqEnabled = cur.peqEnabled
-            p.peqBands = cur.peqBands
-            p.peqPreampDb = cur.peqPreampDb
-            p.bs2bPreset = cur.bs2bPreset
-            p.bs2bCustomCutoffHz = cur.bs2bCutoffHz
-            p.bs2bCustomFeedDb = cur.bs2bFeedDb
-        }
-        val proc = channelProcessor ?: return
-        if (bypassForUsbDac) {
-            proc.channelBalancePercent = 0f
-            proc.monoDownmix = false
-            proc.softLimiterEnabled = false
-            proc.linearGain = 1.0f
-            return
-        }
-        proc.channelBalancePercent = cur.channelBalancePercent
-        proc.monoDownmix = cur.monoDownmix
-        proc.softLimiterEnabled = cur.softLimiterEnabled
-        // When DynamicsProcessing is attached, it already applies preamp + ReplayGain + limiter.
-        // When HAL declines DynamicsProcessing (or non-attached session), apply gain in software!
-        val effectiveRg = if (cur.replayGainMode != ReplayGainMode.OFF) cur.activeReplayGainOffsetDb else 0f
-        val effectiveDb = if (!hardwareDpAttached) {
-            (if (cur.eqEnabled) cur.preampDb else 0f) + effectiveRg
-        } else {
-            0f
-        }
-        proc.linearGain = ReplayGainCalculator.dbToLinear(effectiveDb)
-    }
+    private fun syncChannelProcessor(hardwareDpAttached: Boolean = dynamicsProcessing != null) =
+        syncChannelProcessorExt(hardwareDpAttached)
 
-    private fun reconfigureEffect() = synchronized(effectLock) {
-        if (isReleased) return@synchronized
-        val current = _state.value
-        if (current.usbDacStatus.bitPerfectActive) {
-            releaseHardwareEffectsOnly()
-            syncChannelProcessor(hardwareDpAttached = false)
-            _state.update {
-                it.copy(
-                    isAttachedToHardwareSession = false,
-                    attachedSessionId = currentSessionId,
-                    statusText = UiText.DynamicString("Bit-Perfect USB DAC Active")
-                )
-            }
-            return@synchronized
-        }
-        val needsAnyHardware = current.hasActiveHardwareEffects ||
-            current.virtualizerPercent > 0 ||
-            current.roomReverbPreset != RoomReverbPreset.NONE
+    private fun reconfigureEffect() = reconfigureEffectExt()
 
-        if (!isPlaybackActive || !needsAnyHardware) {
-            releaseHardwareEffectsOnly()
-            syncChannelProcessor(hardwareDpAttached = false)
-            _state.update {
-                it.copy(
-                    isAttachedToHardwareSession = false,
-                    attachedSessionId = currentSessionId,
-                    statusText = null
-                )
-            }
-            return@synchronized
-        }
-
-        val sessionId = currentSessionId
-        if (sessionId <= 0) {
-            releaseHardwareEffectsOnly()
-            syncChannelProcessor(hardwareDpAttached = false)
-            _state.update {
-                it.copy(
-                    isAttachedToHardwareSession = false,
-                    attachedSessionId = sessionId,
-                    statusText = UiText.StringResource(R.string.player_dsp_session_unavailable)
-                )
-            }
-            return@synchronized
-        }
-
-        releaseHardwareEffectsOnly()
-
-        var dpAttached = false
-        if (current.hasActiveHardwareEffects) {
-            var createdDp: DynamicsProcessing? = null
-            dpAttached = runCatching {
-                val config = DynamicsProcessing.Config.Builder(
-                    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION,
-                    CHANNEL_COUNT,
-                    true, PRE_EQ_BANDS,
-                    true, MBC_BANDS,
-                    true, POST_EQ_BANDS,
-                    true
-                ).build()
-                val dp = DynamicsProcessing(0, sessionId, config)
-                createdDp = dp
-                applyProfileToDynamicsProcessing(dp, current)
-                dp.enabled = true
-                dynamicsProcessing = dp
-                true
-            }.onFailure {
-                createdDp?.let { leaked -> runCatching { leaked.release() } }
-                dynamicsProcessing = null
-            }.getOrDefault(false)
-        }
-
-        if (current.virtualizerPercent > 0) {
-            runCatching {
-                val virt = Virtualizer(0, sessionId)
-                if (virt.strengthSupported) {
-                    virt.setStrength((current.virtualizerPercent * 10).coerceIn(0, 1000).toShort())
-                }
-                virt.enabled = true
-                virtualizer = virt
-            }
-        }
-
-        if (current.roomReverbPreset != RoomReverbPreset.NONE) {
-            runCatching {
-                val rev = PresetReverb(0, sessionId)
-                rev.preset = current.roomReverbPreset.platformPreset
-                rev.enabled = true
-                presetReverb = rev
-            }
-        }
-
-        syncChannelProcessor(hardwareDpAttached = dpAttached)
-
-        if (dpAttached || virtualizer != null || presetReverb != null) {
-            _state.update {
-                it.copy(
-                    isAttachedToHardwareSession = true,
-                    attachedSessionId = sessionId,
-                    statusText = buildActiveSummary(current.levelingMode, current.voiceFocusMode)
-                )
-            }
-        } else if (current.hasActiveHardwareEffects) {
-            _state.update {
-                it.copy(
-                    isAttachedToHardwareSession = false,
-                    attachedSessionId = sessionId,
-                    statusText = UiText.StringResource(R.string.player_dsp_hal_unavailable)
-                )
-            }
-        } else {
-            _state.update {
-                it.copy(
-                    isAttachedToHardwareSession = false,
-                    attachedSessionId = sessionId,
-                    statusText = null
-                )
-            }
-        }
-    }
-
-    private fun applyProfileToDynamicsProcessing(
-        dp: DynamicsProcessing,
-        state: AudioEffectsState
-    ) {
-        val leveling = state.levelingMode
-        val voiceFocus = state.voiceFocusMode
-
-        // 1. Pre-EQ: Voice Focus / Noise Eraser rumble & hiss shaping
-        val preEq = DynamicsProcessing.Eq(true, voiceFocus != VoiceFocusMode.OFF, PRE_EQ_BANDS)
-        val preCutoffs = floatArrayOf(100f, 320f, 1200f, 3400f, 8000f, 14000f)
-        val preGains = when (voiceFocus) {
-            VoiceFocusMode.OFF -> floatArrayOf(0f, 0f, 0f, 0f, 0f, 0f)
-            VoiceFocusMode.VOICE_FOCUS -> floatArrayOf(-8.0f, 2.5f, 4.5f, 5.0f, -2.0f, -4.0f)
-            VoiceFocusMode.NOISE_ERASER -> floatArrayOf(-12.0f, -1.5f, 4.5f, 5.5f, -6.5f, -9.0f)
-        }
-        for (i in 0 until PRE_EQ_BANDS) {
-            preEq.setBand(i, DynamicsProcessing.EqBand(true, preCutoffs[i], preGains[i]))
-        }
-        dp.setPreEqAllChannelsTo(preEq)
-
-        // 2. 4-Band Multiband Compressor (MBC): Movie / Night Leveling + Noise Gate
-        val mbcEnabled = leveling != AudioLevelingMode.OFF || voiceFocus == VoiceFocusMode.NOISE_ERASER
-        val mbc = DynamicsProcessing.Mbc(true, mbcEnabled, MBC_BANDS)
-        val mbcCutoffs = floatArrayOf(220f, 1000f, 4000f, 16000f)
-        for (i in 0 until MBC_BANDS) {
-            val isSpeechBand = (i == 1 || i == 2)
-            val noiseGateDb = when {
-                voiceFocus == VoiceFocusMode.NOISE_ERASER -> -46f
-                leveling == AudioLevelingMode.NIGHT_MODE -> -58f
-                else -> -72f
-            }
-            val expanderRatio = if (voiceFocus == VoiceFocusMode.NOISE_ERASER) 2.6f else 1.15f
-            val p = when (leveling) {
-                AudioLevelingMode.OFF -> MbcBandParams(15f, 180f, 1.0f, -6f, 6f, 0f, 0f)
-                AudioLevelingMode.GENTLE -> MbcBandParams(
-                    12f, 160f,
-                    if (isSpeechBand) 2.6f else 3.4f,
-                    if (isSpeechBand) -20f else -17f,
-                    8f,
-                    if (isSpeechBand) 3.5f else 2.0f,
-                    if (isSpeechBand) 2.5f else 1.0f
-                )
-                AudioLevelingMode.NIGHT_MODE -> MbcBandParams(
-                    6f, 120f,
-                    if (isSpeechBand) 5.5f else 7.5f,
-                    if (isSpeechBand) -28f else -24f,
-                    10f,
-                    if (isSpeechBand) 7.5f else 4.0f,
-                    if (isSpeechBand) 5.0f else 1.5f
-                )
-            }
-            mbc.setBand(
-                i,
-                DynamicsProcessing.MbcBand(
-                    true, mbcCutoffs[i], p.attackMs, p.releaseMs,
-                    p.ratio, p.thresholdDb, p.kneeDb, noiseGateDb,
-                    expanderRatio, p.preGainDb, p.postGainDb
-                )
-            )
-        }
-        dp.setMbcAllChannelsTo(mbc)
-
-        // 3. Post-EQ: 10-band Graphic Equalizer + Bass Boost shelf + Treble Enhancer shelf + polish
-        val effectiveRg = if (state.replayGainMode != ReplayGainMode.OFF) state.activeReplayGainOffsetDb else 0f
-        val inputGain = (if (state.eqEnabled) state.preampDb else 0f) + effectiveRg
-        dp.setInputGainAllChannelsTo(inputGain.coerceIn(-24f, 24f))
-
-        val bassShelf = (state.bassBoostPercent / 100f) * 7.5f
-        val trebleShelf = (state.trebleEnhancePercent / 100f) * 7.5f
-        val postEqEnabled = state.eqEnabled ||
-            state.bassBoostPercent > 0 ||
-            state.trebleEnhancePercent > 0 ||
-            leveling == AudioLevelingMode.NIGHT_MODE ||
-            voiceFocus != VoiceFocusMode.OFF
-        val postEq = DynamicsProcessing.Eq(true, postEqEnabled, POST_EQ_BANDS)
-        val polishGains = when {
-            voiceFocus == VoiceFocusMode.NOISE_ERASER -> floatArrayOf(-2.5f, -2.0f, -1.0f, 0f, 1.0f, 2.0f, 2.5f, 1.5f, -2.0f, -3.5f)
-            voiceFocus == VoiceFocusMode.VOICE_FOCUS -> floatArrayOf(-2.0f, -1.5f, 0f, 0.5f, 1.5f, 2.0f, 1.5f, 1.0f, -0.5f, -1.0f)
-            leveling == AudioLevelingMode.NIGHT_MODE -> floatArrayOf(-2.5f, -2.0f, -1.0f, 0f, 1.0f, 2.0f, 1.5f, 1.0f, -1.0f, -1.5f)
-            else -> FloatArray(POST_EQ_BANDS)
-        }
-        for (i in 0 until POST_EQ_BANDS) {
-            val eqBandGain = if (state.eqEnabled) state.eqBandGainsDb.getOrElse(i) { 0f } else 0f
-            val bassBonus = when (i) {
-                0 -> bassShelf
-                1 -> bassShelf * 0.85f
-                2 -> bassShelf * 0.45f
-                else -> 0f
-            }
-            val trebleBonus = when (i) {
-                7 -> trebleShelf * 0.45f
-                8 -> trebleShelf * 0.80f
-                9 -> trebleShelf
-                else -> 0f
-            }
-            val combinedGain = (eqBandGain + bassBonus + trebleBonus + polishGains[i])
-                .coerceIn(MIN_BAND_DB, MAX_BAND_DB)
-            postEq.setBand(i, DynamicsProcessing.EqBand(true, EQ_CENTER_HZ[i], combinedGain))
-        }
-        dp.setPostEqAllChannelsTo(postEq)
-
-        // 4. Master Soft-Knee Limiter
-        val limiterEnabled = state.softLimiterEnabled && state.hasActiveHardwareEffects
-        val limiter = when (leveling) {
-            AudioLevelingMode.NIGHT_MODE -> DynamicsProcessing.Limiter(
-                true, limiterEnabled, 0, 2.0f, 80.0f, 10.0f, -1.5f, 1.5f
-            )
-            AudioLevelingMode.GENTLE -> DynamicsProcessing.Limiter(
-                true, limiterEnabled, 0, 3.0f, 100.0f, 6.0f, -2.0f, 0.5f
-            )
-            AudioLevelingMode.OFF -> DynamicsProcessing.Limiter(
-                true, limiterEnabled, 0, 2.5f, 90.0f, 5.0f, -1.0f, 0.0f
-            )
-        }
-        dp.setLimiterAllChannelsTo(limiter)
-    }
-
-    private fun releaseHardwareEffectsOnly() {
+    internal fun releaseHardwareEffectsOnly() {
         dynamicsProcessing?.let { dp ->
             runCatching { dp.enabled = false }
             runCatching { dp.release() }
@@ -1121,40 +770,6 @@ class PlaybackAudioEffectsController(
             input.getOrElse(i) { 0f }.coerceIn(MIN_BAND_DB, MAX_BAND_DB)
         }
 
-    private fun buildActiveSummary(leveling: AudioLevelingMode, voiceFocus: VoiceFocusMode): UiText {
-        val parts = buildList {
-            if (leveling != AudioLevelingMode.OFF) {
-                add(
-                    UiText.StringResource(
-                        R.string.player_dsp_leveling_prefix,
-                        UiText.StringResource(leveling.labelRes)
-                    )
-                )
-            }
-            if (voiceFocus != VoiceFocusMode.OFF) {
-                add(UiText.StringResource(voiceFocus.labelRes))
-            }
-        }
-        return when (parts.size) {
-            0 -> UiText.StringResource(R.string.player_dsp_original_audio)
-            1 -> UiText.StringResource(R.string.player_dsp_active_summary, parts[0])
-            else -> UiText.StringResource(
-                R.string.player_dsp_active_summary,
-                UiText.StringResource(R.string.player_dsp_two_effects, parts[0], parts[1])
-            )
-        }
-    }
-
-    private data class MbcBandParams(
-        val attackMs: Float,
-        val releaseMs: Float,
-        val ratio: Float,
-        val thresholdDb: Float,
-        val kneeDb: Float,
-        val preGainDb: Float,
-        val postGainDb: Float
-    )
-
     companion object {
         const val GRAPHIC_EQ_BAND_COUNT = 10
         const val MIN_BAND_DB = -15f
@@ -1162,9 +777,8 @@ class PlaybackAudioEffectsController(
         const val MAX_CROSSFADE_SECONDS = 12
         val EQ_CENTER_HZ = floatArrayOf(31f, 62f, 125f, 250f, 500f, 1000f, 2000f, 4000f, 8000f, 16000f)
         val EQ_BAND_LABELS = listOf("31 Hz", "62 Hz", "125 Hz", "250 Hz", "500 Hz", "1 kHz", "2 kHz", "4 kHz", "8 kHz", "16 kHz")
-        private const val CHANNEL_COUNT = 2
-        private const val PRE_EQ_BANDS = 6
-        private const val MBC_BANDS = 4
-        private const val POST_EQ_BANDS = GRAPHIC_EQ_BAND_COUNT
+        internal const val PRE_EQ_BANDS = 6
+        internal const val MBC_BANDS = 4
+        internal const val POST_EQ_BANDS = GRAPHIC_EQ_BAND_COUNT
     }
 }

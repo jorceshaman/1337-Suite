@@ -122,6 +122,9 @@ fun TextCodeEditorScreen(
     initialName: String? = null,
     initialCompareMountId: String? = null,
     initialComparePath: String? = null,
+    voiceMemoEncoder: com.danielsapps.suite1337.core.studio.audio.VoiceMemoEncoder? = null,
+    offlineVoiceDictationEngine: com.danielsapps.suite1337.core.studio.audio.OfflineVoiceDictationEngine? = null,
+    aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine? = null,
     onOpenInHexViewer: ((mountId: String?, path: String?, uri: Uri?) -> Unit)? = null,
     onBack: () -> Unit
 ) {
@@ -142,6 +145,8 @@ fun TextCodeEditorScreen(
     var showNewNoteDialog by remember { mutableStateOf(false) }
     var showDeleteNoteConfirm by remember { mutableStateOf(false) }
     var showCompareSheet by remember { mutableStateOf(false) }
+    var showDictationSheet by remember { mutableStateOf(false) }
+    var showDocAiSheet by remember { mutableStateOf(false) }
     var triggeredInitialCompare by remember(initialCompareMountId, initialComparePath) { mutableStateOf(false) }
 
     val openFileLauncher = rememberLauncherForActivityResult(
@@ -297,6 +302,34 @@ fun TextCodeEditorScreen(
                                         onClick = {
                                             showOverflowMenu = false
                                             viewModel.undo()
+                                        }
+                                    )
+                                }
+                                if (offlineVoiceDictationEngine != null || voiceMemoEncoder != null) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.doc_editor_menu_dictate_voice)) },
+                                        leadingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
+                                        onClick = {
+                                            showOverflowMenu = false
+                                            showDictationSheet = true
+                                        }
+                                    )
+                                }
+                                if (aiTextAssistantEngine != null) {
+                                    val isEml = state.fileName.endsWith(".eml", ignoreCase = true)
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                stringResource(
+                                                    if (isEml) R.string.doc_ai_menu_item_email
+                                                    else R.string.doc_ai_menu_item
+                                                )
+                                            )
+                                        },
+                                        leadingIcon = { Icon(Icons.Rounded.Code, contentDescription = null) },
+                                        onClick = {
+                                            showOverflowMenu = false
+                                            showDocAiSheet = true
                                         }
                                     )
                                 }
@@ -983,6 +1016,30 @@ fun TextCodeEditorScreen(
             onOpenBacklink = viewModel::openBacklinkHit,
             onOpenWikiLink = viewModel::openWikiLink,
             onDismiss = { viewModel.setBacklinksSheetOpen(false) }
+        )
+    }
+
+    if (showDictationSheet && (offlineVoiceDictationEngine != null || voiceMemoEncoder != null)) {
+        TextEditorVoiceDictationSheet(
+            documentSourceUri = initialPath ?: initialUri?.toString(),
+            isHiddenOrVault = initialPath?.contains(".nomedia", ignoreCase = true) == true,
+            dictationEngine = offlineVoiceDictationEngine,
+            voiceMemoEncoder = voiceMemoEncoder,
+            onInsertAtCursor = { text -> viewModel.insertTextAtCursor(text) },
+            onDismiss = { showDictationSheet = false }
+        )
+    }
+
+    if (showDocAiSheet && aiTextAssistantEngine != null) {
+        val isEml = state.fileName.endsWith(".eml", ignoreCase = true)
+        DocumentAiAssistantSheet(
+            documentTitle = state.fileName.ifBlank { initialName ?: "document.txt" },
+            excerptLoader = { viewModel.readDocumentExcerptForAi() },
+            assistantEngine = aiTextAssistantEngine,
+            isEmailDocument = isEml,
+            sourcePathOrUri = initialPath ?: initialUri?.toString(),
+            onInsertResult = { answer -> viewModel.insertTextAtCursor("\n$answer\n") },
+            onDismiss = { showDocAiSheet = false }
         )
     }
 

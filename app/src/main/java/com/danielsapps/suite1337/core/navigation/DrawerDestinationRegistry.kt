@@ -71,6 +71,13 @@ object DrawerDestinationRegistry {
 
     const val ITEM_GALLERY_FOLDERS = "gallery_folders"
     const val ITEM_RAW_LUT_STUDIO = "raw_lut_studio"
+    const val ITEM_PRO_RAW_CAMERA_GALLERY = "pro_raw_camera_gallery"
+    const val ITEM_PRO_RAW_CAMERA_STUDIO = "pro_raw_camera_studio"
+    const val ITEM_PHOTO_SCAN_GALLERY = "photo_scan_gallery"
+    const val ITEM_PHOTO_SCAN_STUDIO = "photo_scan_studio"
+    const val ITEM_PHOTO_EDIT_STACK = "photo_edit_stack"
+    const val ITEM_PORTRAIT_STUDIO = "portrait_studio"
+    const val ITEM_BEST_TAKE = "best_take_studio"
     const val ITEM_IOPAINT_STUDIO = "iopaint_studio"
     const val ITEM_VISION_AI_STUDIO = "ai_vision_llm_studio"
     const val ITEM_AI_IMAGE_ENHANCER = "ai_image_enhancer"
@@ -94,6 +101,7 @@ object DrawerDestinationRegistry {
     const val ITEM_PODCASTS = "podcasts"
     const val ITEM_LISTENING_STATS = "listening_stats"
     const val ITEM_INTERNET_RADIO = "internet_radio"
+    const val ITEM_VOLUME_BOOSTER = "volume_booster"
     const val ITEM_AUDIOBOOKSHELF = "audiobookshelf_server"
     const val ITEM_MUSIC_AUDIOBOOKSHELF_LINK = "music_audiobookshelf_link"
     const val ITEM_SMB_SHARE = "remote_smb_share"
@@ -113,7 +121,10 @@ object DrawerDestinationRegistry {
     const val ITEM_FOLDER_SYNC = "folder_sync"
     const val ITEM_TRANSFERS_QUEUE = "transfers_queue"
     const val ITEM_ACTIVITY_QUOTAS = "activity_quotas"
+    const val LEGACY_ITEM_EDIT_HISTORY = "edit_history"
     const val ITEM_SETTINGS = "settings"
+
+    internal const val PATTERN_TRANSFERS_QUEUE = "transfers_queue?tab={tab}"
 
     internal const val PATTERN_SEARCH = "search?query={query}&bucketId={bucketId}"
     internal const val PATTERN_EXPLORER = "explorer?mountId={mountId}&path={path}"
@@ -129,6 +140,11 @@ object DrawerDestinationRegistry {
         "media_studio?uri={uri}&panel={panel}&leveling={leveling}&voiceFocus={voiceFocus}&extractAudio={extractAudio}"
     internal const val PATTERN_LOCAL_AI_STUDIO = "local_ai_studio?tool={tool}&uri={uri}"
     internal const val PATTERN_RAW_LUT_STUDIO = "raw_lut_studio?uri={uri}"
+    internal const val PATTERN_PRO_RAW_CAMERA = "pro_raw_camera"
+    internal const val PATTERN_PHOTO_SCAN = "photo_scan"
+    internal const val PATTERN_PHOTO_EDIT_STACK = "photo_edit_stack?uri={uri}&look={look}"
+    internal const val PATTERN_PORTRAIT_STUDIO = "portrait_studio?uri={uri}"
+    internal const val PATTERN_BEST_TAKE = "best_take_studio"
     internal const val PATTERN_IOPAINT_STUDIO = "iopaint_studio?uri={uri}"
     internal const val PATTERN_VISION_AI_STUDIO = "vision_ai_studio?uri={uri}&bucketId={bucketId}&prompt={prompt}"
     internal const val PATTERN_AI_ENHANCER_STUDIO = "ai_enhancer_studio?uri={uri}"
@@ -144,6 +160,7 @@ object DrawerDestinationRegistry {
     internal const val PATTERN_PODCASTS = "podcasts?tab={tab}"
     internal const val PATTERN_LISTENING_STATS = "listening_stats?range={range}"
     internal const val PATTERN_INTERNET_RADIO = "internet_radio?tab={tab}"
+    internal const val PATTERN_VOLUME_BOOSTER = "volume_booster"
     internal const val PATTERN_MEDIA_PLAYER = "media_player?uri={uri}"
     internal const val PATTERN_INSPECTOR = "inspector?uri={uri}"
     internal const val PATTERN_MEDIA_REPAIR = "media_repair?uri={uri}"
@@ -167,9 +184,51 @@ object DrawerDestinationRegistry {
 
     fun findGroupById(groupId: String): DrawerGroupSpec? = groups.firstOrNull { it.id == groupId }
 
+    private val LEGACY_TRANSFERS_HUB_IDS = setOf(ITEM_ACTIVITY_QUOTAS, "batch_queue", LEGACY_ITEM_EDIT_HISTORY)
+
+    fun migrateStartDestination(raw: String?): String {
+        val clean = raw?.trim().orEmpty()
+        return when {
+            clean.isEmpty() -> ITEM_GALLERY_FOLDERS
+            clean in LEGACY_TRANSFERS_HUB_IDS -> ITEM_TRANSFERS_QUEUE
+            clean.startsWith("transfers_queue") -> ITEM_TRANSFERS_QUEUE
+            else -> clean
+        }
+    }
+
+    fun migrateDrawerSectionOrder(savedOrder: List<String>): List<String> {
+        if (savedOrder.isEmpty()) return savedOrder
+        val seen = LinkedHashSet<String>()
+        savedOrder.forEach { raw ->
+            val mapped = if (raw in LEGACY_TRANSFERS_HUB_IDS) ITEM_TRANSFERS_QUEUE else raw
+            if (mapped.isNotBlank()) seen.add(mapped)
+        }
+        return seen.toList()
+    }
+
+    fun migrateHiddenFeatureIds(hiddenIds: Set<String>): Set<String> {
+        if (hiddenIds.isEmpty()) return hiddenIds
+        var hasLegacy = false
+        val out = LinkedHashSet<String>(hiddenIds.size)
+        hiddenIds.forEach { id ->
+            if (id in LEGACY_TRANSFERS_HUB_IDS) {
+                hasLegacy = true
+            } else {
+                out.add(id)
+            }
+        }
+        if (hasLegacy) {
+            out.add(AppFeature.TRANSFERS_QUEUE.id)
+        }
+        return out
+    }
+
     fun findItemByRouteOrId(raw: String?): DrawerItemSpec? {
         val clean = raw?.trim().orEmpty()
         if (clean.isEmpty()) return null
+        if (clean in LEGACY_TRANSFERS_HUB_IDS || clean.startsWith("transfers_queue")) {
+            return items.firstOrNull { it.id == ITEM_TRANSFERS_QUEUE }
+        }
         return items.firstOrNull { it.id == clean }
             ?: items.firstOrNull { it.route == clean }
             ?: items.firstOrNull { it.navGraphRoutePattern == clean }
@@ -252,11 +311,17 @@ object DrawerDestinationRegistry {
 
         when {
             basePath == "gallery" || basePath == "settings" || basePath == "setup_wizard" ||
-                basePath == "open_source_licenses" || basePath == "batch_queue" ||
+                basePath == "open_source_licenses" ||
                 basePath.startsWith("folder_detail") || basePath.startsWith("media_viewer") -> return true
-            basePath == "transfers_queue" -> return settings.isFeatureVisible(AppFeature.TRANSFERS_QUEUE)
+            basePath == "transfers_queue" || basePath == "batch_queue" || basePath == "edit_history" ->
+                return settings.isFeatureVisible(AppFeature.TRANSFERS_QUEUE)
             basePath == "quick_compare" -> return settings.isFeatureVisible(AppFeature.PHOTO_QUICK_COMPARE)
             basePath == "raw_lut_studio" -> return settings.isFeatureVisible(AppFeature.RAW_LUT_STUDIO)
+            basePath == "pro_raw_camera" -> return settings.isFeatureVisible(AppFeature.PRO_RAW_CAMERA)
+            basePath == "photo_scan" -> return settings.isFeatureVisible(AppFeature.PHOTO_SCAN)
+            basePath == "photo_edit_stack" -> return settings.isFeatureVisible(AppFeature.PHOTO_EDIT_STACK)
+            basePath == "portrait_studio" -> return settings.isFeatureVisible(AppFeature.PORTRAIT_RELIGHT_STUDIO)
+            basePath == "best_take_studio" -> return settings.isFeatureVisible(AppFeature.BEST_TAKE_SWAP)
             basePath == "pdf_viewer" || basePath == "document_scanner" || basePath == "comic_reader" || basePath == "epub_reader" ->
                 return settings.isFeatureVisible(AppFeature.PDF_DOCUMENT_SCANNER)
             basePath == "cryptomator_vaults" ->
@@ -314,6 +379,11 @@ object DrawerDestinationRegistry {
                 "search" -> PATTERN_SEARCH
                 "local_ai_studio" -> PATTERN_LOCAL_AI_STUDIO
                 "raw_lut_studio" -> PATTERN_RAW_LUT_STUDIO
+                "pro_raw_camera" -> PATTERN_PRO_RAW_CAMERA
+                "photo_scan" -> PATTERN_PHOTO_SCAN
+                "photo_edit_stack" -> PATTERN_PHOTO_EDIT_STACK
+                "portrait_studio" -> PATTERN_PORTRAIT_STUDIO
+                "best_take_studio" -> PATTERN_BEST_TAKE
                 "text_code_editor" -> PATTERN_TEXT_CODE_EDITOR
                 "hex_viewer" -> PATTERN_HEX_VIEWER
                 "sqlite_viewer" -> PATTERN_SQLITE_VIEWER
@@ -326,6 +396,7 @@ object DrawerDestinationRegistry {
                 "podcasts" -> PATTERN_PODCASTS
                 "listening_stats" -> PATTERN_LISTENING_STATS
                 "internet_radio" -> PATTERN_INTERNET_RADIO
+                "volume_booster" -> PATTERN_VOLUME_BOOSTER
                 "media_player" -> PATTERN_MEDIA_PLAYER
                 "tracks_audio_sync" -> PATTERN_TRACKS_AUDIO_SYNC
                 "batch_image" -> PATTERN_BATCH_IMAGE
@@ -353,6 +424,12 @@ object DrawerDestinationRegistry {
     fun matchActiveItem(routePattern: String?, argLookup: (String) -> String? = { null }): DrawerItemSpec? {
         if (routePattern.isNullOrBlank()) return null
         return when (routePattern) {
+            PATTERN_RAW_LUT_STUDIO -> items.firstOrNull { it.id == ITEM_RAW_LUT_STUDIO }
+            PATTERN_PRO_RAW_CAMERA -> items.firstOrNull { it.id == ITEM_PRO_RAW_CAMERA_GALLERY }
+            PATTERN_PHOTO_SCAN -> items.firstOrNull { it.id == ITEM_PHOTO_SCAN_GALLERY }
+            PATTERN_PHOTO_EDIT_STACK -> items.firstOrNull { it.id == ITEM_PHOTO_EDIT_STACK }
+            PATTERN_PORTRAIT_STUDIO -> items.firstOrNull { it.id == ITEM_PORTRAIT_STUDIO }
+            PATTERN_BEST_TAKE -> items.firstOrNull { it.id == ITEM_BEST_TAKE }
             PATTERN_EXPLORER -> {
                 val mountIdArg = argLookup("mountId")?.trim().orEmpty()
                 (if (mountIdArg.isNotEmpty()) {
@@ -379,6 +456,7 @@ object DrawerDestinationRegistry {
             PATTERN_PODCASTS -> items.firstOrNull { it.id == ITEM_PODCASTS }
             PATTERN_LISTENING_STATS -> items.firstOrNull { it.id == ITEM_LISTENING_STATS }
             PATTERN_INTERNET_RADIO -> items.firstOrNull { it.id == ITEM_INTERNET_RADIO }
+            PATTERN_VOLUME_BOOSTER -> items.firstOrNull { it.id == ITEM_VOLUME_BOOSTER }
             PATTERN_AI_SUBTITLES_STEMS -> items.firstOrNull { it.id == ITEM_AI_SUBTITLES_STEMS }
             PATTERN_PDF_VIEWER, PATTERN_COMIC_READER, PATTERN_EPUB_READER, "document_scanner" ->
                 items.firstOrNull { it.id == ITEM_PDF_DOCUMENT_SCANNER }
@@ -387,6 +465,8 @@ object DrawerDestinationRegistry {
             "books_docs_shelf" -> items.firstOrNull { it.id == ITEM_BOOKS_DOCS_SHELF }
             "paperless_browser" -> items.firstOrNull { it.id == ITEM_PAPERLESS_NGX }
             "opds_browser" -> items.firstOrNull { it.id == ITEM_OPDS_BOOKS_COMICS }
+            PATTERN_TRANSFERS_QUEUE, "transfers_queue", "batch_queue", "edit_history", ITEM_ACTIVITY_QUOTAS ->
+                items.firstOrNull { it.id == ITEM_TRANSFERS_QUEUE }
             PATTERN_TEXT_CODE_EDITOR -> if (argLookup("mountId")?.trim() == "nextcloud_notes") {
                 items.firstOrNull { it.id == ITEM_NEXTCLOUD_NOTES }
             } else items.firstOrNull { it.id == "text_code_editor" }

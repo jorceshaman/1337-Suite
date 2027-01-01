@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">PMTiles v3 ప్రాంతీయ ఆర్కైవ్ మద్దతు మరియు పిన్ క్లస్టరింగ్‌తో ప్లే-సర్వీసెస్-రహిత ఆఫ్‌లైన్ వెక్టర్ మ్యాప్‌లు.</string>
     <string name="licenses_lib_mapdata_summary">కాంపాక్ట్ బండిల్డ్ ఆఫ్‌లైన్ ప్రపంచ దేశాల వెక్టార్‌లు మరియు 34,302-నగరాల జియోనేమ్స్ రివర్స్-జియోకోడర్.</string>
     <string name="drawer_item_transfers_queue">అప్‌లోడ్‌లు &amp; డౌన్‌లోడ్‌లు</string>
-    <string name="feature_transfers_queue_title">అప్‌లోడ్‌లు &amp; డౌన్‌లోడ్‌లు</string>
+    <string name="drawer_item_transfers_activity_quotas">బదిలీలు, కార్యాచరణ &amp; కోటాలు</string>
+    <string name="drawer_sub_transfers_activity_quotas">యాక్టివ్ అప్‌లోడ్‌లు/డౌన్‌లోడ్‌లు, సవరణలు &amp; మార్పిడులు, సమగ్ర చరిత్ర మరియు సర్వర్ వినియోగ పరిమితులు</string>
+    <string name="feature_transfers_queue_title">బదిలీలు, కార్యాచరణ &amp; కోటాలు</string>
     <string name="feature_transfers_queue_desc">ప్రతి మాడ్యూల్‌లోని యాక్టివ్, పాజ్ చేసిన, ఆలస్యమైన మరియు పునఃప్రారంభించదగిన .1337part బదిలీల కోసం ఏకీకృత క్యూ</string>
     <string name="settings_transfers_queue_search_sub">లైవ్ వేగం, ఆలస్య కారణాలు, పాక్షిక .1337part ఫైళ్లను మరియు పునఃప్రారంభ నియంత్రణలను చూడండి</string>
     <string name="thumbs_db_settings_card_sub">మిర్రర్డ్ ప్యాక్డ్ బైనరీ థంబ్‌నెయిల్స్ నిల్వ చేసే లోకల్ ఫోల్డర్. 1337db డేటాబేస్‌లు (ఇమేజ్‌లను లేదా రిమోట్ షేర్ ప్యాక్‌లను ఎప్పుడూ వదులుకోకండి)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">వైరుధ్య ఫైళ్లను దాటవేయి</string>
     <string name="settings_network_history_retention_title">బదిలీ &amp; జాబ్ చరిత్ర నిలుపుదల</string>
     <string name="settings_network_history_retention_sub">పూర్తయిన మరియు విఫలమైన అంశాలు బదిలీల క్యూ చరిత్రలో ఎంతకాలం ఉండాలి.</string>
+    <string name="settings_history_save_title">బదిలీ &amp; జాబ్ చరిత్రను సేవ్ చేయండి</string>
+    <string name="settings_history_save_sub">పూర్తయిన మరియు విఫలమైన బదిలీలు, సవరణలు మరియు మార్పిడుల లాగ్‌ను ఉంచండి. ఆఫ్ చేయడం వలన ఫైల్‌లను తొలగించకుండానే సేవ్ చేసిన లాగ్‌లు వెంటనే క్లియర్ అవుతాయి.</string>
+    <string name="settings_history_exclude_private_title">దాచిన &amp; వాల్ట్ ఐటెమ్‌లను మినహాయించండి</string>
+    <string name="settings_history_exclude_private_sub">చరిత్ర నుండి .nomedia ఫోల్డర్లు, దాచిన LAN షేర్లు, Cryptomator వాల్ట్‌లు మరియు లాక్ చేయబడిన ఫోల్డర్‌లను దాచండి.</string>
     <string name="settings_history_retention_1d">24 గంటలు</string>
     <string name="settings_history_retention_7d">7 రోజులు</string>
     <string name="settings_history_retention_30d">30 రోజులు (డిఫాల్ట్)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">16 MiB వరకు పూర్తి SHA-256</string>
     <string name="thumb_hash_threshold_64mb">64 MiB వరకు పూర్తి SHA-256</string>
     <string name="thumb_hash_threshold_always_full">ఎల్లప్పుడూ పూర్తి SHA-256ని చదవండి</string>
+    <string name="feature_volume_booster_title">వాల్యూమ్ బూస్టర్ &amp; యాంటీ-క్లిప్ గార్డ్</string>
+    <string name="feature_volume_booster_desc">సాఫ్ట్-నీ లిమిటర్, హెడ్‌సెట్ సేఫ్టీ రీసెట్ మరియు క్విక్ సెట్టింగ్స్ టైల్‌తో +15 dB వరకు ఇన్-యాప్ మరియు ఎక్స్‌టర్నల్-యాప్ లౌడ్‌నెస్ ఎన్‌హాన్సర్ బూస్టర్</string>
+    <string name="drawer_item_volume_booster">వాల్యూమ్ బూస్టర్</string>
+    <string name="drawer_sub_volume_booster">ఇన్-యాప్ &amp; సిస్టమ్ బూస్ట్ (+15 dB)</string>
+    <string name="booster_qs_tile_label">వాల్యూమ్ బూస్ట్</string>
+    <string name="booster_qs_tile_off">ఆఫ్</string>
+    <string name="booster_qs_tile_disabled">దాచబడింది</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">ప్రో RAW కెమెరా</string>
+    <string name="feature_pro_raw_camera_desc">మాన్యువల్ కెమెరా2 DNG RAW క్యాప్చర్, అన్‌బిన్డ్ 50/200 MP, లాగ్/HLG 10-బిట్ .cube LUT వీడియో, మరియు OEM 200 MP ఆటో-ఇంజెస్ట్ బ్రిడ్జ్</string>
+    <string name="drawer_item_pro_raw_camera">ప్రో RAW కెమెరా</string>
+    <string name="drawer_sub_pro_raw_camera">మాన్యువల్ DNG, 50/200 MP, లాగ్/HLG LUT వీడియో</string>
+    <string name="shortcut_pro_camera_short">ప్రో కెమెరా</string>
+    <string name="shortcut_pro_camera_long">ప్రో RAW కెమెరాను తెరవండి</string>
+    <string name="leveler_qs_tile_label">మీడియా లెవెలర్</string>
+    <string name="leveler_qs_tile_off">ఆఫ్</string>
+    <string name="leveler_qs_tile_disabled">దాచబడింది</string>
+    <string name="leveler_qs_tile_card_title">మీడియా లెవెలర్ టైల్</string>
+    <string name="leveler_qs_tile_card_sub">ఆండ్రాయిడ్ క్విక్ సెట్టింగ్‌ల నుండి నేరుగా మీ చివరి యాక్టివ్ లైవ్ లెవెలర్ ప్రీసెట్‌ను టోగుల్ చేయండి</string>
+    <string name="settings_opened_brightness_title">మీడియాను తెరిచినప్పుడు బ్రైట్‌నెస్</string>
+    <string name="settings_opened_brightness_sub">ఏదైనా ఫోటో, RAW లేదా వీడియోను చూస్తున్నప్పుడు విండో బ్రైట్‌నెస్ వర్తించబడుతుంది (నిష్క్రమించినప్పుడు ఆటోమేటిక్‌గా పునరుద్ధరించబడుతుంది)</string>
+    <string name="settings_opened_brightness_system_label">సిస్టమ్ డిఫాల్ట్</string>
+    <string name="settings_opened_brightness_system_sub">ఎడమ అంచు డ్రాగ్‌తో సర్దుబాటు చేసే వరకు పరికర బ్రైట్‌నెస్‌ను అనుసరించండి</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">ఎల్లప్పుడూ 100%</string>
+    <string name="settings_opened_brightness_100_sub">ప్రతి ఫోటో, RAW మరియు వీడియోను గరిష్ట బ్రైట్‌నెస్‌తో తెరవండి</string>
+    <string name="settings_opened_brightness_custom_label">కస్టమ్ ఫిక్స్‌డ్ లెవెల్</string>
+    <string name="settings_opened_brightness_custom_sub">ప్రతి మీడియా ఐటమ్‌ను స్థిరమైన బ్రైట్‌నెస్ శాతంతో తెరవండి</string>
+    <string name="settings_opened_brightness_remember_label">చివరి వ్యూయర్ లెవెల్‌ను గుర్తుంచుకోండి</string>
+    <string name="settings_opened_brightness_remember_sub">వ్యూయర్‌లో చివరిగా డ్రాగ్ చేసిన బ్రైట్‌నెస్‌ను మళ్లీ వర్తింపజేయండి</string>
+    <string name="settings_opened_brightness_custom_slider">కస్టమ్ బ్రైట్‌నెస్: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">హారిజాంటల్ డ్రాగ్ ఫైన్-సీక్</string>
+    <string name="settings_video_drag_seek_sub">తదుపరి/మునుపటి మీడియాకు స్వైప్ చేయడానికి బదులుగా, ప్లే అవుతున్న వీడియోలపై పొజిషన్‌ను స్క్రబ్ చేయడానికి ఎడమ/కుడికి డ్రాగ్ చేయండి</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">వాల్యూమ్-అప్ కీ బూస్ట్ 100% కంటే ఎక్కువ</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">హార్డ్‌వేర్ వాల్యూమ్-అప్ ద్వారా వ్యూయర్‌లో బూస్ట్‌ను 100% నుండి 200% వరకు +10% ఇంక్రిమెంట్లలో పెంచడానికి అనుమతించండి</string>
 </resources>

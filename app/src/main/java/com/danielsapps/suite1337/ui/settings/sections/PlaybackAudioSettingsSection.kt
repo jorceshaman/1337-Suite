@@ -102,6 +102,7 @@ internal fun PlaybackAudioSettingsSection(
         "libgme", "chiptune", "peq", "parametric", "autoeq", "bs2b", "crossfeed", "dac", "usb",
         "bit-perfect", "listenbrainz", "maloja", "scrobble", "duplicate", "corrupt", "scanner",
         "auto-hide", "autohide", "delay", "controls", "replaygain", "crossfade", "skin", "theme",
+        "brightness", "leveler", "dialogue", "movie night", "boost", "200%", "seek", "volume key",
         "visualizer", "rewind", "audiobook", "silence", "radio", "radiobrowser", "timeshift", "headset",
         "logos", "dvr", "alarm", "cast", "android auto", "car", "automotive", "cabin", "unknown sources", "sideload"
     )
@@ -112,6 +113,12 @@ internal fun PlaybackAudioSettingsSection(
     VideoControlsAutoHideDelayCard(
         currentSeconds = settings.videoControlsAutoHideSeconds,
         onSelectSeconds = onSetVideoControlsAutoHideSeconds
+    )
+    com.danielsapps.suite1337.ui.settings.OpenedMediaBrightnessCard(
+        mode = settings.openedMediaBrightnessMode,
+        customPercent = settings.openedMediaCustomBrightnessPercent,
+        onSelectMode = dropdownCallbacks.onSetOpenedMediaBrightnessMode,
+        onSelectCustomPercent = dropdownCallbacks.onSetOpenedMediaCustomBrightnessPercent
     )
 
     SettingsSectionCard(title = stringResource(R.string.settings_playback_section_title)) {
@@ -146,6 +153,18 @@ internal fun PlaybackAudioSettingsSection(
                 onCheckedChange = onSetBackgroundAudioEnabled
             )
         }
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_video_drag_seek_title),
+            subtitle = stringResource(R.string.settings_video_drag_seek_sub),
+            checked = settings.videoHorizontalDragSeekEnabled,
+            onCheckedChange = dropdownCallbacks.onSetVideoHorizontalDragSeekEnabled
+        )
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_video_vol_key_boost_title),
+            subtitle = stringResource(R.string.settings_video_vol_key_boost_sub),
+            checked = settings.allowVolumeKeyBoostOver100,
+            onCheckedChange = dropdownCallbacks.onSetAllowVolumeKeyBoostOver100
+        )
 
         if (showMidiPref) {
             if (showDecoderPref || showPipPref || showBackgroundAudioPref) {

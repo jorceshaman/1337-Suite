@@ -42,6 +42,12 @@ internal fun AppNavHostNowPlayingHost(
 ) {
     if (!showNowPlayingSheetState.value || !audioSession.hasActiveSession) return
     val readAlongState by container.readAlongSyncController.state.collectAsStateWithLifecycle()
+    val showBoosterChip = settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)
+    val boosterBoostPct by if (showBoosterChip) {
+        container.volumeBoosterEngine.state.collectAsStateWithLifecycle()
+    } else {
+        remember { mutableStateOf(com.danielsapps.suite1337.core.media.booster.VolumeBoosterRuntimeState()) }
+    }
     var showCompanionPicker by remember { mutableStateOf(false) }
     val activeUriStr = audioSession.currentTrack?.uri?.toString()
     val activeTrackRow = remember(activeUriStr, container.isAppDatabaseInitialized) {
@@ -65,6 +71,11 @@ internal fun AppNavHostNowPlayingHost(
         onReshuffle = container.folderAudioSessionController::reshuffle,
         onCycleRepeat = container.folderAudioSessionController::cycleRepeatMode,
         onSelectSpeed = container.folderAudioSessionController::setPlaybackSpeed,
+        onSetPitchSemitones = container.folderAudioSessionController::setPitchSemitones,
+        onSetTune432Hz = container.folderAudioSessionController::setTune432Hz,
+        audioSpectrogramAnalyzer = container.audioSpectrogramAnalyzer,
+        audioRingtoneSetter = container.audioRingtoneSetter,
+        mediaChapterEditorService = container.mediaChapterEditorService,
         onSetSleepTimerMinutes = container.folderAudioSessionController::setSleepTimerMinutes,
         onSelectLevelingMode = container.folderAudioSessionController::setAudioLevelingMode,
         onSelectVoiceFocusMode = container.folderAudioSessionController::setVoiceFocusMode,
@@ -191,7 +202,14 @@ internal fun AppNavHostNowPlayingHost(
                 navController.navigate(route) { launchSingleTop = true }
             }
         },
-        onOpenLinkCompanionPicker = { showCompanionPicker = true }
+        onOpenLinkCompanionPicker = { showCompanionPicker = true },
+        volumeBoostPercent = boosterBoostPct.boostPercent,
+        onOpenVolumeBooster = if (showBoosterChip) {
+            {
+                showNowPlayingSheetState.value = false
+                navController.navigate(AppRoutes.VOLUME_BOOSTER) { launchSingleTop = true }
+            }
+        } else null
     )
     if (showCompanionPicker && audioSession.currentTrack != null) {
         val curTrack = audioSession.currentTrack

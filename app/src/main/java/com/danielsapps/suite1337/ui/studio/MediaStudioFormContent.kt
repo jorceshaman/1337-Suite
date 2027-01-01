@@ -214,6 +214,7 @@ internal fun MediaStudioScreenContent(
     onClearExternalSubtitle: () -> Unit = {},
     onAutoGenerateSubtitles: (() -> Unit)? = null,
     onOpenStemsDialogueRemix: (() -> Unit)? = null,
+    onOpenAudioMagicEraser: (() -> Unit)? = null,
     onTagTitleChange: (String) -> Unit = {},
     onTagArtistChange: (String) -> Unit = {},
     onTagAlbumChange: (String) -> Unit = {},
@@ -236,7 +237,9 @@ internal fun MediaStudioScreenContent(
     onOpenLayerEditor: (() -> Unit)? = null,
     onOpenMaskingCanvas: (() -> Unit)? = null,
     onOpenRawLutStudio: (() -> Unit)? = null,
+    onOpenPhotoEditStack: (() -> Unit)? = null,
     onOpenMultiClipMerger: (() -> Unit)? = null,
+    advancedVideoToolsSlot: (@Composable () -> Unit)? = null,
     onToggleHistogram: () -> Unit = {},
     onToggleClippingZebra: () -> Unit = {},
     onImportLutClick: (() -> Unit)? = null,
@@ -498,6 +501,7 @@ internal fun MediaStudioScreenContent(
                                     onOpenLayerEditor = onOpenLayerEditor,
                                     onOpenMaskingCanvas = onOpenMaskingCanvas,
                                     onOpenRawLutStudio = onOpenRawLutStudio,
+                                    onOpenPhotoEditStack = onOpenPhotoEditStack,
                                     onImportLutClick = onImportLutClick,
                                     onSelectLut = onSelectLut,
                                     onLutIntensityChange = onLutIntensityChange,
@@ -545,6 +549,11 @@ internal fun MediaStudioScreenContent(
                                                 Text(stringResource(R.string.studio_action_split_stems_dialogue))
                                             }
                                         }
+                                        if (onOpenAudioMagicEraser != null) {
+                                            OutlinedButton(onClick = onOpenAudioMagicEraser, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp)) {
+                                                Text(stringResource(R.string.audio_magic_eraser_open_btn))
+                                            }
+                                        }
                                     }
                                 }
                                 if (caps.showSubtitleSection) {
@@ -571,6 +580,7 @@ internal fun MediaStudioScreenContent(
                                         )
                                     }
                                 }
+                                advancedVideoToolsSlot?.invoke()
                                 if (showFfmpegConsoleButton) {
                                     OutlinedButton(onClick = onOpenFfmpegConsole, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                                         Icon(Icons.Default.Terminal, contentDescription = null)

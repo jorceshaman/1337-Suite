@@ -163,7 +163,11 @@ fun GalleryQuickSettingsMenuBox(
     onSetShowUnlockedLanFolders: ((Boolean) -> Unit)? = null,
     showQuickMediaFilter: Boolean = false,
     activeMediaFilter: GalleryMediaFilter = GalleryMediaFilter.ALL,
-    onSelectMediaFilter: ((GalleryMediaFilter) -> Unit)? = null
+    onSelectMediaFilter: ((GalleryMediaFilter) -> Unit)? = null,
+    collapseNestedFolderTrees: Boolean = false,
+    onSetCollapseNestedFolderTrees: ((Boolean) -> Unit)? = null,
+    subfolderGroupingMaxDepth: Int = 1,
+    onSetSubfolderGroupingMaxDepth: ((Int) -> Unit)? = null
 ) {
     Box {
         IconButton(
@@ -195,7 +199,11 @@ fun GalleryQuickSettingsMenuBox(
             onSetShowUnlockedLanFolders = onSetShowUnlockedLanFolders,
             showQuickMediaFilter = showQuickMediaFilter,
             activeMediaFilter = activeMediaFilter,
-            onSelectMediaFilter = onSelectMediaFilter
+            onSelectMediaFilter = onSelectMediaFilter,
+            collapseNestedFolderTrees = collapseNestedFolderTrees,
+            onSetCollapseNestedFolderTrees = onSetCollapseNestedFolderTrees,
+            subfolderGroupingMaxDepth = subfolderGroupingMaxDepth,
+            onSetSubfolderGroupingMaxDepth = onSetSubfolderGroupingMaxDepth
         )
     }
 }
@@ -222,7 +230,11 @@ fun GalleryQuickSettingsDropdown(
     onSetShowUnlockedLanFolders: ((Boolean) -> Unit)? = null,
     showQuickMediaFilter: Boolean = false,
     activeMediaFilter: GalleryMediaFilter = GalleryMediaFilter.ALL,
-    onSelectMediaFilter: ((GalleryMediaFilter) -> Unit)? = null
+    onSelectMediaFilter: ((GalleryMediaFilter) -> Unit)? = null,
+    collapseNestedFolderTrees: Boolean = false,
+    onSetCollapseNestedFolderTrees: ((Boolean) -> Unit)? = null,
+    subfolderGroupingMaxDepth: Int = 1,
+    onSetSubfolderGroupingMaxDepth: ((Int) -> Unit)? = null
 ) {
     val (activeSortField, isAscending) = GalleryQuickSortField.fromSortOption(sortOption)
 
@@ -294,6 +306,49 @@ fun GalleryQuickSettingsDropdown(
                         enabled = lanSwitchEnabled
                     )
                 }
+            }
+            HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+        }
+
+        if (onSetCollapseNestedFolderTrees != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clickable { onSetCollapseNestedFolderTrees(!collapseNestedFolderTrees) }
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_gallery_collapse_nested_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                SuiteSwitch(
+                    checked = collapseNestedFolderTrees,
+                    onCheckedChange = onSetCollapseNestedFolderTrees
+                )
+            }
+            if (onSetSubfolderGroupingMaxDepth != null) {
+                val depthLabels = mapOf(
+                    0 to stringResource(R.string.gallery_subfolder_depth_0),
+                    1 to stringResource(R.string.gallery_subfolder_depth_1),
+                    2 to stringResource(R.string.gallery_subfolder_depth_2),
+                    3 to stringResource(R.string.gallery_subfolder_depth_3)
+                )
+                com.danielsapps.suite1337.ui.settings.components.SettingsDropdownRow(
+                    title = stringResource(R.string.gallery_subfolder_depth_title),
+                    options = listOf(0, 1, 2, 3),
+                    selectedOption = subfolderGroupingMaxDepth.coerceIn(0, 3),
+                    optionLabel = { depthLabels[it] ?: "$it" },
+                    onOptionSelected = onSetSubfolderGroupingMaxDepth,
+                    enabled = collapseNestedFolderTrees,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
             }
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
         }

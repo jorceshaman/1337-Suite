@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Kat vektè offline san Play-Services ak sipò achiv rejyonal PMTiles v3 ak gwoupman peny.</string>
     <string name="licenses_lib_mapdata_summary">Vektè peyi mondyal offline ak 34,302-vil GeoNames reverse-geocoder ki pake.</string>
     <string name="drawer_item_transfers_queue">Telechajman &amp; Upload</string>
-    <string name="feature_transfers_queue_title">Telechajman &amp; Upload</string>
+    <string name="drawer_item_transfers_activity_quotas">Transfè, Aktivite &amp; Kota</string>
+    <string name="drawer_sub_transfers_activity_quotas">Upload/download aktif, modifikasyon &amp; konvèsyon, istwa inifye, ak limit itilizasyon sèvè</string>
+    <string name="feature_transfers_queue_title">Transfè, Aktivite &amp; Kota</string>
     <string name="feature_transfers_queue_desc">Keu inifye pou transfè .1337part aktif, an poz, reta, ak ki ka reprann nan tout modil</string>
     <string name="settings_transfers_queue_search_sub">Gade vitès an dirèk, rezon ki fè reta, fichye .1337part pasyèl, ak kontwòl pou reprann</string>
     <string name="thumbs_db_settings_card_sub">Dosye lokal ki estoke vèsyon glas (mirrored) pou achiv binè vignettes 1337db (pa janm pèdi imaj oswa pake pataje adistans)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Sote fichye ki an konfli yo</string>
     <string name="settings_network_history_retention_title">Retansyon Transfè ak Istorik Travay</string>
     <string name="settings_network_history_retention_sub">Konbyen tan atik ki fini ak sa ki echwe yo rete nan Istorik Ranje Transfè a.</string>
+    <string name="settings_history_save_title">Sove Istwa Transfè &amp; Travay</string>
+    <string name="settings_history_save_sub">Kenbe yon jounal transfè, modifikasyon, ak konvèsyon ki fini ak ki echwe. Dezaktive sa a ap efase jounal ki sove yo imedyatman san yo pa efase dosye yo.</string>
+    <string name="settings_history_exclude_private_title">Exclude Atik Kache &amp; Vault</string>
+    <string name="settings_history_exclude_private_sub">Kache dosye .nomedia, pataj LAN ki lye ak kache, vault Cryptomator, ak dosye ki fèmen nan Istwa.</string>
     <string name="settings_history_retention_1d">24 Lè</string>
     <string name="settings_history_retention_7d">7 Jou</string>
     <string name="settings_history_retention_30d">30 Jou (Defo)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 konplè jiska 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 konplè jiska 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Toujou li SHA-256 konplè</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-Clip Guard</string>
+    <string name="feature_volume_booster_desc">Ogmante LoudnessEnhancer nan aplikasyon ak ekstèn jiska +15 dB ak limit soft-knee, re-inisyalizasyon sekirite kask, ak kizin Paramèt Rapid</string>
+    <string name="drawer_item_volume_booster">Anplifikatè Volim</string>
+    <string name="drawer_sub_volume_booster">Ogmante nan aplikasyon &amp; sistèm (+15 dB)</string>
+    <string name="booster_qs_tile_label">Ogmante Volim</string>
+    <string name="booster_qs_tile_off">Koupe</string>
+    <string name="booster_qs_tile_disabled">Kache</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Kamera Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Kaptire manyèl Kamera2 DNG RAW, san bin 50/200 MP, videyo Log/HLG 10-bit .cube LUT, ak pon OEM 200 MP oto-anjèst</string>
+    <string name="drawer_item_pro_raw_camera">Kamera Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">Manyèl DNG, 50/200 MP, videyo Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">Kamera Pro</string>
+    <string name="shortcut_pro_camera_long">Louvri Kamera Pro RAW</string>
+    <string name="leveler_qs_tile_label">Nivelè Medya</string>
+    <string name="leveler_qs_tile_off">Koupe</string>
+    <string name="leveler_qs_tile_disabled">Kache</string>
+    <string name="leveler_qs_tile_card_title">Mozayik Nivelè Medya</string>
+    <string name="leveler_qs_tile_card_sub">Aktive dènye prereglaj Live Leveler ou a dirèkteman nan Anviwònman Rapid Android</string>
+    <string name="settings_opened_brightness_title">Klète Lè W ap Louvri Medya</string>
+    <string name="settings_opened_brightness_sub">Klète fenèt aplike pandan w ap gade nenpòt foto, RAW, oswa videyo (retabli otomatikman lè w soti)</string>
+    <string name="settings_opened_brightness_system_label">Defo Sistèm</string>
+    <string name="settings_opened_brightness_system_sub">Swiv klète aparèy jiskaske li ajiste ak glisman bò gòch la</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Toujou 100%</string>
+    <string name="settings_opened_brightness_100_sub">Louvri chak foto, RAW, ak videyo nan klète maksimòm</string>
+    <string name="settings_opened_brightness_custom_label">Nivo Fiks Koutim</string>
+    <string name="settings_opened_brightness_custom_sub">Louvri chak atik medya nan yon pousantaj klète fiks</string>
+    <string name="settings_opened_brightness_remember_label">Sonje Dènye Nivo Gade</string>
+    <string name="settings_opened_brightness_remember_sub">Re-aplike dènye klète ki te trennen andedan vizyè a</string>
+    <string name="settings_opened_brightness_custom_slider">Klète Koutim: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Chèche-Presizyon pa Glisman Orizontal</string>
+    <string name="settings_video_drag_seek_sub">Glise agoch/adwat sou videyo k ap jwe pou chèche pozisyon olye w glise pou pwochen/anvan medya</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Ogmante Volim-Anwo pi lwen pase 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Kite kle Volim-Anwo pyès ki nan konpitè a ogmante klète anndan vizyè a pa ogmantasyon +10% pase 100% jiska 200%</string>
 </resources>

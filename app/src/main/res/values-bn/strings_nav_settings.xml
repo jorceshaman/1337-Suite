@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">PMTiles v3 রিজিওনাল আর্কাইভ সাপোর্ট এবং পিন ক্লাস্টারিং সহ প্লে-সার্ভিস-মুক্ত অফলাইন ভেক্টর ম্যাপ।</string>
     <string name="licenses_lib_mapdata_summary">কমপ্যাক্ট বান্ডেলড অফলাইন ওয়ার্ল্ড কান্ট্রি ভেক্টর এবং ৩৪,৩০২-সিটি জিওনেমস রিভার্স-জিওকোডার।</string>
     <string name="drawer_item_transfers_queue">আপলোড এবং ডাউনলোড</string>
-    <string name="feature_transfers_queue_title">আপলোড এবং ডাউনলোড</string>
+    <string name="drawer_item_transfers_activity_quotas">স্থানান্তর, কার্যকলাপ এবং কোটা</string>
+    <string name="drawer_sub_transfers_activity_quotas">সক্রিয় আপলোড/ডাউনলোড, সম্পাদনা এবং রূপান্তর, ইউনিফাইড হিস্ট্রি এবং সার্ভার ব্যবহারের সীমা</string>
+    <string name="feature_transfers_queue_title">স্থানান্তর, কার্যকলাপ এবং কোটা</string>
     <string name="feature_transfers_queue_desc">প্রতিটি মডিউল জুড়ে সক্রিয়, বিরতি দেওয়া, বিলম্বিত এবং পুনরায় শুরুযোগ্য .1337part ট্রান্সফারের জন্য সমন্বিত কিউ</string>
     <string name="settings_transfers_queue_search_sub">লাইভ গতি, বিলম্বের কারণ, আংশিক .1337part ফাইল এবং পুনরায় শুরু করার নিয়ন্ত্রণ দেখুন</string>
     <string name="thumbs_db_settings_card_sub">মিরর করা প্যাক করা বাইনারি থাম্বস সংরক্ষণ করার জন্য স্থানীয় ফোল্ডার। 1337db ডেটাবেস (কখনও আলগা ছবি বা রিমোট শেয়ার প্যাক নয়)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">দ্বন্দ্বপূর্ণ ফাইলগুলো এড়িয়ে যান</string>
     <string name="settings_network_history_retention_title">ট্রান্সফার এবং জব হিস্ট্রি সংরক্ষণ</string>
     <string name="settings_network_history_retention_sub">সম্পন্ন এবং ব্যর্থ আইটেমগুলো ট্রান্সফার কিউ হিস্ট্রিতে কতক্ষণ থাকবে।</string>
+    <string name="settings_history_save_title">ট্রান্সফার এবং জব হিস্ট্রি সেভ করুন</string>
+    <string name="settings_history_save_sub">সম্পন্ন এবং ব্যর্থ স্থানান্তর, সম্পাদনা এবং রূপান্তরের একটি লগ রাখুন। বন্ধ করলে ফাইল মুছে না ফেলে অবিলম্বে সংরক্ষিত লগগুলি সাফ হয়ে যায়।</string>
+    <string name="settings_history_exclude_private_title">লুকানো এবং ভল্ট আইটেম বাদ দিন</string>
+    <string name="settings_history_exclude_private_sub">.nomedia ফোল্ডার, লুকানো LAN শেয়ার, Cryptomator ভল্ট এবং লক করা ফোল্ডারগুলি হিস্ট্রি থেকে লুকিয়ে রাখুন।</string>
     <string name="settings_history_retention_1d">২৪ ঘণ্টা</string>
     <string name="settings_history_retention_7d">7 দিন</string>
     <string name="settings_history_retention_30d">৩০ দিন (ডিফল্ট)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">16 MiB পর্যন্ত সম্পূর্ণ SHA-256</string>
     <string name="thumb_hash_threshold_64mb">64 MiB পর্যন্ত সম্পূর্ণ SHA-256</string>
     <string name="thumb_hash_threshold_always_full">সর্বদা সম্পূর্ণ SHA-256 পড়ুন</string>
+    <string name="feature_volume_booster_title">ভলিউম বুস্টার ও অ্যান্টি-ক্লিপ গার্ড</string>
+    <string name="feature_volume_booster_desc">সফট-নি লিমিটার, হেডসেট সেফটি রিসেট এবং কুইক সেটিংস টাইল সহ +১৫ dB পর্যন্ত ইন-অ্যাপ এবং এক্সটার্নাল-অ্যাপ লাউডনেস এনহ্যান্সার বুস্টার</string>
+    <string name="drawer_item_volume_booster">ভলিউম বুস্টার</string>
+    <string name="drawer_sub_volume_booster">ইন-অ্যাপ ও সিস্টেম বুস্ট (+১৫ dB)</string>
+    <string name="booster_qs_tile_label">ভলিউম বুস্ট</string>
+    <string name="booster_qs_tile_off">বন্ধ</string>
+    <string name="booster_qs_tile_disabled">লুকানো</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">প্রো RAW ক্যামেরা</string>
+    <string name="feature_pro_raw_camera_desc">ম্যানুয়াল Camera2 DNG RAW ক্যাপচার, আনবিনড 50/200 MP, Log/HLG 10-বিট .cube LUT ভিডিও এবং OEM 200 MP অটো-ইনজেস্ট ব্রিজ</string>
+    <string name="drawer_item_pro_raw_camera">প্রো RAW ক্যামেরা</string>
+    <string name="drawer_sub_pro_raw_camera">ম্যানুয়াল DNG, 50/200 MP, Log/HLG LUT ভিডিও</string>
+    <string name="shortcut_pro_camera_short">প্রো ক্যামেরা</string>
+    <string name="shortcut_pro_camera_long">প্রো RAW ক্যামেরা খুলুন</string>
+    <string name="leveler_qs_tile_label">মিডিয়া লেভেলার</string>
+    <string name="leveler_qs_tile_off">বন্ধ</string>
+    <string name="leveler_qs_tile_disabled">লুকানো</string>
+    <string name="leveler_qs_tile_card_title">মিডিয়া লেভেলার টাইল</string>
+    <string name="leveler_qs_tile_card_sub">অ্যান্ড্রয়েড কুইক সেটিংস থেকে সরাসরি আপনার সর্বশেষ সক্রিয় লাইভ লেভেলার প্রিসেট টগল করুন</string>
+    <string name="settings_opened_brightness_title">মিডিয়া খোলার সময় উজ্জ্বলতা</string>
+    <string name="settings_opened_brightness_sub">যেকোনো ছবি, RAW বা ভিডিও দেখার সময় উইন্ডোর উজ্জ্বলতা প্রয়োগ করা হয় (প্রস্থান করার সময় স্বয়ংক্রিয়ভাবে পুনরুদ্ধার হয়)</string>
+    <string name="settings_opened_brightness_system_label">সিস্টেম ডিফল্ট</string>
+    <string name="settings_opened_brightness_system_sub">বাম-প্রান্তে ড্র্যাগ করে সামঞ্জস্য না করা পর্যন্ত ডিভাইসের উজ্জ্বলতা অনুসরণ করুন</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">সর্বদা ১০০%</string>
+    <string name="settings_opened_brightness_100_sub">প্রতিটি ছবি, RAW এবং ভিডিও সর্বোচ্চ উজ্জ্বলতায় খুলুন</string>
+    <string name="settings_opened_brightness_custom_label">কাস্টম নির্দিষ্ট লেভেল</string>
+    <string name="settings_opened_brightness_custom_sub">প্রতিটি মিডিয়া আইটেম একটি নির্দিষ্ট উজ্জ্বলতার শতাংশে খুলুন</string>
+    <string name="settings_opened_brightness_remember_label">শেষ ভিউয়ার লেভেল মনে রাখুন</string>
+    <string name="settings_opened_brightness_remember_sub">ভিউয়ারের ভেতরে সর্বশেষ টেনে আনা উজ্জ্বলতা পুনরায় প্রয়োগ করুন</string>
+    <string name="settings_opened_brightness_custom_slider">কাস্টম উজ্জ্বলতা: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">অনুভূমিক ড্র্যাগ ফাইন-সিক</string>
+    <string name="settings_video_drag_seek_sub">পরবর্তী/পূর্ববর্তী মিডিয়াতে সোয়াইপ করার পরিবর্তে ভিডিও চালানোর সময় পজিশন স্ক্রাব করতে বামে/ডানে ড্র্যাগ করুন</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">ভলিউম-আপ কি দিয়ে ১০০%-এর বেশি বুস্ট</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">হার্ডওয়্যার ভলিউম-আপ কী-এর মাধ্যমে ভিউয়ারের ভেতরে ১০০%-এর বেশি বুস্ট ১০% ধাপে ২০০% পর্যন্ত বাড়ানোর অনুমতি দিন</string>
 </resources>

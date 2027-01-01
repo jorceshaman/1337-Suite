@@ -205,7 +205,24 @@ class ExplorerThumbnailCoilFetcher(
         activeEpoch: Long?
     ): ByteArray? {
         val parentFolder = ExplorerPathUtils.parentPath(node.path, "/") ?: "/"
-        val entry: SmbThumbnailPackCache.ThumbEntry? = if (node.providerType == ExplorerProviderType.SMB) {
+        val entry: SmbThumbnailPackCache.ThumbEntry? = if (com.danielsapps.suite1337.core.studio.layers.LayerProjectZipCodec.isLayerProjectFileName(node.name)) {
+            val preview = runCatching {
+                val parsed = RemoteStreamUri.parse(node.uriString)
+                val stream = if (parsed != null) remoteStorageCoordinator.openInputStreamForParsedUri(parsed, 0L)
+                else remoteStorageCoordinator.fileSystemForMountId(node.mountId)?.openInputStream(node.path)
+                stream?.use { com.danielsapps.suite1337.core.studio.layers.LayerProjectZipCodec.extractPreviewWebp(it) }
+            }.getOrNull()?.takeIf { it.isNotEmpty() } ?: return null
+            val dims = FolderThumbPackCodec.parseImageDimensions(preview) ?: (256 to 256)
+            SmbThumbnailPackCache.ThumbEntry(
+                fileName = node.name,
+                sourceSizeBytes = node.sizeBytes,
+                sourceLastModifiedMs = node.lastModifiedMs,
+                width = dims.first,
+                height = dims.second,
+                format = SmbThumbnailPackCache.ThumbFormat.WEBP,
+                encodedBytes = preview
+            )
+        } else if (node.providerType == ExplorerProviderType.SMB) {
             val smbClient = remoteStorageCoordinator.smbClientForMountId(node.mountId) ?: return null
             val adapter = SmbClientThumbIoAdapter(smbClient, thumbManager)
             if (lane == ThumbnailLane.VIDEO) {

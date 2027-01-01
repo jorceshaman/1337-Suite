@@ -1013,7 +1013,9 @@
     <string name="licenses_lib_maplibre_summary">Автономні векторні карти без Play-Services з підтримкою регіональних архівів PMTiles v3 та кластеризацією точок.</string>
     <string name="licenses_lib_mapdata_summary">Компактні вбудовані вектори країн світу та геокодер GeoNames на 34 302 міста.</string>
     <string name="drawer_item_transfers_queue">Завантаження</string>
-    <string name="feature_transfers_queue_title">Завантаження</string>
+    <string name="drawer_item_transfers_activity_quotas">Перекази, активність та квоти</string>
+    <string name="drawer_sub_transfers_activity_quotas">Активні завантаження, редагування та конвертації, об\'єднана історія та обмеження використання сервера</string>
+    <string name="feature_transfers_queue_title">Перекази, активність та квоти</string>
     <string name="feature_transfers_queue_desc">Єдина черга для активних, призупинених, відкладених та відновлюваних передач .1337part у всіх модулях</string>
     <string name="settings_transfers_queue_search_sub">Перегляд швидкості в реальному часі, причин затримок, часткових файлів .1337part та елементів керування відновленням</string>
     <string name="thumbs_db_settings_card_sub">Локальна папка для зберігання дзеркальних упакованих бінарних ескізів.1337db баз даних (ніколи не втрачайте зображення або віддалені спільні пакети)</string>
@@ -1075,6 +1077,10 @@
     <string name="settings_sync_conflict_skip">Пропустити конфліктні файли</string>
     <string name="settings_network_history_retention_title">Зберігання історії перенесень та завдань</string>
     <string name="settings_network_history_retention_sub">Як довго завершені та невдалі елементи залишаються в історії черги перенесень.</string>
+    <string name="settings_history_save_title">Зберігати історію переказів та завдань</string>
+    <string name="settings_history_save_sub">Вести журнал завершених та невдалих переказів, редагувань та конвертацій. Вимкнення негайно очищає збережені журнали без видалення файлів.</string>
+    <string name="settings_history_exclude_private_title">Виключити приховані елементи та сховища</string>
+    <string name="settings_history_exclude_private_sub">Приховати папки .nomedia, мережеві ресурси, пов\'язані з прихованими елементами, сховища Cryptomator та заблоковані папки з історії.</string>
     <string name="settings_history_retention_1d">24 години</string>
     <string name="settings_history_retention_7d">7 днів</string>
     <string name="settings_history_retention_30d">30 днів (за замовчуванням)</string>
@@ -1151,4 +1157,38 @@
     <string name="thumb_hash_threshold_16mb">Повний SHA-256 до 16 МБ</string>
     <string name="thumb_hash_threshold_64mb">Повний SHA-256 до 64 МБ</string>
     <string name="thumb_hash_threshold_always_full">Завжди читати повний SHA-256</string>
+    <string name="feature_volume_booster_title">Підсилювач гучності та захист від перевантаження</string>
+    <string name="feature_volume_booster_desc">Підсилювач гучності LoudnessEnhancer для внутрішніх та зовнішніх програм до +15 дБ з обмежувачем soft-knee, скиданням безпеки гарнітури та плиткою швидких налаштувань</string>
+    <string name="drawer_item_volume_booster">Підсилювач гучності</string>
+    <string name="drawer_sub_volume_booster">Підсилення в програмах та системі (+15 дБ)</string>
+    <string name="booster_qs_tile_label">Підсилення гучності</string>
+    <string name="booster_qs_tile_off">Вимк.</string>
+    <string name="booster_qs_tile_disabled">Приховано</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW камера</string>
+    <string name="feature_pro_raw_camera_desc">Ручне захоплення DNG RAW Camera2, небіновані 50/200 Мп, відео Log/HLG 10-біт .cube LUT та міст автоімпорту OEM 200 Мп</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW камера</string>
+    <string name="drawer_sub_pro_raw_camera">Ручний DNG, 50/200 Мп, відео Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">Pro камера</string>
+    <string name="shortcut_pro_camera_long">Відкрити Pro RAW камеру</string>
+    <string name="leveler_qs_tile_label">Вирівнювач медіа</string>
+    <string name="leveler_qs_tile_off">Вимк.</string>
+    <string name="leveler_qs_tile_disabled">Приховано</string>
+    <string name="leveler_qs_tile_card_title">Плитка вирівнювача медіа</string>
+    <string name="leveler_qs_tile_card_sub">Перемикайте останній активний пресет Live Leveler безпосередньо з швидких налаштувань Android</string>
+    <string name="settings_opened_brightness_title">Яскравість при відкритті медіа</string>
+    <string name="settings_opened_brightness_sub">Яскравість вікна застосовується під час перегляду будь-якого фото, RAW або відео (автоматично відновлюється при виході)</string>
+    <string name="settings_opened_brightness_system_label">Системна за замовчуванням</string>
+    <string name="settings_opened_brightness_system_sub">Слідувати за яскравістю пристрою, доки не буде налаштовано перетягуванням лівого краю</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Завжди 100%</string>
+    <string name="settings_opened_brightness_100_sub">Відкривати кожне фото, RAW та відео з максимальною яскравістю</string>
+    <string name="settings_opened_brightness_custom_label">Користувацький фіксований рівень</string>
+    <string name="settings_opened_brightness_custom_sub">Відкривати кожен медіафайл з фіксованим відсотком яскравості</string>
+    <string name="settings_opened_brightness_remember_label">Запам\'ятовувати останній рівень переглядача</string>
+    <string name="settings_opened_brightness_remember_sub">Повторно застосовувати останню яскравість, встановлену перетягуванням у переглядачі</string>
+    <string name="settings_opened_brightness_custom_slider">Користувацька яскравість: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Точний пошук горизонтальним перетягуванням</string>
+    <string name="settings_video_drag_seek_sub">Перетягуйте вліво/вправо під час відтворення відео для пошуку позиції замість гортання до наступного/попереднього медіа</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Підсилення клавішею гучності вгору понад 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Дозволити апаратній клавіші гучності вгору підсилювати звук у переглядачі з кроком +10% понад 100% до 200%</string>
 </resources>

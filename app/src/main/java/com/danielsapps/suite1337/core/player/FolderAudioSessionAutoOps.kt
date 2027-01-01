@@ -140,3 +140,13 @@ fun FolderAudioSessionController.setRepeatModeFromAuto(repeatMode: String) {
         persistCurrentStateSnapshot(markPausedNow = !_state.value.isPlaying)
     }
 }
+
+fun FolderAudioSessionController.isCurrentTrackVideo(): Boolean =
+    _state.value.currentTrack?.isVideo == true
+
+fun FolderAudioSessionController.syncLiveLevelerToPlayer(
+    config: com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig,
+    hardwareDpActive: Boolean
+) {
+    player?.setLiveLevelerConfig(config, hardwareDpActive = hardwareDpActive)
+}

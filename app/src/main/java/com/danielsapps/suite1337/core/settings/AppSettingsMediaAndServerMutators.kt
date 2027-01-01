@@ -665,3 +665,47 @@ internal suspend fun AppSettingsPreferences.setRemoteAiTierPreferenceImpl(pref: 
         context.appSettingsDataStore.edit { it[AppSettingsKeys.keyRemoteAiTierPreference] = pref.name }
     }
 
+internal suspend fun AppSettingsPreferences.saveVolumeBoosterConfigImpl(
+    boostPercent: Int,
+    maxCapPercent: Int,
+    curveName: String,
+    boostExternalApps: Boolean,
+    antiClipLimiterEnabled: Boolean,
+    autoResetOnHeadsetConnect: Boolean,
+    perOutputBoostMemoryEnabled: Boolean,
+    savedPerOutputJson: String,
+    safetyWarningAccepted: Boolean,
+    highCapWarningAccepted: Boolean,
+    lastNonZeroBoostPercent: Int,
+    levelerMode: String = "OFF",
+    lastActiveLevelerMode: String = "MOVIE_NIGHT",
+    levelerStrengthPercent: Int = 70,
+    voiceClarityLift: Boolean = true,
+    autoEnableLevelerForInAppVideos: Boolean = false,
+    levelerExcludedPackages: Set<String> = emptySet()
+) {
+    val safeCap = maxCapPercent.coerceIn(10, 100)
+    val normalizedExcluded = levelerExcludedPackages
+        .mapNotNull { it.trim().lowercase(java.util.Locale.US).takeIf { p -> p.isNotEmpty() } }
+        .toSet()
+    context.appSettingsDataStore.edit { prefs ->
+        prefs[AppSettingsKeys.keyVolumeBoosterMaxCapPercent] = safeCap
+        prefs[AppSettingsKeys.keyVolumeBoosterBoostPercent] = boostPercent.coerceIn(0, safeCap)
+        prefs[AppSettingsKeys.keyVolumeBoosterCurve] = curveName.trim().ifBlank { "LINEAR_DB" }
+        prefs[AppSettingsKeys.keyVolumeBoosterExternalApps] = boostExternalApps
+        prefs[AppSettingsKeys.keyVolumeBoosterAntiClipEnabled] = antiClipLimiterEnabled
+        prefs[AppSettingsKeys.keyVolumeBoosterAutoResetHeadset] = autoResetOnHeadsetConnect
+        prefs[AppSettingsKeys.keyVolumeBoosterPerOutputMemory] = perOutputBoostMemoryEnabled
+        prefs[AppSettingsKeys.keyVolumeBoosterSavedPerOutputJson] = savedPerOutputJson.ifBlank { "{}" }
+        prefs[AppSettingsKeys.keyVolumeBoosterSafetyAccepted] = safetyWarningAccepted
+        prefs[AppSettingsKeys.keyVolumeBoosterHighCapAccepted] = highCapWarningAccepted
+        prefs[AppSettingsKeys.keyVolumeBoosterLastNonZeroPercent] = lastNonZeroBoostPercent.coerceIn(1, safeCap)
+        prefs[AppSettingsKeys.keyVolumeBoosterLevelerMode] = levelerMode.trim().ifBlank { "OFF" }
+        prefs[AppSettingsKeys.keyVolumeBoosterLastActiveLevelerMode] = lastActiveLevelerMode.trim().ifBlank { "MOVIE_NIGHT" }
+        prefs[AppSettingsKeys.keyVolumeBoosterLevelerStrengthPercent] = levelerStrengthPercent.coerceIn(25, 100)
+        prefs[AppSettingsKeys.keyVolumeBoosterVoiceClarityLift] = voiceClarityLift
+        prefs[AppSettingsKeys.keyVolumeBoosterAutoVideoLeveler] = autoEnableLevelerForInAppVideos
+        prefs[AppSettingsKeys.keyVolumeBoosterExcludedPackages] = normalizedExcluded
+    }
+}
+

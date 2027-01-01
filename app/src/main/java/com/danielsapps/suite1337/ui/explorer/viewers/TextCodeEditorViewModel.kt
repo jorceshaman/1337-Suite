@@ -860,6 +860,45 @@ class TextCodeEditorViewModel(
         }
     }
 
+    fun insertTextAtCursor(text: String) {
+        if (text.isBlank()) return
+        val buf = buffer ?: return
+        val curIdx = _uiState.value.editingChunkIndex
+        if (curIdx != null) {
+            val existing = _uiState.value.editingChunkText
+            val sep = if (existing.isEmpty() || existing.endsWith('\n') || existing.endsWith(' ')) "" else " "
+            updateEditingChunkText(existing + sep + text)
+        } else {
+            val targetChunk = (buf.chunkCount - 1).coerceAtLeast(0)
+            val existing = buf.getChunkEditableText(targetChunk)
+            val sep = if (existing.isEmpty() || existing.endsWith('\n')) "" else "\n"
+            buf.updateChunkText(targetChunk, existing + sep + text)
+            _uiState.value = _uiState.value.copy(
+                totalVisualLines = buf.totalVisualLineCount,
+                isDirty = buf.isDirty,
+                canUndo = buf.canUndo,
+                canRedo = buf.canRedo,
+                bufferVersion = _uiState.value.bufferVersion + 1
+            )
+            if (_uiState.value.isMarkdownKnowledgeMode) {
+                refreshMarkdownMetadataAndGraph()
+            }
+        }
+    }
+
+    fun readDocumentExcerptForAi(maxChars: Int = 18_000): String {
+        val buf = buffer ?: return ""
+        val sb = StringBuilder(minOf(maxChars, 4096))
+        for (i in 0 until buf.chunkCount) {
+            if (sb.length >= maxChars) break
+            val chunk = buf.getChunkEditableText(i)
+            val take = minOf(chunk.length, maxChars - sb.length)
+            sb.append(chunk, 0, take)
+            if (take == chunk.length && i < buf.chunkCount - 1 && sb.length < maxChars) sb.append('\n')
+        }
+        return sb.toString()
+    }
+
     fun undo() {
         val buf = buffer ?: return
         if (!buf.undo()) return

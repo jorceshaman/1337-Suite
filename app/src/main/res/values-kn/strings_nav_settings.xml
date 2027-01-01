@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">PMTiles v3 ಪ್ರಾದೇಶಿಕ ಆರ್ಕೈವ್ ಬೆಂಬಲ ಮತ್ತು ಪಿನ್ ಕ್ಲಸ್ಟರಿಂಗ್‌ನೊಂದಿಗೆ ಪ್ಲೇ-ಸರ್ವೀಸಸ್-ಮುಕ್ತ ಆಫ್‌ಲೈನ್ ವೆಕ್ಟರ್ ನಕ್ಷೆಗಳು.</string>
     <string name="licenses_lib_mapdata_summary">ಕಾಂಪ್ಯಾಕ್ಟ್ ಬಂಡಲ್ಡ್ ಆಫ್‌ಲೈನ್ ವಿಶ್ವ ದೇಶಗಳ ವೆಕ್ಟರ್‌ಗಳು ಮತ್ತು 34,302-ನಗರಗಳ ಜಿಯೋನೇಮ್ಸ್ ರಿವರ್ಸ್-ಜಿಯೋಕೋಡರ್.</string>
     <string name="drawer_item_transfers_queue">ಅಪ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಡೌನ್‌ಲೋಡ್‌ಗಳು</string>
-    <string name="feature_transfers_queue_title">ಅಪ್‌ಲೋಡ್‌ಗಳು ಮತ್ತು ಡೌನ್‌ಲೋಡ್‌ಗಳು</string>
+    <string name="drawer_item_transfers_activity_quotas">ವರ್ಗಾವಣೆಗಳು, ಚಟುವಟಿಕೆ ಮತ್ತು ಕೋಟಾಗಳು</string>
+    <string name="drawer_sub_transfers_activity_quotas">ಸಕ್ರಿಯ ಅಪ್‌ಲೋಡ್‌ಗಳು/ಡೌನ್‌ಲೋಡ್‌ಗಳು, ಸಂಪಾದನೆಗಳು ಮತ್ತು ಪರಿವರ್ತನೆಗಳು, ಏಕೀಕೃತ ಇತಿಹಾಸ ಮತ್ತು ಸರ್ವರ್ ಬಳಕೆಯ ಮಿತಿಗಳು</string>
+    <string name="feature_transfers_queue_title">ವರ್ಗಾವಣೆಗಳು, ಚಟುವಟಿಕೆ ಮತ್ತು ಕೋಟಾಗಳು</string>
     <string name="feature_transfers_queue_desc">ಪ್ರತಿಯೊಂದು ಮಾಡ್ಯೂಲ್‌ನಾದ್ಯಂತ ಸಕ್ರಿಯ, ವಿರಾಮಗೊಳಿಸಿದ, ವಿಳಂಬಿತ ಮತ್ತು ಮರುಪ್ರಾರಂಭಿಸಬಹುದಾದ .1337part ವರ್ಗಾವಣೆಗಳಿಗಾಗಿ ಏಕೀಕೃತ ಸರದಿ</string>
     <string name="settings_transfers_queue_search_sub">ಲೈವ್ ವೇಗ, ವಿಳಂಬದ ಕಾರಣಗಳು, ಭಾಗಶಃ .1337part ಫೈಲ್‌ಗಳು ಮತ್ತು ಪುನರಾರಂಭದ ನಿಯಂತ್ರಣಗಳನ್ನು ವೀಕ್ಷಿಸಿ</string>
     <string name="thumbs_db_settings_card_sub">ಮಿರರ್ ಮಾಡಲಾದ ಪ್ಯಾಕ್ಡ್ ಬೈನರಿ ಥಂಬ್ಸ್.1337db ಡೇಟಾಬೇಸ್‌ಗಳನ್ನು ಸಂಗ್ರಹಿಸುವ ಸ್ಥಳೀಯ ಫೋಲ್ಡರ್ (ಚಿತ್ರಗಳನ್ನು ಅಥವಾ ರಿಮೋಟ್ ಶೇರ್ ಪ್ಯಾಕ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಕಳೆದುಕೊಳ್ಳಬೇಡಿ)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">ವೈರುಧ್ಯವಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
     <string name="settings_network_history_retention_title">ವರ್ಗಾವಣೆ ಮತ್ತು ಕೆಲಸದ ಇತಿಹಾಸದ ಉಳಿವಿಕೆ</string>
     <string name="settings_network_history_retention_sub">ಪೂರ್ಣಗೊಂಡ ಮತ್ತು ವಿಫಲವಾದ ಐಟಂಗಳು ವರ್ಗಾವಣೆ ಸರದಿಯ ಇತಿಹಾಸದಲ್ಲಿ ಎಷ್ಟು ಸಮಯದವರೆಗೆ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="settings_history_save_title">ವರ್ಗಾವಣೆ ಮತ್ತು ಜಾಬ್ ಇತಿಹಾಸವನ್ನು ಉಳಿಸಿ</string>
+    <string name="settings_history_save_sub">ಪೂರ್ಣಗೊಂಡ ಮತ್ತು ವಿಫಲವಾದ ವರ್ಗಾವಣೆಗಳು, ಸಂಪಾದನೆಗಳು ಮತ್ತು ಪರಿವರ್ತನೆಗಳ ಲಾಗ್ ಇರಿಸಿ. ಆಫ್ ಮಾಡುವುದರಿಂದ ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸದೆ ಉಳಿಸಿದ ಲಾಗ್‌ಗಳು ತಕ್ಷಣವೇ ತೆರವುಗೊಳ್ಳುತ್ತವೆ.</string>
+    <string name="settings_history_exclude_private_title">ಮರೆಮಾಡಲಾದ ಮತ್ತು ವಾಲ್ಟ್ ಐಟಂಗಳನ್ನು ಹೊರತುಪಡಿಸಿ</string>
+    <string name="settings_history_exclude_private_sub">ಇತಿಹಾಸದಿಂದ .nomedia ಫೋಲ್ಡರ್‌ಗಳು, ಹಿಡನ್-ಟೈಡ್ LAN ಶೇರ್‌ಗಳು, Cryptomator ವಾಲ್ಟ್‌ಗಳು ಮತ್ತು ಲಾಕ್ ಮಾಡಲಾದ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ.</string>
     <string name="settings_history_retention_1d">24 ಗಂಟೆಗಳು</string>
     <string name="settings_history_retention_7d">7 ದಿನಗಳು</string>
     <string name="settings_history_retention_30d">30 ದಿನಗಳು (ಪೂರ್ವನಿಯೋಜಿತ)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">16 MiB ವರೆಗೆ ಪೂರ್ಣ SHA-256</string>
     <string name="thumb_hash_threshold_64mb">64 MiB ವರೆಗೆ ಪೂರ್ಣ SHA-256</string>
     <string name="thumb_hash_threshold_always_full">ಯಾವಾಗಲೂ ಪೂರ್ಣ SHA-256 ಓದಿ</string>
+    <string name="feature_volume_booster_title">ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟರ್ &amp; ಆಂಟಿ-ಕ್ಲಿಪ್ ಗಾರ್ಡ್</string>
+    <string name="feature_volume_booster_desc">ಇನ್-ಆ್ಯಪ್ ಮತ್ತು ಎಕ್ಸ್‌ಟರ್ನಲ್-ಆ್ಯಪ್ LoudnessEnhancer ಬೂಸ್ಟರ್ ಸಾಫ್ಟ್-ನೀ ಲಿಮಿಟರ್, ಹೆಡ್‌ಸೆಟ್ ಸೇಫ್ಟಿ ರಿಸೆಟ್ ಮತ್ತು ಕ್ವಿಕ್ ಸೆಟ್ಟಿಂಗ್ಸ್ ಟೈಲ್‌ನೊಂದಿಗೆ +15 dB ವರೆಗೆ</string>
+    <string name="drawer_item_volume_booster">ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟರ್</string>
+    <string name="drawer_sub_volume_booster">ಇನ್-ಆ್ಯಪ್ &amp; ಸಿಸ್ಟಮ್ ಬೂಸ್ಟ್ (+15 dB)</string>
+    <string name="booster_qs_tile_label">ವಾಲ್ಯೂಮ್ ಬೂಸ್ಟ್</string>
+    <string name="booster_qs_tile_off">ಆಫ್</string>
+    <string name="booster_qs_tile_disabled">ಅಡಗಿಸಲಾಗಿದೆ</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW ಕ್ಯಾಮೆರಾ</string>
+    <string name="feature_pro_raw_camera_desc">ಮ್ಯಾನುವಲ್ ಕ್ಯಾಮೆರಾ2 DNG RAW ಕ್ಯಾಪ್ಚರ್, ಅನ್‌ಬಿನ್ಡ್ 50/200 MP, Log/HLG 10-bit .cube LUT ವೀಡಿಯೊ, ಮತ್ತು OEM 200 MP ಆಟೋ-ಇನ್‌ಜೆಸ್ಟ್ ಬ್ರಿಡ್ಜ್</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW ಕ್ಯಾಮೆರಾ</string>
+    <string name="drawer_sub_pro_raw_camera">ಮ್ಯಾನುವಲ್ DNG, 50/200 MP, Log/HLG LUT ವೀಡಿಯೊ</string>
+    <string name="shortcut_pro_camera_short">Pro ಕ್ಯಾಮೆರಾ</string>
+    <string name="shortcut_pro_camera_long">Pro RAW ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ</string>
+    <string name="leveler_qs_tile_label">ಮೀಡಿಯಾ ಲೆವೆಲರ್</string>
+    <string name="leveler_qs_tile_off">ಆಫ್</string>
+    <string name="leveler_qs_tile_disabled">ಅಡಗಿಸಲಾಗಿದೆ</string>
+    <string name="leveler_qs_tile_card_title">ಮೀಡಿಯಾ ಲೆವೆಲರ್ ಟೈಲ್</string>
+    <string name="leveler_qs_tile_card_sub">ಆಂಡ್ರಾಯ್ಡ್ ಕ್ವಿಕ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಂದ ನೇರವಾಗಿ ನಿಮ್ಮ ಕೊನೆಯ ಸಕ್ರಿಯ ಲೈವ್ ಲೆವೆಲರ್ ಪ್ರಿಸೆಟ್ ಅನ್ನು ಟಾಗಲ್ ಮಾಡಿ</string>
+    <string name="settings_opened_brightness_title">ಮೀಡಿಯಾ ತೆರೆಯುವಾಗ ಬ್ರೈಟ್‌ನೆಸ್</string>
+    <string name="settings_opened_brightness_sub">ಯಾವುದೇ ಫೋಟೋ, RAW ಅಥವಾ ವೀಡಿಯೊವನ್ನು ವೀಕ್ಷಿಸುವಾಗ ವಿಂಡೋ ಬ್ರೈಟ್‌ನೆಸ್ ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ (ಹೊರಬಂದಾಗ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಸ್ಥಾಪನೆಯಾಗುತ್ತದೆ)</string>
+    <string name="settings_opened_brightness_system_label">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>
+    <string name="settings_opened_brightness_system_sub">ಎಡ-ಅಂಚಿನಲ್ಲಿ ಡ್ರ್ಯಾಗ್ ಮಾಡುವವರೆಗೆ ಸಾಧನದ ಬ್ರೈಟ್‌ನೆಸ್ ಅನ್ನು ಅನುಸರಿಸಿ</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">ಯಾವಾಗಲೂ 100%</string>
+    <string name="settings_opened_brightness_100_sub">ಪ್ರತಿಯೊಂದು ಫೋಟೋ, RAW ಮತ್ತು ವೀಡಿಯೊವನ್ನು ಗರಿಷ್ಠ ಬ್ರೈಟ್‌ನೆಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="settings_opened_brightness_custom_label">ಕಸ್ಟಮ್ ಸ್ಥಿರ ಮಟ್ಟ</string>
+    <string name="settings_opened_brightness_custom_sub">ಪ್ರತಿಯೊಂದು ಮಾಧ್ಯಮ ಐಟಂ ಅನ್ನು ಸ್ಥಿರ ಬ್ರೈಟ್‌ನೆಸ್ ಶೇಕಡಾವಾರು ಪ್ರಮಾಣದಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="settings_opened_brightness_remember_label">ಕೊನೆಯ ವೀಕ್ಷಕ ಮಟ್ಟವನ್ನು ನೆನಪಿಸಿಕೊಳ್ಳಿ</string>
+    <string name="settings_opened_brightness_remember_sub">ವೀಕ್ಷಕರಲ್ಲಿ ಕೊನೆಯದಾಗಿ ಡ್ರ್ಯಾಗ್ ಮಾಡಿದ ಬ್ರೈಟ್‌ನೆಸ್ ಅನ್ನು ಮರು-ಅನ್ವಯಿಸಿ</string>
+    <string name="settings_opened_brightness_custom_slider">ಕಸ್ಟಮ್ ಬ್ರೈಟ್‌ನೆಸ್: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">ಹಾರಿಜಾಂಟಲ್ ಡ್ರ್ಯಾಗ್ ಫೈನ್-ಸೀಕ್</string>
+    <string name="settings_video_drag_seek_sub">ಮುಂದಿನ/ಹಿಂದಿನ ಮೀಡಿಯಾಗೆ ಸ್ವೈಪ್ ಮಾಡುವ ಬದಲು ವೀಡಿಯೊಗಳನ್ನು ಪ್ಲೇ ಮಾಡುವಾಗ ಸ್ಕ್ರಬ್ ಸ್ಥಾನಕ್ಕೆ ಎಡ/ಬಲಕ್ಕೆ ಎಳೆಯಿರಿ</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">ವಾಲ್ಯೂಮ್-ಅಪ್ ಕೀ ಬೂಸ್ಟ್ 100% ಕ್ಕಿಂತ ಹೆಚ್ಚು</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">ಹಾರ್ಡ್‌ವೇರ್ ವಾಲ್ಯೂಮ್-ಅಪ್ ಅನ್ನು 100% ರಿಂದ 200% ವರೆಗೆ +10% ಹೆಚ್ಚಳದಲ್ಲಿ ಬೂಸ್ಟ್ ಮಾಡಲು ಅನುಮತಿಸಿ</string>
 </resources>

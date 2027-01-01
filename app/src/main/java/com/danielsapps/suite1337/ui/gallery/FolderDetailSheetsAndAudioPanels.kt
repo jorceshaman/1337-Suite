@@ -96,7 +96,10 @@ internal fun FolderDetailDialogsAndSheets(
     onOpenDocumentsSearch: (() -> Unit)?,
     onOpenQuotaSettings: (() -> Unit)?,
     onOpenGallerySettings: (() -> Unit)?,
-    mountRegistry: MountRegistry?
+    mountRegistry: MountRegistry?,
+    contextSubfolder: com.danielsapps.suite1337.core.gallery.GalleryFolder? = null,
+    onDismissContextSubfolder: () -> Unit = {},
+    onOpenSubfolder: (bucketId: String, folderName: String) -> Unit = { _, _ -> }
 ) {
     if (menuState.isMoreSettingsSheetOpen) {
         val resolvedDirPath = remember(state.bucketId, state.currentFolder, state.items) {
@@ -130,6 +133,10 @@ internal fun FolderDetailDialogsAndSheets(
             minGridColumns = GalleryGridSizing.MIN_MEDIA_GRID_COLUMNS,
             maxGridColumns = GalleryGridSizing.MAX_MEDIA_GRID_COLUMNS,
             onChangeGridColumns = viewModel::setMediaGridColumns,
+            folderDetailSubfolderLayout = state.folderDetailSubfolderLayout,
+            onSetFolderDetailSubfolderLayout = viewModel::setFolderDetailSubfolderLayout,
+            openedMediaBrightnessMode = settings.openedMediaBrightnessMode,
+            onSetOpenedMediaBrightnessMode = viewModel::setOpenedMediaBrightnessMode,
             activeMediaFilter = state.mediaFilter,
             onSelectMediaFilter = viewModel::setMediaFilter,
             showHiddenFolders = settings.showHiddenFolders,
@@ -370,6 +377,34 @@ internal fun FolderDetailDialogsAndSheets(
                 onOpenQuotaSettings?.invoke()
             },
             onDismiss = viewModel::dismissQuotaBlockPrompt
+        )
+    }
+
+    contextSubfolder?.let { sub ->
+        val subPath = when {
+            sub.bucketId.startsWith(MediaStoreRepository.DISK_BUCKET_PREFIX) ->
+                sub.bucketId.removePrefix(MediaStoreRepository.DISK_BUCKET_PREFIX)
+            sub.bucketId.startsWith(MediaStoreRepository.HIDDEN_BUCKET_PREFIX) &&
+                SafBucketId.decode(sub.bucketId) == null ->
+                sub.bucketId.removePrefix(MediaStoreRepository.HIDDEN_BUCKET_PREFIX)
+            sub.lanMeta != null -> sub.lanMeta.albumRemotePath
+            sub.relativePath.isNotBlank() ->
+                File(Environment.getExternalStorageDirectory(), sub.relativePath.trim('/')).absolutePath
+            else -> null
+        }
+        LocalSubfolderActionsSheet(
+            folder = sub,
+            onOpen = { onOpenSubfolder(sub.bucketId, sub.displayName) },
+            onTogglePin = if (sub.lanMeta == null) {
+                { viewModel.togglePinSubfolder(sub.bucketId) }
+            } else null,
+            onRevealInExplorer = if (onOpenInExplorer != null &&
+                settings.isFeatureVisible(AppFeature.FILE_EXPLORER) &&
+                !subPath.isNullOrBlank()
+            ) {
+                { onOpenInExplorer(subPath) }
+            } else null,
+            onDismiss = onDismissContextSubfolder
         )
     }
 }

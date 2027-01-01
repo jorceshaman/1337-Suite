@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Διανυσματικοί χάρτες εκτός σύνδεσης χωρίς Play-Services με υποστήριξη περιφερειακού αρχείου PMTiles v3 και ομαδοποίηση καρφιτσών.</string>
     <string name="licenses_lib_mapdata_summary">Συμπαγή ενσωματωμένα διανύσματα χωρών του κόσμου εκτός σύνδεσης και αντίστροφος γεωκωδικοποιητής GeoNames για 34.302 πόλεις.</string>
     <string name="drawer_item_transfers_queue">Μεταφορτώσεις &amp; Λήψεις</string>
-    <string name="feature_transfers_queue_title">Μεταφορτώσεις &amp; Λήψεις</string>
+    <string name="drawer_item_transfers_activity_quotas">Μεταφορές, δραστηριότητα και όρια</string>
+    <string name="drawer_sub_transfers_activity_quotas">Ενεργές μεταφορτώσεις/λήψεις, επεξεργασίες και μετατροπές, ενοποιημένο ιστορικό και όρια χρήσης διακομιστή</string>
+    <string name="feature_transfers_queue_title">Μεταφορές, δραστηριότητα και όρια</string>
     <string name="feature_transfers_queue_desc">Ενιαία ουρά για ενεργές, σε παύση, καθυστερημένες και συνεχίσιμες μεταφορές .1337part σε κάθε ενότητα</string>
     <string name="settings_transfers_queue_search_sub">Προβολή ζωντανών ταχυτήτων, λόγων καθυστέρησης, μερικών αρχείων .1337part και ελέγχων συνέχισης</string>
     <string name="thumbs_db_settings_card_sub">Τοπικός φάκελος που αποθηκεύει αντικατοπτρισμένες βάσεις δεδομένων 1337db με μικρογραφίες δυαδικών αρχείων (ποτέ μεμονωμένες εικόνες ή απομακρυσμένα πακέτα κοινής χρήσης)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Παράλειψη αρχείων σε διένεξη</string>
     <string name="settings_network_history_retention_title">Διατήρηση ιστορικού μεταφορών και εργασιών</string>
     <string name="settings_network_history_retention_sub">Για πόσο διάστημα παραμένουν τα ολοκληρωμένα και αποτυχημένα στοιχεία στο Ιστορικό ουράς μεταφορών.</string>
+    <string name="settings_history_save_title">Αποθήκευση ιστορικού μεταφορών και εργασιών</string>
+    <string name="settings_history_save_sub">Διατηρήστε ένα αρχείο καταγραφής των ολοκληρωμένων και αποτυχημένων μεταφορών, επεξεργασιών και μετατροπών. Η απενεργοποίηση διαγράφει τα αποθηκευμένα αρχεία καταγραφής αμέσως χωρίς να διαγράφονται αρχεία.</string>
+    <string name="settings_history_exclude_private_title">Εξαίρεση κρυφών στοιχείων και θησαυροφυλακίων</string>
+    <string name="settings_history_exclude_private_sub">Απόκρυψη φακέλων .nomedia, κοινόχρηστων στοιχείων LAN που συνδέονται με απόκρυψη, θησαυροφυλακίων Cryptomator και κλειδωμένων φακέλων από το Ιστορικό.</string>
     <string name="settings_history_retention_1d">24 ώρες</string>
     <string name="settings_history_retention_7d">7 ημέρες</string>
     <string name="settings_history_retention_30d">30 ημέρες (Προεπιλογή)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Πλήρες SHA-256 έως 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Πλήρες SHA-256 έως 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Πάντα ανάγνωση πλήρους SHA-256</string>
+    <string name="feature_volume_booster_title">Ενισχυτής έντασης &amp; Προστασία κατά της παραμόρφωσης</string>
+    <string name="feature_volume_booster_desc">Ενισχυτής LoudnessEnhancer εντός και εκτός εφαρμογής έως +15 dB με περιοριστή soft-knee, επαναφορά ασφαλείας ακουστικών και πλακίδιο γρήγορων ρυθμίσεων</string>
+    <string name="drawer_item_volume_booster">Ενισχυτής Έντασης</string>
+    <string name="drawer_sub_volume_booster">Ενίσχυση εντός εφαρμογής &amp; συστήματος (+15 dB)</string>
+    <string name="booster_qs_tile_label">Ενίσχυση έντασης</string>
+    <string name="booster_qs_tile_off">Απενεργοποιημένο</string>
+    <string name="booster_qs_tile_disabled">Κρυφό</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Κάμερα Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Χειροκίνητη λήψη DNG RAW Camera2, unbinned 50/200 MP, βίντεο Log/HLG 10-bit .cube LUT και γέφυρα αυτόματης εισαγωγής OEM 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Κάμερα Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">Χειροκίνητο DNG, 50/200 MP, βίντεο Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">Κάμερα Pro</string>
+    <string name="shortcut_pro_camera_long">Άνοιγμα κάμερας Pro RAW</string>
+    <string name="leveler_qs_tile_label">Εξισωτής Πολυμέσων</string>
+    <string name="leveler_qs_tile_off">Απενεργοποιημένο</string>
+    <string name="leveler_qs_tile_disabled">Κρυφό</string>
+    <string name="leveler_qs_tile_card_title">Πλακίδιο Εξισωτή Πολυμέσων</string>
+    <string name="leveler_qs_tile_card_sub">Ενεργοποιήστε την τελευταία ενεργή προεπιλογή του Live Leveler απευθείας από τις Γρήγορες Ρυθμίσεις του Android</string>
+    <string name="settings_opened_brightness_title">Φωτεινότητα κατά το άνοιγμα πολυμέσων</string>
+    <string name="settings_opened_brightness_sub">Εφαρμογή φωτεινότητας παραθύρου κατά την προβολή οποιασδήποτε φωτογραφίας, RAW ή βίντεο (επαναφέρεται αυτόματα κατά την έξοδο)</string>
+    <string name="settings_opened_brightness_system_label">Προεπιλογή συστήματος</string>
+    <string name="settings_opened_brightness_system_sub">Ακολουθήστε τη φωτεινότητα της συσκευής μέχρι να ρυθμιστεί με σύρσιμο από την αριστερή άκρη</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Πάντα 100%</string>
+    <string name="settings_opened_brightness_100_sub">Άνοιγμα κάθε φωτογραφίας, RAW και βίντεο στη μέγιστη φωτεινότητα</string>
+    <string name="settings_opened_brightness_custom_label">Προσαρμοσμένο σταθερό επίπεδο</string>
+    <string name="settings_opened_brightness_custom_sub">Άνοιγμα κάθε στοιχείου πολυμέσων σε σταθερό ποσοστό φωτεινότητας</string>
+    <string name="settings_opened_brightness_remember_label">Απομνημόνευση τελευταίου επιπέδου προβολέα</string>
+    <string name="settings_opened_brightness_remember_sub">Επαναφορά της τελευταίας φωτεινότητας που επιλέχθηκε με σύρσιμο εντός του προβολέα</string>
+    <string name="settings_opened_brightness_custom_slider">Προσαρμοσμένη φωτεινότητα: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Οριζόντιο σύρσιμο για ακριβή αναζήτηση</string>
+    <string name="settings_video_drag_seek_sub">Σύρετε αριστερά/δεξιά σε βίντεο που αναπαράγονται για μετακίνηση στη θέση αναπαραγωγής αντί για σύρσιμο στα επόμενα/προηγούμενα πολυμέσα</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Ενίσχυση πάνω από 100% με το πλήκτρο αύξησης έντασης</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Επιτρέψτε στο πλήκτρο αύξησης έντασης να αυξάνει την ένταση εντός του προβολέα σε βήματα +10% πάνω από το 100% έως το 200%</string>
 </resources>

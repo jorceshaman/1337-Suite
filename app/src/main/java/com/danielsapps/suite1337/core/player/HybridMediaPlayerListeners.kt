@@ -158,7 +158,7 @@ internal fun HybridMediaPlayer.createExoListener(): Player.Listener = object : P
 
         override fun onCues(cueGroup: androidx.media3.common.text.CueGroup) {
             if (_state.value.activeEngine != ActivePlayerEngine.EXO_PLAYER) return
-            attachedExoSubtitleView?.setCues(cueGroup.cues)
+            dispatchExoCuesWithDelay(cueGroup.cues)
         }
 
         override fun onMetadata(metadata: Metadata) {
@@ -278,6 +278,7 @@ internal fun HybridMediaPlayer.createVlcEventListener(): VlcMediaPlayer.EventLis
                         runCatching { player.setTime(target) }
                     }
                     runCatching { player.rate = _state.value.playbackSpeed }
+                    applyVlcVolumeAndDelays(player)
                     if (!pendingVlcPlay) {
                         runCatching { player.pause() }
                     }

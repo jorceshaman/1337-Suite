@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-vrye vanlyn vektor-kaarte met ondersteuning vir PMTiles v3 streekargiewe en speld-groepering.</string>
     <string name="licenses_lib_mapdata_summary">Kompakte gebundelde vanlyn wêreldland-vektore en 34,302-stad GeoNames omgekeerde geokodeerder.</string>
     <string name="drawer_item_transfers_queue">Oplaaie &amp; Aflaai</string>
-    <string name="feature_transfers_queue_title">Oplaaie &amp; Aflaai</string>
+    <string name="drawer_item_transfers_activity_quotas">Oordragte, Aktiwiteit &amp; Kwotas</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktiewe oplaai/aflaai, wysigings &amp; omskakelings, verenigde geskiedenis, en bedienergebruiklimiete</string>
+    <string name="feature_transfers_queue_title">Oordragte, Aktiwiteit &amp; Kwotas</string>
     <string name="feature_transfers_queue_desc">Verenigde ry vir aktiewe, gepauseerde, vertraagde en hervatbare .1337part-oordragte oor elke module</string>
     <string name="settings_transfers_queue_search_sub">Bekyk lewendige spoed, vertragingsredes, gedeeltelike .1337part-lêers en hervattingskontroles</string>
     <string name="thumbs_db_settings_card_sub">Plaaslike gids wat weerspieëlde gepakte binêre duimnael-1337db-databasisse stoor (nooit los beelde of afgeleë deelpakke nie)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Slaan botsende lêers oor</string>
     <string name="settings_network_history_retention_title">Oordrag- en werkgeskiedenis-bewaring</string>
     <string name="settings_network_history_retention_sub">Hoe lank voltooide en mislukte items in die oordrag- en werkgeskiedenis bly.</string>
+    <string name="settings_history_save_title">Stoor Oordrag &amp; Taakgeskiedenis</string>
+    <string name="settings_history_save_sub">Hou \'n logboek van voltooide en mislukte oordragte, wysigings en omskakelings. Deur dit af te skakel, word gestoor logs onmiddellik uitgevee sonder om lêers uit te vee.</string>
+    <string name="settings_history_exclude_private_title">Sluit Verborge &amp; Kluis-items uit</string>
+    <string name="settings_history_exclude_private_sub">Versteek .nomedia-gidse, versteekte LAN-delings, Cryptomator-kluise en geslote gidse uit Geskiedenis.</string>
     <string name="settings_history_retention_1d">24 Uur</string>
     <string name="settings_history_retention_7d">7 dae</string>
     <string name="settings_history_retention_30d">30 Dae (Verstek)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Volle SHA-256 tot 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Volle SHA-256 tot 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Lees altyd volle SHA-256</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-knip Beskermer</string>
+    <string name="feature_volume_booster_desc">In-toepassing en eksterne-toepassing LoudnessEnhancer-versterker tot +15 dB met sagteknie-beperker, koptelefoon-veiligheidsterugstelling en vinnige instellings-teël</string>
+    <string name="drawer_item_volume_booster">Volumeversterker</string>
+    <string name="drawer_sub_volume_booster">In-toepassing &amp; stelselhupstoot (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume-hupstoot</string>
+    <string name="booster_qs_tile_off">Af</string>
+    <string name="booster_qs_tile_disabled">Versteek</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW-kamera</string>
+    <string name="feature_pro_raw_camera_desc">Handmatige Camera2 DNG RAW-vaslegging, ongebinned 50/200 MP, Log/HLG 10-bit .cube LUT-video, en OEM 200 MP auto-ingest bridge</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW-kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Handmatige DNG, 50/200 MP, Log/HLG LUT-video</string>
+    <string name="shortcut_pro_camera_short">Pro-kamera</string>
+    <string name="shortcut_pro_camera_long">Open Pro RAW-kamera</string>
+    <string name="leveler_qs_tile_label">Mediagelykmaker</string>
+    <string name="leveler_qs_tile_off">Af</string>
+    <string name="leveler_qs_tile_disabled">Versteek</string>
+    <string name="leveler_qs_tile_card_title">Mediagelykmaker-teël</string>
+    <string name="leveler_qs_tile_card_sub">Wissel jou laaste aktiewe Lewendige Gelykmaker-voorinstelling direk vanaf Android-kitsinstellings</string>
+    <string name="settings_opened_brightness_title">Helderheid by oopmaak van media</string>
+    <string name="settings_opened_brightness_sub">Vensterhelderheid toegepas tydens die kyk van enige foto, RAW-lêer of video (herstel outomaties by uitgang)</string>
+    <string name="settings_opened_brightness_system_label">Stelselverstek</string>
+    <string name="settings_opened_brightness_system_sub">Volg toestelhelderheid totdat dit aangepas word met linker-rand-sleep</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Altyd 100%</string>
+    <string name="settings_opened_brightness_100_sub">Maak elke foto, RAW-lêer en video oop teen maksimum helderheid</string>
+    <string name="settings_opened_brightness_custom_label">Pasgemaakte vaste vlak</string>
+    <string name="settings_opened_brightness_custom_sub">Maak elke media-item oop teen \'n vaste helderheidspersentasie</string>
+    <string name="settings_opened_brightness_remember_label">Onthou laaste kyker-vlak</string>
+    <string name="settings_opened_brightness_remember_sub">Pas die laaste helderheid wat binne die kyker gesleep is weer toe</string>
+    <string name="settings_opened_brightness_custom_slider">Pasgemaakte helderheid: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horisontale sleep vir presiese soektog</string>
+    <string name="settings_video_drag_seek_sub">Sleep links/regs op speelvideo\'s om deur posisie te beweeg in plaas daarvan om na volgende/vorige media te swiep</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Volume-op-sleutel versterking bo 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Laat hardeware Volume-op-sleutel toe om in-kyker versterking in +10%-inkremente verby 100% tot 200% te verhoog</string>
 </resources>

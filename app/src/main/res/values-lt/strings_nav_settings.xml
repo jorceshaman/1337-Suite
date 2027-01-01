@@ -1013,7 +1013,9 @@
     <string name="licenses_lib_maplibre_summary">Nuo „Play-Services“ nepriklausomi neprisijungus veikiantys vektoriniai žemėlapiai su PMTiles v3 regioninių archyvų palaikymu ir objektų grupavimu.</string>
     <string name="licenses_lib_mapdata_summary">Kompaktiški sukomplektuoti neprisijungus veikiantys pasaulio šalių vektoriai ir 34,302 miestų „GeoNames“ atvirkštinis geokoduotojas.</string>
     <string name="drawer_item_transfers_queue">Įkėlimai ir atsisiuntimai</string>
-    <string name="feature_transfers_queue_title">Įkėlimai ir atsisiuntimai</string>
+    <string name="drawer_item_transfers_activity_quotas">Pervedimai, veikla ir kvotos</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktyvūs įkėlimai/atsisiuntimai, pakeitimai ir konvertavimai, suvienodinta istorija ir serverio naudojimo limitai</string>
+    <string name="feature_transfers_queue_title">Pervedimai, veikla ir kvotos</string>
     <string name="feature_transfers_queue_desc">Vieninga eilė aktyviems, pristabdytiems, atidėtiems ir tęsiamiems .1337part perkėlimams visuose moduliuose</string>
     <string name="settings_transfers_queue_search_sub">Stebėkite greitį realiuoju laiku, vėlavimo priežastis, .1337part failus ir atnaujinimo valdiklius</string>
     <string name="thumbs_db_settings_card_sub">Vietinis aplankas, kuriame saugomos veidrodinės supakuotų dvejetainių miniatiūrų.1337db duomenų bazės (niekada neprarasite vaizdų ar nuotolinio bendrinimo paketų)</string>
@@ -1075,6 +1077,10 @@
     <string name="settings_sync_conflict_skip">Praleisti konfliktuojančius failus</string>
     <string name="settings_network_history_retention_title">Perkėlimų ir užduočių istorijos saugojimas</string>
     <string name="settings_network_history_retention_sub">Kiek laiko baigti ir nepavykę elementai lieka perkėlimų eilės istorijoje.</string>
+    <string name="settings_history_save_title">Išsaugoti pervedimų ir užduočių istoriją</string>
+    <string name="settings_history_save_sub">Saugoti užbaigtų bei nepavykusių pervedimų, pakeitimų ir konvertavimų žurnalą. Išjungus, išsaugoti žurnalai nedelsiant išvalomi netrinant failų.</string>
+    <string name="settings_history_exclude_private_title">Neįtraukti paslėptų ir saugyklų elementų</string>
+    <string name="settings_history_exclude_private_sub">Slėpti .nomedia aplankus, su paslėptais susietus LAN bendrinimus, Cryptomator saugyklas ir užrakintus aplankus iš istorijos.</string>
     <string name="settings_history_retention_1d">24 valandos</string>
     <string name="settings_history_retention_7d">7 dienos</string>
     <string name="settings_history_retention_30d">30 dienų (numatyta)</string>
@@ -1151,4 +1157,38 @@
     <string name="thumb_hash_threshold_16mb">Visa SHA-256 iki 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Visa SHA-256 iki 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Visada nuskaityti visą SHA-256</string>
+    <string name="feature_volume_booster_title">Garsumo didintuvas ir „Anti-Clip“ apsauga</string>
+    <string name="feature_volume_booster_desc">Programų ir išorinių programų garsumo didintuvas iki +15 dB su švelnaus slenksčio ribotuvu, ausinių saugos atstatymu ir greitųjų nustatymų plytele</string>
+    <string name="drawer_item_volume_booster">Garsumo didintuvas</string>
+    <string name="drawer_sub_volume_booster">Programų ir sistemos garsumo didinimas (+15 dB)</string>
+    <string name="booster_qs_tile_label">Garsumo didinimas</string>
+    <string name="booster_qs_tile_off">Išjungta</string>
+    <string name="booster_qs_tile_disabled">Paslėpta</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">„Pro RAW“ kamera</string>
+    <string name="feature_pro_raw_camera_desc">„Manual Camera2“ DNG RAW fiksavimas, neapjungtas 50/200 MP, „Log/HLG“ 10 bitų .cube LUT vaizdo įrašas ir OEM 200 MP automatinio įkėlimo tiltas</string>
+    <string name="drawer_item_pro_raw_camera">„Pro RAW“ kamera</string>
+    <string name="drawer_sub_pro_raw_camera">„Manual DNG“, 50/200 MP, „Log/HLG LUT“ vaizdo įrašas</string>
+    <string name="shortcut_pro_camera_short">„Pro“ kamera</string>
+    <string name="shortcut_pro_camera_long">Atidaryti „Pro RAW“ kamerą</string>
+    <string name="leveler_qs_tile_label">Medijos lygintuvas</string>
+    <string name="leveler_qs_tile_off">Išjungta</string>
+    <string name="leveler_qs_tile_disabled">Paslėpta</string>
+    <string name="leveler_qs_tile_card_title">Medijos lygintuvo plytelė</string>
+    <string name="leveler_qs_tile_card_sub">Įjunkite paskutinį aktyvų „Live Leveler“ nustatymą tiesiai iš „Android“ greitųjų nustatymų</string>
+    <string name="settings_opened_brightness_title">Ryškumas atidarant mediją</string>
+    <string name="settings_opened_brightness_sub">Lango ryškumas taikomas peržiūrint bet kurią nuotrauką, RAW ar vaizdo įrašą (automatiškai atstatomas išėjus)</string>
+    <string name="settings_opened_brightness_system_label">Sistemos numatytoji</string>
+    <string name="settings_opened_brightness_system_sub">Sekti įrenginio ryškumą, kol jis nebus pakoreguotas braukiant kairiuoju kraštu</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Visada 100%</string>
+    <string name="settings_opened_brightness_100_sub">Atidaryti kiekvieną nuotrauką, RAW ir vaizdo įrašą maksimaliu ryškumu</string>
+    <string name="settings_opened_brightness_custom_label">Pasirinktinis fiksuotas lygis</string>
+    <string name="settings_opened_brightness_custom_sub">Atidaryti kiekvieną medijos elementą nustatytu ryškumo procentu</string>
+    <string name="settings_opened_brightness_remember_label">Prisiminti paskutinį peržiūros lygį</string>
+    <string name="settings_opened_brightness_remember_sub">Taikyti paskutinį peržiūros priemonėje pasirinktą ryškumą</string>
+    <string name="settings_opened_brightness_custom_slider">Pasirinktinis ryškumas: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontalaus tempimo tiksli ieška</string>
+    <string name="settings_video_drag_seek_sub">Braukite kairėn/dešinėn per leidžiamus vaizdo įrašus, kad slinktumėte poziciją, užuot perbraukę į kitą/ankstesnę mediją</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Garsumo didinimo klavišas – padidinimas virš 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Leisti techninės įrangos garsumo didinimo klavišui didinti peržiūros padidinimą +10% intervalais virš 100% iki 200%</string>
 </resources>

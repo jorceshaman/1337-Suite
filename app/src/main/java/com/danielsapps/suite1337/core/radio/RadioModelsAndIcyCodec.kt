@@ -39,6 +39,8 @@ data class RadioBrowserStationDto(
     val hls: Boolean = false,
     val votes: Int = 0,
     val clickCount: Int = 0,
+    val clickTrend: Int = 0,
+    val changeTimestamp: String = "",
     val lastCheckOk: Boolean = true
 ) {
     val preferredStreamUrl: String
@@ -71,6 +73,7 @@ data class RadioBrowserStationDto(
             isHls = hls || RadioPlaylistCodec.looksLikeHlsUrl(resolved),
             votes = votes.coerceAtLeast(0),
             clickCount = clickCount.coerceAtLeast(0),
+            clickTrend = clickTrend,
             sourceType = RadioStationEntity.SOURCE_RADIO_BROWSER,
             folderName = folderName.trim(),
             isFavorite = isFavorite,
@@ -79,23 +82,6 @@ data class RadioBrowserStationDto(
         )
     }
 }
-
-data class RadioSearchFilter(
-    val query: String = "",
-    val countryCode: String = "",
-    val language: String = "",
-    val tag: String = "",
-    val codec: String = "",
-    val order: String = "votes",
-    val reverse: Boolean = true,
-    val hideBroken: Boolean = true
-)
-
-data class RadioFacetOption(
-    val name: String,
-    val code: String = "",
-    val stationCount: Int = 0
-)
 
 data class ParsedIcyTrack(
     val rawStreamTitle: String,

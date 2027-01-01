@@ -17,6 +17,7 @@ class SpeechTokenizerCodec(
     val bosTokenId: Int,
     val eosTokenId: Int,
     val transcribeTokenId: Int? = null,
+    val translateTokenId: Int? = null,
     val notimestampsTokenId: Int? = null,
     val timestampBeginTokenId: Int? = null,
     val languageTokenIds: Map<String, Int> = emptyMap(),
@@ -241,6 +242,7 @@ class SpeechTokenizerCodec(
                 ?: tokenToId["<|end_of_text|>"]
                 ?: 2
             val transcribeId = tokenToId["<|transcribe|>"]
+            val translateId = tokenToId["<|translate|>"]
             val noTsId = tokenToId["<|notimestamps|>"]
             val tsBeginId = tokenToId["<|0.00|>"]
             val startOfPrevId = tokenToId["<|startofprev|>"]
@@ -261,6 +263,7 @@ class SpeechTokenizerCodec(
                 bosTokenId = bosId,
                 eosTokenId = eosId,
                 transcribeTokenId = transcribeId,
+                translateTokenId = translateId,
                 notimestampsTokenId = noTsId,
                 timestampBeginTokenId = tsBeginId,
                 languageTokenIds = langIds,

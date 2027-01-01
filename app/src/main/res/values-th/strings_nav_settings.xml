@@ -1010,7 +1010,9 @@
     <string name="licenses_lib_maplibre_summary">แผนที่เวกเตอร์แบบออฟไลน์ที่ไม่มี Play-Services พร้อมรองรับไฟล์เก็บถาวรระดับภูมิภาค PMTiles v3 และการจัดกลุ่มหมุด</string>
     <string name="licenses_lib_mapdata_summary">ไฟล์เวกเตอร์ประเทศทั่วโลกแบบออฟไลน์ที่รวมไว้ในชุดขนาดกะทัดรัด และระบบระบุตำแหน่งทางภูมิศาสตร์ย้อนกลับของเมือง GeoNames จำนวน 34,302 แห่ง</string>
     <string name="drawer_item_transfers_queue">การอัปโหลดและดาวน์โหลด</string>
-    <string name="feature_transfers_queue_title">การอัปโหลดและดาวน์โหลด</string>
+    <string name="drawer_item_transfers_activity_quotas">การถ่ายโอน กิจกรรม และโควตา</string>
+    <string name="drawer_sub_transfers_activity_quotas">การอัปโหลด/ดาวน์โหลดที่ใช้งานอยู่, การแก้ไขและการแปลงไฟล์, ประวัติรวม และขีดจำกัดการใช้งานเซิร์ฟเวอร์</string>
+    <string name="feature_transfers_queue_title">การถ่ายโอน กิจกรรม และโควตา</string>
     <string name="feature_transfers_queue_desc">คิวรวมสำหรับการโอนย้ายที่ใช้งานอยู่, หยุดชั่วคราว, ล่าช้า และ .1337part ที่เล่นต่อได้จากทุกโมดูล</string>
     <string name="settings_transfers_queue_search_sub">ดูความเร็วสด, เหตุผลที่ล่าช้า, ไฟล์ .1337part ที่ยังไม่เสร็จ และการควบคุมการเล่นต่อ</string>
     <string name="thumbs_db_settings_card_sub">โฟลเดอร์ในเครื่องที่เก็บฐานข้อมูล ⟦X1337T0⟧ mirrored packed binary thumbs.1337db (ห้ามเก็บไฟล์รูปภาพหรือไฟล์แพ็คจากรีโมทแชร์)</string>
@@ -1072,6 +1074,10 @@
     <string name="settings_sync_conflict_skip">ข้ามไฟล์ที่ขัดแย้งกัน</string>
     <string name="settings_network_history_retention_title">การเก็บประวัติการถ่ายโอนและงาน</string>
     <string name="settings_network_history_retention_sub">ระยะเวลาที่รายการที่เสร็จสมบูรณ์และล้มเหลวจะยังคงอยู่ในประวัติคิวการถ่ายโอน</string>
+    <string name="settings_history_save_title">บันทึกประวัติการถ่ายโอนและงาน</string>
+    <string name="settings_history_save_sub">เก็บบันทึกการถ่ายโอน การแก้ไข และการแปลงไฟล์ที่เสร็จสมบูรณ์และล้มเหลว การปิดใช้งานจะล้างบันทึกที่บันทึกไว้ทันทีโดยไม่ลบไฟล์</string>
+    <string name="settings_history_exclude_private_title">ยกเว้นรายการที่ซ่อนอยู่และรายการในห้องนิรภัย</string>
+    <string name="settings_history_exclude_private_sub">ซ่อนโฟลเดอร์ .nomedia, การแชร์ LAN ที่ผูกกับรายการที่ซ่อนไว้, ห้องนิรภัย Cryptomator และโฟลเดอร์ที่ล็อกไว้ออกจากประวัติ</string>
     <string name="settings_history_retention_1d">24 ชั่วโมง</string>
     <string name="settings_history_retention_7d">7 วัน</string>
     <string name="settings_history_retention_30d">30 วัน (ค่าเริ่มต้น)</string>
@@ -1148,4 +1154,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 เต็มรูปแบบสูงสุด 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 เต็มรูปแบบสูงสุด 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">อ่าน SHA-256 เต็มรูปแบบเสมอ</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-Clip Guard</string>
+    <string name="feature_volume_booster_desc">ตัวบูสต์ LoudnessEnhancer ในแอปและภายนอกสูงสุด +15 dB พร้อมตัวจำกัดแบบ soft-knee, ระบบรีเซ็ตความปลอดภัยหูฟัง และไทล์การตั้งค่าด่วน</string>
+    <string name="drawer_item_volume_booster">บูสเตอร์ระดับเสียง</string>
+    <string name="drawer_sub_volume_booster">บูสต์ในแอปและระบบ (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume Boost</string>
+    <string name="booster_qs_tile_off">ปิด</string>
+    <string name="booster_qs_tile_disabled">ซ่อนอยู่</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">กล้อง Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">การถ่ายภาพ RAW DNG แบบ Manual Camera2, 50/200 MP แบบไม่รวมพิกเซล, วิดีโอ Log/HLG 10-bit .cube LUT และบริดจ์สำหรับนำเข้าอัตโนมัติ 200 MP ของ OEM</string>
+    <string name="drawer_item_pro_raw_camera">กล้อง Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">วิดีโอ DNG Manual, 50/200 MP, Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">กล้อง Pro</string>
+    <string name="shortcut_pro_camera_long">เปิดกล้อง Pro RAW</string>
+    <string name="leveler_qs_tile_label">ตัวปรับระดับสื่อ</string>
+    <string name="leveler_qs_tile_off">ปิด</string>
+    <string name="leveler_qs_tile_disabled">ซ่อนอยู่</string>
+    <string name="leveler_qs_tile_card_title">ไทล์ตัวปรับระดับสื่อ</string>
+    <string name="leveler_qs_tile_card_sub">สลับพรีเซ็ต Live Leveler ที่ใช้งานล่าสุดของคุณโดยตรงจาก Android Quick Settings</string>
+    <string name="settings_opened_brightness_title">ความสว่างเมื่อเปิดสื่อ</string>
+    <string name="settings_opened_brightness_sub">ความสว่างหน้าต่างที่ใช้ขณะดูรูปภาพ RAW หรือวิดีโอ (คืนค่าโดยอัตโนมัติเมื่อออก)</string>
+    <string name="settings_opened_brightness_system_label">ค่าเริ่มต้นของระบบ</string>
+    <string name="settings_opened_brightness_system_sub">ใช้ความสว่างตามอุปกรณ์จนกว่าจะปรับด้วยการลากที่ขอบซ้าย</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">100% เสมอ</string>
+    <string name="settings_opened_brightness_100_sub">เปิดรูปภาพ RAW และวิดีโอทุกรายการที่ความสว่างสูงสุด</string>
+    <string name="settings_opened_brightness_custom_label">ระดับคงที่ที่กำหนดเอง</string>
+    <string name="settings_opened_brightness_custom_sub">เปิดสื่อทุกรายการที่เปอร์เซ็นต์ความสว่างคงที่</string>
+    <string name="settings_opened_brightness_remember_label">จดจำระดับความสว่างล่าสุด</string>
+    <string name="settings_opened_brightness_remember_sub">ใช้ระดับความสว่างล่าสุดที่ลากภายในตัวแสดงผลอีกครั้ง</string>
+    <string name="settings_opened_brightness_custom_slider">ความสว่างที่กำหนดเอง: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">ลากแนวนอนเพื่อกรอละเอียด</string>
+    <string name="settings_video_drag_seek_sub">ลากซ้าย/ขวาบนวิดีโอที่กำลังเล่นเพื่อเลื่อนตำแหน่งแทนการปัดไปยังสื่อถัดไป/ก่อนหน้า</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">ปุ่มเพิ่มระดับเสียงเพิ่มความดังเกิน 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">อนุญาตให้ปุ่มเพิ่มระดับเสียงของฮาร์ดแวร์เพิ่มระดับในตัวแสดงผลทีละ +10% จนถึงสูงสุด 200%</string>
 </resources>

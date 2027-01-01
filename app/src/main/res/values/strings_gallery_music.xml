@@ -834,6 +834,22 @@
         <item quantity="one">%1$d subfolder</item>
         <item quantity="other">%1$d subfolders</item>
     </plurals>
+    <plurals name="gallery_grouped_subfolders_count">
+        <item quantity="one">+%1$d subfolder</item>
+        <item quantity="other">+%1$d subfolders</item>
+    </plurals>
+    <string name="gallery_grouped_subfolders_badge">+%1$d</string>
+    <string name="gallery_subfolder_depth_title">Visible Subfolder Depth</string>
+    <string name="gallery_subfolder_depth_sub">Choose how many folder nesting levels appear individually on the main Gallery screen.</string>
+    <string name="gallery_subfolder_depth_0">Root Folders Only</string>
+    <string name="gallery_subfolder_depth_1">1 Subfolder Level Deep (Default)</string>
+    <string name="gallery_subfolder_depth_2">2 Subfolder Levels Deep</string>
+    <string name="gallery_subfolder_depth_3">3 Subfolder Levels Deep</string>
+    <string name="gallery_subfolder_layout_title">Subfolder Display Inside Folders</string>
+    <string name="gallery_subfolder_layout_sub">Choose how direct subfolders appear when opening a folder in Gallery.</string>
+    <string name="gallery_subfolder_layout_top_grid_tiles">Top Grid Tiles (Default)</string>
+    <string name="gallery_subfolder_layout_horizontal_strip">Horizontal Strip Above Grid</string>
+    <string name="gallery_subfolder_action_open">Open Folder</string>
     <plurals name="gallery_delete_items_recycle_title">
         <item quantity="one">Move %1$d item to Recycle Bin?</item>
         <item quantity="other">Move %1$d items to Recycle Bin?</item>
@@ -2281,4 +2297,279 @@
     <string name="studio_export_dest_remote_source">Source remote folder (%1$s)</string>
     <string name="studio_remote_saved_back">Saved to remote folder: %1$s</string>
     <string name="studio_remote_upload_failed">Exported locally, but failed to upload to remote folder: %1$s</string>
+
+    <!-- Multi-Facet Internet Radio Search, Filters, Upvotes & Personal Ratings -->
+    <string name="radio_sort_label">Sort</string>
+    <string name="radio_sort_popularity">Most Popular</string>
+    <string name="radio_sort_community_votes">Community Votes</string>
+    <string name="radio_sort_trending">Trending Now</string>
+    <string name="radio_sort_bitrate">Highest Bitrate</string>
+    <string name="radio_sort_recently_updated">Recently Updated</string>
+    <string name="radio_sort_name_asc">Name (A–Z)</string>
+    <string name="radio_sort_random">Random Discover</string>
+    <string name="radio_sort_my_rating">My Star Rating</string>
+    <string name="radio_sort_my_plays">My Play Count</string>
+
+    <string name="radio_filter_btn">Filters</string>
+    <string name="radio_filter_btn_count">Filters (%1$d)</string>
+    <string name="radio_filter_my_country">My Country</string>
+    <string name="radio_filter_country_ellipsis">Country…</string>
+    <string name="radio_filter_genre_ellipsis">Genre…</string>
+    <string name="radio_filter_clear_all">Clear All</string>
+    <string name="radio_filter_sheet_title">Filter Radio Stations</string>
+    <string name="radio_filter_country_section">Country</string>
+    <string name="radio_filter_country_search_hint">Search countries…</string>
+    <string name="radio_filter_country_pinned_label">%1$s (My Country)</string>
+    <string name="radio_filter_state_section">State / Region</string>
+    <string name="radio_filter_state_loading">Loading regions…</string>
+    <string name="radio_filter_state_empty">No regions listed for this country.</string>
+    <string name="radio_filter_tags_section">Genre / Tags (%1$d/3)</string>
+    <string name="radio_filter_tags_hint">Type a genre or tag…</string>
+    <string name="radio_filter_tags_limit_note">Up to 3 genre tags can be combined.</string>
+    <string name="radio_filter_language_section">Language</string>
+    <string name="radio_filter_language_search_hint">Filter languages…</string>
+    <string name="radio_filter_codec_section">Codec</string>
+    <string name="radio_filter_bitrate_section">Minimum Bitrate</string>
+    <string name="radio_filter_bitrate_kbps">%1$d+ kbps</string>
+    <string name="radio_filter_https_only">HTTPS streams only</string>
+    <string name="radio_filter_https_only_sub">Skip unencrypted HTTP Icecast/SHOUTcast links</string>
+    <string name="radio_filter_hide_broken">Hide broken stations</string>
+    <string name="radio_filter_hide_broken_sub">Filter out stations that failed the last directory check</string>
+    <string name="radio_filter_reset_btn">Reset</string>
+    <string name="radio_filter_apply_btn">Apply Filters</string>
+    <string name="radio_filter_facet_with_count">%1$s (%2$d)</string>
+    <string name="radio_filter_active_https">HTTPS Only</string>
+    <string name="radio_filter_active_bitrate">%1$d+ kbps</string>
+
+    <string name="radio_badge_votes">%1$d votes</string>
+    <string name="radio_badge_clicks">%1$d clicks</string>
+    <string name="radio_badge_plays">%1$d plays</string>
+    <string name="radio_action_upvote">Upvote</string>
+    <string name="radio_action_upvote_cd">Upvote station</string>
+    <string name="radio_status_upvote_ok">Upvoted %1$s</string>
+    <plurals name="radio_status_upvote_cooldown">
+        <item quantity="one">Already voted — try again in %1$d minute</item>
+        <item quantity="other">Already voted — try again in %1$d minutes</item>
+    </plurals>
+    <string name="radio_status_upvote_failed">Could not submit vote: %1$s</string>
+    <string name="radio_rate_star_cd">Rate %1$d stars</string>
+    <string name="radio_status_rated">Rated %1$s %2$d★</string>
+    <string name="radio_status_rating_cleared">Cleared rating for %1$s</string>
+    <string name="radio_catalog_loading_more">Loading more stations…</string>
+    <string name="radio_catalog_end_of_list">No more stations match these filters.</string>
+    <string name="radio_favorites_no_matches">No saved stations match the current search or filters.</string>
+
+    <!-- Volume Booster (GOODEV Parity + Anti-Clip Guard + Safety Reset) -->
+    <string name="booster_screen_title">Volume Booster</string>
+    <string name="booster_quick_chip_off">Boost</string>
+    <string name="booster_quick_chip_active">Boost +%1$d%%</string>
+    <string name="booster_hero_gain_label">%1$d%% • %2$s</string>
+    <string name="booster_hero_cap_note">Safety cap: %1$d%%</string>
+    <string name="booster_hero_off_note" formatted="false">At 0%, all audio effects and background services are completely unloaded.</string>
+    <string name="booster_preset_max">Max (%1$d%%)</string>
+    <string name="booster_curve_section_title">Boost Curve</string>
+    <string name="booster_curve_linear_label">Linear dB</string>
+    <string name="booster_curve_linear_desc">Even decibel increase from 0 dB to +15.0 dB</string>
+    <string name="booster_curve_non_uniform_label">Non-Uniform Boost</string>
+    <string name="booster_curve_non_uniform_desc">Gentler at low levels with stronger push near the top</string>
+    <string name="booster_scope_off">Off (Idle)</string>
+    <string name="booster_scope_in_app_only">In-App Playback</string>
+    <string name="booster_scope_in_app_and_external">In-App + %1$d External</string>
+    <string name="booster_scope_global_mix">Global Mix Active</string>
+    <string name="booster_scope_global_mix_fallback">In-App Only (Global Mix Restricted)</string>
+    <string name="booster_route_speaker">Speaker</string>
+    <string name="booster_route_wired">Wired Headset</string>
+    <string name="booster_route_bluetooth">Bluetooth</string>
+    <string name="booster_route_usb_car">USB DAC / Car</string>
+    <string name="booster_external_apps_title">Boost External Apps</string>
+    <string name="booster_external_apps_sub">Attach to other media, browser, and video apps via AudioEffect sessions or global mix fallback</string>
+    <plurals name="booster_external_sessions_count">
+        <item quantity="one">%1$d external session attached</item>
+        <item quantity="other">%1$d external sessions attached</item>
+    </plurals>
+    <string name="booster_anti_clip_title">Anti-Clip Speaker Guard</string>
+    <string name="booster_anti_clip_sub">Soft-knee DynamicsProcessing limiter (−0.8 dBFS, 10:1) to reduce distortion and protect speakers</string>
+    <string name="booster_anti_clip_active_badge">Limiter Active</string>
+    <string name="booster_auto_reset_headset_title">Auto-Reset on Headset Connect</string>
+    <string name="booster_auto_reset_headset_sub" formatted="false">Drop boost to 0% automatically when switching from speaker to wired or Bluetooth headphones</string>
+    <string name="booster_per_output_memory_title">Per-Output Boost Memory</string>
+    <string name="booster_per_output_memory_sub">Remember separate boost levels for Speaker, Wired Headset, Bluetooth, and USB DAC (defaults to 0% on headphones)</string>
+    <string name="booster_max_cap_title">Maximum Boost Cap</string>
+    <string name="booster_max_cap_sub">Limits how far the slider can push LoudnessEnhancer gain</string>
+    <string name="booster_max_cap_option">%1$d%%</string>
+    <string name="booster_qs_tile_card_title">Quick Settings Tile</string>
+    <string name="booster_qs_tile_card_sub">Add Volume Booster to your Android Quick Settings shade for 1-tap toggling</string>
+    <string name="booster_qs_tile_add_btn">Add Tile</string>
+    <string name="booster_warning_title">Hearing &amp; Speaker Safety</string>
+    <string name="booster_warning_body" formatted="false">Boosting audio above 100% can cause speaker distortion or permanent hearing damage at high levels, especially with headphones. Keep volume low when testing and increase slowly.</string>
+    <string name="booster_warning_confirm">I Understand, Enable</string>
+    <string name="booster_high_cap_title">Raise Boost Cap Above 60%?</string>
+    <string name="booster_high_cap_body">Setting the cap above 60% (+9.0 dB) pushes device amplifiers hard and may clip or damage small speakers and sensitive ears.</string>
+    <string name="booster_high_cap_confirm">Raise Cap</string>
+    <string name="booster_safety_reset_headset_msg" formatted="false">Boost reset to 0% because headphones or Bluetooth audio connected.</string>
+    <string name="booster_safety_switched_headset_msg">Switched to your saved headphone boost level for hearing safety.</string>
+    <string name="booster_safety_reset_noisy_msg" formatted="false">Boost reset to 0% after audio output disconnected.</string>
+    <string name="booster_dismiss_notice">Dismiss</string>
+    <string name="booster_notif_channel_name">Volume Booster</string>
+    <string name="booster_notif_title">Volume Boost +%1$d%% (%2$s)</string>
+    <string name="booster_notif_action_down">-10%</string>
+    <string name="booster_notif_action_up">+10%</string>
+    <string name="booster_notif_action_off">Turn Off</string>
+
+    <!-- Live Multi-Band Media Leveler -->
+    <string name="leveler_mode_off_label">Off</string>
+    <string name="leveler_mode_off_short">Off</string>
+    <string name="leveler_mode_off_desc">Unprocessed original dynamic range</string>
+    <string name="leveler_mode_gentle_label">Gentle Balance</string>
+    <string name="leveler_mode_gentle_short">Gentle</string>
+    <string name="leveler_mode_gentle_desc">Subtle 4-band leveling keeping natural punch</string>
+    <string name="leveler_mode_night_label">Movie Night</string>
+    <string name="leveler_mode_night_short">Night</string>
+    <string name="leveler_mode_night_desc">Tames loud explosions and lifts quiet scenes with −58 dBFS gate</string>
+    <string name="leveler_mode_dialogue_label">Dialogue Whisper Lift</string>
+    <string name="leveler_mode_dialogue_short">Dialogue</string>
+    <string name="leveler_mode_dialogue_desc">Boosts 300 Hz–3.5 kHz speech formants while softening rumble</string>
+    <string name="leveler_mode_ads_label">Ads &amp; Explosion Tamer</string>
+    <string name="leveler_mode_ads_short">Ads</string>
+    <string name="leveler_mode_ads_desc">Fast transient clamping for sudden commercials and loud SFX</string>
+    <string name="leveler_card_title">Live Media Leveler</string>
+    <string name="leveler_card_sub">Noise-gated 4-band leveling (−58 dBFS gate, −0.8 dBFS limiter) for in-app and external media</string>
+    <string name="leveler_strength_label">Strength: %1$d%%</string>
+    <string name="leveler_voice_clarity_title">Voice Clarity Lift</string>
+    <string name="leveler_voice_clarity_sub">Adds gentle speech presence boost (1.2–3.5 kHz) and sub-bass mud trim</string>
+    <string name="leveler_auto_video_title">Auto-Enable for In-App Videos</string>
+    <string name="leveler_auto_video_sub">Levels videos automatically without compressing lossless music albums</string>
+    <string name="leveler_external_service_title">Apply to External Apps (Live Service)</string>
+    <string name="leveler_external_service_sub">Runs foreground service strictly while boost or leveler is active for other video and browser apps</string>
+    <string name="leveler_active_external_heading">Active External Sessions</string>
+    <string name="leveler_external_excluded_tag">%1$s (Skipped)</string>
+    <string name="leveler_excluded_apps_btn">Excluded Apps</string>
+    <plurals name="leveler_excluded_apps_count">
+        <item quantity="one">%1$d app skipped</item>
+        <item quantity="other">%1$d apps skipped</item>
+    </plurals>
+    <string name="leveler_excluded_apps_title">Excluded Apps (Skip Leveler &amp; Boost)</string>
+    <string name="leveler_excluded_apps_sub">Dedicated music players selected here stay completely untouched</string>
+    <string name="leveler_excluded_search_placeholder">Search apps or package name…</string>
+    <string name="leveler_excluded_empty">No matching apps found.</string>
+    <string name="leveler_excluded_add_hint">Add package name</string>
+    <string name="leveler_excluded_add_btn">Add</string>
+    <string name="leveler_notif_action_cycle">Cycle Leveler</string>
+    <string name="leveler_notif_action_reset_boost">Reset Boost</string>
+    <string name="leveler_notif_title_leveler_only">Live Leveler: %1$s</string>
+    <string name="leveler_notif_title_combined">Leveler: %1$s • Boost +%2$d%% (%3$s)</string>
+    <string name="leveler_chip_label">Leveler: %1$s</string>
+    <string name="leveler_chip_off">Leveler</string>
+
+    <!-- VLC-Parity Video HUD, Gestures, Sync & Aspect Modes -->
+    <string name="player_scale_best_fit">Best Fit</string>
+    <string name="player_scale_stretch">Stretch</string>
+    <string name="player_scale_16_9">16:9</string>
+    <string name="player_scale_4_3">4:3</string>
+    <string name="player_scale_original_1_1">Original 1:1</string>
+    <string name="viewer_reset_zoom_percent_chip">%1$d%% · Reset</string>
+    <string name="viewer_reset_zoom_factor_chip">%1$.1f× · Reset</string>
+    <string name="viewer_controls_lock_btn">Lock</string>
+    <string name="viewer_controls_locked_badge">Controls Locked</string>
+    <string name="viewer_controls_unlock_pill">Unlock</string>
+    <string name="viewer_hud_brightness_auto">Brightness: Auto</string>
+    <string name="viewer_hud_volume_boost">%1$d%% • Boost +%2$d%%</string>
+    <string name="viewer_hud_boost_headset_reset" formatted="false">Headphones connected — over-100% boost reset</string>
+    <string name="viewer_hud_seek_preview">%1$s • %2$s / %3$s</string>
+    <string name="viewer_hud_double_tap_back">-10s</string>
+    <string name="viewer_hud_double_tap_forward">+10s</string>
+    <string name="viewer_hud_hold_speed">2.0× Speed</string>
+    <string name="viewer_hud_ratio_changed">Aspect: %1$s</string>
+    <string name="viewer_tracks_sync_title">Tracks &amp; Delay Sync</string>
+    <string name="viewer_audio_delay_title">Audio Delay</string>
+    <string name="viewer_subtitle_delay_title">Subtitle Delay</string>
+    <string name="viewer_delay_value_ms">%1$+d ms</string>
+    <string name="viewer_delay_minus_50">-50 ms</string>
+    <string name="viewer_delay_plus_50">+50 ms</string>
+    <string name="viewer_delay_reset">Reset</string>
+    <string name="viewer_delay_switch_vlc_hint">Negative delay requires LibVLC playback.</string>
+    <string name="viewer_delay_switch_vlc_btn">Switch to LibVLC</string>
+    <string name="viewer_sleep_timer_title">Sleep Timer</string>
+    <string name="viewer_sleep_timer_off">Off</string>
+    <string name="viewer_sleep_timer_minutes">%1$d min</string>
+    <string name="viewer_sleep_timer_end_video">End of Video</string>
+    <string name="viewer_sleep_timer_badge">%1$dm</string>
+    <string name="viewer_sleep_timer_paused_msg">Sleep timer paused playback</string>
+    <string name="viewer_orientation_auto">Auto</string>
+    <string name="viewer_orientation_landscape">Landscape</string>
+    <string name="viewer_orientation_portrait">Portrait</string>
+    <string name="viewer_quick_tracks_sync">Tracks &amp; Sync</string>
+    <string name="viewer_quick_speed">Speed</string>
+    <string name="viewer_quick_ratio">Ratio</string>
+    <string name="viewer_quick_ab">A–B</string>
+    <string name="viewer_quick_pip">PiP</string>
+    <string name="viewer_quick_audio">Audio</string>
+    <string name="viewer_quick_rotate">Rotate</string>
+    <string name="viewer_quick_sleep">Sleep</string>
+    <string name="viewer_quick_drag_seek">Drag Seek</string>
+    <string name="viewer_quick_swipe_nav">Swipe Nav</string>
+    <string name="viewer_chapter_prefix">Ch: %1$s</string>
+    <string name="viewer_rewind_10s_cd">Rewind 10 seconds</string>
+    <string name="viewer_forward_10s_cd">Forward 10 seconds</string>
+    <string name="viewer_prev_item_cd">Previous video</string>
+    <string name="viewer_next_item_cd">Next video</string>
+    <string name="viewer_remaining_time_prefix">-%1$s</string>
+
+    <!-- Audio Spectrogram, LUFS, ReplayGain, Synth Export & Ringtone Setter -->
+    <string name="music_spectrogram_btn">Spectrogram &amp; LUFS</string>
+    <string name="music_export_synth_btn">Export Audio</string>
+    <string name="spectrogram_sheet_title">Audio Spectrogram &amp; Loudness</string>
+    <string name="spectrogram_analyzing">Rendering spectrogram &amp; measuring EBU R128 loudness…</string>
+    <string name="spectrogram_spec_summary">%1$s · %2$s · %3$s · %4$d ch</string>
+    <string name="spectrogram_lufs_summary">Integrated: %1$s LUFS · LRA: %2$s LU · Peak: %3$s dBTP · RMS: %4$s dB</string>
+    <string name="spectrogram_cutoff_suspect">Estimated cutoff ~%1$s kHz (possible upsampled lossy source)</string>
+    <string name="spectrogram_cutoff_clean">Estimated cutoff ~%1$s kHz (full-bandwidth spectrum)</string>
+    <string name="spectrogram_btn_save_png">Save PNG</string>
+    <string name="spectrogram_btn_write_rg">Write ReplayGain</string>
+    <string name="spectrogram_saved_png">Spectrogram PNG saved.</string>
+    <string name="spectrogram_rg_written">Lossless REPLAYGAIN tags written.</string>
+    <string name="spectrogram_err_failed">Spectrogram analysis failed.</string>
+
+    <string name="ringtone_btn_set">Set Ringtone</string>
+    <string name="ringtone_dialog_title">Set as Ringtone / Alert</string>
+    <string name="ringtone_kind_ringtone">Phone Ringtone</string>
+    <string name="ringtone_kind_notification">Notification Sound</string>
+    <string name="ringtone_kind_alarm">Alarm Sound</string>
+    <string name="ringtone_permission_prompt">Allow Modify System Settings to set default ringtone sounds.</string>
+    <string name="ringtone_set_success">Default sound updated: %1$s</string>
+
+    <!-- Decoupled Pitch Shift & 432 Hz Tuning -->
+    <string name="player_pitch_semitones_fmt">Pitch: %1$+.1f st</string>
+    <string name="player_pitch_432hz_chip">432 Hz</string>
+
+    <!-- Motion Photos, Ultra HDR Toggle & Viewer Advanced Actions -->
+    <string name="viewer_action_find_similar">Find Visually Similar</string>
+    <string name="viewer_action_motion_photo_tools">Motion Photo Tools</string>
+    <string name="viewer_action_sticker_id_maker">Sticker / ID Photo Maker</string>
+    <string name="viewer_hdr_badge_on">HDR</string>
+    <string name="viewer_hdr_badge_sdr">SDR</string>
+    <string name="motion_photo_detected_fmt">Embedded Motion Photo clip detected (%1$d KB).</string>
+    <string name="motion_photo_not_detected">Standard still photo. Pick a short clip to mux a Motion Photo.</string>
+    <string name="motion_photo_btn_extract_mp4">Extract MP4 Clip</string>
+    <string name="motion_photo_btn_save_still">Save Clean Still</string>
+    <string name="motion_photo_btn_promote_frame">Promote Frame to Cover</string>
+    <string name="motion_photo_btn_mux_video">Mux Clip into Motion Photo</string>
+    <string name="motion_photo_frame_ms_fmt">Cover frame offset: %1$d ms</string>
+    <string name="motion_photo_keep_clip">Keep embedded motion clip</string>
+    <string name="motion_photo_video_saved">Embedded MP4 extracted.</string>
+    <string name="motion_photo_still_saved">Clean still JPEG saved.</string>
+    <string name="motion_photo_frame_promoted">Promoted frame saved.</string>
+    <string name="motion_photo_mux_saved">Motion Photo saved.</string>
+
+    <!-- Search Modes & Share EXIF Auto-Strip -->
+    <string name="search_mode_all">All</string>
+    <string name="search_mode_semantic_ai">Semantic AI</string>
+    <string name="search_mode_screenshots_ocr">Screenshots OCR</string>
+    <string name="search_mode_spoken_video">Spoken Video</string>
+    <string name="search_screenshot_ocr_idle_toggle">Index screenshots while idle &amp; charging</string>
+    <string name="search_screenshot_ocr_index_now">Index Screenshots Now</string>
+    <string name="search_semantic_model_missing_body">Download the CLIP text encoder in Model Manager to search photos by natural-language description offline.</string>
+    <string name="search_semantic_download_btn">Open Model Manager</string>
+    <string name="search_semantic_autotag_btn">Auto-Tag Library</string>
+    <string name="share_auto_strip_gps_serials">Strip GPS &amp; camera serials (lossless copy)</string>
 </resources>

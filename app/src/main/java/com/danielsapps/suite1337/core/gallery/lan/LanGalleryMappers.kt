@@ -11,6 +11,7 @@ import com.danielsapps.suite1337.core.gallery.FolderMediaTag
 import com.danielsapps.suite1337.core.gallery.GalleryFolder
 import com.danielsapps.suite1337.core.gallery.GalleryMediaFilter
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
 import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.media.MediaFamily
 import com.danielsapps.suite1337.core.media.MediaFormatRegistry
@@ -100,6 +101,11 @@ internal object LanGalleryMappers {
         } else {
             null
         }
+        val normalizedModMs = if (latestModifiedMs > 0L) {
+            latestModifiedMs
+        } else {
+            GallerySortComparators.normalizeEpochMs(latestModifiedSec)
+        }
         return GalleryFolder(
             bucketId = bucketId,
             displayName = displayName,
@@ -107,7 +113,7 @@ internal object LanGalleryMappers {
             coverUri = uriParser(rootUri),
             coverIsVideo = coverIsVideo,
             itemCount = itemCount,
-            latestModifiedSec = latestModifiedSec,
+            latestModifiedSec = normalizedModMs / 1_000L,
             isHiddenFolder = false,
             mediaTag = resolvedTag,
             hasNomedia = false,
@@ -125,7 +131,9 @@ internal object LanGalleryMappers {
                 childSubfolderCount = childSubfolderCount,
                 hasSyncError = hasSyncError
             ),
-            explorerThumbRequest = thumbReq
+            explorerThumbRequest = thumbReq,
+            totalSizeBytes = totalSizeBytes,
+            latestModifiedMs = normalizedModMs
         )
     }
 
@@ -152,6 +160,7 @@ internal object LanGalleryMappers {
                 ?: if (ExplorerMediaGalleryBridge.isVisualVideo(node)) MediaFamily.VIDEO else MediaFamily.IMAGE
             val isVid = resolvedFamily == MediaFamily.VIDEO
             val isVisual = resolvedFamily == MediaFamily.IMAGE || isVid
+            val modMs = GallerySortComparators.normalizeEpochMs(node.modifiedMs)
             items.add(
                 GalleryMediaItem(
                     id = ExplorerMediaGalleryBridge.nodeItemId(node),
@@ -164,8 +173,8 @@ internal object LanGalleryMappers {
                     width = 0,
                     height = 0,
                     durationMs = 0L,
-                    dateModifiedSec = (node.modifiedMs / 1000L).coerceAtLeast(0L),
-                    dateTakenMs = node.modifiedMs.coerceAtLeast(0L),
+                    dateModifiedSec = modMs / 1_000L,
+                    dateTakenMs = modMs,
                     bucketId = bucketId,
                     bucketName = reg.customDisplayName.ifBlank { serverBadge },
                     relativePath = albumPath,
@@ -182,7 +191,8 @@ internal object LanGalleryMappers {
                         )
                     } else {
                         null
-                    }
+                    },
+                    dateModifiedMs = modMs
                 )
             )
         }
@@ -199,16 +209,7 @@ internal object LanGalleryMappers {
     }
 
     fun sortLanFolders(folders: List<GalleryFolder>, sortOption: GallerySortOption): List<GalleryFolder> =
-        when (sortOption) {
-            GallerySortOption.NAME_ASC -> folders.sortedBy { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.NAME_DESC -> folders.sortedByDescending { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.DATE_ASC, GallerySortOption.DATE_TAKEN_ASC ->
-                folders.sortedBy { it.latestModifiedSec }
-            else -> folders.sortedWith(
-                compareByDescending<GalleryFolder> { it.latestModifiedSec }
-                    .thenBy { it.displayName.lowercase(Locale.US) }
-            )
-        }
+        GallerySortComparators.sortFolders(folders, sortOption, keepPinnedFirst = true)
 
     fun matchesFilterAndQuery(
         item: GalleryMediaItem,
@@ -237,15 +238,7 @@ internal object LanGalleryMappers {
     ): List<GalleryMediaItem> {
         val queryLower = searchQuery.trim().lowercase(Locale.US)
         val filtered = items.filter { matchesFilterAndQuery(it, filter, queryLower) }
-        return when (sortOption) {
-            GallerySortOption.NAME_ASC -> filtered.sortedBy { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.NAME_DESC -> filtered.sortedByDescending { it.displayName.lowercase(Locale.US) }
-            GallerySortOption.SIZE_DESC -> filtered.sortedByDescending { it.sizeBytes }
-            GallerySortOption.SIZE_ASC -> filtered.sortedBy { it.sizeBytes }
-            GallerySortOption.DATE_ASC, GallerySortOption.DATE_TAKEN_ASC ->
-                filtered.sortedBy { it.dateModifiedSec }
-            else -> filtered.sortedByDescending { it.dateModifiedSec }
-        }
+        return GallerySortComparators.sortMediaItems(filtered, sortOption)
     }
 
     fun providerFromLabel(label: String): ExplorerProviderType =

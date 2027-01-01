@@ -1015,7 +1015,9 @@
     <string name="licenses_lib_maplibre_summary">Mapiau fector all-lein heb Play-Services gyda chefnogaeth archif rhanbarthol PMTiles v3 a chlystyru pinnau.</string>
     <string name="licenses_lib_mapdata_summary">Fectorau gwledydd byd all-lein wedi\'u bwndelu\'n gryno a geo-godwr gwrthdro GeoNames o 34,302 o ddinasoedd.</string>
     <string name="drawer_item_transfers_queue">Uwchlwythiadau a Lawrlwythiadau</string>
-    <string name="feature_transfers_queue_title">Uwchlwythiadau a Lawrlwythiadau</string>
+    <string name="drawer_item_transfers_activity_quotas">Trosglwyddiadau, Gweithgaredd a Chwotâu</string>
+    <string name="drawer_sub_transfers_activity_quotas">Uwchlwythiadau/lawrlwythiadau gweithredol, golygiadau a throsi, hanes unedig, a therfynau defnydd gweinydd</string>
+    <string name="feature_transfers_queue_title">Trosglwyddiadau, Gweithgaredd a Chwotâu</string>
     <string name="feature_transfers_queue_desc">Ciw unedig ar gyfer trosglwyddiadau .1337part gweithredol, wedi\'u seibio, wedi\'u hoedi, ac y gellir eu hailddechrau ar draws pob modiwl</string>
     <string name="settings_transfers_queue_search_sub">Gweld cyflymderau byw, rhesymau dros oedi, ffeiliau .1337part rhannol, a rheolyddion ailddechrau</string>
     <string name="thumbs_db_settings_card_sub">Ffolder leol sy\'n storio cronfeydd data mân-luniau binari wedi\'u pecynnu ac wedi\'u hadlewyrchu.1337db (peidiwch byth â chollir delweddau neu becynnau rhannu o bell)</string>
@@ -1077,6 +1079,10 @@
     <string name="settings_sync_conflict_skip">Hepgor Ffeiliau sy\'n Gwrthdaro</string>
     <string name="settings_network_history_retention_title">Cadw Hanes Trosglwyddiadau a Swyddi</string>
     <string name="settings_network_history_retention_sub">Pa mor hir y mae eitemau wedi\'u cwblhau a rhai a fethodd yn aros yn Hanes y Ciw Trosglwyddo.</string>
+    <string name="settings_history_save_title">Cadw Hanes Trosglwyddo a Swyddi</string>
+    <string name="settings_history_save_sub">Cadw cofnod o drosglwyddiadau, golygiadau, a throsi wedi\'u cwblhau neu fethu. Mae diffodd yn clirio cofnodion wedi\'u cadw ar unwaith heb ddileu ffeiliau.</string>
+    <string name="settings_history_exclude_private_title">Eithrio Eitemau Cudd a\'r Vault</string>
+    <string name="settings_history_exclude_private_sub">Cuddio ffolderi .nomedia, cyfrannau LAN sydd wedi\'u cysylltu\'n gudd, fvaults Cryptomator, a ffolderi wedi\'u cloi rhag Hanes.</string>
     <string name="settings_history_retention_1d">24 Awr</string>
     <string name="settings_history_retention_7d">7 Diwrnod</string>
     <string name="settings_history_retention_30d">30 Diwrnod (Diofyn)</string>
@@ -1153,4 +1159,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 llawn hyd at 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 llawn hyd at 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Darllen SHA-256 Llawn Bob Amser</string>
+    <string name="feature_volume_booster_title">Hwb Cyfrol a Gwarchodwr Gwrth-Clip</string>
+    <string name="feature_volume_booster_desc">Hwb LoudnessEnhancer mewn-ap ac allanol hyd at +15 dB gyda chyfyngwr pen meddal, ailosodiad diogelwch clustffonau, a theilsen Gosodiadau Cyflym</string>
+    <string name="drawer_item_volume_booster">Atgyfnerthydd Sain</string>
+    <string name="drawer_sub_volume_booster">Hwb mewn-ap a system (+15 dB)</string>
+    <string name="booster_qs_tile_label">Hwb Cyfrol</string>
+    <string name="booster_qs_tile_off">I ffwrdd</string>
+    <string name="booster_qs_tile_disabled">Cudd</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Camera Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Dalgoydd DNG RAW Camera2 Llawlyfr, 50/200 AS heb ei binio, fideo Log/HLG 10-bit .cube LUT, a phont awto-ingest 200 AS OEM</string>
+    <string name="drawer_item_pro_raw_camera">Camera Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG Llawlyfr, 50/200 AS, fideo LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Camera Pro</string>
+    <string name="shortcut_pro_camera_long">Agor Camera Pro RAW</string>
+    <string name="leveler_qs_tile_label">Lefelydd Cyfryngau</string>
+    <string name="leveler_qs_tile_off">I ffwrdd</string>
+    <string name="leveler_qs_tile_disabled">Cudd</string>
+    <string name="leveler_qs_tile_card_title">Teilsen Lefelydd Cyfryngau</string>
+    <string name="leveler_qs_tile_card_sub">Toglo eich rhagosodiad Live Leveler gweithredol diwethaf yn uniongyrchol o Gosodiadau Cyflym Android</string>
+    <string name="settings_opened_brightness_title">Disgleirdeb wrth Agor Cyfryngau</string>
+    <string name="settings_opened_brightness_sub">Disgleirdeb ffenestr wedi\'i gymhwyso wrth edrych ar unrhyw lun, RAW, neu fideo (yn adfer yn awtomatig wrth adael)</string>
+    <string name="settings_opened_brightness_system_label">Rhagosodiad y System</string>
+    <string name="settings_opened_brightness_system_sub">Dilyn disgleirdeb y ddyfais nes ei addasu drwy lusgo ar yr ymyl chwith</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Bob amser 100%</string>
+    <string name="settings_opened_brightness_100_sub">Agor pob llun, RAW, a fideo ar ddisgleirdeb uchaf</string>
+    <string name="settings_opened_brightness_custom_label">Lefel Sefydlog Personol</string>
+    <string name="settings_opened_brightness_custom_sub">Agor pob eitem cyfryngau ar ganran disgleirdeb sefydlog</string>
+    <string name="settings_opened_brightness_remember_label">Cofio Lefel yr Edrychwr Diwethaf</string>
+    <string name="settings_opened_brightness_remember_sub">Ail-gymhwyso\'r disgleirdeb diwethaf a lusgwyd y tu mewn i\'r edrychwr</string>
+    <string name="settings_opened_brightness_custom_slider">Disgleirdeb Personol: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Chwilio Manwl drwy Llusgo Llorweddol</string>
+    <string name="settings_video_drag_seek_sub">Llusgwch i\'r chwith/dde ar fideos sy\'n chwarae i sgwrio\'r safle yn lle swipe i\'r cyfryngau nesaf/blaenorol</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Hwb Allwedd Cyfrol-I Fyny Dros 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Gadewch i gam Cyfrol-I Fyny caledwedd yn y gwyliwr hwbio mewn cynyddiadau +10% heibio 100% hyd at 200%</string>
 </resources>

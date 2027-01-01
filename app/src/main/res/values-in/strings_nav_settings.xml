@@ -1010,7 +1010,9 @@
     <string name="licenses_lib_maplibre_summary">Peta vektor luring bebas Play-Services dengan dukungan arsip regional PMTiles v3 dan pengelompokan pin.</string>
     <string name="licenses_lib_mapdata_summary">Vektor negara dunia luring yang dipaketkan secara ringkas dan geocoder terbalik GeoNames 34.302-kota.</string>
     <string name="drawer_item_transfers_queue">Unggahan &amp; Unduhan</string>
-    <string name="feature_transfers_queue_title">Unggahan &amp; Unduhan</string>
+    <string name="drawer_item_transfers_activity_quotas">Transfer, Aktivitas &amp; Kuota</string>
+    <string name="drawer_sub_transfers_activity_quotas">Unggahan/unduhan aktif, pengeditan &amp; konversi, riwayat terpadu, dan batas penggunaan server</string>
+    <string name="feature_transfers_queue_title">Transfer, Aktivitas &amp; Kuota</string>
     <string name="feature_transfers_queue_desc">Antrean terpadu untuk transfer aktif, dijeda, tertunda, dan .1337part yang dapat dilanjutkan di seluruh modul</string>
     <string name="settings_transfers_queue_search_sub">Lihat kecepatan langsung, alasan penundaan, file .1337part parsial, dan kontrol lanjut</string>
     <string name="thumbs_db_settings_card_sub">Folder lokal yang menyimpan basis data ⟦X1337T0⟧ thumbnail biner \n yang dicerminkan (jangan pernah gambar lepas atau paket berbagi jarak jauh)</string>
@@ -1072,6 +1074,10 @@
     <string name="settings_sync_conflict_skip">Lewati File yang Berkonflik</string>
     <string name="settings_network_history_retention_title">Retensi Riwayat Transfer &amp; Pekerjaan</string>
     <string name="settings_network_history_retention_sub">Berapa lama item yang selesai dan gagal tersimpan di Riwayat Antrean Transfer.</string>
+    <string name="settings_history_save_title">Simpan Riwayat Transfer &amp; Pekerjaan</string>
+    <string name="settings_history_save_sub">Simpan log transfer, pengeditan, dan konversi yang selesai dan gagal. Mematikannya akan segera menghapus log yang tersimpan tanpa menghapus file.</string>
+    <string name="settings_history_exclude_private_title">Kecualikan Item Tersembunyi &amp; Brankas</string>
+    <string name="settings_history_exclude_private_sub">Sembunyikan folder .nomedia, berbagi LAN yang terikat-tersembunyi, brankas Cryptomator, dan folder terkunci dari Riwayat.</string>
     <string name="settings_history_retention_1d">24 Jam</string>
     <string name="settings_history_retention_7d">7 Hari</string>
     <string name="settings_history_retention_30d">30 Hari (Default)</string>
@@ -1148,4 +1154,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 Penuh hingga 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 Penuh hingga 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Selalu Baca SHA-256 Penuh</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Pelindung Anti-Clip</string>
+    <string name="feature_volume_booster_desc">Peningkat LoudnessEnhancer dalam aplikasi dan aplikasi eksternal hingga +15 dB dengan pembatas soft-knee, reset keamanan headset, dan ubin Pengaturan Cepat</string>
+    <string name="drawer_item_volume_booster">Peningkat Volume</string>
+    <string name="drawer_sub_volume_booster">Peningkatan dalam aplikasi &amp; sistem (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume Boost</string>
+    <string name="booster_qs_tile_off">Nonaktif</string>
+    <string name="booster_qs_tile_disabled">Tersembunyi</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Kamera Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Pengambilan DNG RAW Manual Camera2, 50/200 MP tanpa binning, video Log/HLG 10-bit .cube LUT, dan bridge auto-ingest 200 MP OEM</string>
+    <string name="drawer_item_pro_raw_camera">Kamera Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG Manual, 50/200 MP, video LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Kamera Pro</string>
+    <string name="shortcut_pro_camera_long">Buka Kamera Pro RAW</string>
+    <string name="leveler_qs_tile_label">Media Leveler</string>
+    <string name="leveler_qs_tile_off">Nonaktif</string>
+    <string name="leveler_qs_tile_disabled">Tersembunyi</string>
+    <string name="leveler_qs_tile_card_title">Ubin Media Leveler</string>
+    <string name="leveler_qs_tile_card_sub">Alihkan preset Live Leveler aktif terakhir Anda langsung dari Pengaturan Cepat Android</string>
+    <string name="settings_opened_brightness_title">Kecerahan Saat Membuka Media</string>
+    <string name="settings_opened_brightness_sub">Kecerahan jendela diterapkan saat melihat foto, RAW, atau video apa pun (pulih secara otomatis saat keluar)</string>
+    <string name="settings_opened_brightness_system_label">Default Sistem</string>
+    <string name="settings_opened_brightness_system_sub">Ikuti kecerahan perangkat hingga disesuaikan dengan seret tepi kiri</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Selalu 100%</string>
+    <string name="settings_opened_brightness_100_sub">Buka setiap foto, RAW, dan video dengan kecerahan maksimum</string>
+    <string name="settings_opened_brightness_custom_label">Level Tetap Kustom</string>
+    <string name="settings_opened_brightness_custom_sub">Buka setiap item media dengan persentase kecerahan tetap</string>
+    <string name="settings_opened_brightness_remember_label">Ingat Level Penampil Terakhir</string>
+    <string name="settings_opened_brightness_remember_sub">Terapkan kembali kecerahan terakhir yang diseret di dalam penampil</string>
+    <string name="settings_opened_brightness_custom_slider">Kecerahan Kustom: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Pencarian Presisi Seret Horizontal</string>
+    <string name="settings_video_drag_seek_sub">Seret kiri/kanan pada video yang diputar untuk menggeser posisi alih-alih menggeser ke media berikutnya/sebelumnya</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Peningkatan Tombol Volume-Atas Di Atas 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Biarkan Volume-Atas perangkat di dalam penampil meningkat dalam kenaikan +10% melewati 100% hingga 200%</string>
 </resources>

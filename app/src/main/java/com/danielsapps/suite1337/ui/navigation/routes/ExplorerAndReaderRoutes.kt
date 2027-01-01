@@ -293,13 +293,20 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                     )
                 )
             },
+            onOpenInLayerStudio = if (settings.isFeatureVisible(AppFeature.LAYER_COLLAGE_STUDIO)) {
+                { node ->
+                    val uri = node.uriString.takeIf { it.isNotBlank() }?.let(Uri::parse)
+                        ?: Uri.fromFile(java.io.File(node.path))
+                    launchWithSelection(listOf(uri), AppRoutes.LAYER_PHOTO_STUDIO)
+                }
+            } else null,
             onImagesToPdf = { uris ->
                 launchWithSelection(uris, AppRoutes.pdfViewerRoute(mode = "IMAGES_TO_PDF"))
             },
             onArchiveToPaperless = if (RemoteServiceId.PAPERLESS_NGX in activeConfiguredRemoteServices) {
                 { file, name, mime -> activePaperlessUpload = Triple(file, name, mime) }
             } else null,
-            onOpenJobQueue = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenJobQueue = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
             onOpenTransfersQueue = { navController.navigate(AppRoutes.TRANSFERS_QUEUE) { launchSingleTop = true } },
             onOpenPreferences = { navController.navigate(AppRoutes.SETTINGS) },
             onOpenHostDeviceFiles = { navController.navigate(AppRoutes.DEVICE_HOST_SERVER) },
@@ -363,7 +370,10 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
                     launchSingleTop = true
                 }
             },
-            lanGalleryRepository = container.lanGalleryRepository
+            lanGalleryRepository = container.lanGalleryRepository,
+            audioSpectrogramAnalyzer = container.audioSpectrogramAnalyzer,
+            audioRingtoneSetter = container.audioRingtoneSetter,
+            mediaChapterEditorService = container.mediaChapterEditorService
         )
     }
 
@@ -398,6 +408,9 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
             initialPath = pathArg,
             initialUri = uriArg,
             initialName = nameArg,
+            voiceMemoEncoder = container.voiceMemoEncoder,
+            offlineVoiceDictationEngine = container.offlineVoiceDictationEngine,
+            aiTextAssistantEngine = container.aiTextAssistantEngine,
             onOpenInHexViewer = if (settings.isFeatureVisible(AppFeature.HEX_VIEWER)) {
                 { mId, p, u ->
                     navController.navigate(AppRoutes.hexViewerRoute(mountId = mId, path = p, uri = u, name = nameArg))
@@ -438,6 +451,9 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
             initialPath = pathArg,
             initialCompareMountId = compareMountIdArg,
             initialComparePath = comparePathArg,
+            voiceMemoEncoder = container.voiceMemoEncoder,
+            offlineVoiceDictationEngine = container.offlineVoiceDictationEngine,
+            aiTextAssistantEngine = container.aiTextAssistantEngine,
             onOpenInHexViewer = if (settings.isFeatureVisible(AppFeature.HEX_VIEWER)) {
                 { mId, p, u ->
                     navController.navigate(AppRoutes.hexViewerRoute(mountId = mId, path = p, uri = u))
@@ -586,6 +602,7 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
             initialPath = pathArg,
             initialUri = uriArg,
             initialName = nameArg,
+            aiTextAssistantEngine = container.aiTextAssistantEngine,
             onOpenInHexViewer = if (settings.isFeatureVisible(AppFeature.HEX_VIEWER)) {
                 { mId, p, u, n ->
                     navController.navigate(AppRoutes.hexViewerRoute(mountId = mId, path = p, uri = u, name = n))
@@ -647,7 +664,7 @@ internal fun NavGraphBuilder.explorerAndReaderRoutes(
         BatchRenameScreen(
             viewModel = vm,
             initialUris = initialUris,
-            onOpenQuotaSettings = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenQuotaSettings = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.QUOTAS_LIMITS)) { launchSingleTop = true } },
             onNavigateBack = { navController.popBackStack() }
         )
     }

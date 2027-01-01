@@ -342,12 +342,29 @@ internal fun NavGraphBuilder.galleryAndHomeRoutes(
                 settingsPreferences = container.appSettingsPreferences,
                 initialQuery = initialQuery,
                 initialBucketId = initialBucketId,
-                lanGalleryRepository = container.lanGalleryRepository
+                lanGalleryRepository = container.lanGalleryRepository,
+                clipTextEncoderEngine = container.clipTextEncoderEngine,
+                mediaClipEmbeddingDao = container.appDatabase.mediaClipEmbeddingDao(),
+                videoTranscriptIndexDao = container.appDatabase.videoTranscriptIndexDao()
             )
         )
         SearchScreen(
             viewModel = vm,
             isAutoTaggerInstalled = LocalAiCapability.AUTO_IMAGE_TAGGER in availableAiCapabilities,
+            idleScreenshotOcrEnabled = settings.idleScreenshotOcrIndexingEnabled,
+            onToggleIdleScreenshotOcr = { enabled ->
+                navScope.launch { container.appSettingsPreferences.setIdleScreenshotOcrIndexingEnabled(enabled) }
+            },
+            onIndexScreenshotsNow = {
+                com.danielsapps.suite1337.core.ai.local.ScreenshotOcrWorkScheduler.enqueueImmediatePass(context)
+            },
+            onOpenSemanticModelManager = if (settings.isFeatureVisible(AppFeature.LOCAL_AI_MODEL_MANAGER)) {
+                {
+                    navController.navigate(
+                        AppRoutes.onnxModelManagerRoute(LocalAiCapability.SEMANTIC_TEXT_SEARCH)
+                    )
+                }
+            } else null,
             onOpenAutoTaggerModels = if (settings.isFeatureVisible(AppFeature.LOCAL_AI_AUTO_TAGGING) &&
                 settings.isFeatureVisible(AppFeature.LOCAL_AI_MODEL_MANAGER)
             ) {
@@ -380,7 +397,8 @@ internal fun NavGraphBuilder.galleryAndHomeRoutes(
                 repository = container.mediaStoreRepository,
                 clusterer = container.offlinePlacesClusterer,
                 appContext = placesCtx,
-                geotagger = container.nonDestructivePhotoGeotagger
+                geotagger = container.nonDestructivePhotoGeotagger,
+                settingsPreferences = container.appSettingsPreferences
             )
         )
         PlacesScreen(
@@ -440,11 +458,19 @@ internal fun NavGraphBuilder.galleryAndHomeRoutes(
             settings = settings,
             onOpenViewer = { activeBucket, itemId ->
                 if (activeBucket.startsWith(com.danielsapps.suite1337.core.gallery.lan.LAN_BUCKET_PREFIX)) {
-                    val session = container.lanGalleryRepository.createViewerSessionForLanAlbum(activeBucket, itemId)
+                    val detailState = vm.uiState.value
+                    val session = container.lanGalleryRepository.createViewerSessionForLanAlbum(
+                        bucketId = activeBucket,
+                        tappedItemId = itemId,
+                        sortedMediaItems = detailState.items,
+                        sortOption = detailState.sortOption,
+                        filter = detailState.mediaFilter,
+                        searchQuery = detailState.searchQuery
+                    )
                     if (session != null) {
                         navController.navigate(AppRoutes.mediaViewerRoute(session.first, session.second))
                     } else {
-                        val audioItem = vm.uiState.value.items.firstOrNull { it.id == itemId && it.isAudio }
+                        val audioItem = detailState.items.firstOrNull { it.id == itemId && it.isAudio }
                         if (audioItem != null && settings.isFeatureVisible(AppFeature.UNIVERSAL_PLAYER)) {
                             navController.navigate(AppRoutes.mediaPlayerRoute(audioItem.uri))
                         }
@@ -542,7 +568,9 @@ internal fun NavGraphBuilder.galleryAndHomeRoutes(
             },
             onOpenDocumentsSearch = { navController.navigate(AppRoutes.searchRoute(query = "document")) },
             onOpenQuotaSettings = {
-                navController.navigate(AppRoutes.BATCH_QUEUE)
+                navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.QUOTAS_LIMITS)) {
+                    launchSingleTop = true
+                }
             },
             onOpenFolder = { childBucketId, childName ->
                 if (childBucketId.startsWith("hidden:") && !privacyUnlocked) {

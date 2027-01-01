@@ -116,15 +116,19 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
         } else {
             restored.explorerBookmarksRaw
         }
-        val effectiveHiddenFeatures = AppSettingsPrefsCodec.resolveRestoredHiddenFeatures(
-            restoredHidden = restored.hiddenFeatureIds,
-            restoredShowAllFeatures = restored.showAllFeatures
+        val effectiveHiddenFeatures = com.danielsapps.suite1337.core.navigation.DrawerDestinationRegistry.migrateHiddenFeatureIds(
+            AppSettingsPrefsCodec.resolveRestoredHiddenFeatures(
+                restoredHidden = restored.hiddenFeatureIds,
+                restoredShowAllFeatures = restored.showAllFeatures
+            )
         )
-        val effectiveDrawerOrder = if (mergeCollections && restored.drawerSectionOrder.isEmpty()) {
-            current.drawerSectionOrder
-        } else {
-            restored.drawerSectionOrder
-        }
+        val effectiveDrawerOrder = com.danielsapps.suite1337.core.navigation.DrawerDestinationRegistry.migrateDrawerSectionOrder(
+            if (mergeCollections && restored.drawerSectionOrder.isEmpty()) {
+                current.drawerSectionOrder
+            } else {
+                restored.drawerSectionOrder
+            }
+        )
         val effectiveMusicAllowedFolders = if (mergeCollections) {
             current.musicAllowedFolderBuckets + restored.musicAllowedFolderBuckets
         } else {
@@ -162,7 +166,8 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
             prefs[AppSettingsKeys.keyHardBlockCloudAi] = restored.hardBlockCloudAi
             prefs[AppSettingsKeys.keyShowAllFeatures] = restored.showAllFeatures
             prefs[AppSettingsKeys.keyHiddenFeatures] = effectiveHiddenFeatures
-            prefs[AppSettingsKeys.keyDefaultStartDestination] = restored.defaultStartDestination
+            prefs[AppSettingsKeys.keyDefaultStartDestination] =
+                com.danielsapps.suite1337.core.navigation.DrawerDestinationRegistry.migrateStartDestination(restored.defaultStartDestination)
             prefs[AppSettingsKeys.keyAppThemeMode] = restored.appThemeMode.name
             prefs[AppSettingsKeys.keyDrawerSectionOrder] = AppSettingsPrefsCodec.serializeOrderedList(effectiveDrawerOrder)
             prefs[AppSettingsKeys.keyDrawerSubItemOrder] = AppSettingsPrefsCodec.serializeSubItemOrders(effectiveSubOrder)
@@ -173,6 +178,12 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
             prefs[AppSettingsKeys.keyLanGalleryVisibilityPolicy] = restored.lanGalleryVisibilityPolicy.name
             prefs[AppSettingsKeys.keyShowUnlockedLanFolders] = restored.showUnlockedLanFolders
             prefs[AppSettingsKeys.keyVideoControlsAutoHideSeconds] = restored.videoControlsAutoHideSeconds.coerceIn(0, 60)
+            prefs[AppSettingsKeys.keyOpenedMediaBrightnessMode] = restored.openedMediaBrightnessMode.name
+            prefs[AppSettingsKeys.keyOpenedMediaCustomBrightnessPercent] = restored.openedMediaCustomBrightnessPercent.coerceIn(5, 100)
+            prefs[AppSettingsKeys.keyRememberedViewerBrightnessPercent] =
+                if (restored.rememberedViewerBrightnessPercent < 0) -1 else restored.rememberedViewerBrightnessPercent.coerceIn(5, 100)
+            prefs[AppSettingsKeys.keyVideoHorizontalDragSeekEnabled] = restored.videoHorizontalDragSeekEnabled
+            prefs[AppSettingsKeys.keyAllowVolumeKeyBoostOver100] = restored.allowVolumeKeyBoostOver100
             if (restored.hiddenFoldersAutoHidePolicy != HiddenFoldersAutoHidePolicy.NEVER_MANUAL_ONLY) {
                 prefs[AppSettingsKeys.keyPersistedShowHidden] = false
             }
@@ -194,6 +205,9 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
             prefs[AppSettingsKeys.keyGroupFoldersByMediaType] = restored.groupFoldersByMediaType
             prefs[AppSettingsKeys.keyCollapseSystemAudioFolders] = restored.collapseSystemAudioFolders
             prefs[AppSettingsKeys.keyCollapseNestedFolderTrees] = restored.collapseNestedFolderTrees
+            prefs[AppSettingsKeys.keySubfolderGroupingMaxDepth] = restored.subfolderGroupingMaxDepth
+                .coerceIn(AppSettings.MIN_SUBFOLDER_GROUPING_DEPTH, AppSettings.MAX_SUBFOLDER_GROUPING_DEPTH)
+            prefs[AppSettingsKeys.keyFolderDetailSubfolderLayout] = restored.folderDetailSubfolderLayout.name
             prefs[AppSettingsKeys.keyUserFolderGroups] = restored.userFolderGroups
             prefs[AppSettingsKeys.keyManualFolderTags] = AppSettingsPrefsCodec.serializeManualFolderTagSets(effectiveTagSets)
             val clampedFolderCols = GalleryGridSizing.clampFolderColumns(restored.folderGridColumns)
@@ -287,6 +301,8 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
             prefs[AppSettingsKeys.keySkipSilenceThresholdMode] = restored.skipSilenceThresholdMode.name
             prefs[AppSettingsKeys.keyDefaultSyncConflictPolicy] = restored.defaultSyncConflictPolicy.ifBlank { "KEEP_BOTH" }
             prefs[AppSettingsKeys.keyTransferHistoryRetentionDays] = restored.transferHistoryRetentionDays.coerceIn(0, 365)
+            prefs[AppSettingsKeys.keySaveTransferConversionHistory] = restored.saveTransferConversionHistory
+            prefs[AppSettingsKeys.keyExcludePrivateHiddenFromHistory] = restored.excludePrivateHiddenFromHistory
             prefs[AppSettingsKeys.keyRemoteAiReadTimeoutSec] = restored.remoteAiReadTimeoutSec.coerceIn(0, 3600)
             prefs[AppSettingsKeys.keyRemoteAiTierPreference] = restored.remoteAiTierPreference.name
             prefs[AppSettingsKeys.keyMusicHeadsetDouble] = restored.musicHeadsetDoubleAction.ifBlank { "NEXT_TRACK" }
@@ -325,6 +341,26 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
             prefs[AppSettingsKeys.keyPodcastRefreshIntervalHours] = restored.podcastRefreshIntervalHours.coerceIn(0, 24)
             prefs[AppSettingsKeys.keyRadioHeadsetPauseBehavior] = restored.radioHeadsetPauseBehavior.name
             prefs[AppSettingsKeys.keyRadioHideStationLogos] = restored.radioHideStationLogos
+            val safeBoosterCap = restored.volumeBoosterMaxCapPercent.coerceIn(10, 100)
+            prefs[AppSettingsKeys.keyVolumeBoosterMaxCapPercent] = safeBoosterCap
+            prefs[AppSettingsKeys.keyVolumeBoosterBoostPercent] = restored.volumeBoosterBoostPercent.coerceIn(0, safeBoosterCap)
+            prefs[AppSettingsKeys.keyVolumeBoosterCurve] = restored.volumeBoosterCurve.ifBlank { "LINEAR_DB" }
+            prefs[AppSettingsKeys.keyVolumeBoosterExternalApps] = restored.volumeBoosterExternalApps
+            prefs[AppSettingsKeys.keyVolumeBoosterAntiClipEnabled] = restored.volumeBoosterAntiClipEnabled
+            prefs[AppSettingsKeys.keyVolumeBoosterAutoResetHeadset] = restored.volumeBoosterAutoResetHeadset
+            prefs[AppSettingsKeys.keyVolumeBoosterPerOutputMemory] = restored.volumeBoosterPerOutputMemory
+            prefs[AppSettingsKeys.keyVolumeBoosterSavedPerOutputJson] = restored.volumeBoosterSavedPerOutputJson.ifBlank { "{}" }
+            prefs[AppSettingsKeys.keyVolumeBoosterSafetyAccepted] = restored.volumeBoosterSafetyAccepted
+            prefs[AppSettingsKeys.keyVolumeBoosterHighCapAccepted] = restored.volumeBoosterHighCapAccepted
+            prefs[AppSettingsKeys.keyVolumeBoosterLastNonZeroPercent] = restored.volumeBoosterLastNonZeroPercent.coerceIn(1, safeBoosterCap)
+            prefs[AppSettingsKeys.keyVolumeBoosterLevelerMode] = restored.volumeBoosterLevelerMode.ifBlank { "OFF" }
+            prefs[AppSettingsKeys.keyVolumeBoosterLastActiveLevelerMode] = restored.volumeBoosterLastActiveLevelerMode.ifBlank { "MOVIE_NIGHT" }
+            prefs[AppSettingsKeys.keyVolumeBoosterLevelerStrengthPercent] = restored.volumeBoosterLevelerStrengthPercent.coerceIn(25, 100)
+            prefs[AppSettingsKeys.keyVolumeBoosterVoiceClarityLift] = restored.volumeBoosterVoiceClarityLift
+            prefs[AppSettingsKeys.keyVolumeBoosterAutoVideoLeveler] = restored.volumeBoosterAutoVideoLeveler
+            prefs[AppSettingsKeys.keyVolumeBoosterExcludedPackages] = restored.volumeBoosterExcludedPackages
+                .mapNotNull { it.trim().lowercase(java.util.Locale.US).takeIf { p -> p.isNotEmpty() } }
+                .toSet()
             prefs[AppSettingsKeys.keyShowVideosInAndroidAuto] = restored.showVideosInAndroidAuto
             prefs[AppSettingsKeys.keyAutoVoiceFocusInCar] = restored.autoVoiceFocusInCar
             prefs[AppSettingsKeys.keyIncludeUnlockedHiddenInAndroidAuto] = restored.includeUnlockedHiddenInAndroidAuto
@@ -342,6 +378,17 @@ internal suspend fun AppSettingsPreferences.applyBackupSnapshotImpl(restored: Ap
                 restored.eligibleFoldersOnlyScopes
             }
             prefs[AppSettingsKeys.keyEligibleFoldersOnlyScopes] = effectiveEligibleScopes.mapTo(LinkedHashSet()) { it.name }
+            prefs[AppSettingsKeys.keyProCameraPresetsJson] = if (mergeCollections) {
+                com.danielsapps.suite1337.core.camera.pro.ProCameraPresetCodec.mergeJson(
+                    current.proCameraPresetsJson,
+                    restored.proCameraPresetsJson
+                )
+            } else {
+                restored.proCameraPresetsJson.ifBlank { "{}" }
+            }
+            if (!mergeCollections || current.photoScanStickyDateIso.isBlank()) {
+                prefs[AppSettingsKeys.keyPhotoScanStickyDateIso] = restored.photoScanStickyDateIso.trim()
+            }
         }
 
         resolveFavoriteMediaDao()?.let { favDao ->

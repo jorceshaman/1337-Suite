@@ -305,16 +305,44 @@ internal fun HybridMediaPlayer.setVideoScaleModeExt(mode: VideoScaleMode) {
 
 internal fun HybridMediaPlayer.applyExoScaleModeExt(playerView: PlayerView, mode: VideoScaleMode) {
         playerView.resizeMode = when (mode) {
-            VideoScaleMode.FIT -> AspectRatioFrameLayout.RESIZE_MODE_FIT
+            VideoScaleMode.BEST_FIT,
+            VideoScaleMode.FIT,
+            VideoScaleMode.RATIO_16_9,
+            VideoScaleMode.RATIO_4_3,
+            VideoScaleMode.ORIGINAL_1_1 -> AspectRatioFrameLayout.RESIZE_MODE_FIT
             VideoScaleMode.ZOOM_TO_FILL -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+            VideoScaleMode.STRETCH -> AspectRatioFrameLayout.RESIZE_MODE_FILL
         }
     }
 
 internal fun HybridMediaPlayer.applyVlcScaleModeExt(player: VlcMediaPlayer, mode: VideoScaleMode) {
         runCatching {
-            player.videoScale = when (mode) {
-                VideoScaleMode.FIT -> VlcMediaPlayer.ScaleType.SURFACE_BEST_FIT
-                VideoScaleMode.ZOOM_TO_FILL -> VlcMediaPlayer.ScaleType.SURFACE_FILL
+            when (mode) {
+                VideoScaleMode.BEST_FIT,
+                VideoScaleMode.FIT -> {
+                    player.aspectRatio = null
+                    player.videoScale = VlcMediaPlayer.ScaleType.SURFACE_BEST_FIT
+                }
+                VideoScaleMode.ZOOM_TO_FILL -> {
+                    player.aspectRatio = null
+                    player.videoScale = VlcMediaPlayer.ScaleType.SURFACE_FILL
+                }
+                VideoScaleMode.STRETCH -> {
+                    player.aspectRatio = null
+                    player.videoScale = VlcMediaPlayer.ScaleType.SURFACE_FILL
+                }
+                VideoScaleMode.RATIO_16_9 -> {
+                    player.aspectRatio = "16:9"
+                    player.videoScale = VlcMediaPlayer.ScaleType.SURFACE_FIT_SCREEN
+                }
+                VideoScaleMode.RATIO_4_3 -> {
+                    player.aspectRatio = "4:3"
+                    player.videoScale = VlcMediaPlayer.ScaleType.SURFACE_FIT_SCREEN
+                }
+                VideoScaleMode.ORIGINAL_1_1 -> {
+                    player.aspectRatio = "1:1"
+                    player.videoScale = VlcMediaPlayer.ScaleType.SURFACE_ORIGINAL
+                }
             }
         }
     }
@@ -425,7 +453,12 @@ internal fun HybridMediaPlayer.startCrossfadeToNextExt(nextUri: Uri, nextExtensi
         val incoming = buildExoPlayerInstance()
         return runCatching {
             incoming.setMediaItem(MediaItem.fromUri(nextUri))
-            incoming.setPlaybackSpeed(_state.value.playbackSpeed)
+            incoming.setPlaybackParameters(
+                androidx.media3.common.PlaybackParameters(
+                    _state.value.playbackSpeed.coerceIn(0.25f, 4.0f),
+                    PlaybackPitchMath.effectivePitchRatio(_state.value.pitchSemitones, _state.value.tune432Hz)
+                )
+            )
             incoming.volume = 0f
             incoming.prepare()
             incoming.playWhenReady = true
@@ -549,7 +582,7 @@ internal fun HybridMediaPlayer.setMutedExt(muted: Boolean) {
         channelProcessor.fadeMultiplier = target
     }
     runCatching { exoPlayer?.volume = target }
-    runCatching { vlcPlayer?.volume = if (muted) 0 else 100 }
+    runCatching { vlcPlayer?.volume = if (muted) 0 else vlcVolumePercent.coerceIn(0, 200) }
     runCatching { midiPlayer?.setVolume(target, target) }
 }
 
@@ -655,12 +688,36 @@ internal fun HybridMediaPlayer.seekToExt(positionMs: Long) {
         _state.update { it.copy(positionMs = clamped, isEnded = false) }
     }
 
+internal fun HybridMediaPlayer.applyExoPlaybackParametersExt() {
+    val st = _state.value
+    val speed = st.playbackSpeed.coerceIn(0.25f, 4.0f)
+    val pitch = PlaybackPitchMath.effectivePitchRatio(st.pitchSemitones, st.tune432Hz)
+    exoPlayer?.setPlaybackParameters(androidx.media3.common.PlaybackParameters(speed, pitch))
+}
+
+internal fun HybridMediaPlayer.setPitchSemitonesExt(semitones: Float) {
+    if (isReleased) return
+    val clamped = semitones.coerceIn(PlaybackPitchMath.MIN_SEMITONES, PlaybackPitchMath.MAX_SEMITONES)
+    _state.update { it.copy(pitchSemitones = clamped) }
+    if (_state.value.activeEngine == ActivePlayerEngine.EXO_PLAYER) {
+        applyExoPlaybackParametersExt()
+    }
+}
+
+internal fun HybridMediaPlayer.setTune432HzExt(enabled: Boolean) {
+    if (isReleased) return
+    _state.update { it.copy(tune432Hz = enabled) }
+    if (_state.value.activeEngine == ActivePlayerEngine.EXO_PLAYER) {
+        applyExoPlaybackParametersExt()
+    }
+}
+
 internal fun HybridMediaPlayer.setPlaybackSpeedExt(speed: Float) {
         if (isReleased) return
         val clamped = speed.coerceIn(0.25f, 4.0f)
         _state.update { it.copy(playbackSpeed = clamped) }
         when (_state.value.activeEngine) {
-            ActivePlayerEngine.EXO_PLAYER -> exoPlayer?.setPlaybackSpeed(clamped)
+            ActivePlayerEngine.EXO_PLAYER -> applyExoPlaybackParametersExt()
             ActivePlayerEngine.LIB_VLC -> runCatching { vlcPlayer?.rate = clamped }
             ActivePlayerEngine.ANDROID_MIDI -> {
                 if (midiPrepared) {

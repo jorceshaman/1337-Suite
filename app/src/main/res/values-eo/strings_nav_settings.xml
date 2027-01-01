@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Senretaj vektoraj mapoj sen Play-Services kun subteno por regionaj arkivoj PMTiles v3 kaj grupiĝo de stiftoj.</string>
     <string name="licenses_lib_mapdata_summary">Kompaktaj faskigitaj senretaj mondaj landaj vektoroj kaj GeoNames-reversa-geokodilo por 34,302 urboj.</string>
     <string name="drawer_item_transfers_queue">Alŝutoj kaj Elŝutoj</string>
-    <string name="feature_transfers_queue_title">Alŝutoj kaj Elŝutoj</string>
+    <string name="drawer_item_transfers_activity_quotas">Transigoj, Aktiveco &amp; Kvotoj</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktivaj alŝutoj/elŝutoj, redaktoj &amp; konvertiĝoj, unuigita historio, kaj servilaj uzlimoj</string>
+    <string name="feature_transfers_queue_title">Transigoj, Aktiveco &amp; Kvotoj</string>
     <string name="feature_transfers_queue_desc">Unuigita atendovico por aktivaj, paŭzitaj, prokrastitaj kaj daŭrigeblaj .1337part-translokigoj tra ĉiu modulo</string>
     <string name="settings_transfers_queue_search_sub">Vidi vivajn rapidecojn, kialojn de prokrasto, partajn .1337part-dosierojn kaj daŭrigajn kontrolojn</string>
     <string name="thumbs_db_settings_card_sub">Loka dosierujo kiu stokas spegulitajn pakitajn duumajn bildetojn.1337db-datumbazojn (neniam nefiksitajn bildojn aŭ malproksimajn komunajn pakojn)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Preterlasi Konfliktajn Dosierojn</string>
     <string name="settings_network_history_retention_title">Retenado de Transigoj &amp; Laborkhistorio</string>
     <string name="settings_network_history_retention_sub">Kiom longe finitaj kaj malsukcesaj eroj restos en Transiga Histori-Vico.</string>
+    <string name="settings_history_save_title">Konservi Transigan &amp; Laboran Historion</string>
+    <string name="settings_history_save_sub">Konservu protokolon de kompletigitaj kaj malsukcesaj transigoj, redaktoj kaj konvertiĝoj. Malŝaltado viŝas konservitajn protokolojn tuj sen forigi dosierojn.</string>
+    <string name="settings_history_exclude_private_title">Ekskludi Kaŝitajn &amp; Trezorajn Erojn</string>
+    <string name="settings_history_exclude_private_sub">Kaŝi .nomedia dosierujojn, kaŝitajn LAN-kunhavigojn, Cryptomator trezorojn, kaj ŝlositajn dosierujojn el Historio.</string>
     <string name="settings_history_retention_1d">24 Horoj</string>
     <string name="settings_history_retention_7d">7 Tagoj</string>
     <string name="settings_history_retention_30d">30 Tagoj (Defaŭlta)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Plena SHA-256 ĝis 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Plena SHA-256 ĝis 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Ĉiam legu plenan SHA-256</string>
+    <string name="feature_volume_booster_title">Volum-akcelilo &amp; Kontraŭ-distorda protektilo</string>
+    <string name="feature_volume_booster_desc">En-aplika kaj ekstera LoudnessEnhancer-akcelilo ĝis +15 dB kun soft-knee-limigilo, kapaŭskultila sekureca restarigo kaj rapidagorda kahelo</string>
+    <string name="drawer_item_volume_booster">Volum-Akcelilo</string>
+    <string name="drawer_sub_volume_booster">En-aplika &amp; sistema akcelo (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volum-akcelo</string>
+    <string name="booster_qs_tile_off">Malŝaltita</string>
+    <string name="booster_qs_tile_disabled">Kaŝita</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW Fotilo</string>
+    <string name="feature_pro_raw_camera_desc">Mana Camera2 DNG RAW-kapto, senbina 50/200 MP, Log/HLG 10-bita .cube LUT-video, kaj OEM 200 MP aŭtomata ingesta ponto</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW Fotilo</string>
+    <string name="drawer_sub_pro_raw_camera">Mana DNG, 50/200 MP, Log/HLG LUT-video</string>
+    <string name="shortcut_pro_camera_short">Pro Fotilo</string>
+    <string name="shortcut_pro_camera_long">Malfermi Pro RAW Fotilon</string>
+    <string name="leveler_qs_tile_label">Amaskomunikila Niveligilo</string>
+    <string name="leveler_qs_tile_off">Malŝaltita</string>
+    <string name="leveler_qs_tile_disabled">Kaŝita</string>
+    <string name="leveler_qs_tile_card_title">Kahelo de Amaskomunikila Niveligilo</string>
+    <string name="leveler_qs_tile_card_sub">Ŝaltu vian lastan aktivan Vivniveligilan antaŭdifinon rekte de la Rapidaj Agordoj de Android</string>
+    <string name="settings_opened_brightness_title">Brileco Kiam Oni Malfermas Amaskomunikilon</string>
+    <string name="settings_opened_brightness_sub">Fenestra brileco aplikata dum rigardado de iu ajn foto, RAW aŭ video (restariĝas aŭtomate ĉe eliro)</string>
+    <string name="settings_opened_brightness_system_label">Sistemo-Defaŭlto</string>
+    <string name="settings_opened_brightness_system_sub">Sekvu aparatan brilecon ĝis ĝustigo per trenado de la maldekstra rando</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Ĉiam 100%</string>
+    <string name="settings_opened_brightness_100_sub">Malfermu ĉiun foton, RAW kaj videon ĉe maksimuma brileco</string>
+    <string name="settings_opened_brightness_custom_label">Propra Fiksita Nivelo</string>
+    <string name="settings_opened_brightness_custom_sub">Malfermu ĉiun amaskomunikilan eron ĉe fiksita brileca procento</string>
+    <string name="settings_opened_brightness_remember_label">Memoru Lastan Rigardan Nivelon</string>
+    <string name="settings_opened_brightness_remember_sub">Re-apliku la lastan brilecon trenitan ene de la rigardilo</string>
+    <string name="settings_opened_brightness_custom_slider">Propra Brileco: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontala Trenado por Preciza Serĉado</string>
+    <string name="settings_video_drag_seek_sub">Trenu maldekstren/dekstren sur ludantaj videoj por movi pozicion anstataŭ svingi al la sekva/antaŭa amaskomunikilo</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Plifortigo de la Volum-Supren Klavo trans 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Permesu al aparatara Volum-Supren klavo pliigi la plifortigon en la rigardilo per paŝoj de +10% preter 100% ĝis 200%</string>
 </resources>

@@ -1010,7 +1010,9 @@
     <string name="licenses_lib_maplibre_summary">支持 PMTiles v3 区域存档和图钉聚合的无 Play 服务离线矢量地图。</string>
     <string name="licenses_lib_mapdata_summary">紧凑的捆绑式离线世界国家矢量数据以及 34,302 个城市的 GeoNames 反向地理编码器。</string>
     <string name="drawer_item_transfers_queue">上传与下载</string>
-    <string name="feature_transfers_queue_title">上传与下载</string>
+    <string name="drawer_item_transfers_activity_quotas">传输、活动与配额</string>
+    <string name="drawer_sub_transfers_activity_quotas">活动的上传/下载、编辑与转换、统一历史记录以及服务器使用限制</string>
+    <string name="feature_transfers_queue_title">传输、活动与配额</string>
     <string name="feature_transfers_queue_desc">跨所有模块的活动、暂停、延迟及可恢复 .1337part 传输的统一队列</string>
     <string name="settings_transfers_queue_search_sub">查看实时速度、延迟原因、部分 .1337part 文件及恢复控制</string>
     <string name="thumbs_db_settings_card_sub">用于存储已镜像的打包二进制缩略图 1337db 数据库的本地文件夹（绝不会丢失图像或远程共享包）</string>
@@ -1072,6 +1074,10 @@
     <string name="settings_sync_conflict_skip">跳过冲突文件</string>
     <string name="settings_network_history_retention_title">传输与任务历史保留</string>
     <string name="settings_network_history_retention_sub">已完成和失败的项目在传输队列历史中保留的时长。</string>
+    <string name="settings_history_save_title">保存传输与作业历史记录</string>
+    <string name="settings_history_save_sub">保留已完成和失败的传输、编辑及转换的日志。关闭此功能将立即清除已保存的日志，但不会删除文件。</string>
+    <string name="settings_history_exclude_private_title">排除隐藏和保管库项目</string>
+    <string name="settings_history_exclude_private_sub">在历史记录中隐藏 .nomedia 文件夹、隐藏的 LAN 共享、Cryptomator 保管库以及已锁定的文件夹。</string>
     <string name="settings_history_retention_1d">24 小时</string>
     <string name="settings_history_retention_7d">7 天</string>
     <string name="settings_history_retention_30d">30 天（默认）</string>
@@ -1148,4 +1154,38 @@
     <string name="thumb_hash_threshold_16mb">完整 SHA-256，上限 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">完整 SHA-256，上限 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">始终读取完整 SHA-256</string>
+    <string name="feature_volume_booster_title">音量增强器与防削波保护</string>
+    <string name="feature_volume_booster_desc">最高 +15 dB 的应用内及外部应用 LoudnessEnhancer 增强，带有软拐点限制器、耳机安全重置和快速设置磁贴</string>
+    <string name="drawer_item_volume_booster">音量增强</string>
+    <string name="drawer_sub_volume_booster">应用内与系统增强 (+15 dB)</string>
+    <string name="booster_qs_tile_label">音量增强</string>
+    <string name="booster_qs_tile_off">关闭</string>
+    <string name="booster_qs_tile_disabled">已隐藏</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW 摄像机</string>
+    <string name="feature_pro_raw_camera_desc">手动 Camera2 DNG RAW 拍摄、非像素合并 50/200 MP、Log/HLG 10-bit .cube LUT 视频，以及 OEM 200 MP 自动获取桥接</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW 摄像机</string>
+    <string name="drawer_sub_pro_raw_camera">手动 DNG、50/200 MP、Log/HLG LUT 视频</string>
+    <string name="shortcut_pro_camera_short">Pro 摄像机</string>
+    <string name="shortcut_pro_camera_long">打开 Pro RAW 摄像机</string>
+    <string name="leveler_qs_tile_label">媒体均衡器</string>
+    <string name="leveler_qs_tile_off">关闭</string>
+    <string name="leveler_qs_tile_disabled">已隐藏</string>
+    <string name="leveler_qs_tile_card_title">媒体均衡器磁贴</string>
+    <string name="leveler_qs_tile_card_sub">直接从 Android 快速设置切换您上次激活的均衡器预设</string>
+    <string name="settings_opened_brightness_title">打开媒体时的亮度</string>
+    <string name="settings_opened_brightness_sub">查看任何照片、RAW 或视频时应用的窗口亮度（退出时自动恢复）</string>
+    <string name="settings_opened_brightness_system_label">系统默认</string>
+    <string name="settings_opened_brightness_system_sub">跟随设备亮度，直到用左边缘拖动调节</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">始终 100%</string>
+    <string name="settings_opened_brightness_100_sub">以最大亮度打开所有照片、RAW 和视频</string>
+    <string name="settings_opened_brightness_custom_label">自定义固定亮度</string>
+    <string name="settings_opened_brightness_custom_sub">以固定的亮度百分比打开所有媒体项目</string>
+    <string name="settings_opened_brightness_remember_label">记住上次查看器亮度</string>
+    <string name="settings_opened_brightness_remember_sub">重新应用在查看器内最后一次拖动设置的亮度</string>
+    <string name="settings_opened_brightness_custom_slider">自定义亮度：%1$d%%</string>
+    <string name="settings_video_drag_seek_title">水平拖动精细搜寻</string>
+    <string name="settings_video_drag_seek_sub">在播放视频时左右拖动以调节播放位置，而不是滑动切换到下一个/上一个媒体</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">音量加键提升至 100% 以上</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">允许在查看器内按音量加键以 10% 的增量将音量从 100% 提升至最高 200%</string>
 </resources>

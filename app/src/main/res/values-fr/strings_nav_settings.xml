@@ -1012,7 +1012,9 @@
     <string name="licenses_lib_maplibre_summary">Cartes vectorielles hors ligne sans Play-Services avec prise en charge des archives régionales PMTiles v3 et regroupement d\'épingles.</string>
     <string name="licenses_lib_mapdata_summary">Vecteurs de pays du monde hors ligne intégrés et géocodeur inverse GeoNames de 34 302 villes.</string>
     <string name="drawer_item_transfers_queue">Téléchargements et envois</string>
-    <string name="feature_transfers_queue_title">Téléchargements et envois</string>
+    <string name="drawer_item_transfers_activity_quotas">Transferts, activité et quotas</string>
+    <string name="drawer_sub_transfers_activity_quotas">Téléchargements/envois actifs, modifications et conversions, historique unifié et limites d\'utilisation du serveur</string>
+    <string name="feature_transfers_queue_title">Transferts, activité et quotas</string>
     <string name="feature_transfers_queue_desc">File d\'attente unifiée pour les transferts actifs, en pause, différés et les .1337part reprenables de chaque module</string>
     <string name="settings_transfers_queue_search_sub">Voir les vitesses en direct, les raisons des délais, les fichiers .1337part partiels et les commandes de reprise</string>
     <string name="thumbs_db_settings_card_sub">Dossier local stockant les bases de données miroir des miniatures binaires packées 1337db (ne perdez jamais d\'images ou de packs de partage distants)</string>
@@ -1074,6 +1076,10 @@
     <string name="settings_sync_conflict_skip">Ignorer les fichiers en conflit</string>
     <string name="settings_network_history_retention_title">Rétention de l\'historique des transferts et des tâches</string>
     <string name="settings_network_history_retention_sub">Durée pendant laquelle les éléments terminés et échoués restent dans l\'historique de la file d\'attente des transferts.</string>
+    <string name="settings_history_save_title">Enregistrer l\'historique des transferts et des tâches</string>
+    <string name="settings_history_save_sub">Conserver un journal des transferts, modifications et conversions terminés ou ayant échoué. La désactivation efface immédiatement les journaux enregistrés sans supprimer les fichiers.</string>
+    <string name="settings_history_exclude_private_title">Exclure les éléments masqués et les coffres</string>
+    <string name="settings_history_exclude_private_sub">Masquer les dossiers .nomedia, les partages LAN liés aux éléments masqués, les coffres Cryptomator et les dossiers verrouillés de l\'historique.</string>
     <string name="settings_history_retention_1d">24 heures</string>
     <string name="settings_history_retention_7d">7 jours</string>
     <string name="settings_history_retention_30d">30 jours (par défaut)</string>
@@ -1150,4 +1156,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 complet jusqu\'à 16 Mio</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 complet jusqu\'à 64 Mio</string>
     <string name="thumb_hash_threshold_always_full">Toujours lire le SHA-256 complet</string>
+    <string name="feature_volume_booster_title">Amplificateur de volume &amp; Protection anti-écrêtage</string>
+    <string name="feature_volume_booster_desc">Amplificateur LoudnessEnhancer intégré et externe jusqu\'à +15 dB avec limiteur à genou souple, réinitialisation de sécurité pour casque et tuile de paramètres rapides</string>
+    <string name="drawer_item_volume_booster">Amplificateur de volume</string>
+    <string name="drawer_sub_volume_booster">Boost in-app et système (+15 dB)</string>
+    <string name="booster_qs_tile_label">Amplification du volume</string>
+    <string name="booster_qs_tile_off">Désactivé</string>
+    <string name="booster_qs_tile_disabled">Caché</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Appareil photo Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Capture RAW DNG Camera2 manuelle, 50/200 MP sans regroupement de pixels, vidéo Log/HLG 10 bits .cube LUT et pont d\'ingestion automatique OEM 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Appareil photo Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG manuel, 50/200 MP, vidéo LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Appareil photo Pro</string>
+    <string name="shortcut_pro_camera_long">Ouvrir l\'appareil photo Pro RAW</string>
+    <string name="leveler_qs_tile_label">Niveleur de média</string>
+    <string name="leveler_qs_tile_off">Désactivé</string>
+    <string name="leveler_qs_tile_disabled">Caché</string>
+    <string name="leveler_qs_tile_card_title">Tuile du niveleur de média</string>
+    <string name="leveler_qs_tile_card_sub">Activez directement votre dernier préréglage de niveleur en direct depuis les paramètres rapides d\'Android</string>
+    <string name="settings_opened_brightness_title">Luminosité à l\'ouverture du média</string>
+    <string name="settings_opened_brightness_sub">Luminosité de la fenêtre appliquée lors de la visualisation de toute photo, fichier RAW ou vidéo (restaurée automatiquement à la fermeture)</string>
+    <string name="settings_opened_brightness_system_label">Langue par défaut du système</string>
+    <string name="settings_opened_brightness_system_sub">Suivre la luminosité de l\'appareil jusqu\'à ajustement par glissement sur le bord gauche</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Toujours 100 %</string>
+    <string name="settings_opened_brightness_100_sub">Ouvrir chaque photo, fichier RAW et vidéo à la luminosité maximale</string>
+    <string name="settings_opened_brightness_custom_label">Niveau fixe personnalisé</string>
+    <string name="settings_opened_brightness_custom_sub">Ouvrir chaque élément multimédia à un pourcentage de luminosité fixe</string>
+    <string name="settings_opened_brightness_remember_label">Mémoriser le dernier niveau de la visionneuse</string>
+    <string name="settings_opened_brightness_remember_sub">Réappliquer la dernière luminosité définie par glissement dans la visionneuse</string>
+    <string name="settings_opened_brightness_custom_slider">Luminosité personnalisée : %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Recherche précise par glissement horizontal</string>
+    <string name="settings_video_drag_seek_sub">Faites glisser vers la gauche/droite sur les vidéos en cours de lecture pour parcourir la position au lieu de balayer vers le média suivant/précédent</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Amplification au-delà de 100 % par touche d\'augmentation du volume</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Permettre à la touche d\'augmentation du volume matérielle d\'augmenter l\'amplification dans la visionneuse par paliers de +10 % au-delà de 100 % jusqu\'à 200 %</string>
 </resources>

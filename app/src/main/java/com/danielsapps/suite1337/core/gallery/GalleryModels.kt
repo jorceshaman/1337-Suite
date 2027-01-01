@@ -69,8 +69,14 @@ data class GalleryFolder(
     val categoryType: FolderCategoryType = FolderMediaClassifier.categoryFromTag(mediaTag),
     val isManualCategory: Boolean = false,
     val lanMeta: com.danielsapps.suite1337.core.gallery.lan.LanGalleryFolderMeta? = null,
-    val explorerThumbRequest: com.danielsapps.suite1337.core.explorer.thumbs.ExplorerThumbnailRequest? = null
+    val explorerThumbRequest: com.danielsapps.suite1337.core.explorer.thumbs.ExplorerThumbnailRequest? = null,
+    /** Count of descendant subfolders folded into this card by [GallerySubfolderGroupingEngine]. */
+    val groupedSubfolderCount: Int = 0,
+    val totalSizeBytes: Long = 0L,
+    val latestModifiedMs: Long = 0L
 ) {
+    val effectiveLatestModifiedMs: Long
+        get() = GallerySortComparators.effectiveFolderModifiedMs(this)
     val isLanFolder: Boolean
         get() = lanMeta != null || bucketId.startsWith(com.danielsapps.suite1337.core.gallery.lan.LAN_BUCKET_PREFIX)
 
@@ -79,7 +85,7 @@ data class GalleryFolder(
 
     /** Virtual parent cards own no files themselves; only real buckets list direct media. */
     val ownsDirectMedia: Boolean
-        get() = !bucketId.startsWith(FolderRollup.VIRTUAL_PREFIX)
+        get() = !FolderRollup.isRollupId(bucketId)
 
     /** `File`-backed Coil model for `.nomedia` `file://` covers, or the `content://` [coverUri]. */
     val coverCoilModel: Any
@@ -129,7 +135,8 @@ data class GalleryMediaItem(
             ?: MediaFormatRegistry.fromMimeType(mimeType)?.family
             ?: MediaFamily.IMAGE
     },
-    val explorerThumbRequest: com.danielsapps.suite1337.core.explorer.thumbs.ExplorerThumbnailRequest? = null
+    val explorerThumbRequest: com.danielsapps.suite1337.core.explorer.thumbs.ExplorerThumbnailRequest? = null,
+    val dateModifiedMs: Long = 0L
 ) {
     val isLanItem: Boolean
         get() = explorerThumbRequest != null || bucketId.startsWith(com.danielsapps.suite1337.core.gallery.lan.LAN_BUCKET_PREFIX)
@@ -200,7 +207,10 @@ data class GalleryMediaItem(
         get() = width.toLong().coerceAtLeast(0L) * height.toLong().coerceAtLeast(0L)
 
     val effectiveDateTakenMs: Long
-        get() = if (dateTakenMs > 0L) dateTakenMs else dateModifiedSec * 1000L
+        get() = GallerySortComparators.effectiveDateTakenMs(this)
+
+    val effectiveDateModifiedMs: Long
+        get() = GallerySortComparators.effectiveDateModifiedMs(this)
 
     val dateDayKey: Long
         get() = effectiveDateTakenMs / 86_400_000L
@@ -248,6 +258,17 @@ enum class ThumbnailFitMode(
     NO_CROP(R.string.thumbnail_fit_no_crop, R.string.thumbnail_fit_no_crop_short);
 
     fun toggled(): ThumbnailFitMode = if (this == SQUARED_CROP) NO_CROP else SQUARED_CROP
+}
+
+enum class FolderDetailSubfolderLayout(@param:StringRes @get:StringRes val labelRes: Int) {
+    TOP_GRID_TILES(R.string.gallery_subfolder_layout_top_grid_tiles),
+    HORIZONTAL_STRIP(R.string.gallery_subfolder_layout_horizontal_strip);
+
+    companion object {
+        fun fromStored(raw: String?): FolderDetailSubfolderLayout =
+            entries.firstOrNull { it.name.equals(raw?.trim(), ignoreCase = true) }
+                ?: TOP_GRID_TILES
+    }
 }
 
 /**

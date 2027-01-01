@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Mapas vectoriais sen conexión sen Play-Services con soporte para arquivos rexionais PMTiles v3 e agrupación de marcadores.</string>
     <string name="licenses_lib_mapdata_summary">Vectores compactos de países do mundo sen conexión e xeocodificador inverso GeoNames de 34,302 cidades.</string>
     <string name="drawer_item_transfers_queue">Cargas e descargas</string>
-    <string name="feature_transfers_queue_title">Cargas e descargas</string>
+    <string name="drawer_item_transfers_activity_quotas">Transferencias, actividade e cotas</string>
+    <string name="drawer_sub_transfers_activity_quotas">Cargas/descargas activas, edicións e conversións, historial unificado e límites de uso do servidor</string>
+    <string name="feature_transfers_queue_title">Transferencias, actividade e cotas</string>
     <string name="feature_transfers_queue_desc">Cola unificada para transferencias .1337part activas, pausadas, atrasadas e continuables en todos os módulos</string>
     <string name="settings_transfers_queue_search_sub">Ver velocidades en directo, motivos de atraso, ficheiros .1337part parciais e controis de continuación</string>
     <string name="thumbs_db_settings_card_sub">Pasta local que almacena as bases de datos ⟦X1337T0⟧ miniaturas binarias empaquetadas \n (nunca perdas imaxes ou paquetes de compartición remota)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Ignorar ficheiros en conflito</string>
     <string name="settings_network_history_retention_title">Retención do historial de transferencias e traballos</string>
     <string name="settings_network_history_retention_sub">Canto tempo permanecen os elementos completados e errados no Historial da cola de transferencias.</string>
+    <string name="settings_history_save_title">Gardar historial de transferencias e tarefas</string>
+    <string name="settings_history_save_sub">Manter un rexistro das transferencias, edicións e conversións completadas e erradas. Desactivalo borra os rexistros gardados inmediatamente sen eliminar ficheiros.</string>
+    <string name="settings_history_exclude_private_title">Excluír elementos ocultos e do almacén</string>
+    <string name="settings_history_exclude_private_sub">Ocultar carpetas .nomedia, recursos compartidos LAN vinculados a ocultos, almacéns Cryptomator e carpetas bloqueadas do Historial.</string>
     <string name="settings_history_retention_1d">24 horas</string>
     <string name="settings_history_retention_7d">7 días</string>
     <string name="settings_history_retention_30d">30 días (predeterminado)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 completo ata 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 completo ata 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Ler sempre o SHA-256 completo</string>
+    <string name="feature_volume_booster_title">Potenciador de volume e protector Anti-Clip</string>
+    <string name="feature_volume_booster_desc">Potenciador LoudnessEnhancer na aplicación e para aplicacións externas ata +15 dB con limitador de xeonllo suave, restablecemento de seguridade para auriculares e mosaico de configuración rápida</string>
+    <string name="drawer_item_volume_booster">Amplificador de volume</string>
+    <string name="drawer_sub_volume_booster">Impulso na aplicación e no sistema (+15 dB)</string>
+    <string name="booster_qs_tile_label">Potenciador de volume</string>
+    <string name="booster_qs_tile_off">Desactivado</string>
+    <string name="booster_qs_tile_disabled">Oculto</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Cámara Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Captura DNG RAW manual Camera2, 50/200 MP sen binning, vídeo Log/HLG 10 bits .cube LUT e ponte de auto-ingestión de 200 MP OEM</string>
+    <string name="drawer_item_pro_raw_camera">Cámara Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG manual, 50/200 MP, vídeo LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Cámara Pro</string>
+    <string name="shortcut_pro_camera_long">Abrir Cámara Pro RAW</string>
+    <string name="leveler_qs_tile_label">Nivelador de contido</string>
+    <string name="leveler_qs_tile_off">Desactivado</string>
+    <string name="leveler_qs_tile_disabled">Oculto</string>
+    <string name="leveler_qs_tile_card_title">Mosaico do nivelador de contido</string>
+    <string name="leveler_qs_tile_card_sub">Alterna o teu último axuste predeterminado de Live Leveler directamente desde a configuración rápida de Android</string>
+    <string name="settings_opened_brightness_title">Brillo ao abrir contido</string>
+    <string name="settings_opened_brightness_sub">Brillo da xanela aplicado ao ver calquera foto, RAW ou vídeo (restáurase automaticamente ao saír)</string>
+    <string name="settings_opened_brightness_system_label">Predeterminado do sistema</string>
+    <string name="settings_opened_brightness_system_sub">Seguir o brillo do dispositivo ata que se axuste arrastrando o bordo esquerdo</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Sempre ao 100%</string>
+    <string name="settings_opened_brightness_100_sub">Abrir todas as fotos, ficheiros RAW e vídeos co brillo máximo</string>
+    <string name="settings_opened_brightness_custom_label">Nivel fixo personalizado</string>
+    <string name="settings_opened_brightness_custom_sub">Abrir cada elemento multimedia cunha porcentaxe de brillo fixa</string>
+    <string name="settings_opened_brightness_remember_label">Lembrar o último nivel do visor</string>
+    <string name="settings_opened_brightness_remember_sub">Volver aplicar o último brillo arrastrado dentro do visor</string>
+    <string name="settings_opened_brightness_custom_slider">Brillo personalizado: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Busca precisa mediante arrastre horizontal</string>
+    <string name="settings_video_drag_seek_sub">Arrastra á esquerda/dereita nos vídeos en reprodución para desprazar a posición en lugar de pasar ao seguinte/anterior contido</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Aumento superior ao 100% coa tecla de subir volume</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Permitir que o aumento no visor coa tecla física de subir volume suba en incrementos do +10% máis aló do 100% ata o 200%</string>
 </resources>

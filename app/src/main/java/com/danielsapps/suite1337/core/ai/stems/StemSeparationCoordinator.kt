@@ -144,13 +144,29 @@ class StemSeparationCoordinator(
                 }
             }
 
+            val previewPaths = LinkedHashMap<AudioStemKind, String>()
+            if (bundle.stemWavFiles.size >= 2) {
+                val previewDir = File(context.cacheDir, "stems_mixer_preview")
+                runCatching { previewDir.deleteRecursively() }
+                previewDir.mkdirs()
+                bundle.stemWavFiles.forEach { (kind, srcWav) ->
+                    if (srcWav.isFile && srcWav.length() > 44L) {
+                        val dst = File(previewDir, "${kind.id}.wav")
+                        if (runCatching { srcWav.copyTo(dst, overwrite = true) }.isSuccess) {
+                            previewPaths[kind] = dst.absolutePath
+                        }
+                    }
+                }
+            }
+
             send(
                 StemSeparationProgress.Completed(
                     StemSeparationResult(
                         exportedUriStrings = exportedUris,
                         stemLabels = labels,
                         engineLabel = bundle.engineLabel,
-                        durationMs = (System.currentTimeMillis() - startedMs).coerceAtLeast(1L)
+                        durationMs = (System.currentTimeMillis() - startedMs).coerceAtLeast(1L),
+                        previewStemWavPaths = previewPaths
                     )
                 )
             )

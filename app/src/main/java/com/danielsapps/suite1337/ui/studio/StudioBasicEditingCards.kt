@@ -363,6 +363,7 @@ fun PhotoAdvancedOptionsCard(
     onOpenLayerEditor: (() -> Unit)?,
     onOpenMaskingCanvas: (() -> Unit)?,
     onOpenRawLutStudio: (() -> Unit)? = null,
+    onOpenPhotoEditStack: (() -> Unit)? = null,
     onImportLutClick: (() -> Unit)? = null,
     onSelectLut: (String?) -> Unit = {},
     onLutIntensityChange: (Float) -> Unit = {},
@@ -421,10 +422,31 @@ fun PhotoAdvancedOptionsCard(
                 onDeleteLut = onDeleteLut
             )
         }
-        if (onOpenLayerEditor != null || onOpenMaskingCanvas != null || onOpenRawLutStudio != null) {
+        if (onOpenLayerEditor != null || onOpenMaskingCanvas != null || onOpenRawLutStudio != null || onOpenPhotoEditStack != null) {
+            val portraitStudioLauncher = com.danielsapps.suite1337.ui.studio.portrait.LocalPortraitStudioLauncher.current
+            val bestTakeLauncher = com.danielsapps.suite1337.ui.studio.portrait.LocalBestTakeLauncher.current
+            val currentUri = state.inputUri
             HorizontalDivider()
             Text(stringResource(R.string.studio_advanced_studios_heading), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (portraitStudioLauncher != null && currentUri != null) {
+                    OutlinedButton(onClick = { portraitStudioLauncher(currentUri) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(Icons.Default.Brush, contentDescription = null)
+                        Text(" " + stringResource(R.string.viewer_action_portrait_studio))
+                    }
+                }
+                if (bestTakeLauncher != null) {
+                    OutlinedButton(onClick = { bestTakeLauncher(if (currentUri != null) listOf(currentUri) else emptyList()) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(Icons.Default.Layers, contentDescription = null)
+                        Text(" " + stringResource(R.string.viewer_action_best_take))
+                    }
+                }
+                if (onOpenPhotoEditStack != null) {
+                    OutlinedButton(onClick = onOpenPhotoEditStack, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(Icons.Default.Layers, contentDescription = null)
+                        Text(" " + stringResource(R.string.pstack_screen_title))
+                    }
+                }
                 if (onOpenRawLutStudio != null) {
                     OutlinedButton(onClick = onOpenRawLutStudio, modifier = Modifier.heightIn(min = 48.dp)) {
                         Icon(Icons.Default.RawOn, contentDescription = null)

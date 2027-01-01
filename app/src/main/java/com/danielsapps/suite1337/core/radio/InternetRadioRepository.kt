@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Unified repository merging:
@@ -23,6 +24,7 @@ class InternetRadioRepository(
     private val navidromeDao: NavidromeDao? = null,
     private val clockMs: () -> Long = System::currentTimeMillis
 ) {
+    private val lastVotedByUuid = ConcurrentHashMap<String, Long>()
     fun observeUnifiedStations(
         includeSubsonicServerId: String? = null
     ): Flow<List<RadioStationEntity>> {
@@ -110,6 +112,63 @@ class InternetRadioRepository(
         radioDao.deleteStation(stationId)
     }
 
+    suspend fun setUserRating(station: RadioStationEntity, rating: Int): RadioStationEntity =
+        withContext(Dispatchers.IO) {
+            val clamped = rating.coerceIn(0, 5)
+            val existing = radioDao.getStationById(station.stationId)
+            if (existing != null) {
+                radioDao.setStationUserRating(existing.stationId, clamped)
+                existing.copy(userRating = clamped)
+            } else {
+                val created = station.copy(
+                    userRating = clamped,
+                    addedAtMs = if (station.addedAtMs > 0L) station.addedAtMs else clockMs()
+                )
+                radioDao.upsertStation(created)
+                created
+            }
+        }
+
+    fun getRemainingUpvoteCooldownMs(stationUuid: String, savedLastVotedAtMs: Long = 0L): Long {
+        val clean = stationUuid.trim()
+        val memLast = if (clean.isEmpty()) 0L else lastVotedByUuid[clean] ?: 0L
+        return RadioUpvoteCooldownPolicy.remainingCooldownMs(maxOf(memLast, savedLastVotedAtMs), clockMs())
+    }
+
+    suspend fun upvoteStation(
+        stationUuid: String,
+        stationFallback: RadioStationEntity? = null
+    ): RadioUpvoteResult = withContext(Dispatchers.IO) {
+        val cleanUuid = stationUuid.trim()
+        if (cleanUuid.isEmpty()) {
+            return@withContext RadioUpvoteResult.Failed("Missing station UUID")
+        }
+        val existing = radioDao.getStationByUuid(cleanUuid)
+            ?: stationFallback?.let { radioDao.getStationById(it.stationId) }
+        val lastKnownVote = maxOf(
+            lastVotedByUuid[cleanUuid] ?: 0L,
+            existing?.lastVotedAtMs ?: 0L,
+            stationFallback?.lastVotedAtMs ?: 0L
+        )
+        val now = clockMs()
+        val remaining = RadioUpvoteCooldownPolicy.remainingCooldownMs(lastKnownVote, now)
+        if (remaining > 0L) {
+            return@withContext RadioUpvoteResult.Cooldown(remaining)
+        }
+        val response = runCatching { radioBrowserClient.voteForStation(cleanUuid) }
+            .getOrElse { err ->
+                return@withContext RadioUpvoteResult.Failed(err.message ?: "Network error")
+            }
+        if (!response.ok) {
+            return@withContext RadioUpvoteResult.Failed(response.message.ifBlank { "Vote rejected" })
+        }
+        lastVotedByUuid[cleanUuid] = now
+        if (existing != null) {
+            radioDao.recordStationUpvote(existing.stationId, now)
+        }
+        RadioUpvoteResult.Success(stationUuid = cleanUuid, votedAtMs = now)
+    }
+
     suspend fun importPlaylistContent(rawContent: String, extensionHint: String): Int =
         withContext(Dispatchers.IO) {
             val imported = RadioPlaylistCodec.importStations(rawContent, extensionHint, nowMs = clockMs())
@@ -133,12 +192,15 @@ class InternetRadioRepository(
                 runCatching { radioBrowserClient.reportStationClick(station.stationUuid) }
             }
             val unwrapped = radioBrowserClient.unwrapPlayableStreamUrl(station.streamUrl, maxDepth = 2)
-            if (radioDao.getStationById(station.stationId) != null) {
+            val existing = radioDao.getStationById(station.stationId)
+            if (existing != null) {
+                val now = clockMs()
                 radioDao.upsertStation(
-                    station.copy(
+                    existing.copy(
                         resolvedStreamUrl = unwrapped.playableUrl,
                         isHls = unwrapped.isHls,
-                        lastPlayedAtMs = clockMs()
+                        lastPlayedAtMs = now,
+                        localPlayCount = existing.localPlayCount + 1
                     )
                 )
             }

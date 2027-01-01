@@ -58,7 +58,7 @@ class DrawerDestinationRegistryTest {
         assertTrue(DrawerDestinationRegistry.GROUP_MUSIC_AUDIOBOOKS in resolvedIds)
         assertTrue(DrawerDestinationRegistry.GROUP_LOCAL_REMOTE_AI in resolvedIds)
         assertTrue(DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE in resolvedIds)
-        assertTrue(DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS in resolvedIds)
+        assertFalse(DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS in resolvedIds)
         assertTrue(DrawerDestinationRegistry.ITEM_SETTINGS in resolvedIds)
 
         val aiGroup = DrawerDestinationRegistry
@@ -139,8 +139,7 @@ class DrawerDestinationRegistryTest {
                 DrawerDestinationRegistry.GROUP_MEDIA_STUDIO,
                 DrawerDestinationRegistry.GROUP_MUSIC_AUDIOBOOKS,
                 DrawerDestinationRegistry.GROUP_REMOTE_SERVERS,
-                DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE,
-                DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS
+                DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE
             ),
             entries.drop(3).map { it.sectionId }
         )
@@ -215,7 +214,8 @@ class DrawerDestinationRegistryTest {
         } as DrawerTopLevelEntry.Group
         assertFalse(galleryGroup.items.any { it.id == "gallery_places" })
         assertTrue(galleryGroup.items.any { it.id == DrawerDestinationRegistry.ITEM_GALLERY_FOLDERS })
-        assertTrue(visibleEntries.any { it.sectionId == DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS })
+        assertTrue(visibleEntries.any { it.sectionId == DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE })
+        assertFalse(visibleEntries.any { it.sectionId == DrawerDestinationRegistry.ITEM_ACTIVITY_QUOTAS })
         assertTrue(visibleEntries.any { it.sectionId == DrawerDestinationRegistry.ITEM_SETTINGS })
 
         val hiddenAiSettings = AppSettings(
@@ -380,7 +380,9 @@ class DrawerDestinationRegistryTest {
             )?.id
         )
         assertEquals(DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE, DrawerDestinationRegistry.matchActiveItem("transfers_queue")?.id)
-        assertEquals("activity_quotas", DrawerDestinationRegistry.matchActiveItem("batch_queue")?.id)
+        assertEquals(DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE, DrawerDestinationRegistry.matchActiveItem("transfers_queue?tab={tab}")?.id)
+        assertEquals(DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE, DrawerDestinationRegistry.matchActiveItem("batch_queue")?.id)
+        assertEquals(DrawerDestinationRegistry.ITEM_TRANSFERS_QUEUE, DrawerDestinationRegistry.matchActiveItem("edit_history")?.id)
         assertEquals(
             DrawerDestinationRegistry.ITEM_HOST_DEVICE_FILES,
             DrawerDestinationRegistry.matchActiveItem("device_host_server")?.id

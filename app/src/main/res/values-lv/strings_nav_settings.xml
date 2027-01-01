@@ -1012,7 +1012,9 @@
     <string name="licenses_lib_maplibre_summary">No Play pakalpojumiem brīvas bezsaistes vektorkartes ar PMTiles v3 reģionālā arhīva atbalstu un punktu grupēšanu.</string>
     <string name="licenses_lib_mapdata_summary">Kompakti komplektēti bezsaistes pasaules valstu vektori un 34,302 pilsētu GeoNames apgrieztās ģeokodēšanas rīks.</string>
     <string name="drawer_item_transfers_queue">Augšupielādes un lejupielādes</string>
-    <string name="feature_transfers_queue_title">Augšupielādes un lejupielādes</string>
+    <string name="drawer_item_transfers_activity_quotas">Pārsūtījumi, aktivitātes un kvotas</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktīvās augšupielādes/lejupielādes, rediģējumi un konvertācijas, vienota vēsture un servera lietojuma ierobežojumi</string>
+    <string name="feature_transfers_queue_title">Pārsūtījumi, aktivitātes un kvotas</string>
     <string name="feature_transfers_queue_desc">Vienota rinda aktīvajām, pauzētajām, aizkavētajām un atsākamajām .1337part pārsūtīšanām visos moduļos</string>
     <string name="settings_transfers_queue_search_sub">Skatīt reāllaika ātrumu, aizkavēšanās iemeslus, daļējos .1337part failus un atsākšanas vadīklas</string>
     <string name="thumbs_db_settings_card_sub">Vietējā mape, kurā tiek glabāti spoguļoti saspiestu bināro sīktēlu 1337db datubāzes (nekad nezaudējiet attēlus vai attālinātos kopīgošanas komplektus)</string>
@@ -1074,6 +1076,10 @@
     <string name="settings_sync_conflict_skip">Izlaist konfliktējošos failus</string>
     <string name="settings_network_history_retention_title">Pārsūtīšanas un uzdevumu vēstures saglabāšana</string>
     <string name="settings_network_history_retention_sub">Cik ilgi pabeigtie un neizdevušies vienumi paliek pārsūtīšanas rindas vēsturē.</string>
+    <string name="settings_history_save_title">Saglabāt pārsūtīšanas un darbu vēsturi</string>
+    <string name="settings_history_save_sub">Saglabāt pabeigto un neizdevušos pārsūtījumu, rediģējumu un konvertāciju žurnālu. Izslēgšana nekavējoties notīra saglabātos žurnālus, nedzēšot failus.</string>
+    <string name="settings_history_exclude_private_title">Izslēgt paslēptās un glabātavas vienumus</string>
+    <string name="settings_history_exclude_private_sub">Paslēpt .nomedia mapes, ar paslēpšanu saistītus LAN koplietojumus, Cryptomator glabātavas un bloķētās mapes no vēstures.</string>
     <string name="settings_history_retention_1d">24 stundas</string>
     <string name="settings_history_retention_7d">7 dienas</string>
     <string name="settings_history_retention_30d">30 dienas (noklusējums)</string>
@@ -1150,4 +1156,38 @@
     <string name="thumb_hash_threshold_16mb">Pilns SHA-256 līdz 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Pilns SHA-256 līdz 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Vienmēr nolasīt pilnu SHA-256</string>
+    <string name="feature_volume_booster_title">Skaļuma pastiprinātājs un pretizkropļojumu aizsardzība</string>
+    <string name="feature_volume_booster_desc">Lietotnē un ārējās lietotnēs LoudnessEnhancer pastiprinātājs līdz +15 dB ar mīkstā sliekšņa ierobežotāju, austiņu drošības atiestatīšanu un ātro iestatījumu flīzi</string>
+    <string name="drawer_item_volume_booster">Skaļuma pastiprinātājs</string>
+    <string name="drawer_sub_volume_booster">Lietotnes un sistēmas pastiprinājums (+15 dB)</string>
+    <string name="booster_qs_tile_label">Skaļuma pastiprinājums</string>
+    <string name="booster_qs_tile_off">Izslēgts</string>
+    <string name="booster_qs_tile_disabled">Slēpts</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW kamera</string>
+    <string name="feature_pro_raw_camera_desc">Manuāla Camera2 DNG RAW uzņemšana, nebinēti 50/200 MP, Log/HLG 10-bit .cube LUT video un OEM 200 MP automātiskās uzņemšanas tilts</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Manuāla DNG, 50/200 MP, Log/HLG LUT video</string>
+    <string name="shortcut_pro_camera_short">Pro kamera</string>
+    <string name="shortcut_pro_camera_long">Atvērt Pro RAW kameru</string>
+    <string name="leveler_qs_tile_label">Multivides izlīdzinātājs</string>
+    <string name="leveler_qs_tile_off">Izslēgts</string>
+    <string name="leveler_qs_tile_disabled">Slēpts</string>
+    <string name="leveler_qs_tile_card_title">Multivides izlīdzinātāja flīze</string>
+    <string name="leveler_qs_tile_card_sub">Pārslēdziet pēdējo aktīvo Live Leveler iepriekšējo iestatījumu tieši no Android ātrajiem iestatījumiem</string>
+    <string name="settings_opened_brightness_title">Spilgtums, atverot multividi</string>
+    <string name="settings_opened_brightness_sub">Loga spilgtums tiek lietots, skatoties jebkuru fotoattēlu, RAW vai video (automātiski atjaunojas izejot)</string>
+    <string name="settings_opened_brightness_system_label">Sistēmas noklusējums</string>
+    <string name="settings_opened_brightness_system_sub">Sekot ierīces spilgtumam, līdz tas tiek pielāgots, velkot pa kreiso malu</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Vienmēr 100%</string>
+    <string name="settings_opened_brightness_100_sub">Atvērt katru fotoattēlu, RAW un video ar maksimālo spilgtumu</string>
+    <string name="settings_opened_brightness_custom_label">Pielāgots fiksēts līmenis</string>
+    <string name="settings_opened_brightness_custom_sub">Atvērt katru multivides vienumu ar fiksētu spilgtuma procentuālo daļu</string>
+    <string name="settings_opened_brightness_remember_label">Atcerēties pēdējo skatītāja līmeni</string>
+    <string name="settings_opened_brightness_remember_sub">Atkārtoti lietot pēdējo spilgtumu, kas tika vilkts skatītājā</string>
+    <string name="settings_opened_brightness_custom_slider">Pielāgots spilgtums: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontāla vilkšana precīzai meklēšanai</string>
+    <string name="settings_video_drag_seek_sub">Velciet pa kreisi/pa labi atskaņojamos videoklipos, lai mainītu pozīciju, nevis pārvelciet uz nākamo/iepriekšējo multividi</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Skaļuma palielināšanas taustiņa pastiprinājums virs 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Ļaujiet aparatūras skaļuma palielināšanas taustiņam palielināt pastiprinājumu skatītājā pa +10% soļiem virs 100% līdz 200%</string>
 </resources>

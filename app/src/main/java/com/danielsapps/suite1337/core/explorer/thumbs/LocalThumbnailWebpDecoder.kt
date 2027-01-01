@@ -18,6 +18,10 @@ internal object LocalThumbnailWebpDecoder {
     private const val WEBP_QUALITY = 80
 
     fun decodeWebp(file: File, lane: ThumbnailLane): ByteArray? {
+        if (com.danielsapps.suite1337.core.studio.layers.LayerProjectZipCodec.isLayerProjectFileName(file.name)) {
+            return com.danielsapps.suite1337.core.studio.layers.LayerProjectZipCodec.extractPreviewWebp(file)
+                ?.takeIf { it.isNotEmpty() }
+        }
         val bitmap: Bitmap = try {
             if (lane == ThumbnailLane.VIDEO) {
                 runCatching {

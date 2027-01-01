@@ -163,7 +163,7 @@ class PhotoToolsUnitTest {
 
     @Test
     fun `layer studio models blend modes adjustments and undo redo stack behave cleanly`() {
-        assertEquals(9, StudioBlendMode.entries.size)
+        assertEquals(14, StudioBlendMode.entries.size)
         assertTrue(ColorAdjustments().isIdentity)
         assertFalse(ColorAdjustments(exposure = 0.25f).isIdentity)
         assertFalse(ColorAdjustments(filterPreset = PhotoFilterPreset.NOIR).isIdentity)

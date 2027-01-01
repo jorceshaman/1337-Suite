@@ -1012,7 +1012,9 @@
     <string name="licenses_lib_maplibre_summary">Hărți vectoriale offline fără Play-Services cu suport pentru arhive regionale PMTiles v3 și grupare de markere (pin clustering).</string>
     <string name="licenses_lib_mapdata_summary">Vectori de țări globale offline compacte și geocoder invers GeoNames pentru 34.302 orașe.</string>
     <string name="drawer_item_transfers_queue">Încărcări și descărcări</string>
-    <string name="feature_transfers_queue_title">Încărcări și descărcări</string>
+    <string name="drawer_item_transfers_activity_quotas">Transferuri, Activitate și Cote</string>
+    <string name="drawer_sub_transfers_activity_quotas">Încărcări/descărcări active, editări și conversii, istoric unificat și limite de utilizare server</string>
+    <string name="feature_transfers_queue_title">Transferuri, Activitate și Cote</string>
     <string name="feature_transfers_queue_desc">Coadă unificată pentru transferuri active, întrerupte, întârziate și .1337part reluabile din toate modulele</string>
     <string name="settings_transfers_queue_search_sub">Vezi vitezele în timp real, motivele întârzierii, fișierele parțiale .1337part și comenzile de reluare</string>
     <string name="thumbs_db_settings_card_sub">Dosar local care stochează baze de date cu miniaturi binare împachetate oglindite .1337db (nu ștergeți niciodată imaginile sau pachetele partajate la distanță)</string>
@@ -1074,6 +1076,10 @@
     <string name="settings_sync_conflict_skip">Omite fișierele conflictuale</string>
     <string name="settings_network_history_retention_title">Retenția istoricului de transferuri și joburi</string>
     <string name="settings_network_history_retention_sub">Cât timp rămân elementele finalizate și eșuate în Istoricul cozii de transferuri.</string>
+    <string name="settings_history_save_title">Salvează istoricul transferurilor și sarcinilor</string>
+    <string name="settings_history_save_sub">Păstrează un jurnal al transferurilor finalizate și eșuate, editărilor și conversiilor. Oprirea șterge imediat jurnalele salvate fără a șterge fișierele.</string>
+    <string name="settings_history_exclude_private_title">Exclude elementele ascunse și seiful</string>
+    <string name="settings_history_exclude_private_sub">Ascunde dosarele .nomedia, partajările LAN legate de ascuns, seifurile Cryptomator și dosarele blocate din Istoric.</string>
     <string name="settings_history_retention_1d">24 de ore</string>
     <string name="settings_history_retention_7d">7 zile</string>
     <string name="settings_history_retention_30d">30 de zile (Implicit)</string>
@@ -1150,4 +1156,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 complet până la 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 complet până la 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Citește întotdeauna SHA-256 complet</string>
+    <string name="feature_volume_booster_title">Amplificator de volum și protecție anti-distorsiune</string>
+    <string name="feature_volume_booster_desc">Amplificator LoudnessEnhancer în aplicație și pentru aplicații externe de până la +15 dB cu limitator cu genunchi moale, resetare de siguranță pentru căști și dală de Setări rapide</string>
+    <string name="drawer_item_volume_booster">Amplificator volum</string>
+    <string name="drawer_sub_volume_booster">Amplificare în aplicație și sistem (+15 dB)</string>
+    <string name="booster_qs_tile_label">Amplificare volum</string>
+    <string name="booster_qs_tile_off">Oprit</string>
+    <string name="booster_qs_tile_disabled">Ascuns</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Cameră Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Captură DNG RAW manuală Camera2, 50/200 MP nebinat, video 10 biți Log/HLG .cube LUT și punte OEM de preluare automată 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Cameră Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG manual, 50/200 MP, video LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Cameră Pro</string>
+    <string name="shortcut_pro_camera_long">Deschide Cameră Pro RAW</string>
+    <string name="leveler_qs_tile_label">Nivelator media</string>
+    <string name="leveler_qs_tile_off">Oprit</string>
+    <string name="leveler_qs_tile_disabled">Ascuns</string>
+    <string name="leveler_qs_tile_card_title">Țiglă nivelator media</string>
+    <string name="leveler_qs_tile_card_sub">Comutați direct ultima presetare activă de nivelator live din Setările rapide Android</string>
+    <string name="settings_opened_brightness_title">Luminozitate la deschiderea fișierelor media</string>
+    <string name="settings_opened_brightness_sub">Luminozitatea ferestrei aplicată la vizualizarea oricărei fotografii, fișier RAW sau videoclip (restabilită automat la ieșire)</string>
+    <string name="settings_opened_brightness_system_label">Implicit sistem</string>
+    <string name="settings_opened_brightness_system_sub">Urmează luminozitatea dispozitivului până la ajustarea prin glisarea marginii stângi</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Întotdeauna 100%</string>
+    <string name="settings_opened_brightness_100_sub">Deschide fiecare fotografie, fișier RAW și videoclip la luminozitate maximă</string>
+    <string name="settings_opened_brightness_custom_label">Nivel fix personalizat</string>
+    <string name="settings_opened_brightness_custom_sub">Deschide fiecare element media la un procent de luminozitate fix</string>
+    <string name="settings_opened_brightness_remember_label">Reține ultimul nivel al vizualizatorului</string>
+    <string name="settings_opened_brightness_remember_sub">Reaplică ultima luminozitate ajustată prin glisare în vizualizator</string>
+    <string name="settings_opened_brightness_custom_slider">Luminozitate personalizată: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Căutare fină prin glisare orizontală</string>
+    <string name="settings_video_drag_seek_sub">Glisați la stânga/dreapta pe videoclipurile redate pentru a parcurge poziția în loc să glisați la următorul/precedentul fișier media</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Amplificarea tastei de creștere volum peste 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Permite tastei hardware de creștere volum să mărească amplificarea în vizualizator în trepte de +10% peste 100%, până la 200%</string>
 </resources>

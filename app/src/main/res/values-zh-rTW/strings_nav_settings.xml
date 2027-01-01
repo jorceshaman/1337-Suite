@@ -1010,7 +1010,9 @@
     <string name="licenses_lib_maplibre_summary">無須 Play-Services 的離線向量地圖，支援 PMTiles v3 區域封存與圖釘分群。</string>
     <string name="licenses_lib_mapdata_summary">精簡的離線世界國家向量圖與 34,302 個城市的 GeoNames 反向地理編碼器。</string>
     <string name="drawer_item_transfers_queue">上傳與下載</string>
-    <string name="feature_transfers_queue_title">上傳與下載</string>
+    <string name="drawer_item_transfers_activity_quotas">傳輸、活動與配額</string>
+    <string name="drawer_sub_transfers_activity_quotas">進行中的上傳/下載、編輯與轉換、統一歷史記錄以及伺服器使用限制</string>
+    <string name="feature_transfers_queue_title">傳輸、活動與配額</string>
     <string name="feature_transfers_queue_desc">整合式佇列，包含所有模組的活動中、已暫停、延遲及可恢復的 .1337part 傳輸任務</string>
     <string name="settings_transfers_queue_search_sub">檢視即時速度、延遲原因、部分完成的 .1337part 檔案以及恢復控制選項</string>
     <string name="thumbs_db_settings_card_sub">用於儲存鏡像封裝二進位縮圖 .1337db 資料庫的本機資料夾（絕不會遺失圖片或遠端分享封裝檔）</string>
@@ -1072,6 +1074,10 @@
     <string name="settings_sync_conflict_skip">跳過衝突檔案</string>
     <string name="settings_network_history_retention_title">傳輸與工作記錄保留</string>
     <string name="settings_network_history_retention_sub">已完成與失敗的項目在傳輸佇列記錄中保留的時間長度。</string>
+    <string name="settings_history_save_title">儲存傳輸與工作歷史記錄</string>
+    <string name="settings_history_save_sub">保留已完成與失敗的傳輸、編輯和轉換日誌。關閉此功能將立即清除已儲存的日誌，且不會刪除您的檔案。</string>
+    <string name="settings_history_exclude_private_title">排除隱藏與保險箱項目</string>
+    <string name="settings_history_exclude_private_sub">從歷史記錄中隱藏 .nomedia 資料夾、隱藏連結的區域網路共享、Cryptomator 保險箱以及鎖定的資料夾。</string>
     <string name="settings_history_retention_1d">24 小時</string>
     <string name="settings_history_retention_7d">7 天</string>
     <string name="settings_history_retention_30d">30 天（預設）</string>
@@ -1148,4 +1154,38 @@
     <string name="thumb_hash_threshold_16mb">完整 SHA-256，上限為 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">完整 SHA-256，上限為 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">總是讀取完整 SHA-256</string>
+    <string name="feature_volume_booster_title">音量增強器與防失真保護</string>
+    <string name="feature_volume_booster_desc">最高 +15 dB 的應用程式內與外部應用程式 LoudnessEnhancer 增強，具備 Soft-knee 限制器、耳機安全重設功能與快速設定圖塊</string>
+    <string name="drawer_item_volume_booster">音量增強</string>
+    <string name="drawer_sub_volume_booster">應用程式內與系統增益 (+15 dB)</string>
+    <string name="booster_qs_tile_label">音量增強</string>
+    <string name="booster_qs_tile_off">關閉</string>
+    <string name="booster_qs_tile_disabled">隱藏</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW 相機</string>
+    <string name="feature_pro_raw_camera_desc">手動 Camera2 DNG RAW 拍攝、無像素合併 50/200 MP、Log/HLG 10-bit .cube LUT 影片，以及 OEM 200 MP 自動擷取橋接</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW 相機</string>
+    <string name="drawer_sub_pro_raw_camera">手動 DNG、50/200 MP、Log/HLG LUT 影片</string>
+    <string name="shortcut_pro_camera_short">Pro 相機</string>
+    <string name="shortcut_pro_camera_long">開啟 Pro RAW 相機</string>
+    <string name="leveler_qs_tile_label">媒體音量調整器</string>
+    <string name="leveler_qs_tile_off">關閉</string>
+    <string name="leveler_qs_tile_disabled">隱藏</string>
+    <string name="leveler_qs_tile_card_title">媒體音量調整器圖塊</string>
+    <string name="leveler_qs_tile_card_sub">直接從 Android 快速設定切換您上次啟用的即時音量調整預設</string>
+    <string name="settings_opened_brightness_title">開啟媒體時的亮度</string>
+    <string name="settings_opened_brightness_sub">檢視任何相片、RAW 檔或影片時套用的視窗亮度（退出時自動還原）</string>
+    <string name="settings_opened_brightness_system_label">系統預設</string>
+    <string name="settings_opened_brightness_system_sub">遵循裝置亮度，直到使用左側邊緣拖曳調整為止</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">始終 100%</string>
+    <string name="settings_opened_brightness_100_sub">以最大亮度開啟每一張相片、RAW 檔和影片</string>
+    <string name="settings_opened_brightness_custom_label">自訂固定亮度</string>
+    <string name="settings_opened_brightness_custom_sub">以固定的亮度百分比開啟每個媒體項目</string>
+    <string name="settings_opened_brightness_remember_label">記住上次檢視亮度</string>
+    <string name="settings_opened_brightness_remember_sub">重新套用上次在檢視器內拖曳設定的亮度</string>
+    <string name="settings_opened_brightness_custom_slider">自訂亮度：%1$d%%</string>
+    <string name="settings_video_drag_seek_title">水平拖曳精細尋找</string>
+    <string name="settings_video_drag_seek_sub">在播放影片時向左/向右拖曳以調整位置，而非滑動至下一個/上一個媒體</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">音量調高鍵增強超過 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">允許硬體音量調高鍵在檢視器中以 +10% 為增量將音量從 100% 提升至最高 200%</string>
 </resources>

@@ -1013,7 +1013,9 @@
     <string name="licenses_lib_maplibre_summary">Аўтаномныя вектарныя карты без Play-Services з падтрымкай рэгіянальных архіваў PMTiles v3 і кластэрызацыяй шпілек.</string>
     <string name="licenses_lib_mapdata_summary">Кампактныя пастаўленыя ў камплекце вектары краін свету і рэверс-геакадар GeoNames для 34 302 гарадоў.</string>
     <string name="drawer_item_transfers_queue">Загрузкі і выгрузкі</string>
-    <string name="feature_transfers_queue_title">Загрузкі і выгрузкі</string>
+    <string name="drawer_item_transfers_activity_quotas">Пераводы, актыўнасць і квоты</string>
+    <string name="drawer_sub_transfers_activity_quotas">Актыўныя загрузкі/выгрузкі, рэдагаванні і канвертацыі, адзіная гісторыя і ліміты выкарыстання сервера</string>
+    <string name="feature_transfers_queue_title">Пераводы, актыўнасць і квоты</string>
     <string name="feature_transfers_queue_desc">Адзіная чарга для актыўных, прыпыненых, затрыманых і ўзнаўляльных .1337part перадач ва ўсіх модулях</string>
     <string name="settings_transfers_queue_search_sub">Прагляд жывой хуткасці, прычын затрымкі, файлаў .1337part і элементаў кіравання</string>
     <string name="thumbs_db_settings_card_sub">Лакальная папка для захоўвання люстраных упакаваных двайковых мініяцюр 1337db (ніколі не страчвайце выявы ці аддаленыя агульныя пакеты)</string>
@@ -1075,6 +1077,10 @@
     <string name="settings_sync_conflict_skip">Прапусціць канфліктныя файлы</string>
     <string name="settings_network_history_retention_title">Захоўванне гісторыі перадач і задач</string>
     <string name="settings_network_history_retention_sub">Як доўга выкананыя і няўдалыя элементы застаюцца ў гісторыі чаргі перадач.</string>
+    <string name="settings_history_save_title">Захоўваць гісторыю пераводаў і задач</string>
+    <string name="settings_history_save_sub">Вядзіце журнал завершаных і няўдалых пераводаў, рэдагаванняў і канвертацый. Выключэнне неадкладна ачышчае захаваныя журналы без выдалення файлаў.</string>
+    <string name="settings_history_exclude_private_title">Выключыць схаваныя і зашыфраваныя элементы</string>
+    <string name="settings_history_exclude_private_sub">Схаваць папкі .nomedia, агульныя рэсурсы LAN, звязаныя са схаванымі элементамі, сховішчы Cryptomator і заблакіраваныя папкі з Гісторыі.</string>
     <string name="settings_history_retention_1d">24 гадзіны</string>
     <string name="settings_history_retention_7d">7 дзён</string>
     <string name="settings_history_retention_30d">30 дзён (па змоўчанні)</string>
@@ -1151,4 +1157,38 @@
     <string name="thumb_hash_threshold_16mb">Поўны SHA-256 да 16 МіБ</string>
     <string name="thumb_hash_threshold_64mb">Поўны SHA-256 да 64 МіБ</string>
     <string name="thumb_hash_threshold_always_full">Заўсёды чытаць поўны SHA-256</string>
+    <string name="feature_volume_booster_title">Узмацняльнік гучнасці і ахоўнік ад перагрузак</string>
+    <string name="feature_volume_booster_desc">Узмацняльнік гучнасці LoudnessEnhancer для ўнутрыпраграмовага і знешняга выкарыстання да +15 дБ з лімітэрам з мяккім пераходам, скідам бяспекі гарнітуры і пліткай хуткіх налад</string>
+    <string name="drawer_item_volume_booster">Узмацняльнік гучнасці</string>
+    <string name="drawer_sub_volume_booster">Унутрыпраграмовае і сістэмнае ўзмацненне (+15 дБ)</string>
+    <string name="booster_qs_tile_label">Узмацненне гучнасці</string>
+    <string name="booster_qs_tile_off">Выкл</string>
+    <string name="booster_qs_tile_disabled">Схавана</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Прафесійная RAW камера</string>
+    <string name="feature_pro_raw_camera_desc">Ручное кіраванне Camera2 DNG RAW, 50/200 МП без бінінгу, 10-бітнае Log/HLG .cube LUT відэа і мост для аўтаматычнага прыёму OEM 200 МП</string>
+    <string name="drawer_item_pro_raw_camera">Прафесійная RAW камера</string>
+    <string name="drawer_sub_pro_raw_camera">Ручное DNG, 50/200 МП, відэа з LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Прафесійная камера</string>
+    <string name="shortcut_pro_camera_long">Адкрыць прафесійную RAW камеру</string>
+    <string name="leveler_qs_tile_label">Медыя-ўзраўняльнік</string>
+    <string name="leveler_qs_tile_off">Выкл</string>
+    <string name="leveler_qs_tile_disabled">Схавана</string>
+    <string name="leveler_qs_tile_card_title">Плітка медыя-ўзраўняльніка</string>
+    <string name="leveler_qs_tile_card_sub">Пераключайце апошні актыўны прэсет Live Leveler непасрэдна з хуткіх налад Android</string>
+    <string name="settings_opened_brightness_title">Яркасць пры адкрыцці медыя</string>
+    <string name="settings_opened_brightness_sub">Яркасць акна пры праглядзе любога фота, RAW або відэа (аднаўляецца аўтаматычна пры выхадзе)</string>
+    <string name="settings_opened_brightness_system_label">Сістэмная па змаўчанні</string>
+    <string name="settings_opened_brightness_system_sub">Адпавядаць яркасці прылады, пакуль не будзе зменена перацягваннем па левым краі</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Заўсёды 100%</string>
+    <string name="settings_opened_brightness_100_sub">Адкрываць кожнае фота, RAW і відэа з максімальнай яркасцю</string>
+    <string name="settings_opened_brightness_custom_label">Карыстальніцкі фіксаваны ўзровень</string>
+    <string name="settings_opened_brightness_custom_sub">Адкрываць усе медыяфайлы з фіксаваным працэнтам яркасці</string>
+    <string name="settings_opened_brightness_remember_label">Памятаць апошні ўзровень прагляду</string>
+    <string name="settings_opened_brightness_remember_sub">Паўторна прымяняць апошнюю яркасць, устаноўленую перацягваннем у праглядальніку</string>
+    <string name="settings_opened_brightness_custom_slider">Карыстальніцкая яркасць: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Дакладны пошук гарызантальным перацягваннем</string>
+    <string name="settings_video_drag_seek_sub">Перацягвайце налева/направа падчас прайгравання відэа для перамоткі замест гартання да наступнага/папярэдняга медыя</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Узмацненне вышэй за 100% клавішай гучнасці</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Дазволіць апаратнай клавішы павелічэння гучнасці павялічваць узмацненне ў праглядальніку крокамі па +10% звыш 100% да 200%</string>
 </resources>

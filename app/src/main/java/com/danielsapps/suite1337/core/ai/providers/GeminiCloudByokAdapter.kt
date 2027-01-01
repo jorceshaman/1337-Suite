@@ -205,6 +205,92 @@ class GeminiCloudByokAdapter(
         )
     }
 
+    suspend fun completeTextPrompt(
+        systemInstruction: String,
+        userPrompt: String,
+        temperature: Double = 0.2,
+        expectJsonResponse: Boolean = false,
+        operationType: String = "TEXT_ASSISTANT",
+        modelOverride: String? = null,
+        sourcePathOrUri: String? = null,
+        bucketId: String? = null,
+        protectedBucketIds: Set<String> = emptySet(),
+        isBatchOrAutoUpload: Boolean = false,
+        cancellationToken: RemoteAiCancellationToken? = null
+    ): AiTextCompletionResult {
+        quotaManager.requireWithinHardCaps(serviceId = serviceId, plannedRequests = 1)
+        val cfg = configRepository.getConfig(serviceId)
+        val model = normalizeModelId(
+            modelOverride?.trim()?.takeIf { it.isNotEmpty() }
+                ?: cfg.modelName.trim().ifBlank { DEFAULT_GEMINI_VISION_MODEL }
+        )
+        val safeSystem = if (systemInstruction.isNotBlank()) {
+            remoteAiClient.privacyGuard.sanitizePromptTextForCloud(
+                rawText = systemInstruction,
+                serviceId = serviceId,
+                activeConnectionState = TwoTierConnectionState.ACTIVE_TIER_2_HOSTED
+            )
+        } else ""
+        val safeUser = remoteAiClient.privacyGuard.sanitizePromptTextForCloud(
+            rawText = userPrompt,
+            serviceId = serviceId,
+            activeConnectionState = TwoTierConnectionState.ACTIVE_TIER_2_HOSTED
+        )
+        val genConfig = if (expectJsonResponse) {
+            ImmichJson.obj("temperature" to temperature, "responseMimeType" to "application/json")
+        } else {
+            ImmichJson.obj("temperature" to temperature)
+        }
+        val bodyObj = buildList {
+            if (safeSystem.isNotBlank()) {
+                add(
+                    "systemInstruction" to ImmichJson.obj(
+                        "parts" to ImmichJson.arr(listOf(ImmichJson.obj("text" to safeSystem)))
+                    )
+                )
+            }
+            add(
+                "contents" to ImmichJson.arr(
+                    listOf(
+                        ImmichJson.obj(
+                            "parts" to ImmichJson.arr(listOf(ImmichJson.obj("text" to safeUser)))
+                        )
+                    )
+                )
+            )
+            add("generationConfig" to genConfig)
+        }
+        val body = ImmichJson.stringify(ImmichJson.obj(*bodyObj.toTypedArray()))
+        val response = remoteAiClient.postJson(
+            serviceId = serviceId,
+            path = "/v1beta/models/$model:generateContent",
+            jsonBody = body,
+            sourcePathOrUri = sourcePathOrUri,
+            bucketId = bucketId,
+            protectedBucketIds = protectedBucketIds,
+            isBatchOrAutoUpload = isBatchOrAutoUpload,
+            cancellationToken = cancellationToken
+        )
+        val (text, usage) = extractGenerateContentTextAndUsage(response.bodyText)
+        quotaManager.recordAiCallUsage(
+            serviceId = serviceId,
+            promptTokens = usage.promptTokens,
+            outputTokens = usage.outputTokens,
+            totalTokensOverride = usage.totalTokens,
+            requestCount = 1,
+            imageCallCount = 0,
+            modelName = model,
+            operationType = operationType
+        )
+        return AiTextCompletionResult(
+            text = text,
+            modelUsed = model,
+            badge = CloudAiPrivacyGuard.badgeFor(serviceId, response.resolvedTier, model),
+            tokenUsage = usage,
+            resolvedTier = response.resolvedTier
+        )
+    }
+
     /**
      * Generates or edits an image using either Nano Banana (`gemini-2.5-flash-image` /
      * `:generateContent`) or Imagen (`imagen-3.0-*` / `:predict`), supporting optional source image

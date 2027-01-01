@@ -39,7 +39,8 @@ class HeadlessMediaConversionEngine(
     private val context: Context,
     private val imageTranscoder: ImageFormatTranscoder?,
     private val mediaJobRouter: MediaJobRouter,
-    private val fileUriResolver: (File) -> Uri = { Uri.fromFile(it) }
+    private val fileUriResolver: (File) -> Uri = { Uri.fromFile(it) },
+    private val soundFontPathProvider: () -> String? = { null }
 ) {
     suspend fun convertImageOrRaw(
         sourceFile: File,
@@ -203,9 +204,41 @@ class HeadlessMediaConversionEngine(
         outputFile: File,
         onProgress: (Int) -> Unit = {}
     ) = withContext(Dispatchers.IO) {
-        val inputUri = fileUriResolver(sourceFile)
-        val explicitOutUri = fileUriResolver(outputFile)
-        outputFile.parentFile?.mkdirs()
+        val extLower = sourceFile.extension.lowercase(Locale.US)
+        var synthWavScratch: File? = null
+        try {
+            val effectiveSourceFile = if (extLower in FormatConversionRegistry.SYNTH_TRACKER_MIDI_EXTS) {
+                onProgress(8)
+                val renderedWav = File.createTempFile("synth_exp_", ".wav", context.cacheDir)
+                synthWavScratch = renderedWav
+                val okNative = com.danielsapps.suite1337.core.music.synth.SuiteSynthNativeBridge.renderFileToWav(
+                    context = context,
+                    inputFile = sourceFile,
+                    outputWavFile = renderedWav,
+                    soundFontPath = soundFontPathProvider()
+                )
+                val ok = if (okNative) true else com.danielsapps.suite1337.core.media.LibVlcAudioRenderer.renderToWav(
+                    context = context,
+                    inputFile = sourceFile,
+                    outputWavFile = renderedWav,
+                    soundFontPath = soundFontPathProvider()
+                )
+                if (!ok || !renderedWav.isFile || renderedWav.length() <= 44L) {
+                    throw IOException("Could not render tracker/MIDI/chiptune source ($extLower) to PCM WAV.")
+                }
+                if (targetId == FormatConversionRegistry.AUD_WAV) {
+                    outputFile.parentFile?.mkdirs()
+                    renderedWav.copyTo(outputFile, overwrite = true)
+                    onProgress(100)
+                    return@withContext
+                }
+                renderedWav
+            } else {
+                sourceFile
+            }
+            val inputUri = fileUriResolver(effectiveSourceFile)
+            val explicitOutUri = fileUriResolver(outputFile)
+            outputFile.parentFile?.mkdirs()
 
         val job: MediaJob = when (targetId) {
             FormatConversionRegistry.VID_GIF -> MediaJob.AnimatedImageExport(
@@ -295,6 +328,9 @@ class HeadlessMediaConversionEngine(
         error?.let { throw it }
         if (!outputFile.isFile || outputFile.length() == 0L) {
             throw IOException("Media conversion produced no output bytes.")
+        }
+        } finally {
+            synthWavScratch?.let { runCatching { it.delete() } }
         }
     }
 

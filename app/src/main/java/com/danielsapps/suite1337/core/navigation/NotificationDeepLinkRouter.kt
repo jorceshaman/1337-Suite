@@ -36,6 +36,16 @@ sealed interface NotificationDeepLinkTarget {
         override val itemIdKey: String = focusJobId.orEmpty()
     }
 
+    data class HistoryTab3(val focusRecordId: String? = null) : NotificationDeepLinkTarget {
+        override val kindKey: String = KIND_HISTORY_TAB3
+        override val itemIdKey: String = focusRecordId.orEmpty()
+    }
+
+    data class QuotasLimitsTab4(val focusServiceId: String? = null) : NotificationDeepLinkTarget {
+        override val kindKey: String = KIND_QUOTAS_TAB4
+        override val itemIdKey: String = focusServiceId.orEmpty()
+    }
+
     data class FolderSyncScreenTarget(
         val focusProfileId: String? = null,
         val openConflictSheet: Boolean = false
@@ -60,6 +70,8 @@ sealed interface NotificationDeepLinkTarget {
     companion object {
         const val KIND_TRANSFERS_TAB1 = "transfers_tab1"
         const val KIND_EDITS_TAB2 = "edits_tab2"
+        const val KIND_HISTORY_TAB3 = "history_tab3"
+        const val KIND_QUOTAS_TAB4 = "quotas_tab4"
         const val KIND_FOLDER_SYNC = "folder_sync"
         const val KIND_AUDIO_PLAYER = "audio_player"
         const val KIND_RADIO_ALARM = "radio_alarm"
@@ -111,10 +123,16 @@ object NotificationDeepLinkRouter {
                 }
             }
             is NotificationDeepLinkTarget.TransfersTab1 -> {
-                putExtra(MainActivity.EXTRA_OPEN_ROUTE, "transfers_queue")
+                putExtra(MainActivity.EXTRA_OPEN_ROUTE, "transfers_queue?tab=uploads")
             }
             is NotificationDeepLinkTarget.EditsConversionsTab2 -> {
-                putExtra(MainActivity.EXTRA_OPEN_ROUTE, "transfers_queue")
+                putExtra(MainActivity.EXTRA_OPEN_ROUTE, "transfers_queue?tab=edits")
+            }
+            is NotificationDeepLinkTarget.HistoryTab3 -> {
+                putExtra(MainActivity.EXTRA_OPEN_ROUTE, "transfers_queue?tab=history")
+            }
+            is NotificationDeepLinkTarget.QuotasLimitsTab4 -> {
+                putExtra(MainActivity.EXTRA_OPEN_ROUTE, "transfers_queue?tab=quotas")
             }
             is NotificationDeepLinkTarget.RingingRadioAlarm -> {
                 putExtra(RadioAlarmCoordinator.EXTRA_ALARM_ID, target.alarmId.orEmpty())
@@ -152,6 +170,10 @@ object NotificationDeepLinkRouter {
                 NotificationDeepLinkTarget.TransfersTab1(focusTransferId = cleanId)
             NotificationDeepLinkTarget.KIND_EDITS_TAB2 ->
                 NotificationDeepLinkTarget.EditsConversionsTab2(focusJobId = cleanId)
+            NotificationDeepLinkTarget.KIND_HISTORY_TAB3 ->
+                NotificationDeepLinkTarget.HistoryTab3(focusRecordId = cleanId)
+            NotificationDeepLinkTarget.KIND_QUOTAS_TAB4 ->
+                NotificationDeepLinkTarget.QuotasLimitsTab4(focusServiceId = cleanId)
             NotificationDeepLinkTarget.KIND_FOLDER_SYNC ->
                 NotificationDeepLinkTarget.FolderSyncScreenTarget(
                     focusProfileId = cleanId,
@@ -174,6 +196,14 @@ object NotificationDeepLinkRouter {
                     )
                 legacyRoute == "transfers_queue" ->
                     NotificationDeepLinkTarget.TransfersTab1(focusTransferId = cleanId)
+                legacyRoute == "transfers_queue?tab=uploads" ->
+                    NotificationDeepLinkTarget.TransfersTab1(focusTransferId = cleanId)
+                legacyRoute == "batch_queue" || legacyRoute == "transfers_queue?tab=edits" ->
+                    NotificationDeepLinkTarget.EditsConversionsTab2(focusJobId = cleanId)
+                legacyRoute == "edit_history" || legacyRoute == "transfers_queue?tab=history" ->
+                    NotificationDeepLinkTarget.HistoryTab3(focusRecordId = cleanId)
+                legacyRoute == "service_limits" || legacyRoute == "quotas" || legacyRoute == "transfers_queue?tab=quotas" ->
+                    NotificationDeepLinkTarget.QuotasLimitsTab4(focusServiceId = cleanId)
                 else -> null
             }
         }

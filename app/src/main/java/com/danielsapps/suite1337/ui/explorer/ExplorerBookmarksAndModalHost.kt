@@ -444,7 +444,10 @@ internal fun ExplorerModalOverlaysHost(
     onDismissRecursiveThumbnails: () -> Unit = {},
     onOpenMoveCopyPicker: ((List<ExplorerNode>, com.danielsapps.suite1337.ui.gallery.AlbumTransferAction) -> Unit)? = null,
     includedLanMountPaths: Set<String> = emptySet(),
-    onIncludeFolderInGallery: ((ExplorerNode) -> Unit)? = null
+    onIncludeFolderInGallery: ((ExplorerNode) -> Unit)? = null,
+    onOpenSpectrogramForNode: ((ExplorerNode) -> Unit)? = null,
+    onSetRingtoneForNode: ((ExplorerNode) -> Unit)? = null,
+    onOpenChapterEditorForNode: ((ExplorerNode) -> Unit)? = null
 ) {
     state.pendingConflict?.let { ExplorerConflictDialog(it, viewModel::resolveConflict) }
 
@@ -672,7 +675,10 @@ internal fun ExplorerModalOverlaysHost(
             onIncludeInGallery = if (onIncludeFolderInGallery != null && node.isDirectory && !VirtualProtocolRoots.isVirtualMountId(node.mountId) &&
                 com.danielsapps.suite1337.core.gallery.lan.LanGalleryDiscoveryScanner.isEligibleNetworkProvider(node.providerType)
             ) { { onIncludeFolderInGallery(node) } } else null,
-            isIncludedInGallery = "${node.mountId}|${com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils.normalizePath(node.path)}" in includedLanMountPaths
+            isIncludedInGallery = "${node.mountId}|${com.danielsapps.suite1337.core.explorer.fs.ExplorerPathUtils.normalizePath(node.path)}" in includedLanMountPaths,
+            onOpenSpectrogram = onOpenSpectrogramForNode?.let { cb -> { cb(node) } },
+            onSetRingtone = onSetRingtoneForNode?.let { cb -> { cb(node) } },
+            onOpenChapterEditor = onOpenChapterEditorForNode?.let { cb -> { cb(node) } }
         )
     }
 

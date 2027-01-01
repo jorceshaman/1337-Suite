@@ -23,7 +23,9 @@ data class SearchMatchResult(
     val item: GalleryMediaItem,
     val matchBadges: List<UiText> = emptyList(),
     val matchedTags: List<String> = emptyList(),
-    val cameraSummary: String? = null
+    val cameraSummary: String? = null,
+    val matchedSpokenTimestampMs: Long? = null,
+    val matchedSpokenSnippet: String? = null
 )
 
 /**

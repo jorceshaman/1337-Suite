@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Offline-vektorkartor utan Play-tjänster med stöd för PMTiles v3-regionala arkiv och nålklustring.</string>
     <string name="licenses_lib_mapdata_summary">Kompakta medföljande offline-världskartvektorer och GeoNames-geokodare för 34 302 städer.</string>
     <string name="drawer_item_transfers_queue">Upp- och nedladdningar</string>
-    <string name="feature_transfers_queue_title">Upp- och nedladdningar</string>
+    <string name="drawer_item_transfers_activity_quotas">Överföringar, aktivitet &amp; kvoter</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktiva uppladdningar/nedladdningar, redigeringar &amp; konverteringar, enhetlig historik och serveranvändningsgränser</string>
+    <string name="feature_transfers_queue_title">Överföringar, aktivitet &amp; kvoter</string>
     <string name="feature_transfers_queue_desc">Enhetlig kö för aktiva, pausade, fördröjda och återupptagningsbara .1337part-överföringar i alla moduler</string>
     <string name="settings_transfers_queue_search_sub">Visa live-hastigheter, orsaker till fördröjning, partiella .1337part-filer och kontroller för återupptagning</string>
     <string name="thumbs_db_settings_card_sub">Lokal mapp som lagrar speglade packade binära miniatyrdatabaser 1337db (aldrig lösa bilder eller fjärrdelade paket)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Hoppa över filer i konflikt</string>
     <string name="settings_network_history_retention_title">Bevarande av överförings- och jobbhistorik</string>
     <string name="settings_network_history_retention_sub">Hur länge slutförda och misslyckade objekt förblir i historiken för överföringskön.</string>
+    <string name="settings_history_save_title">Spara överförings- &amp; jobbhistorik</string>
+    <string name="settings_history_save_sub">Behåll en logg över slutförda och misslyckade överföringar, redigeringar och konverteringar. Att stänga av rensar sparade loggar omedelbart utan att radera filer.</string>
+    <string name="settings_history_exclude_private_title">Exkludera dolda objekt &amp; valv</string>
+    <string name="settings_history_exclude_private_sub">Dölj .nomedia-mappar, dolda LAN-resurser, Cryptomator-valv och låsta mappar från historik.</string>
     <string name="settings_history_retention_1d">24 timmar</string>
     <string name="settings_history_retention_7d">7 dagar</string>
     <string name="settings_history_retention_30d">30 dagar (standard)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Fullständig SHA-256 upp till 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Fullständig SHA-256 upp till 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Läs alltid fullständig SHA-256</string>
+    <string name="feature_volume_booster_title">Volymförstärkare &amp; Anti-klippskydd</string>
+    <string name="feature_volume_booster_desc">LoudnessEnhancer-boost för app och externa appar upp till +15 dB med soft-knee limiter, säkerhetsåterställning för headset och snabbinställningspanel</string>
+    <string name="drawer_item_volume_booster">Volymförstärkare</string>
+    <string name="drawer_sub_volume_booster">I app &amp; system-boost (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volymboost</string>
+    <string name="booster_qs_tile_off">Av</string>
+    <string name="booster_qs_tile_disabled">Dold</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW-kamera</string>
+    <string name="feature_pro_raw_camera_desc">Manuell Camera2 DNG RAW-tagning, obinnad 50/200 MP, Log/HLG 10-bitars .cube LUT-video och OEM 200 MP auto-ingest-brygga</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW-kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Manuell DNG, 50/200 MP, Log/HLG LUT-video</string>
+    <string name="shortcut_pro_camera_short">Pro-kamera</string>
+    <string name="shortcut_pro_camera_long">Öppna Pro RAW-kamera</string>
+    <string name="leveler_qs_tile_label">Medienivåjusterare</string>
+    <string name="leveler_qs_tile_off">Av</string>
+    <string name="leveler_qs_tile_disabled">Dold</string>
+    <string name="leveler_qs_tile_card_title">Panel för medienivåjusterare</string>
+    <string name="leveler_qs_tile_card_sub">Växla din senast aktiva Live Leveler-förinställning direkt från Androids snabbinställningar</string>
+    <string name="settings_opened_brightness_title">Ljusstyrka vid öppning av media</string>
+    <string name="settings_opened_brightness_sub">Fönstrets ljusstyrka används vid visning av foton, RAW eller video (återställs automatiskt vid avslut)</string>
+    <string name="settings_opened_brightness_system_label">Systemstandard</string>
+    <string name="settings_opened_brightness_system_sub">Följ enhetens ljusstyrka tills den justeras med svep längs vänsterkanten</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Alltid 100 %</string>
+    <string name="settings_opened_brightness_100_sub">Öppna alla foton, RAW och videor med maximal ljusstyrka</string>
+    <string name="settings_opened_brightness_custom_label">Anpassad fast nivå</string>
+    <string name="settings_opened_brightness_custom_sub">Öppna allt media med en fast ljusstyrka i procent</string>
+    <string name="settings_opened_brightness_remember_label">Kom ihåg senaste nivå i visningsprogrammet</string>
+    <string name="settings_opened_brightness_remember_sub">Återanvänd den senaste ljusstyrkan som valdes i visningsprogrammet</string>
+    <string name="settings_opened_brightness_custom_slider">Anpassad ljusstyrka: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Finjusterad sökning genom horisontellt svep</string>
+    <string name="settings_video_drag_seek_sub">Dra åt vänster/höger på videor som spelas för att söka istället för att svepa till nästa/föregående media</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Volym upp-knapp förstärker över 100 %</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Låt hårdvarans Volym upp-knapp öka förstärkningen i visningsprogrammet med +10 % steg upp till 200 %</string>
 </resources>

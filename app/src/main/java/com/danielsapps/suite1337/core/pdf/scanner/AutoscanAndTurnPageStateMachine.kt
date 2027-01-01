@@ -25,7 +25,8 @@ enum class ScannerCapturePreset {
     ID_PASSPORT_CARD,
     MULTI_ITEM_COLLAGE,
     WHITEBOARD_SLIDE,
-    BUSINESS_CARD_VCF
+    BUSINESS_CARD_VCF,
+    PHOTO_PRINT_GLARE_FREE
 }
 
 /**

@@ -2,6 +2,7 @@ package com.danielsapps.suite1337.core.studio.raw
 
 import androidx.annotation.StringRes
 import com.danielsapps.suite1337.R
+import com.danielsapps.suite1337.core.remote.immich.ImmichJson
 import org.json.JSONArray
 import org.json.JSONObject
 import kotlin.math.abs
@@ -47,7 +48,8 @@ enum class RawExportFormat(
     PNG_16BIT(R.string.raw_fmt_png16, "png", "image/png", supportsQuality = false, is16Bit = true),
     WEBP_LOSSLESS(R.string.raw_fmt_webp_lossless, "webp", "image/webp", supportsQuality = false, is16Bit = false),
     WEBP_LOSSY(R.string.raw_fmt_webp_lossy, "webp", "image/webp", supportsQuality = true, is16Bit = false),
-    JPEG(R.string.raw_fmt_jpeg, "jpg", "image/jpeg", supportsQuality = true, is16Bit = false);
+    JPEG(R.string.raw_fmt_jpeg, "jpg", "image/jpeg", supportsQuality = true, is16Bit = false),
+    ULTRA_HDR_JPEG(R.string.raw_fmt_ultra_hdr_jpeg, "jpg", "image/jpeg", supportsQuality = true, is16Bit = true);
 
     companion object {
         fun fromName(name: String?): RawExportFormat =
@@ -73,7 +75,8 @@ data class RawDevelopParams(
     val toneCurveAnchors: List<Float> = DEFAULT_CURVE_ANCHORS,
     val lutFilePath: String? = null,
     val lutIntensity: Float = 1f,
-    val preserveExif: Boolean = true
+    val preserveExif: Boolean = true,
+    val grading: LightroomGradingBundle = LightroomGradingBundle()
 ) {
     val hasActiveLut: Boolean
         get() = !lutFilePath.isNullOrBlank() && lutIntensity > 0.005f
@@ -95,7 +98,8 @@ data class RawDevelopParams(
             abs(vibrance) < 0.005f &&
             abs(saturation) < 0.005f &&
             !hasNonDefaultCurve &&
-            !hasActiveLut
+            !hasActiveLut &&
+            grading.isIdentity
 
     fun sanitized(): RawDevelopParams {
         val curve = if (toneCurveAnchors.size == 5) {
@@ -115,7 +119,8 @@ data class RawDevelopParams(
             vibrance = vibrance.coerceIn(-1f, 1f),
             saturation = saturation.coerceIn(-1f, 1f),
             toneCurveAnchors = curve,
-            lutIntensity = lutIntensity.coerceIn(0f, 1f)
+            lutIntensity = lutIntensity.coerceIn(0f, 1f),
+            grading = grading.sanitized()
         )
     }
 
@@ -137,6 +142,9 @@ data class RawDevelopParams(
             if (!s.lutFilePath.isNullOrBlank()) put("lutFilePath", s.lutFilePath)
             put("lutIntensity", s.lutIntensity.toDouble())
             put("preserveExif", s.preserveExif)
+            if (!s.grading.isIdentity) {
+                put("gradingJson", ImmichJson.stringify(LightroomGradingJsonCodec.encodeBundle(s.grading)))
+            }
         }.toString()
     }
 
@@ -152,6 +160,12 @@ data class RawDevelopParams(
                     List(5) { idx -> curveArr.optDouble(idx, DEFAULT_CURVE_ANCHORS[idx].toDouble()).toFloat() }
                 } else {
                     DEFAULT_CURVE_ANCHORS
+                }
+                val gradingRaw = obj.optString("gradingJson", "")
+                val grading = if (gradingRaw.isNotBlank()) {
+                    LightroomGradingJsonCodec.decodeBundle(ImmichJson.parseObjectOrNull(gradingRaw))
+                } else {
+                    LightroomGradingBundle()
                 }
                 RawDevelopParams(
                     exposureEv = obj.optDouble("exposureEv", 0.0).toFloat(),
@@ -169,7 +183,8 @@ data class RawDevelopParams(
                     toneCurveAnchors = curve,
                     lutFilePath = obj.optString("lutFilePath", "").ifBlank { null },
                     lutIntensity = obj.optDouble("lutIntensity", 1.0).toFloat(),
-                    preserveExif = obj.optBoolean("preserveExif", true)
+                    preserveExif = obj.optBoolean("preserveExif", true),
+                    grading = grading
                 ).sanitized()
             }.getOrDefault(RawDevelopParams())
         }

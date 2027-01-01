@@ -7,6 +7,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.InetAddress
@@ -14,6 +15,7 @@ import java.net.URL
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
 data class RadioHttpResponse(
@@ -52,86 +54,214 @@ class RadioBrowserClient(
     appVersionName: String = "1.0",
     private val httpExecutor: RadioHttpExecutor = defaultHttpExecutor,
     private val dnsMirrorResolver: () -> List<String> = defaultDnsMirrorResolver,
-    private val fallbackMirrors: List<String> = DEFAULT_FALLBACK_MIRRORS
+    private val fallbackMirrors: List<String> = DEFAULT_FALLBACK_MIRRORS,
+    facetCacheFile: File? = null,
+    private val clockMs: () -> Long = System::currentTimeMillis,
+    private val defaultCountryCodeProvider: () -> String = { Locale.getDefault().country }
 ) {
     val userAgent: String = "1337Suite/${appVersionName.trim().ifBlank { "1.0" }} (Android)"
 
     private val orderedMirrors = CopyOnWriteArrayList<String>()
+    private val diskCache: RadioFacetDiskCache? = facetCacheFile?.let(::RadioFacetDiskCache)
 
     @Volatile
     private var dnsResolvedOnce = false
 
     @Volatile
-    private var cachedCountries: List<RadioFacetOption>? = null
+    private var cachedCountries: RadioFacetBucket? = null
 
     @Volatile
-    private var cachedLanguages: List<RadioFacetOption>? = null
+    private var cachedLanguages: RadioFacetBucket? = null
 
     @Volatile
-    private var cachedTags: List<RadioFacetOption>? = null
+    private var cachedTags: RadioFacetBucket? = null
+
+    @Volatile
+    private var cachedCodecs: RadioFacetBucket? = null
+
+    private val cachedStatesByCountry = ConcurrentHashMap<String, RadioFacetBucket>()
 
     suspend fun searchStations(
         filter: RadioSearchFilter,
         offset: Int = 0,
-        limit: Int = 60
+        limit: Int = RadioSearchFilter.DEFAULT_PAGE_SIZE
     ): List<RadioBrowserStationDto> = withContext(Dispatchers.IO) {
-        val params = buildList {
-            if (filter.query.isNotBlank()) add("name" to filter.query.trim())
-            if (filter.countryCode.isNotBlank()) add("countrycode" to filter.countryCode.trim())
-            if (filter.language.isNotBlank()) add("language" to filter.language.trim())
-            if (filter.tag.isNotBlank()) add("tag" to filter.tag.trim())
-            if (filter.codec.isNotBlank()) add("codec" to filter.codec.trim())
-            add("order" to filter.order.ifBlank { "votes" })
-            add("reverse" to filter.reverse.toString())
-            add("hidebroken" to filter.hideBroken.toString())
-            add("offset" to offset.coerceAtLeast(0).toString())
-            add("limit" to limit.coerceIn(1, 200).toString())
-        }
-        val queryString = encodeParams(params)
+        val queryString = encodeParams(filter.toQueryParams(offset = offset, limit = limit))
         val body = requestWithFailover("GET", "/json/stations/search?$queryString")
         parseStationList(body)
     }
 
     suspend fun fetchTopStations(
         kind: RadioTopListKind,
-        limit: Int = 60
+        limit: Int = RadioSearchFilter.DEFAULT_PAGE_SIZE
     ): List<RadioBrowserStationDto> = withContext(Dispatchers.IO) {
         val body = requestWithFailover(
             "GET",
-            "${kind.apiPath}/${limit.coerceIn(1, 200)}?hidebroken=true"
+            "${kind.apiPath}/${limit.coerceIn(1, RadioSearchFilter.MAX_PAGE_SIZE)}?hidebroken=true"
         )
         parseStationList(body)
     }
 
     suspend fun fetchCountries(forceRefresh: Boolean = false): List<RadioFacetOption> =
         withContext(Dispatchers.IO) {
-            if (!forceRefresh) cachedCountries?.let { return@withContext it }
+            val now = clockMs()
+            val localeCode = defaultCountryCodeProvider()
+            if (!forceRefresh) {
+                cachedCountries?.takeIf { RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now) }?.let {
+                    return@withContext RadioFacetCatalogSupport.pinMyCountry(it.items, localeCode)
+                }
+                diskCache?.read()?.countries?.takeIf {
+                    it.items.isNotEmpty() && RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now)
+                }?.let { bucket ->
+                    cachedCountries = bucket
+                    return@withContext RadioFacetCatalogSupport.pinMyCountry(bucket.items, localeCode)
+                }
+            }
             val body = requestWithFailover("GET", "/json/countries?order=stationcount&reverse=true&hidebroken=true")
-            parseFacetList(body, isCountry = true).also { cachedCountries = it }
+            val parsed = parseFacetList(body, isCountry = true, maxItems = 300)
+            val bucket = RadioFacetBucket(updatedAtMs = now, items = parsed)
+            cachedCountries = bucket
+            diskCache?.update { it.copy(countries = bucket) }
+            RadioFacetCatalogSupport.pinMyCountry(parsed, localeCode)
         }
+
+    suspend fun fetchStatesForCountry(
+        countryName: String,
+        forceRefresh: Boolean = false
+    ): List<RadioFacetOption> = withContext(Dispatchers.IO) {
+        val cleanCountry = countryName.trim()
+        if (cleanCountry.isEmpty()) return@withContext emptyList()
+        val key = cleanCountry.lowercase(Locale.US)
+        val now = clockMs()
+        if (!forceRefresh) {
+            cachedStatesByCountry[key]?.takeIf { RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now) }?.let {
+                return@withContext it.items
+            }
+            diskCache?.read()?.statesByCountry?.get(key)?.takeIf {
+                RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now)
+            }?.let { bucket ->
+                cachedStatesByCountry[key] = bucket
+                return@withContext bucket.items
+            }
+        }
+        val encodedCountry = encodePathSegment(cleanCountry)
+        val body = requestWithFailover(
+            "GET",
+            "/json/states/$encodedCountry/?order=stationcount&reverse=true&hidebroken=true"
+        )
+        val parsed = parseFacetList(body, isCountry = false, maxItems = 300)
+        val bucket = RadioFacetBucket(updatedAtMs = now, items = parsed)
+        cachedStatesByCountry[key] = bucket
+        diskCache?.update { snap ->
+            snap.copy(statesByCountry = snap.statesByCountry + (key to bucket))
+        }
+        parsed
+    }
 
     suspend fun fetchLanguages(forceRefresh: Boolean = false): List<RadioFacetOption> =
         withContext(Dispatchers.IO) {
-            if (!forceRefresh) cachedLanguages?.let { return@withContext it }
+            val now = clockMs()
+            if (!forceRefresh) {
+                cachedLanguages?.takeIf { RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now) }?.let {
+                    return@withContext it.items
+                }
+                diskCache?.read()?.languages?.takeIf {
+                    it.items.isNotEmpty() && RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now)
+                }?.let { bucket ->
+                    cachedLanguages = bucket
+                    return@withContext bucket.items
+                }
+            }
             val body = requestWithFailover("GET", "/json/languages?order=stationcount&reverse=true&hidebroken=true")
-            parseFacetList(body, isCountry = false).also { cachedLanguages = it }
+            val parsed = parseFacetList(body, isCountry = false, maxItems = 250)
+            val bucket = RadioFacetBucket(updatedAtMs = now, items = parsed)
+            cachedLanguages = bucket
+            diskCache?.update { it.copy(languages = bucket) }
+            parsed
         }
 
-    suspend fun fetchTopTags(limit: Int = 80, forceRefresh: Boolean = false): List<RadioFacetOption> =
+    suspend fun fetchCodecs(forceRefresh: Boolean = false): List<RadioFacetOption> =
         withContext(Dispatchers.IO) {
-            if (!forceRefresh) cachedTags?.let { return@withContext it }
+            val now = clockMs()
+            if (!forceRefresh) {
+                cachedCodecs?.takeIf { RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now) }?.let {
+                    return@withContext it.items
+                }
+                diskCache?.read()?.codecs?.takeIf {
+                    it.items.isNotEmpty() && RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now)
+                }?.let { bucket ->
+                    cachedCodecs = bucket
+                    return@withContext bucket.items
+                }
+            }
+            val body = requestWithFailover("GET", "/json/codecs?order=stationcount&reverse=true&hidebroken=true")
+            val parsed = parseFacetList(body, isCountry = false, maxItems = 100)
+            val bucket = RadioFacetBucket(updatedAtMs = now, items = parsed)
+            cachedCodecs = bucket
+            diskCache?.update { it.copy(codecs = bucket) }
+            parsed
+        }
+
+    suspend fun fetchTopTags(limit: Int = 250, forceRefresh: Boolean = false): List<RadioFacetOption> =
+        withContext(Dispatchers.IO) {
+            val now = clockMs()
+            val safeLimit = limit.coerceIn(10, 500)
+            if (!forceRefresh) {
+                cachedTags?.takeIf {
+                    RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now) && it.items.size >= minOf(safeLimit, 60)
+                }?.let { return@withContext it.items.take(safeLimit) }
+                diskCache?.read()?.tags?.takeIf {
+                    it.items.isNotEmpty() && RadioFacetCatalogSupport.isFresh(it.updatedAtMs, now)
+                }?.let { bucket ->
+                    cachedTags = bucket
+                    return@withContext bucket.items.take(safeLimit)
+                }
+            }
             val body = requestWithFailover(
                 "GET",
-                "/json/tags?order=stationcount&reverse=true&hidebroken=true&limit=${limit.coerceIn(10, 300)}"
+                "/json/tags?order=stationcount&reverse=true&hidebroken=true&limit=$safeLimit"
             )
-            parseFacetList(body, isCountry = false).also { cachedTags = it }
+            val parsed = parseFacetList(body, isCountry = false, maxItems = safeLimit)
+            val bucket = RadioFacetBucket(updatedAtMs = now, items = parsed)
+            cachedTags = bucket
+            diskCache?.update { it.copy(tags = bucket) }
+            parsed
         }
+
+    suspend fun searchTagsByPrefix(prefix: String, limit: Int = 40): List<RadioFacetOption> =
+        withContext(Dispatchers.IO) {
+            val clean = prefix.trim().lowercase(Locale.US)
+            if (clean.isEmpty()) return@withContext emptyList()
+            val encodedPrefix = encodePathSegment(clean)
+            val body = requestWithFailover(
+                "GET",
+                "/json/tags/$encodedPrefix?order=stationcount&reverse=true&hidebroken=true&limit=${limit.coerceIn(5, 100)}"
+            )
+            parseFacetList(body, isCountry = false, maxItems = limit.coerceIn(5, 100))
+        }
+
+    /** Submits a community upvote (`GET /json/vote/{stationuuid}`) for a station. */
+    suspend fun voteForStation(stationUuid: String): RadioVoteResponse = withContext(Dispatchers.IO) {
+        val cleanUuid = stationUuid.trim()
+        if (cleanUuid.isEmpty()) return@withContext RadioVoteResponse(ok = false, message = "Missing station UUID")
+        val encoded = encodePathSegment(cleanUuid)
+        val body = requestWithFailover("GET", "/json/vote/$encoded")
+        val obj = ImmichJson.parseObjectOrNull(body)
+        if (obj == null) {
+            RadioVoteResponse(ok = false, message = "Invalid response")
+        } else {
+            RadioVoteResponse(
+                ok = obj.boolean("ok") == true,
+                message = obj.string("message").orEmpty()
+            )
+        }
+    }
 
     /** Reports tune-in click per RadioBrowser community guidelines (`POST /json/url/{stationuuid}`). */
     suspend fun reportStationClick(stationUuid: String): String? = withContext(Dispatchers.IO) {
         val cleanUuid = stationUuid.trim()
         if (cleanUuid.isEmpty()) return@withContext null
-        val encoded = URLEncoder.encode(cleanUuid, StandardCharsets.UTF_8.name())
+        val encoded = encodePathSegment(cleanUuid)
         val body = runCatching {
             requestWithFailover("POST", "/json/url/$encoded")
         }.getOrNull() ?: return@withContext null
@@ -311,20 +441,25 @@ class RadioBrowserClient(
                 hls = (obj.int("hls") ?: 0) == 1 || (obj.boolean("hls") == true),
                 votes = (obj.int("votes") ?: 0).coerceAtLeast(0),
                 clickCount = (obj.int("clickcount") ?: 0).coerceAtLeast(0),
+                clickTrend = obj.int("clicktrend") ?: 0,
+                changeTimestamp = obj.string("changetimestamp").orEmpty().trim(),
                 lastCheckOk = (obj.int("lastcheckok") ?: 1) != 0
             )
         }
     }
 
-    private fun parseFacetList(rawJson: String, isCountry: Boolean): List<RadioFacetOption> {
+    private fun parseFacetList(rawJson: String, isCountry: Boolean, maxItems: Int = 250): List<RadioFacetOption> {
         val arr = ImmichJson.parse(rawJson) as? ImmichJsonArray ?: return emptyList()
         return arr.objects().mapNotNull { obj ->
             val name = obj.nonBlankString("name") ?: return@mapNotNull null
             val code = if (isCountry) obj.string("iso_3166_1").orEmpty() else ""
             val count = (obj.int("stationcount") ?: 0).coerceAtLeast(0)
             if (count <= 0) null else RadioFacetOption(name = name, code = code, stationCount = count)
-        }.take(200)
+        }.take(maxItems.coerceAtLeast(1))
     }
+
+    private fun encodePathSegment(raw: String): String =
+        URLEncoder.encode(raw, StandardCharsets.UTF_8.name()).replace("+", "%20")
 
     private fun encodeParams(params: List<Pair<String, String>>): String =
         params.joinToString("&") { (k, v) ->

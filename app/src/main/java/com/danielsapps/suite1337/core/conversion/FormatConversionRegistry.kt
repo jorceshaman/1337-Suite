@@ -21,6 +21,7 @@ object FormatConversionRegistry {
     const val IMG_WEBP = "img_webp"
     const val IMG_AVIF = "img_avif"
     const val IMG_PDF = "img_pdf"
+    const val IMG_PSD = "img_psd"
     const val SVG_VECTOR_PDF = "svg_vector_pdf"
     const val ICON_ICO = "icon_ico"
     const val ICON_ICNS = "icon_icns"
@@ -123,11 +124,17 @@ object FormatConversionRegistry {
 
     // Source extension sets
     val IMAGE_EXTS = setOf("heic", "heif", "avif", "webp", "jxl", "psd", "tif", "tiff", "bmp", "qoi", "png", "jpg", "jpeg", "gif")
+    val LAYER_PROJECT_EXTS = setOf("1337layers")
     val RAW_EXTS = setOf("dng", "cr2", "cr3", "nef", "arw", "orf", "rw2", "raf", "pef", "srw", "sr2", "kdc", "mrw")
     val SVG_EXTS = setOf("svg", "svgz")
     val ICON_EXTS = setOf("ico", "icns")
     val VIDEO_EXTS = setOf("mp4", "m4v", "mov", "webm", "mkv", "avi", "ts", "m2ts", "flv", "wmv", "ogv", "3gp")
     val AUDIO_EXTS = setOf("opus", "ogg", "oga", "amr", "wma", "flac", "wav", "mp3", "m4a", "aac", "aiff", "aif", "wv", "ape", "ac3")
+    val SYNTH_TRACKER_MIDI_EXTS = setOf(
+        "mod", "xm", "it", "s3m", "mptm", "med", "669", "mtm", "okt", "far", "umx",
+        "mid", "midi", "kar",
+        "spc", "nsf", "nsfe", "vgm", "vgz", "gbs", "hes", "ay", "kss", "sap"
+    )
     val RICH_DOC_EXTS = setOf("mobi", "azw", "azw3", "kf8", "fb2", "fb2.zip", "epub", "docx", "odt", "rtf", "html", "xhtml", "htm", "md", "markdown", "txt", "pdf")
     val EMAIL_EXTS = setOf("eml", "mbox")
     val SLIDES_EXTS = setOf("pptx", "odp", "oxps", "xps")
@@ -150,6 +157,7 @@ object FormatConversionRegistry {
 
     private enum class SourceFamily {
         IMAGE,
+        LAYER_PROJECT,
         RAW_PHOTO,
         VECTOR_SVG,
         ICON,
@@ -184,6 +192,7 @@ object FormatConversionRegistry {
         ConversionTargetDescriptor(IMG_WEBP, ConversionDomain.IMAGE, "webp", "image/webp", R.string.conversion_target_webp, R.string.conversion_target_webp_sub, supportedOptions = setOf(ConversionOptionKind.QUALITY)),
         ConversionTargetDescriptor(IMG_AVIF, ConversionDomain.IMAGE, "avif", "image/avif", R.string.conversion_target_avif, R.string.conversion_target_avif_sub, supportedOptions = setOf(ConversionOptionKind.QUALITY)),
         ConversionTargetDescriptor(IMG_PDF, ConversionDomain.IMAGE, "pdf", "application/pdf", R.string.conversion_target_pdf, R.string.conversion_target_pdf_sub, requireAnyFeature = setOf(AppFeature.PDF_DOCUMENT_SCANNER, AppFeature.BOOKS_DOCS_SHELF)),
+        ConversionTargetDescriptor(IMG_PSD, ConversionDomain.IMAGE, "psd", "image/vnd.adobe.photoshop", R.string.conversion_target_psd, R.string.conversion_target_psd_sub),
         ConversionTargetDescriptor(ICON_ICO, ConversionDomain.IMAGE, "ico", "image/x-icon", R.string.conversion_target_ico, R.string.conversion_target_ico_sub, supportedOptions = setOf(ConversionOptionKind.ICO_SIZES)),
         ConversionTargetDescriptor(ICON_ICNS, ConversionDomain.IMAGE, "icns", "image/icns", R.string.conversion_target_icns, R.string.conversion_target_icns_sub),
         ConversionTargetDescriptor(ICON_PNG, ConversionDomain.IMAGE, "png", "image/png", R.string.conversion_target_png, R.string.conversion_target_png_sub),
@@ -328,8 +337,11 @@ object FormatConversionRegistry {
 
         when (unifiedFamily) {
             SourceFamily.IMAGE, SourceFamily.RAW_PHOTO -> {
-                candidateIds += listOf(IMG_JPG, IMG_PNG, IMG_WEBP, IMG_AVIF, IMG_PDF, DOC_DOCX, DOC_XLSX, ICON_ICO, ICON_ICNS)
+                candidateIds += listOf(IMG_JPG, IMG_PNG, IMG_WEBP, IMG_AVIF, IMG_PDF, IMG_PSD, DOC_DOCX, DOC_XLSX, ICON_ICO, ICON_ICNS)
                 if (singleExt == "png") candidateIds += LUT_CUBE
+            }
+            SourceFamily.LAYER_PROJECT -> {
+                candidateIds += listOf(IMG_PNG, IMG_WEBP, IMG_JPG, IMG_PDF, IMG_PSD)
             }
             SourceFamily.VECTOR_SVG -> {
                 candidateIds += listOf(SVG_VECTOR_PDF, IMG_PNG, IMG_WEBP, ICON_ICO, ICON_ICNS)
@@ -444,11 +456,12 @@ object FormatConversionRegistry {
         val ext = source.compoundExtension
         return when {
             ext in RAW_EXTS -> SourceFamily.RAW_PHOTO
+            ext in LAYER_PROJECT_EXTS -> SourceFamily.LAYER_PROJECT
             ext in SVG_EXTS -> SourceFamily.VECTOR_SVG
             ext in ICON_EXTS -> SourceFamily.ICON
             ext in IMAGE_EXTS -> SourceFamily.IMAGE
             ext in VIDEO_EXTS -> SourceFamily.VIDEO
-            ext in AUDIO_EXTS -> SourceFamily.AUDIO
+            ext in AUDIO_EXTS || ext in SYNTH_TRACKER_MIDI_EXTS -> SourceFamily.AUDIO
             ext in EMAIL_EXTS -> SourceFamily.EMAIL
             ext in SLIDES_EXTS -> SourceFamily.SLIDES
             ext in IWORK_EXTS -> SourceFamily.IWORK

@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.gallery.FileTransferManager
 import com.danielsapps.suite1337.core.gallery.FolderCategoryType
+import com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout
 import com.danielsapps.suite1337.core.gallery.FolderFilterMode
 import com.danielsapps.suite1337.core.gallery.FolderMediaTag
 import com.danielsapps.suite1337.core.gallery.FolderRollup
@@ -22,13 +23,16 @@ import com.danielsapps.suite1337.core.gallery.GalleryGridSizing
 import com.danielsapps.suite1337.core.gallery.GalleryMediaFilter
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
 import com.danielsapps.suite1337.core.gallery.GalleryPreferencesState
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
 import com.danielsapps.suite1337.core.gallery.GallerySortOption
+import com.danielsapps.suite1337.core.gallery.GallerySubfolderGroupingEngine
 import com.danielsapps.suite1337.core.gallery.GalleryViewMode
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.RecycleBinManager
 import com.danielsapps.suite1337.core.gallery.RollupKind
 import com.danielsapps.suite1337.core.gallery.ThumbnailFitMode
 import com.danielsapps.suite1337.core.gallery.TransferDestination
+import com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator
 import com.danielsapps.suite1337.core.gallery.lan.GallerySection
 import com.danielsapps.suite1337.core.gallery.lan.GallerySectionFilter
 import com.danielsapps.suite1337.core.gallery.lan.GallerySectionPartition
@@ -144,12 +148,16 @@ class GalleryViewModel(
             lanGalleryRepository?.observeVisibleLanFolders(searchQuery = query, sortOption = sortOpt) ?: flowOf(emptyList())
         }
 
-    private val allMediaFlow = combine(mediaFilterFlow, debouncedSearchQueryFlow) { f, q -> f to q }
-        .flatMapLatest { (filter, query) ->
+    private val sortOptionFlow = combine(preferences.preferencesFlow) { (p) -> p.sortOption }
+    private val allMediaFlow = combine(mediaFilterFlow, debouncedSearchQueryFlow, sortOptionFlow) { f, q, s -> Triple(f, q, s) }
+        .flatMapLatest { (filter, query, sortOpt) ->
             combine(
-                repository.observeAllMedia(filter = filter, searchQuery = query),
+                repository.observeAllMedia(filter = filter, searchQuery = query, sortOption = sortOpt),
                 lanGalleryRepository?.observeVisibleLanMediaItems(filter = filter, searchQuery = query) ?: flowOf(emptyList())
-            ) { localItems, lanItems -> if (lanItems.isEmpty()) localItems else localItems + lanItems }
+            ) { localItems, lanItems ->
+                val merged = if (lanItems.isEmpty()) localItems else (localItems + lanItems).distinctBy { it.id }
+                GallerySortComparators.sortMediaItems(merged, sortOpt)
+            }
         }
         .onStart { emit(latestAllMediaItems) }
 
@@ -183,14 +191,28 @@ class GalleryViewModel(
             scope = FolderVisibilityScope.GALLERY,
             eligibleFoldersOnly = eligibleOnly
         )
-        val sortedScopedLocal = if (data.first.sortOption == GallerySortOption.FOLDER_TYPE) {
-            scopedLocalFolders.sortedWith(FolderVisibilityRepository.folderTypeComparator())
-        } else scopedLocalFolders
+        val sortedScopedLocal = GallerySortComparators.sortFolders(
+            folders = scopedLocalFolders,
+            option = data.first.sortOption,
+            keepPinnedFirst = true
+        )
 
         val filterTag = data.first.folderMediaTypeFilter
-        val visibleLan = if (filterTag != null) {
+        val filteredLan = if (filterTag != null) {
             data.fifth.filter { it.mediaTag == filterTag }
         } else data.fifth
+        val visibleLanRaw = if (data.first.collapseNestedFolderTrees && sel.query.isBlank()) {
+            GallerySubfolderGroupingEngine.group(
+                folders = filteredLan,
+                collapseNestedSubfolders = true,
+                maxDepth = data.first.subfolderGroupingMaxDepth
+            ).topLevel
+        } else filteredLan
+        val visibleLan = GallerySortComparators.sortFolders(
+            folders = visibleLanRaw,
+            option = data.first.sortOption,
+            keepPinnedFirst = true
+        )
 
         val effectiveHiddenUnlocked = LanGalleryVisibilityEvaluator.isEffectiveHiddenUnlocked(
             showHiddenFolders = appSettings.showHiddenFolders,
@@ -198,11 +220,16 @@ class GalleryViewModel(
             requirePrivacyAuth = appSettings.requirePrivacyAuth,
             isPrivacyUnlocked = privacyUnlocked
         )
-        val partition = GallerySectionPartitioner.partition(
+        val rawPartition = GallerySectionPartitioner.partition(
             localFolders = sortedScopedLocal,
             visibleLanFolders = visibleLan,
             effectiveHiddenUnlocked = effectiveHiddenUnlocked,
             activeFilter = transfer.activeSectionFilter
+        )
+        val partition = rawPartition.copy(
+            mainFolders = GallerySortComparators.sortFolders(rawPartition.mainFolders, data.first.sortOption, keepPinnedFirst = true),
+            hiddenFolders = GallerySortComparators.sortFolders(rawPartition.hiddenFolders, data.first.sortOption, keepPinnedFirst = true),
+            lanFolders = GallerySortComparators.sortFolders(rawPartition.lanFolders, data.first.sortOption, keepPinnedFirst = true)
         )
         val combinedVisibleFolders = partition.mainFolders + partition.hiddenFolders + partition.lanFolders
         GalleryUiState(
@@ -310,6 +337,9 @@ class GalleryViewModel(
 
     fun setCollapseSystemAudioFolders(collapse: Boolean) { vmScope.launch { preferences.setCollapseSystemAudioFolders(collapse) } }
     fun setCollapseNestedFolderTrees(collapse: Boolean) { vmScope.launch { preferences.setCollapseNestedFolderTrees(collapse) } }
+    fun setSubfolderGroupingMaxDepth(depth: Int) { vmScope.launch { preferences.setSubfolderGroupingMaxDepth(depth) } }
+    fun setFolderDetailSubfolderLayout(layout: FolderDetailSubfolderLayout) { vmScope.launch { preferences.setFolderDetailSubfolderLayout(layout) } }
+    fun setOpenedMediaBrightnessMode(mode: com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) { vmScope.launch { preferences.setOpenedMediaBrightnessMode(mode) } }
 
     fun groupSelectedFoldersUnderParent(name: String) {
         val leafIds = expandToLeafBucketIds(selectedFoldersSnapshot().map { it.bucketId })
@@ -408,7 +438,12 @@ class GalleryViewModel(
     fun setViewMode(mode: GalleryViewMode) { vmScope.launch { preferences.setViewMode(mode) } }
     fun setThumbnailFitMode(mode: ThumbnailFitMode) { vmScope.launch { preferences.setThumbnailFitMode(mode) } }
     fun toggleThumbnailFitMode() { vmScope.launch { preferences.toggleThumbnailFitMode() } }
-    fun setSortOption(option: GallerySortOption) { vmScope.launch { preferences.setSortOption(option) } }
+    fun setSortOption(option: GallerySortOption) {
+        if (option != latestPreferences.sortOption) {
+            ViewerReturnScrollCoordinator.Default.clearScopesWithPrefix("gallery:")
+        }
+        vmScope.launch { preferences.setSortOption(option) }
+    }
     fun setMediaFilter(filter: GalleryMediaFilter) { mediaFilterFlow.value = filter }
     fun setSearchQuery(query: String) { searchQueryFlow.value = query }
 

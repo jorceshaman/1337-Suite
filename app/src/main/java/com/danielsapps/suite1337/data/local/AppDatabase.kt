@@ -59,9 +59,11 @@ import androidx.room.migration.Migration
         AudiobookCompanionLinkEntity::class,
         ReadAlongAnchorEntity::class,
         ReadAlongChapterCheckpointEntity::class,
-        PdfOcrPageCacheEntity::class
+        PdfOcrPageCacheEntity::class,
+        MediaClipEmbeddingEntity::class,
+        VideoTranscriptIndexEntity::class
     ],
-    version = 23,
+    version = 25,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -92,6 +94,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun includedNetworkGalleryFolderDao(): IncludedNetworkGalleryFolderDao
     abstract fun readAlongDao(): ReadAlongDao
     abstract fun pdfOcrPageCacheDao(): PdfOcrPageCacheDao
+    abstract fun mediaClipEmbeddingDao(): MediaClipEmbeddingDao
+    abstract fun videoTranscriptIndexDao(): VideoTranscriptIndexDao
 
     companion object {
         const val DB_NAME = "video_editor_offline_gallery.db"
@@ -118,6 +122,8 @@ abstract class AppDatabase : RoomDatabase() {
         val MIGRATION_20_21: Migration = AppDatabaseMigrationsV20ToV21.MIGRATION_20_21
         val MIGRATION_21_22: Migration = AppDatabaseMigrationsV21ToV22.MIGRATION_21_22
         val MIGRATION_22_23: Migration = AppDatabaseMigrationsV22ToV23.MIGRATION_22_23
+        val MIGRATION_23_24: Migration = AppDatabaseMigrationsV23ToV24.MIGRATION_23_24
+        val MIGRATION_24_25: Migration = AppDatabaseMigrationsV24ToV25.MIGRATION_24_25
 
         fun create(context: Context): AppDatabase {
             return Room.databaseBuilder(
@@ -148,7 +154,9 @@ abstract class AppDatabase : RoomDatabase() {
                     MIGRATION_19_20,
                     MIGRATION_20_21,
                     MIGRATION_21_22,
-                    MIGRATION_22_23
+                    MIGRATION_22_23,
+                    MIGRATION_23_24,
+                    MIGRATION_24_25
                 )
                 .fallbackToDestructiveMigrationOnDowngrade(dropAllTables = true)
                 .build()

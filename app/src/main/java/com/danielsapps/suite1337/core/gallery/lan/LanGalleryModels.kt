@@ -39,7 +39,9 @@ data class LanGalleryFolderMeta(
     val tieToHiddenToggle: Boolean,
     val isOfflineCached: Boolean,
     val childSubfolderCount: Int = 0,
-    val hasSyncError: Boolean = false
+    val hasSyncError: Boolean = false,
+    val totalSizeBytes: Long = 0L,
+    val latestModifiedMs: Long = 0L
 ) {
     val serverBadgeText: String
         get() = formatLanServerBadge(protocolLabel, serverDisplayName)
@@ -75,7 +77,9 @@ data class LanGalleryAlbumSummary(
     val parentRelativePath: String = "",
     val mediaTagName: String = com.danielsapps.suite1337.core.gallery.FolderMediaTag.MIXED.name,
     val childSubfolderCount: Int = 0,
-    val hasSyncError: Boolean = false
+    val hasSyncError: Boolean = false,
+    val totalSizeBytes: Long = 0L,
+    val latestModifiedMs: Long = 0L
 )
 
 data class GallerySectionPartition(
@@ -259,7 +263,9 @@ object LanGalleryAlbumsJsonCodec {
                         "tieToHiddenToggle" to a.tieToHiddenToggle,
                         "parentRelativePath" to a.parentRelativePath,
                         "mediaTagName" to a.mediaTagName,
-                        "childSubfolderCount" to a.childSubfolderCount
+                        "childSubfolderCount" to a.childSubfolderCount,
+                        "totalSizeBytes" to a.totalSizeBytes,
+                        "latestModifiedMs" to a.latestModifiedMs
                     )
                 }
             )
@@ -294,7 +300,9 @@ object LanGalleryAlbumsJsonCodec {
                 parentRelativePath = o.string("parentRelativePath").orEmpty(),
                 mediaTagName = o.string("mediaTagName").orEmpty()
                     .ifBlank { com.danielsapps.suite1337.core.gallery.FolderMediaTag.MIXED.name },
-                childSubfolderCount = (o.int("childSubfolderCount") ?: 0).coerceAtLeast(0)
+                childSubfolderCount = (o.int("childSubfolderCount") ?: 0).coerceAtLeast(0),
+                totalSizeBytes = (o.long("totalSizeBytes") ?: 0L).coerceAtLeast(0L),
+                latestModifiedMs = (o.long("latestModifiedMs") ?: 0L).coerceAtLeast(0L)
             )
         }
     }

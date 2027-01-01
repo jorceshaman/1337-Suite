@@ -1014,7 +1014,9 @@
     <string name="licenses_lib_maplibre_summary">Léarscáileanna veicteora as líne saor ó Play-Services le tacaíocht do chartlann réigiúnach PMTiles v3 agus braisleú pionnaí.</string>
     <string name="licenses_lib_mapdata_summary">Veicteoirí tíre domhanda as líne cuachta dlúth agus geochódóir droim ar ais GeoNames do 34,302 cathair.</string>
     <string name="drawer_item_transfers_queue">Uaslódálacha &amp; Íoslódálacha</string>
-    <string name="feature_transfers_queue_title">Uaslódálacha &amp; Íoslódálacha</string>
+    <string name="drawer_item_transfers_activity_quotas">Aistrithe, Gníomhaíocht &amp; Cuótaí</string>
+    <string name="drawer_sub_transfers_activity_quotas">Uaslódálacha/íoslódálacha gníomhacha, eagair &amp; comhshóiteanna, stair aontaithe, agus teorainneacha úsáide freastalaí</string>
+    <string name="feature_transfers_queue_title">Aistrithe, Gníomhaíocht &amp; Cuótaí</string>
     <string name="feature_transfers_queue_desc">Scuaine aontaithe do gach aistriú .1337part gníomhach, ar sos, moillithe, agus in-atosaithe ar fud gach modúil</string>
     <string name="settings_transfers_queue_search_sub">Féach ar luasanna beo, cúiseanna moille, comhaid pháirteacha .1337part, agus rialuithe atosaithe</string>
     <string name="thumbs_db_settings_card_sub">Fillteán áitiúil ag stóráil mionsamhlacha dénártha pacáilte scáthánaithe.1337db bunachair sonraí (ná scaoil íomhánna ná pacáistí scaireanna cianda riamh)</string>
@@ -1076,6 +1078,10 @@
     <string name="settings_sync_conflict_skip">Scipeáil Comhaid atá ag Teacht Salach ar a Chéile</string>
     <string name="settings_network_history_retention_title">Coinneáil na Staire Aistrithe &amp; Poist</string>
     <string name="settings_network_history_retention_sub">Cé chomh fada agus a fhanann míreanna críochnaithe agus teipthe i Stair an Scuaine Aistrithe.</string>
+    <string name="settings_history_save_title">Sábháil Stair Aistrithe &amp; Poist</string>
+    <string name="settings_history_save_sub">Coinnigh loga d\'aistrithe, d\'eagair agus de chomhshóiteanna críochnaithe agus teipthe. Má mhúchtar é, glantar logaí sábháilte láithreach gan comhaid a scriosadh.</string>
+    <string name="settings_history_exclude_private_title">Eisiúin Míreanna Folaithe &amp; Stóir</string>
+    <string name="settings_history_exclude_private_sub">Folaigh fillteáin .nomedia, scaireanna LAN ceilte, stóir Cryptomator, agus fillteáin ghlasáilte ón Stair.</string>
     <string name="settings_history_retention_1d">24 Uair an Chloig</string>
     <string name="settings_history_retention_7d">7 Lá</string>
     <string name="settings_history_retention_30d">30 Lá (Réamhshocrú)</string>
@@ -1152,4 +1158,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 Iomlán suas go 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 Iomlán suas go 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Léigh SHA-256 Iomlán i gcónaí</string>
+    <string name="feature_volume_booster_title">Treiseoir Toirte &amp; Cosaint Frith-Chlipeála</string>
+    <string name="feature_volume_booster_desc">Treiseoir LoudnessEnhancer laistigh den aip agus lasmuigh di suas le +15 dB le teorantóir soft-knee, athshocrú sábháilteachta cluasán, agus tíl Socruithe Tapa</string>
+    <string name="drawer_item_volume_booster">Treiseoir Airde</string>
+    <string name="drawer_sub_volume_booster">Treisiú laistigh den aip &amp; an chórais (+15 dB)</string>
+    <string name="booster_qs_tile_label">Treisiú Toirte</string>
+    <string name="booster_qs_tile_off">As</string>
+    <string name="booster_qs_tile_disabled">Folaithe</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Ceamara Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Gabháil DNG RAW de láimh le Camera2, 50/200 MP gan binned, físeán Log/HLG 10-giotán .cube LUT, agus droichead uath-ionghabhála OEM 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Ceamara Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG de láimh, 50/200 MP, físeán Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">Ceamara Pro</string>
+    <string name="shortcut_pro_camera_long">Oscail an Ceamara Pro RAW</string>
+    <string name="leveler_qs_tile_label">Comhrianóir Meán</string>
+    <string name="leveler_qs_tile_off">As</string>
+    <string name="leveler_qs_tile_disabled">Folaithe</string>
+    <string name="leveler_qs_tile_card_title">Tíleán Comhrianóir Meán</string>
+    <string name="leveler_qs_tile_card_sub">Scoránaigh an réamhshocrú \'Live Leveler\' ba ghníomhaí leat go díreach ó Shocruithe Tapa Android</string>
+    <string name="settings_opened_brightness_title">Gile nuair a osclaítear meáin</string>
+    <string name="settings_opened_brightness_sub">Cuirtear gile na fuinneoige i bhfeidhm agus grianghraf, comhad RAW nó físeán á fheiceáil (déantar é a athchóiriú go huathoibríoch ar imeacht)</string>
+    <string name="settings_opened_brightness_system_label">Réamhshocrú an Chórais</string>
+    <string name="settings_opened_brightness_system_sub">Lean gile an fheiste go dtí go n-athraítear é le tarraingt ón taobh clé</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">I gcónaí 100%</string>
+    <string name="settings_opened_brightness_100_sub">Oscail gach grianghraf, comhad RAW agus físeán ag an ngile uasta</string>
+    <string name="settings_opened_brightness_custom_label">Leibhéal Seasta Saincheaptha</string>
+    <string name="settings_opened_brightness_custom_sub">Oscail gach mír mheán ag céatadán gile seasta</string>
+    <string name="settings_opened_brightness_remember_label">Meabhraigh an Leibhéal Amharcála Deireanach</string>
+    <string name="settings_opened_brightness_remember_sub">Athfheidhmigh an gile deireanach a tarraingíodh taobh istigh den amharcóir</string>
+    <string name="settings_opened_brightness_custom_slider">Gile Saincheaptha: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Mion-Lorg le Tarraingt Cothrománach</string>
+    <string name="settings_video_drag_seek_sub">Tarraing ar dheis/ar chlé ar fhíseáin atá ag seinm chun suíomh a chuardach in ionad swipe a dhéanamh chun dul go dtí an chéad mheán eile/an ceann roimhe</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Treisiú an eochair Toirt-Suas os cionn 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Ceadaigh do chéim Imleabhar-Suas na crua-earraí sa bhreathnóir treisiú i n-incrimintí +10% thar 100% suas go 200%</string>
 </resources>

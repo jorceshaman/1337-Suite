@@ -27,6 +27,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -53,15 +57,36 @@ fun AiSubtitlesAndStemsScreen(
     configuredRemoteServices: Set<RemoteServiceId>,
     initialUri: Uri? = null,
     initialTab: String? = null,
+    aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine? = null,
+    onIndexCompletedCues: ((Uri, List<com.danielsapps.suite1337.core.ai.speech.TranscriptCue>) -> Unit)? = null,
+    lyricsRepository: com.danielsapps.suite1337.core.music.lyrics.LyricsRepository? = null,
+    editConversionRegistry: com.danielsapps.suite1337.core.worker.UnifiedEditConversionRegistry? = null,
     onOpenModelManager: (LocalAiCapability) -> Unit,
     onOpenActivityHub: () -> Unit,
     onLocalSendOutputs: ((List<Uri>) -> Unit)? = null,
     onBack: () -> Unit
 ) {
     val state = viewModel.uiState.collectAsStateWithLifecycle().value
+    var showKaraokeMixerSheet by remember { mutableStateOf(false) }
+    var mixerLyrics by remember(state.selectedUri) {
+        mutableStateOf<List<com.danielsapps.suite1337.core.music.lyrics.LyricLine>>(emptyList())
+    }
 
     LaunchedEffect(initialUri, initialTab) {
         viewModel.initialize(initialUri, initialTab)
+    }
+    LaunchedEffect(showKaraokeMixerSheet, state.selectedUri, lyricsRepository) {
+        val uri = state.selectedUri ?: return@LaunchedEffect
+        if (!showKaraokeMixerSheet || lyricsRepository == null) return@LaunchedEffect
+        val ext = state.displayName.substringAfterLast('.', "")
+        val doc = runCatching {
+            lyricsRepository.loadLyricsForTrack(
+                trackUri = uri,
+                extensionHint = ext,
+                titleHint = state.displayName.substringBeforeLast('.')
+            )
+        }.getOrNull()
+        mixerLyrics = doc?.lines.orEmpty()
     }
 
     val singlePicker = rememberLauncherForActivityResult(
@@ -173,6 +198,8 @@ fun AiSubtitlesAndStemsScreen(
                             settings = settings,
                             isLocalSpeechModelInstalled = LocalAiCapability.SPEECH_TO_SUBTITLES in availableAiCapabilities,
                             configuredRemoteServices = configuredRemoteServices,
+                            aiTextAssistantEngine = aiTextAssistantEngine,
+                            onIndexCompletedCues = onIndexCompletedCues?.let { cb -> { cues -> cb(uri, cues) } },
                             onOpenModelManager = onOpenModelManager
                         )
                     } else {
@@ -204,11 +231,24 @@ fun AiSubtitlesAndStemsScreen(
                         onRunNow = viewModel::runStemsNow,
                         onCancelRun = viewModel::cancelStems,
                         onQueueBatch = { viewModel.queueBatchJob(onQueued = onOpenActivityHub) },
+                        canOpenKaraokeMixer = state.previewStemWavFiles.size >= 2,
+                        onOpenKaraokeMixer = { showKaraokeMixerSheet = true },
                         onLocalSendOutputs = onLocalSendOutputs,
                         onDismissProgress = viewModel::dismissProgress
                     )
                 }
             }
         }
+    }
+
+    if (showKaraokeMixerSheet && state.previewStemWavFiles.size >= 2) {
+        com.danielsapps.suite1337.ui.ai.stems.FourStemKaraokeMixerSheet(
+            displayName = state.displayName.ifBlank { "audio" },
+            stemWavFiles = state.previewStemWavFiles,
+            syncedLyrics = mixerLyrics,
+            exportDestinationManager = exportDestinationManager,
+            editConversionRegistry = editConversionRegistry,
+            onDismiss = { showKaraokeMixerSheet = false }
+        )
     }
 }

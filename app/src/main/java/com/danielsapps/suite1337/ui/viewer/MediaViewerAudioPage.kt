@@ -89,7 +89,9 @@ internal fun ViewerAudioPage(
     onTogglePlayPause: () -> Unit,
     onSeekTo: (Long) -> Unit,
     onSelectEngine: (PlayerEnginePreference) -> Unit,
-    onSelectSpeed: (Float) -> Unit
+    onSelectSpeed: (Float) -> Unit,
+    volumeBoostPercent: Int = 0,
+    onOpenVolumeBooster: (() -> Unit)? = null
 ) {
     val activePos = if (isActivePage && playerState.uri == item.uri) playerState.positionMs else 0L
     val activeDur = if (isActivePage && playerState.uri == item.uri && playerState.durationMs > 0L) {
@@ -276,6 +278,13 @@ internal fun ViewerAudioPage(
                                 )
                             },
                             modifier = Modifier.heightIn(min = 48.dp)
+                        )
+                    }
+                    if (onOpenVolumeBooster != null) {
+                        com.danielsapps.suite1337.ui.music.booster.VolumeBoosterQuickChip(
+                            boostPercent = volumeBoostPercent,
+                            onClick = onOpenVolumeBooster,
+                            darkOverlay = true
                         )
                     }
                 }

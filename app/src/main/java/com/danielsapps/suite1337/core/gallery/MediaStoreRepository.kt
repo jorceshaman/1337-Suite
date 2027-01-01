@@ -296,16 +296,21 @@ class MediaStoreRepository(
                 FolderRollupResult(flat, emptyMap(), emptyMap())
             } else {
                 withContext(Dispatchers.Default) {
-                    FolderRollup.apply(
+                    val baseRolled = FolderRollup.apply(
                         folders = flat,
                         options = FolderRollupOptions(
                             collapseSystemAudio = settings.collapseSystemAudioFolders,
-                            collapseNestedTrees = settings.collapseNestedFolderTrees,
+                            collapseNestedTrees = false,
                             userGroups = FolderRollup.parseUserGroups(settings.userFolderGroups)
                         ),
                         systemTonesLabel = safeString(R.string.folder_rollup_ringtones_notifications, "Ringtones & Notifications"),
                         systemTonesPath = safeString(R.string.folder_rollup_system_tones_path, "System Audio/"),
                         userGroupPath = safeString(R.string.folder_rollup_user_group_path, "Group/")
+                    )
+                    GallerySubfolderGroupingEngine.applyLocalRollupWithDepth(
+                        baseRollup = baseRolled,
+                        collapseNestedSubfolders = settings.collapseNestedFolderTrees,
+                        maxDepth = settings.subfolderGroupingMaxDepth
                     ).let { rolled ->
                         rolled.copy(
                             topLevel = sortFolders(rolled.topLevel, effectiveSort),
@@ -564,8 +569,10 @@ class MediaStoreRepository(
                 isItemBackingFileValid(item)
         }
         if (favItems.isEmpty()) return null
-        val sorted = favItems.sortedByDescending { it.dateModifiedSec }
+        val sorted = favItems.sortedWith(GallerySortComparators.mediaComparator(GallerySortOption.DATE_DESC))
         val cover = sorted.firstOrNull { !it.isAudio } ?: sorted.first()
+        val latestModMs = GallerySortComparators.effectiveDateModifiedMs(sorted.first())
+        val totalSize = favItems.sumOf { it.sizeBytes.coerceAtLeast(0L) }
         val classification = FolderMediaClassifier.classifyItems(favItems)
         return GalleryFolder(
             bucketId = FAVORITES_BUCKET_ID,
@@ -574,7 +581,7 @@ class MediaStoreRepository(
             coverUri = cover.uri,
             coverIsVideo = cover.isVideo,
             itemCount = favItems.size,
-            latestModifiedSec = sorted.first().dateModifiedSec,
+            latestModifiedSec = latestModMs / 1_000L,
             isHiddenFolder = false,
             mediaTag = classification.tag,
             isManualTag = false,
@@ -582,7 +589,9 @@ class MediaStoreRepository(
             isPinned = true,
             isProtected = false,
             isVirtualFavorites = true,
-            hasCustomCover = false
+            hasCustomCover = false,
+            totalSizeBytes = totalSize,
+            latestModifiedMs = latestModMs
         )
     }
 

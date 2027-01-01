@@ -44,9 +44,13 @@ data class RadioStationEntity(
     val isHls: Boolean = false,
     val votes: Int = 0,
     val clickCount: Int = 0,
+    val clickTrend: Int = 0,
     val sourceType: String = SOURCE_RADIO_BROWSER,
     val folderName: String = "",
     val isFavorite: Boolean = false,
+    val userRating: Int = 0,
+    val localPlayCount: Int = 0,
+    val lastVotedAtMs: Long = 0L,
     val eqPresetId: String? = null,
     val customUserAgent: String = "",
     val sortOrder: Int = 0,
@@ -56,6 +60,12 @@ data class RadioStationEntity(
 ) {
     val effectiveStreamUrl: String
         get() = resolvedStreamUrl.trim().ifBlank { streamUrl.trim() }
+
+    val genreTags: List<String>
+        get() = tagsCsv.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+
+    val communityVotes: Int
+        get() = votes
 
     companion object {
         const val SOURCE_RADIO_BROWSER = "RADIO_BROWSER"
@@ -188,6 +198,18 @@ interface InternetRadioDao {
 
     @Query("SELECT * FROM radio_stations WHERE streamUrl = :streamUrl LIMIT 1")
     suspend fun getStationByUrl(streamUrl: String): RadioStationEntity?
+
+    @Query("SELECT * FROM radio_stations WHERE stationUuid = :stationUuid LIMIT 1")
+    suspend fun getStationByUuid(stationUuid: String): RadioStationEntity?
+
+    @Query("UPDATE radio_stations SET userRating = :rating WHERE stationId = :stationId")
+    suspend fun setStationUserRating(stationId: String, rating: Int)
+
+    @Query("UPDATE radio_stations SET localPlayCount = localPlayCount + 1, lastPlayedAtMs = :playedAtMs WHERE stationId = :stationId")
+    suspend fun incrementLocalPlayCount(stationId: String, playedAtMs: Long)
+
+    @Query("UPDATE radio_stations SET votes = votes + 1, lastVotedAtMs = :votedAtMs WHERE stationId = :stationId")
+    suspend fun recordStationUpvote(stationId: String, votedAtMs: Long)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertStation(station: RadioStationEntity)
@@ -365,6 +387,25 @@ class InMemoryInternetRadioDao : InternetRadioDao {
     override suspend fun getStationById(stationId: String): RadioStationEntity? = stations.value[stationId]
     override suspend fun getStationByUrl(streamUrl: String): RadioStationEntity? =
         stations.value.values.firstOrNull { it.streamUrl == streamUrl }
+    override suspend fun getStationByUuid(stationUuid: String): RadioStationEntity? =
+        if (stationUuid.isBlank()) null else stations.value.values.firstOrNull { it.stationUuid == stationUuid }
+    override suspend fun setStationUserRating(stationId: String, rating: Int) {
+        stations.update { m -> m[stationId]?.let { m + (stationId to it.copy(userRating = rating.coerceIn(0, 5))) } ?: m }
+    }
+    override suspend fun incrementLocalPlayCount(stationId: String, playedAtMs: Long) {
+        stations.update { m ->
+            m[stationId]?.let {
+                m + (stationId to it.copy(localPlayCount = it.localPlayCount + 1, lastPlayedAtMs = playedAtMs))
+            } ?: m
+        }
+    }
+    override suspend fun recordStationUpvote(stationId: String, votedAtMs: Long) {
+        stations.update { m ->
+            m[stationId]?.let {
+                m + (stationId to it.copy(votes = it.votes + 1, lastVotedAtMs = votedAtMs))
+            } ?: m
+        }
+    }
     override suspend fun upsertStation(station: RadioStationEntity) { stations.update { it + (station.stationId to station) } }
     override suspend fun upsertStationsInternal(stations: List<RadioStationEntity>) {
         this.stations.update { cur -> cur + stations.associateBy { it.stationId } }

@@ -13,6 +13,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.danielsapps.suite1337.core.explorer.ExplorerStateCodec
+import com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout
 import com.danielsapps.suite1337.core.gallery.FolderFilterMode
 import com.danielsapps.suite1337.core.gallery.FolderMediaClassifier
 import com.danielsapps.suite1337.core.gallery.FolderMediaTag
@@ -24,6 +25,7 @@ import com.danielsapps.suite1337.core.gallery.GallerySortOption
 import com.danielsapps.suite1337.core.gallery.GalleryViewMode
 import com.danielsapps.suite1337.core.gallery.ThumbnailFitMode
 import com.danielsapps.suite1337.core.gallery.UserFolderGroup
+import com.danielsapps.suite1337.core.navigation.DrawerDestinationRegistry
 import com.danielsapps.suite1337.core.media.AudioCodecOption
 import com.danielsapps.suite1337.core.media.ImageOutputFormat
 import com.danielsapps.suite1337.core.media.VideoCodecOption
@@ -82,6 +84,8 @@ internal object AppSettingsKeys {
     val keyGroupFoldersByMediaType = booleanPreferencesKey("group_folders_by_media_type")
     val keyCollapseSystemAudioFolders = booleanPreferencesKey("collapse_system_audio_folders")
     val keyCollapseNestedFolderTrees = booleanPreferencesKey("collapse_nested_folder_trees")
+    val keySubfolderGroupingMaxDepth = intPreferencesKey("subfolder_grouping_max_depth")
+    val keyFolderDetailSubfolderLayout = stringPreferencesKey("folder_detail_subfolder_layout")
     val keyUserFolderGroups = stringSetPreferencesKey("user_folder_groups")
     val keyNomediaSafTrees = stringSetPreferencesKey("nomedia_saf_tree_uris")
 
@@ -92,6 +96,8 @@ internal object AppSettingsKeys {
     val keyPreferredAiModels = stringSetPreferencesKey("preferred_ai_models_by_capability")
     val keyAllowMobileDataTransfers = booleanPreferencesKey("allow_mobile_data_transfers")
     val keyAutoTagNewPhotosWhenCharging = booleanPreferencesKey("auto_tag_new_photos_when_charging")
+    val keyIdleScreenshotOcrIndexing = booleanPreferencesKey("idle_screenshot_ocr_indexing_enabled")
+    val keyAutoStripGpsSerialsOnShare = booleanPreferencesKey("auto_strip_gps_serials_on_share")
     val keyAllowByokCloudAi = booleanPreferencesKey("allow_byok_cloud_ai")
     val keyHardBlockCloudAi = booleanPreferencesKey("hard_block_cloud_ai")
     val keyRequirePrivacyAuth = booleanPreferencesKey("require_privacy_auth")
@@ -195,6 +201,28 @@ internal object AppSettingsKeys {
     val keyPodcastRefreshIntervalHours = intPreferencesKey("podcast_refresh_interval_hours")
     val keyRadioHeadsetPauseBehavior = stringPreferencesKey("radio_headset_pause_behavior")
     val keyRadioHideStationLogos = booleanPreferencesKey("radio_hide_station_logos")
+    val keyVolumeBoosterBoostPercent = intPreferencesKey("volume_booster_boost_percent")
+    val keyVolumeBoosterMaxCapPercent = intPreferencesKey("volume_booster_max_cap_percent")
+    val keyVolumeBoosterCurve = stringPreferencesKey("volume_booster_curve")
+    val keyVolumeBoosterExternalApps = booleanPreferencesKey("volume_booster_external_apps")
+    val keyVolumeBoosterAntiClipEnabled = booleanPreferencesKey("volume_booster_anti_clip_enabled")
+    val keyVolumeBoosterAutoResetHeadset = booleanPreferencesKey("volume_booster_auto_reset_headset")
+    val keyVolumeBoosterPerOutputMemory = booleanPreferencesKey("volume_booster_per_output_memory")
+    val keyVolumeBoosterSavedPerOutputJson = stringPreferencesKey("volume_booster_saved_per_output_json")
+    val keyVolumeBoosterSafetyAccepted = booleanPreferencesKey("volume_booster_safety_accepted")
+    val keyVolumeBoosterHighCapAccepted = booleanPreferencesKey("volume_booster_high_cap_accepted")
+    val keyVolumeBoosterLastNonZeroPercent = intPreferencesKey("volume_booster_last_non_zero_percent")
+    val keyVolumeBoosterLevelerMode = stringPreferencesKey("volume_booster_leveler_mode")
+    val keyVolumeBoosterLastActiveLevelerMode = stringPreferencesKey("volume_booster_last_active_leveler_mode")
+    val keyVolumeBoosterLevelerStrengthPercent = intPreferencesKey("volume_booster_leveler_strength_percent")
+    val keyVolumeBoosterVoiceClarityLift = booleanPreferencesKey("volume_booster_voice_clarity_lift")
+    val keyVolumeBoosterAutoVideoLeveler = booleanPreferencesKey("volume_booster_auto_video_leveler")
+    val keyVolumeBoosterExcludedPackages = stringSetPreferencesKey("volume_booster_excluded_packages")
+    val keyOpenedMediaBrightnessMode = stringPreferencesKey("opened_media_brightness_mode")
+    val keyOpenedMediaCustomBrightnessPercent = intPreferencesKey("opened_media_custom_brightness_percent")
+    val keyRememberedViewerBrightnessPercent = intPreferencesKey("remembered_viewer_brightness_percent")
+    val keyVideoHorizontalDragSeekEnabled = booleanPreferencesKey("video_horizontal_drag_seek_enabled")
+    val keyAllowVolumeKeyBoostOver100 = booleanPreferencesKey("allow_volume_key_boost_over_100")
     val keyShowVideosInAndroidAuto = booleanPreferencesKey("show_videos_in_android_auto")
     val keyAutoVoiceFocusInCar = booleanPreferencesKey("auto_voice_focus_in_car")
     val keyIncludeUnlockedHiddenInAndroidAuto = booleanPreferencesKey("include_unlocked_hidden_in_android_auto")
@@ -229,6 +257,8 @@ internal object AppSettingsKeys {
     val keySkipSilenceThresholdMode = stringPreferencesKey("skip_silence_threshold_mode")
     val keyDefaultSyncConflictPolicy = stringPreferencesKey("default_sync_conflict_policy")
     val keyTransferHistoryRetentionDays = intPreferencesKey("transfer_history_retention_days")
+    val keySaveTransferConversionHistory = booleanPreferencesKey("save_transfer_conversion_history")
+    val keyExcludePrivateHiddenFromHistory = booleanPreferencesKey("exclude_private_hidden_from_history")
     val keyRemoteAiReadTimeoutSec = intPreferencesKey("remote_ai_read_timeout_sec")
     val keyRemoteAiTierPreference = stringPreferencesKey("remote_ai_tier_preference")
     val keyMusicHeadsetDouble = stringPreferencesKey("music_headset_double_action")
@@ -247,6 +277,8 @@ internal object AppSettingsKeys {
 
     // Scoped Folder Eligibility & Unattended PQ Auto-Backup keys
     val keyEligibleFoldersOnlyScopes = stringSetPreferencesKey("eligible_folders_only_scopes")
+    val keyProCameraPresetsJson = stringPreferencesKey("pro_camera_presets_json")
+    val keyPhotoScanStickyDateIso = stringPreferencesKey("photo_scan_sticky_date_iso")
     val keyUnattendedPqPubKeyBase64 = stringPreferencesKey("unattended_pq_pub_key_b64")
     val keyUnattendedPqKeyIdHex = stringPreferencesKey("unattended_pq_key_id_hex")
     val keyUnattendedPqKeyCreatedAtMs = longPreferencesKey("unattended_pq_key_created_ms")
@@ -415,15 +447,21 @@ internal object AppSettingsPrefsCodec {
             preferredAiModelsByCapability = AppSettingsPrefsCodec.parseKeyValueMap(prefs[AppSettingsKeys.keyPreferredAiModels].orEmpty()),
             allowMobileDataTransfers = prefs[AppSettingsKeys.keyAllowMobileDataTransfers] ?: true,
             autoTagNewPhotosWhenCharging = prefs[AppSettingsKeys.keyAutoTagNewPhotosWhenCharging] ?: false,
+            idleScreenshotOcrIndexingEnabled = prefs[AppSettingsKeys.keyIdleScreenshotOcrIndexing] ?: false,
+            autoStripGpsSerialsOnShare = prefs[AppSettingsKeys.keyAutoStripGpsSerialsOnShare] ?: false,
             allowByokCloudAi = prefs[AppSettingsKeys.keyAllowByokCloudAi] ?: false,
             hardBlockCloudAi = prefs[AppSettingsKeys.keyHardBlockCloudAi] ?: false,
             showAllFeatures = prefs[AppSettingsKeys.keyShowAllFeatures] ?: true,
-            hiddenFeatureIds = prefs[AppSettingsKeys.keyHiddenFeatures] ?: emptySet(),
-            defaultStartDestination = prefs[AppSettingsKeys.keyDefaultStartDestination]
-                ?.takeIf { it.isNotBlank() }
-                ?: AppSettings.DEFAULT_START_DESTINATION,
+            hiddenFeatureIds = DrawerDestinationRegistry.migrateHiddenFeatureIds(prefs[AppSettingsKeys.keyHiddenFeatures] ?: emptySet()),
+            defaultStartDestination = DrawerDestinationRegistry.migrateStartDestination(
+                prefs[AppSettingsKeys.keyDefaultStartDestination]
+                    ?.takeIf { it.isNotBlank() }
+                    ?: AppSettings.DEFAULT_START_DESTINATION
+            ),
             appThemeMode = AppThemeMode.fromStored(prefs[AppSettingsKeys.keyAppThemeMode]),
-            drawerSectionOrder = AppSettingsPrefsCodec.parseOrderedList(prefs[AppSettingsKeys.keyDrawerSectionOrder]),
+            drawerSectionOrder = DrawerDestinationRegistry.migrateDrawerSectionOrder(
+                AppSettingsPrefsCodec.parseOrderedList(prefs[AppSettingsKeys.keyDrawerSectionOrder])
+            ),
             drawerSubItemOrder = AppSettingsPrefsCodec.parseSubItemOrders(prefs[AppSettingsKeys.keyDrawerSubItemOrder]),
             expandedDrawerGroupIds = prefs[AppSettingsKeys.keyExpandedDrawerGroups]
                 ?: AppSettings.DEFAULT_EXPANDED_DRAWER_GROUPS,
@@ -439,6 +477,15 @@ internal object AppSettingsPrefsCodec {
             showUnlockedLanFolders = prefs[AppSettingsKeys.keyShowUnlockedLanFolders] ?: true,
             videoControlsAutoHideSeconds = (prefs[AppSettingsKeys.keyVideoControlsAutoHideSeconds]
                 ?: AppSettings.DEFAULT_VIDEO_CONTROLS_AUTO_HIDE_SECONDS).coerceIn(0, 60),
+            openedMediaBrightnessMode = OpenedMediaBrightnessMode.fromStored(
+                prefs[AppSettingsKeys.keyOpenedMediaBrightnessMode]
+            ),
+            openedMediaCustomBrightnessPercent = (prefs[AppSettingsKeys.keyOpenedMediaCustomBrightnessPercent] ?: 100)
+                .coerceIn(5, 100),
+            rememberedViewerBrightnessPercent = (prefs[AppSettingsKeys.keyRememberedViewerBrightnessPercent] ?: -1)
+                .let { if (it < 0) -1 else it.coerceIn(5, 100) },
+            videoHorizontalDragSeekEnabled = prefs[AppSettingsKeys.keyVideoHorizontalDragSeekEnabled] ?: true,
+            allowVolumeKeyBoostOver100 = prefs[AppSettingsKeys.keyAllowVolumeKeyBoostOver100] ?: false,
             requirePrivacyAuth = prefs[AppSettingsKeys.keyRequirePrivacyAuth] ?: false,
             filterMode = prefs[AppSettingsKeys.keyFilterMode]?.let { runCatching { FolderFilterMode.valueOf(it) }.getOrNull() }
                 ?: FolderFilterMode.EXCLUDE_MODE,
@@ -452,6 +499,12 @@ internal object AppSettingsPrefsCodec {
             groupFoldersByMediaType = prefs[AppSettingsKeys.keyGroupFoldersByMediaType] ?: false,
             collapseSystemAudioFolders = prefs[AppSettingsKeys.keyCollapseSystemAudioFolders] ?: true,
             collapseNestedFolderTrees = prefs[AppSettingsKeys.keyCollapseNestedFolderTrees] ?: false,
+            subfolderGroupingMaxDepth = (prefs[AppSettingsKeys.keySubfolderGroupingMaxDepth]
+                ?: AppSettings.DEFAULT_SUBFOLDER_GROUPING_MAX_DEPTH)
+                .coerceIn(AppSettings.MIN_SUBFOLDER_GROUPING_DEPTH, AppSettings.MAX_SUBFOLDER_GROUPING_DEPTH),
+            folderDetailSubfolderLayout = FolderDetailSubfolderLayout.fromStored(
+                prefs[AppSettingsKeys.keyFolderDetailSubfolderLayout]
+            ),
             userFolderGroups = prefs[AppSettingsKeys.keyUserFolderGroups] ?: emptySet(),
             nomediaSafTreeUris = prefs[AppSettingsKeys.keyNomediaSafTrees] ?: emptySet(),
             manualFolderTagSets = parsedTagSets,
@@ -606,6 +659,26 @@ internal object AppSettingsPrefsCodec {
                 prefs[AppSettingsKeys.keyRadioHeadsetPauseBehavior]
             ),
             radioHideStationLogos = prefs[AppSettingsKeys.keyRadioHideStationLogos] ?: false,
+            volumeBoosterBoostPercent = (prefs[AppSettingsKeys.keyVolumeBoosterBoostPercent] ?: 0).coerceIn(0, 100),
+            volumeBoosterMaxCapPercent = (prefs[AppSettingsKeys.keyVolumeBoosterMaxCapPercent] ?: 60).coerceIn(10, 100),
+            volumeBoosterCurve = prefs[AppSettingsKeys.keyVolumeBoosterCurve]?.takeIf { it.isNotBlank() } ?: "LINEAR_DB",
+            volumeBoosterExternalApps = prefs[AppSettingsKeys.keyVolumeBoosterExternalApps] ?: false,
+            volumeBoosterAntiClipEnabled = prefs[AppSettingsKeys.keyVolumeBoosterAntiClipEnabled] ?: true,
+            volumeBoosterAutoResetHeadset = prefs[AppSettingsKeys.keyVolumeBoosterAutoResetHeadset] ?: true,
+            volumeBoosterPerOutputMemory = prefs[AppSettingsKeys.keyVolumeBoosterPerOutputMemory] ?: false,
+            volumeBoosterSavedPerOutputJson = prefs[AppSettingsKeys.keyVolumeBoosterSavedPerOutputJson]?.takeIf { it.isNotBlank() } ?: "{}",
+            volumeBoosterSafetyAccepted = prefs[AppSettingsKeys.keyVolumeBoosterSafetyAccepted] ?: false,
+            volumeBoosterHighCapAccepted = prefs[AppSettingsKeys.keyVolumeBoosterHighCapAccepted] ?: false,
+            volumeBoosterLastNonZeroPercent = (prefs[AppSettingsKeys.keyVolumeBoosterLastNonZeroPercent] ?: 25).coerceIn(1, 100),
+            volumeBoosterLevelerMode = prefs[AppSettingsKeys.keyVolumeBoosterLevelerMode]?.takeIf { it.isNotBlank() } ?: "OFF",
+            volumeBoosterLastActiveLevelerMode = prefs[AppSettingsKeys.keyVolumeBoosterLastActiveLevelerMode]?.takeIf { it.isNotBlank() } ?: "MOVIE_NIGHT",
+            volumeBoosterLevelerStrengthPercent = (prefs[AppSettingsKeys.keyVolumeBoosterLevelerStrengthPercent] ?: 70).coerceIn(25, 100),
+            volumeBoosterVoiceClarityLift = prefs[AppSettingsKeys.keyVolumeBoosterVoiceClarityLift] ?: true,
+            volumeBoosterAutoVideoLeveler = prefs[AppSettingsKeys.keyVolumeBoosterAutoVideoLeveler] ?: false,
+            volumeBoosterExcludedPackages = prefs[AppSettingsKeys.keyVolumeBoosterExcludedPackages]
+                ?.mapNotNull { it.trim().lowercase(java.util.Locale.US).takeIf { p -> p.isNotEmpty() } }
+                ?.toSet()
+                .orEmpty(),
             showVideosInAndroidAuto = prefs[AppSettingsKeys.keyShowVideosInAndroidAuto] ?: true,
             autoVoiceFocusInCar = prefs[AppSettingsKeys.keyAutoVoiceFocusInCar] ?: false,
             includeUnlockedHiddenInAndroidAuto = prefs[AppSettingsKeys.keyIncludeUnlockedHiddenInAndroidAuto] ?: false,
@@ -646,6 +719,8 @@ internal object AppSettingsPrefsCodec {
                 ?.takeIf { it.isNotBlank() } ?: "KEEP_BOTH",
             transferHistoryRetentionDays = (prefs[AppSettingsKeys.keyTransferHistoryRetentionDays]
                 ?: AppSettings.DEFAULT_TRANSFER_HISTORY_RETENTION_DAYS).coerceIn(0, 365),
+            saveTransferConversionHistory = prefs[AppSettingsKeys.keySaveTransferConversionHistory] ?: true,
+            excludePrivateHiddenFromHistory = prefs[AppSettingsKeys.keyExcludePrivateHiddenFromHistory] ?: true,
             remoteAiReadTimeoutSec = (prefs[AppSettingsKeys.keyRemoteAiReadTimeoutSec]
                 ?: AppSettings.DEFAULT_REMOTE_AI_READ_TIMEOUT_SEC).coerceIn(0, 3600),
             remoteAiTierPreference = RemoteAiTierPreference.fromStored(
@@ -667,6 +742,8 @@ internal object AppSettingsPrefsCodec {
                 ?.mapNotNull { FolderVisibilityScope.fromStored(it) }
                 ?.toSet()
                 .orEmpty(),
+            proCameraPresetsJson = prefs[AppSettingsKeys.keyProCameraPresetsJson]?.takeIf { it.isNotBlank() } ?: "{}",
+            photoScanStickyDateIso = prefs[AppSettingsKeys.keyPhotoScanStickyDateIso].orEmpty().trim(),
             unattendedPqPublicKeyBase64 = prefs[AppSettingsKeys.keyUnattendedPqPubKeyBase64].orEmpty(),
             unattendedPqKeyIdHex = prefs[AppSettingsKeys.keyUnattendedPqKeyIdHex].orEmpty(),
             unattendedPqKeyCreatedAtMs = prefs[AppSettingsKeys.keyUnattendedPqKeyCreatedAtMs] ?: 0L,

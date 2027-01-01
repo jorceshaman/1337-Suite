@@ -1,6 +1,5 @@
 package com.danielsapps.suite1337.ui.studio
 
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
@@ -11,11 +10,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -24,32 +19,24 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.media.AudioStreamInfo
 import com.danielsapps.suite1337.core.media.MediaFormatRegistry
 import com.danielsapps.suite1337.core.media.MediaMetadataInfo
 import com.danielsapps.suite1337.core.media.VideoStreamInfo
 import com.danielsapps.suite1337.core.player.AudioLevelingMode
 import com.danielsapps.suite1337.core.player.HybridMediaPlayer
-import com.danielsapps.suite1337.core.player.HybridPlayerSurface
 import com.danielsapps.suite1337.core.player.VoiceFocusMode
 import com.danielsapps.suite1337.core.settings.AppFeature
 import com.danielsapps.suite1337.core.settings.AppSettings
 import com.danielsapps.suite1337.core.studio.color.HistogramWorkspace
 import com.danielsapps.suite1337.core.studio.color.LiveHistogramAnalyzer
 import com.danielsapps.suite1337.data.queue.JobQueueRepository
-import com.danielsapps.suite1337.ui.components.ClippingZebraCanvasOverlay
-import com.danielsapps.suite1337.ui.components.LiveHistogramOverlayCard
 import com.danielsapps.suite1337.ui.components.VideoHistogramSamplerEffect
-import com.danielsapps.suite1337.ui.gallery.viewer.QuickPhotoCropOverlay
 import com.danielsapps.suite1337.ui.merge.MergeViewModel
 import com.danielsapps.suite1337.ui.merge.MultiClipMergerPanel
 import com.danielsapps.suite1337.ui.queue.QueueBadgeIconButton
@@ -74,10 +61,17 @@ fun MediaStudioScreen(
     onOpenLayerEditor: ((Uri) -> Unit)? = null,
     onOpenMaskingCanvas: ((Uri) -> Unit)? = null,
     onOpenRawLutStudio: ((Uri) -> Unit)? = null,
+    onOpenPhotoEditStack: ((Uri) -> Unit)? = null,
     mergeViewModel: MergeViewModel? = null,
     onOpenMultiClipMerger: (() -> Unit)? = null,
     onAutoGenerateSubtitles: ((Uri, String) -> Unit)? = null,
     onOpenStemsDialogueRemix: ((Uri) -> Unit)? = null,
+    audioMagicEraserEngine: com.danielsapps.suite1337.core.studio.audio.AudioMagicEraserEngine? = null,
+    videoAdvancedToolsEngine: com.danielsapps.suite1337.core.studio.video.VideoAdvancedToolsEngine? = null,
+    mediaChapterEditorService: com.danielsapps.suite1337.core.studio.video.MediaChapterEditorService? = null,
+    voiceMemoEncoder: com.danielsapps.suite1337.core.studio.audio.VoiceMemoEncoder? = null,
+    offlineVoiceDictationEngine: com.danielsapps.suite1337.core.studio.audio.OfflineVoiceDictationEngine? = null,
+    onOpenAiModelManager: ((com.danielsapps.suite1337.core.ai.local.LocalAiCapability) -> Unit)? = null,
     mountRegistry: com.danielsapps.suite1337.core.explorer.fs.MountRegistry? = null,
     remoteStorageCoordinator: com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator? = null,
     onBack: () -> Unit
@@ -85,9 +79,11 @@ fun MediaStudioScreen(
     val context = LocalContext.current
     val resources = LocalResources.current
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val customFfmpegPresets by viewModel.customFfmpegPresets.collectAsStateWithLifecycle()
     var showFfmpegConsole by remember { mutableStateOf(false) }
+    var showAudioMagicEraser by remember { mutableStateOf(false) }
     var showPhotoCropOverlay by remember { mutableStateOf(false) }
+    var showVoiceoverSheet by remember { mutableStateOf(false) }
+    var showChapterEditorSheet by remember { mutableStateOf(false) }
     var videoSurfaceContainer by remember { mutableStateOf<View?>(null) }
     val histogramWorkspace = remember { HistogramWorkspace() }
     var histogramGen by remember { mutableLongStateOf(0L) }
@@ -170,18 +166,14 @@ fun MediaStudioScreen(
             histogramWorkspace = histogramWorkspace,
             histogramGen = histogramGen,
             previewSlot = {
-                if (state.inputUri != null && state.showVideoControls) {
-                    Box(modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(12.dp))) {
-                        HybridPlayerSurface(previewPlayer, Modifier.fillMaxSize(), showEngineBadge = true, onSurfaceContainerAvailable = { videoSurfaceContainer = it })
-                        if (state.showHistogram && state.showClippingZebra) ClippingZebraCanvasOverlay(histogramWorkspace, histogramGen, Modifier.fillMaxSize())
-                        if (state.showHistogram) {
-                            LiveHistogramOverlayCard(
-                                histogramWorkspace, histogramGen, state.showClippingZebra, viewModel::toggleClippingZebra,
-                                Modifier.align(Alignment.BottomEnd).padding(8.dp).fillMaxWidth(0.76f)
-                            )
-                        }
-                    }
-                }
+                MediaStudioPreviewSlot(
+                    state = state,
+                    previewPlayer = previewPlayer,
+                    histogramWorkspace = histogramWorkspace,
+                    histogramGen = histogramGen,
+                    onSurfaceContainerAvailable = { videoSurfaceContainer = it },
+                    onToggleClippingZebra = viewModel::toggleClippingZebra
+                )
             },
             mergePanelSlot = if (mergeViewModel != null) {
                 { MultiClipMergerPanel(mergeViewModel, hasBatchQueueSupport = true, onInspectOutput = onInspectOutput, onQueuedFeedback = onOpenQueue) }
@@ -277,6 +269,9 @@ fun MediaStudioScreen(
             onOpenStemsDialogueRemix = if (onOpenStemsDialogueRemix != null && settings.isFeatureVisible(AppFeature.AI_SUBTITLES_STEMS)) {
                 { state.inputUri?.let(onOpenStemsDialogueRemix) }
             } else null,
+            onOpenAudioMagicEraser = if (audioMagicEraserEngine != null && settings.isFeatureVisible(AppFeature.AUDIO_MAGIC_ERASER)) {
+                { previewPlayer.pause(); showAudioMagicEraser = true }
+            } else null,
             onTagTitleChange = viewModel::setTagTitle,
             onTagArtistChange = viewModel::setTagArtist,
             onTagAlbumChange = viewModel::setTagAlbum,
@@ -301,7 +296,23 @@ fun MediaStudioScreen(
             onOpenRawLutStudio = if (onOpenRawLutStudio != null && settings.isFeatureVisible(AppFeature.RAW_LUT_STUDIO)) {
                 { state.inputUri?.let(onOpenRawLutStudio) }
             } else null,
+            onOpenPhotoEditStack = if (onOpenPhotoEditStack != null && settings.isFeatureVisible(AppFeature.PHOTO_EDIT_STACK)) {
+                { state.inputUri?.let(onOpenPhotoEditStack) }
+            } else null,
             onOpenMultiClipMerger = onOpenMultiClipMerger,
+            advancedVideoToolsSlot = if (state.inputUri != null && !state.isImageSource &&
+                (videoAdvancedToolsEngine != null || mediaChapterEditorService != null || voiceMemoEncoder != null || offlineVoiceDictationEngine != null)
+            ) {
+                {
+                    MediaStudioAdvancedToolsSlot(
+                        state = state,
+                        viewModel = viewModel,
+                        videoAdvancedToolsEngine = videoAdvancedToolsEngine,
+                        onOpenVoiceoverSheet = { showVoiceoverSheet = true },
+                        onOpenChapterEditor = { showChapterEditorSheet = true }
+                    )
+                }
+            } else null,
             onToggleHistogram = viewModel::toggleHistogram,
             onToggleClippingZebra = viewModel::toggleClippingZebra,
             onImportLutClick = { lutDocPicker.launch(arrayOf("*/*")) },
@@ -321,57 +332,36 @@ fun MediaStudioScreen(
             onExportPrimary = viewModel::exportPrimaryNow,
             onQueuePrimary = viewModel::queuePrimaryJob,
             onSelectSaveToRemoteFolder = viewModel::setSaveExportToRemoteSourceFolder,
-            onOpenExport = { uri ->
-                runCatching {
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        setDataAndType(uri, context.contentResolver.getType(uri) ?: "*/*")
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    context.startActivity(Intent.createChooser(intent, resources.getString(R.string.studio_open_export_chooser)))
-                }
-            },
-            onShareExport = { uri ->
-                runCatching {
-                    val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = context.contentResolver.getType(uri) ?: "*/*"
-                        putExtra(Intent.EXTRA_STREAM, uri)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    context.startActivity(Intent.createChooser(intent, resources.getString(R.string.studio_share_export_chooser)))
-                }
-            },
+            onOpenExport = { uri -> openStudioExportUri(context, resources, uri) },
+            onShareExport = { uri -> shareStudioExportUri(context, resources, uri) },
             onInspectExport = onInspectOutput,
             onBack = onBack
         )
 
-        if (showPhotoCropOverlay && state.isImageSource && state.inputUri != null) {
-            QuickPhotoCropOverlay(
-                item = null,
-                previewUri = state.inputUri,
-                displayName = state.displayName,
-                mountRegistry = mountRegistry,
-                remoteStorageCoordinator = remoteStorageCoordinator,
-                initialState = state.photoCropState,
-                onDismiss = { showPhotoCropOverlay = false },
-                onApplyToStudio = { updatedCrop ->
-                    viewModel.setPhotoCropState(updatedCrop)
-                    showPhotoCropOverlay = false
-                }
-            )
-        }
-    }
-
-    if (showFfmpegConsole && settings.enableCustomFfmpegConsole && settings.isFeatureVisible(AppFeature.CUSTOM_FFMPEG_CONSOLE)) {
-        FfmpegConsoleSheet(
-            presets = customFfmpegPresets,
-            hasInputFile = state.inputUri != null,
-            isRunning = state.isExporting,
-            logPreview = state.lastFfmpegLog,
-            onRunNow = { args, container -> showFfmpegConsole = false; viewModel.runCustomFfmpegNow(args, container) },
-            onQueueJob = { args, container -> showFfmpegConsole = false; viewModel.queueCustomFfmpeg(args, container) },
-            onSavePreset = viewModel::saveCustomFfmpegPreset,
-            onDeletePreset = viewModel::deleteCustomFfmpegPreset,
-            onDismiss = { showFfmpegConsole = false }
+        MediaStudioOverlaysHost(
+            viewModel = viewModel,
+            state = state,
+            settings = settings,
+            playerPositionMs = playerState.positionMs,
+            onStartPreviewPlayback = { previewPlayer.play() },
+            onPausePreviewPlayback = { previewPlayer.pause() },
+            showPhotoCropOverlay = showPhotoCropOverlay,
+            onDismissPhotoCropOverlay = { showPhotoCropOverlay = false },
+            showAudioMagicEraser = showAudioMagicEraser,
+            onDismissAudioMagicEraser = { showAudioMagicEraser = false },
+            showFfmpegConsole = showFfmpegConsole,
+            onDismissFfmpegConsole = { showFfmpegConsole = false },
+            showVoiceoverSheet = showVoiceoverSheet,
+            onDismissVoiceoverSheet = { showVoiceoverSheet = false },
+            showChapterEditorSheet = showChapterEditorSheet,
+            onDismissChapterEditorSheet = { showChapterEditorSheet = false },
+            audioMagicEraserEngine = audioMagicEraserEngine,
+            mediaChapterEditorService = mediaChapterEditorService,
+            voiceMemoEncoder = voiceMemoEncoder,
+            offlineVoiceDictationEngine = offlineVoiceDictationEngine,
+            onOpenAiModelManager = onOpenAiModelManager,
+            mountRegistry = mountRegistry,
+            remoteStorageCoordinator = remoteStorageCoordinator
         )
     }
 }

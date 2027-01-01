@@ -1010,7 +1010,9 @@
     <string name="licenses_lib_maplibre_summary">Play 서비스가 필요 없는 오프라인 벡터 지도, PMTiles v3 지역 아카이브 및 핀 클러스터링 지원.</string>
     <string name="licenses_lib_mapdata_summary">압축된 오프라인 세계 국가 벡터 데이터 및 34,302개 도시 GeoNames 역방향 지오코더.</string>
     <string name="drawer_item_transfers_queue">업로드 및 다운로드</string>
-    <string name="feature_transfers_queue_title">업로드 및 다운로드</string>
+    <string name="drawer_item_transfers_activity_quotas">전송, 활동 및 할당량</string>
+    <string name="drawer_sub_transfers_activity_quotas">진행 중인 업로드/다운로드, 편집 및 변환, 통합 기록 및 서버 사용량 제한</string>
+    <string name="feature_transfers_queue_title">전송, 활동 및 할당량</string>
     <string name="feature_transfers_queue_desc">모든 모듈의 활성, 일시 중지, 지연 및 재개 가능한 .1337part 전송을 위한 통합 대기열</string>
     <string name="settings_transfers_queue_search_sub">실시간 속도, 지연 이유, 부분 .1337part 파일 및 재개 제어 확인</string>
     <string name="thumbs_db_settings_card_sub">미러링된 패키지 바이너리 썸네일 1337db 데이터베이스를 저장하는 로컬 폴더입니다. (이미지나 원격 공유 팩은 절대 삭제하지 마세요)</string>
@@ -1072,6 +1074,10 @@
     <string name="settings_sync_conflict_skip">충돌 파일 건너뛰기</string>
     <string name="settings_network_history_retention_title">전송 및 작업 기록 보관</string>
     <string name="settings_network_history_retention_sub">완료되거나 실패한 항목이 전송 대기열 기록에 유지되는 기간입니다.</string>
+    <string name="settings_history_save_title">전송 및 작업 기록 저장</string>
+    <string name="settings_history_save_sub">완료 및 실패한 전송, 편집, 변환 로그를 유지합니다. 기능을 끄면 파일 삭제 없이 저장된 로그가 즉시 지워집니다.</string>
+    <string name="settings_history_exclude_private_title">숨김 및 보관함 항목 제외</string>
+    <string name="settings_history_exclude_private_sub">기록에서 .nomedia 폴더, 숨김 연결된 LAN 공유, Cryptomator 보관함 및 잠긴 폴더를 숨깁니다.</string>
     <string name="settings_history_retention_1d">24시간</string>
     <string name="settings_history_retention_7d">7일</string>
     <string name="settings_history_retention_30d">30일(기본값)</string>
@@ -1148,4 +1154,38 @@
     <string name="thumb_hash_threshold_16mb">최대 16 MiB까지 전체 SHA-256</string>
     <string name="thumb_hash_threshold_64mb">최대 64 MiB까지 전체 SHA-256</string>
     <string name="thumb_hash_threshold_always_full">항상 전체 SHA-256 읽기</string>
+    <string name="feature_volume_booster_title">볼륨 부스터 &amp; 안티 클립 가드</string>
+    <string name="feature_volume_booster_desc">소프트 니 리미터, 헤드셋 안전 초기화 및 빠른 설정 타일이 포함된 최대 +15 dB 앱 내 및 외부 앱 LoudnessEnhancer 부스터</string>
+    <string name="drawer_item_volume_booster">볼륨 부스터</string>
+    <string name="drawer_sub_volume_booster">앱 내 &amp; 시스템 부스트 (+15 dB)</string>
+    <string name="booster_qs_tile_label">볼륨 부스트</string>
+    <string name="booster_qs_tile_off">꺼짐</string>
+    <string name="booster_qs_tile_disabled">숨김</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW 카메라</string>
+    <string name="feature_pro_raw_camera_desc">수동 Camera2 DNG RAW 캡처, 비비닝 50/200 MP, Log/HLG 10비트 .cube LUT 비디오 및 OEM 200 MP 자동 수집 브리지</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW 카메라</string>
+    <string name="drawer_sub_pro_raw_camera">수동 DNG, 50/200 MP, Log/HLG LUT 비디오</string>
+    <string name="shortcut_pro_camera_short">Pro 카메라</string>
+    <string name="shortcut_pro_camera_long">Pro RAW 카메라 열기</string>
+    <string name="leveler_qs_tile_label">미디어 레벨러</string>
+    <string name="leveler_qs_tile_off">꺼짐</string>
+    <string name="leveler_qs_tile_disabled">숨김</string>
+    <string name="leveler_qs_tile_card_title">미디어 레벨러 타일</string>
+    <string name="leveler_qs_tile_card_sub">Android 빠른 설정에서 마지막으로 활성화한 라이브 레벨러 사전 설정을 직접 전환하세요</string>
+    <string name="settings_opened_brightness_title">미디어 열기 시 밝기</string>
+    <string name="settings_opened_brightness_sub">사진, RAW 또는 동영상을 볼 때 적용되는 창 밝기 (종료 시 자동으로 복원됨)</string>
+    <string name="settings_opened_brightness_system_label">시스템 기본값</string>
+    <string name="settings_opened_brightness_system_sub">왼쪽 가장자리 드래그로 조정하기 전까지 기기 밝기 따르기</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">항상 100%</string>
+    <string name="settings_opened_brightness_100_sub">모든 사진, RAW 및 동영상을 최대 밝기로 열기</string>
+    <string name="settings_opened_brightness_custom_label">사용자 지정 고정 수준</string>
+    <string name="settings_opened_brightness_custom_sub">모든 미디어 항목을 고정된 밝기 비율로 열기</string>
+    <string name="settings_opened_brightness_remember_label">마지막 뷰어 수준 기억</string>
+    <string name="settings_opened_brightness_remember_sub">뷰어 내에서 마지막으로 드래그한 밝기를 다시 적용</string>
+    <string name="settings_opened_brightness_custom_slider">사용자 지정 밝기: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">수평 드래그 미세 탐색</string>
+    <string name="settings_video_drag_seek_sub">다음/이전 미디어로 스와이프하는 대신 재생 중인 영상에서 좌우로 드래그하여 위치 이동</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">볼륨 크게 키로 100% 이상 부스트</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">하드웨어 볼륨 크게 키로 뷰어 내에서 100%를 넘어 최대 200%까지 10% 단위로 부스트 가능</string>
 </resources>

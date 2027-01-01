@@ -25,9 +25,14 @@ import com.danielsapps.suite1337.core.gallery.FileTransferManager
 import com.danielsapps.suite1337.core.gallery.GalleryFileOperations
 import com.danielsapps.suite1337.core.gallery.GalleryFolder
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.gallery.GallerySortComparators
+import com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge
 import com.danielsapps.suite1337.core.gallery.MediaStoreRepository
 import com.danielsapps.suite1337.core.gallery.RecycleBinManager
 import com.danielsapps.suite1337.core.gallery.TiffPageHelper
+import com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import com.danielsapps.suite1337.core.media.ImageFormatTranscoder
 import com.danielsapps.suite1337.core.media.ImageOutputFormat
 import com.danielsapps.suite1337.core.media.MediaFormatRegistry
@@ -93,6 +98,7 @@ data class MediaViewerUiState(
     val activeTags: List<MediaTagEntity> = emptyList(),
     val favoriteUris: Set<String> = emptySet(),
     val videoScaleMode: VideoScaleMode = VideoScaleMode.FIT,
+    val videoChapters: List<com.danielsapps.suite1337.core.player.MediaChapter> = emptyList(),
     val abLoop: AbLoopState = AbLoopState(),
     val tiffState: TiffPageState = TiffPageState(),
     val motionPhotoUri: Uri? = null,
@@ -146,16 +152,23 @@ class MediaViewerViewModel(
     internal val folderAudioSessionController: com.danielsapps.suite1337.core.player.FolderAudioSessionController? = null,
     internal val exportDestinationManager: com.danielsapps.suite1337.core.storage.ExportDestinationManager? = null,
     internal val remoteStorageCoordinatorProvider: (() -> com.danielsapps.suite1337.core.remote.RemoteStorageCoordinator?)? = null,
-    internal val memoryCacheEvictor: (MemoryCache.Key) -> Unit = {}
+    internal val memoryCacheEvictor: (MemoryCache.Key) -> Unit = {},
+    private val coroutineScopeOverride: CoroutineScope? = null
 ) : ViewModel() {
+    internal val vmScope: CoroutineScope = coroutineScopeOverride ?: viewModelScope
     internal val isExplorerSession: Boolean = ExplorerMediaGalleryBridge.isSessionScope(bucketId)
+    internal val initialGallerySession: GalleryViewerSessionBridge.GalleryViewerSession? =
+        if (isExplorerSession) null else GalleryViewerSessionBridge.getSession(bucketId)
+    internal val boundGallerySessionToken: String? = initialGallerySession?.sessionToken
     val viewerReturnScopeKey: String = when {
         isExplorerSession -> bucketId
+        initialGallerySession != null -> initialGallerySession.sourceScopeKey
         bucketId == ALL_MEDIA_SCOPE -> "gallery:all_media"
         else -> "gallery:folder:$bucketId"
     }
     val ephemeralPhotoLoader: EphemeralViewerPhotoLoader = EphemeralViewerPhotoLoader(memoryCacheEvictor = memoryCacheEvictor)
     internal var pendingTrashRollbackIds: List<String> = emptyList()
+    internal var pendingSystemDeleteItem: GalleryMediaItem? = null
 
     val hybridPlayer = HybridMediaPlayer(
         context = appContext,
@@ -180,6 +193,7 @@ class MediaViewerViewModel(
     internal val pendingCropWriteSenderFlow = MutableStateFlow<IntentSender?>(null)
     internal var pendingCropWriteRetry: PendingCropWriteRetry? = null
     internal val videoScaleModeFlow = MutableStateFlow(VideoScaleMode.FIT)
+    internal val videoChaptersFlow = MutableStateFlow<List<com.danielsapps.suite1337.core.player.MediaChapter>>(emptyList())
     internal val abLoopFlow = MutableStateFlow(AbLoopState())
 
     internal var activeVideoUri: Uri? = null
@@ -187,6 +201,7 @@ class MediaViewerViewModel(
     internal var lastViewerProgressPersistMs: Long = 0L
     internal var inspectJob: Job? = null
     internal var tiffJob: Job? = null
+    internal var chapterJob: Job? = null
     internal var motionProbeJob: Job? = null
     internal var qrScanJob: Job? = null
     internal var positionPollJob: Job? = null
@@ -200,80 +215,51 @@ class MediaViewerViewModel(
         isExplorerSession -> ExplorerMediaGalleryBridge.sessionRevisions.map {
             ExplorerMediaGalleryBridge.getSession(bucketId)?.lazyMediaItems.orEmpty()
         }
+        // Gallery sessions lock the pager to the exact sorted & filtered media-only list published by
+        // the originating grid so MediaStore default queries can never overwrite swipe order.
+        initialGallerySession != null && boundGallerySessionToken != null ->
+            GalleryViewerSessionBridge.observeSessionItems(bucketId, boundGallerySessionToken)
+                .map { it.orEmpty() }
+        GalleryViewerSessionBridge.isSessionScope(bucketId) -> flowOf(emptyList())
         bucketId == ALL_MEDIA_SCOPE -> repository.observeAllMedia()
         else -> repository.observeMediaInFolder(bucketId = bucketId)
     }
 
-    /** Pager start page: the bridge's initialIndex for Explorer sessions, else id/uri/name match. */
+    fun initialItemsSnapshot(): List<GalleryMediaItem> = when {
+        isExplorerSession -> ExplorerMediaGalleryBridge.getSession(bucketId)?.lazyMediaItems.orEmpty()
+        initialGallerySession != null -> initialGallerySession.items
+        else -> emptyList()
+    }
+
+    /** Pager start page: exact session/URI match first, then id/displayName fallback. */
     fun resolveInitialPage(items: List<GalleryMediaItem>, initialItemId: String): Int {
         if (items.isEmpty()) return 0
         if (isExplorerSession) {
             val sessionIdx = ExplorerMediaGalleryBridge.getSession(bucketId)?.initialIndex
             if (sessionIdx != null && sessionIdx in items.indices) return sessionIdx
         }
+        val gSession = initialGallerySession
+        if (gSession != null) {
+            if (gSession.initialUri.isNotBlank()) {
+                val bySessionUri = items.indexOfFirst { runCatching { it.uri.toString() }.getOrNull() == gSession.initialUri }
+                if (bySessionUri >= 0) return bySessionUri
+            }
+            val byUri = items.indexOfFirst { runCatching { it.uri.toString() }.getOrNull() == initialItemId }
+            if (byUri >= 0) return byUri
+            val byId = items.indexOfFirst { it.id == initialItemId || it.id == gSession.initialItemId }
+            if (byId >= 0) return byId
+            if (gSession.initialIndex in items.indices) return gSession.initialIndex
+        }
+        val byUri = items.indexOfFirst { runCatching { it.uri.toString() }.getOrNull() == initialItemId }
+        if (byUri >= 0) return byUri
         return items.indexOfFirst {
-            it.id == initialItemId || it.uri.toString() == initialItemId || it.displayName == initialItemId
+            it.id == initialItemId || it.displayName == initialItemId
         }.coerceAtLeast(0)
     }
 
-    internal fun buildStandaloneItem(uri: Uri, mimeHint: String?): GalleryMediaItem {
-        val localFile = if (uri.scheme == "file" && !uri.path.isNullOrBlank()) java.io.File(uri.path!!) else null
-        var displayName: String? = localFile?.name
-        var sizeBytes = localFile?.length() ?: 0L
-        runCatching {
-            appContext.contentResolver.query(
-                uri,
-                arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
-                null,
-                null,
-                null
-            )?.use { cursor ->
-                if (cursor.moveToFirst()) {
-                    val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
-                    if (nameIdx >= 0 && displayName.isNullOrBlank()) displayName = cursor.getString(nameIdx)
-                    if (sizeIdx >= 0 && !cursor.isNull(sizeIdx) && sizeBytes <= 0L) sizeBytes = cursor.getLong(sizeIdx)
-                }
-            }
-        }
-        val cleanName = displayName?.takeIf { it.isNotBlank() }
-            ?: uri.lastPathSegment?.substringAfterLast('/')?.ifBlank { null }
-            ?: "shared_media"
-        val resolvedMime = mimeHint?.takeIf { it.isNotBlank() && it != "*/*" }
-            ?: runCatching { appContext.contentResolver.getType(uri) }.getOrNull().orEmpty()
-        val ext = cleanName.substringAfterLast('.', "").lowercase()
-            .ifBlank {
-                MediaFormatRegistry.fromMimeType(resolvedMime)?.extension.orEmpty()
-            }
-        val spec = MediaFormatRegistry.resolve(fileName = cleanName, extension = ext.ifBlank { null }, mimeType = resolvedMime.ifBlank { null })
-        val family = spec?.family ?: when {
-            resolvedMime.startsWith("video/") -> com.danielsapps.suite1337.core.media.MediaFamily.VIDEO
-            resolvedMime.contains("midi") -> com.danielsapps.suite1337.core.media.MediaFamily.MIDI
-            resolvedMime.startsWith("audio/") -> com.danielsapps.suite1337.core.media.MediaFamily.AUDIO
-            else -> com.danielsapps.suite1337.core.media.MediaFamily.IMAGE
-        }
-        val isVideo = family == com.danielsapps.suite1337.core.media.MediaFamily.VIDEO || resolvedMime.startsWith("video/")
-        val parentRel = localFile?.parent?.removePrefix("/storage/emulated/0")?.trim('/') ?: ""
-        return GalleryMediaItem(
-            id = STANDALONE_URI_SCOPE,
-            mediaStoreId = null,
-            uri = uri,
-            displayName = cleanName,
-            mimeType = resolvedMime.ifBlank { spec?.canonicalMime ?: "application/octet-stream" },
-            extension = ext,
-            sizeBytes = sizeBytes,
-            width = 0,
-            height = 0,
-            durationMs = 0L,
-            dateModifiedSec = (localFile?.lastModified() ?: System.currentTimeMillis()) / 1000L,
-            dateTakenMs = localFile?.lastModified() ?: System.currentTimeMillis(),
-            bucketId = STANDALONE_URI_SCOPE,
-            bucketName = appContext.getString(R.string.viewer_opened_media_bucket),
-            relativePath = parentRel,
-            isVideo = isVideo,
-            mediaFamily = family
-        )
-    }
+    internal suspend fun refreshActiveGallerySessionAfterMutation() = refreshActiveGallerySessionAfterMutationExt()
+
+    internal fun buildStandaloneItem(uri: Uri, mimeHint: String?): GalleryMediaItem = buildStandaloneItemExt(uri, mimeHint)
 
     internal val activeTagsFlow = activeItemUriFlow.flatMapLatest { uri ->
         if (uri != null && mediaTagDao != null) {
@@ -324,14 +310,14 @@ class MediaViewerViewModel(
             motionPhotoFlow,
             activeTagsFlow,
             favoriteUrisFlow,
-            videoScaleModeFlow,
+            combine(videoScaleModeFlow, videoChaptersFlow) { sm, ch -> sm to ch },
             combine(
                 combine(abLoopFlow, qrScanStateFlow, autoTagStateFlow) { ab, qr, ai -> Triple(ab, qr, ai) },
                 cropRefreshEpochFlow,
                 pendingCropWriteSenderFlow
             ) { tri, cropEpoch, cropSender -> Triple(tri, cropEpoch, cropSender) }
-        ) { motionPair, tags, favs, scaleMode, outer ->
-            Extras(motionPair, tags, favs, scaleMode, outer.first.first, outer.first.second, outer.first.third, outer.second, outer.third)
+        ) { motionPair, tags, favs, scaleAndChapters, outer ->
+            Extras(motionPair, tags, favs, scaleAndChapters.first, scaleAndChapters.second, outer.first.first, outer.first.second, outer.first.third, outer.second, outer.third)
         }
     ) { first, second, extras ->
         MediaViewerUiState(
@@ -342,6 +328,7 @@ class MediaViewerViewModel(
             activeTags = extras.tags,
             favoriteUris = extras.favs,
             videoScaleMode = extras.scaleMode,
+            videoChapters = extras.chapters,
             abLoop = extras.abLoop,
             tiffState = second.a,
             motionPhotoUri = extras.motionPair.first,
@@ -358,13 +345,15 @@ class MediaViewerViewModel(
             pendingCropWriteIntentSender = extras.pendingCropWriteSender
         )
     }.stateIn(
-        scope = viewModelScope,
+        scope = vmScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = MediaViewerUiState()
+        initialValue = MediaViewerUiState(items = initialItemsSnapshot())
     )
 
     init {
-        if (isExplorerSession) hybridPlayer.setEphemeralExplorerMode(true, mountRegistryProvider)
+        if (isExplorerSession || initialGallerySession?.hasRemoteStreamItems == true) {
+            hybridPlayer.setEphemeralExplorerMode(true, mountRegistryProvider)
+        }
         startPositionPolling()
     }
 
@@ -374,20 +363,28 @@ class MediaViewerViewModel(
 
     fun notifyViewerPageSettled(item: GalleryMediaItem?) {
         if (item == null) return
+        val uriStr = runCatching { item.uri.toString() }.getOrNull()
         if (isExplorerSession) {
             ExplorerMediaGalleryBridge.recordPageSettled(bucketId, item)
+            if (ViewerReturnScrollCoordinator.Default.hasActiveAlias(bucketId)) {
+                ViewerReturnScrollCoordinator.Default.onViewerItemSettled(bucketId, item.id, uriStr)
+            }
         } else {
-            com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
-                .onViewerItemSettled(viewerReturnScopeKey, item.id)
+            ViewerReturnScrollCoordinator.Default
+                .onViewerItemSettled(viewerReturnScopeKey, item.id, uriStr)
         }
     }
 
     fun notifyViewerClosing(currentItem: GalleryMediaItem?) {
+        val uriStr = currentItem?.let { runCatching { it.uri.toString() }.getOrNull() }
         if (isExplorerSession) {
             ExplorerMediaGalleryBridge.recordViewerClosing(bucketId, currentItem)
+            if (ViewerReturnScrollCoordinator.Default.hasActiveAlias(bucketId)) {
+                ViewerReturnScrollCoordinator.Default.onViewerClosing(bucketId, currentItem?.id, uriStr)
+            }
         } else {
-            com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
-                .onViewerClosing(viewerReturnScopeKey, currentItem?.id)
+            ViewerReturnScrollCoordinator.Default
+                .onViewerClosing(viewerReturnScopeKey, currentItem?.id, uriStr)
         }
     }
 
@@ -405,7 +402,7 @@ class MediaViewerViewModel(
 
     internal fun startPositionPolling() {
         positionPollJob?.cancel()
-        positionPollJob = viewModelScope.launch {
+        positionPollJob = vmScope.launch {
             hybridPlayer.state
                 .map { it.uri != null && it.isPlaying }
                 .distinctUntilChanged()
@@ -457,8 +454,21 @@ class MediaViewerViewModel(
                 activeVideoUri = item.uri
                 activeVideoItem = item
                 lastViewerProgressPersistMs = System.currentTimeMillis()
+                if (ExplorerMediaGalleryBridge.isExplorerCustomStreamUri(runCatching { item.uri.toString() }.getOrNull())) {
+                    hybridPlayer.setEphemeralExplorerMode(true, mountRegistryProvider)
+                }
                 hybridPlayer.setAudioOnlyMode(false)
+                chapterJob?.cancel()
+                videoChaptersFlow.value = emptyList()
                 if (item.isVideo) {
+                    chapterJob = viewModelScope.launch {
+                        val chs = runCatching {
+                            com.danielsapps.suite1337.core.player.ChapterExtractor.extractChapters(
+                                appContext, item.uri, item.extension, item.durationMs
+                            )
+                        }.getOrDefault(emptyList())
+                        if (activeVideoUri == item.uri) videoChaptersFlow.value = chs
+                    }
                     val handoff = folderAudioSessionController?.takeOverVideoForViewer(item.uri)
                     if (handoff != null) {
                         hybridPlayer.load(
@@ -668,6 +678,18 @@ class MediaViewerViewModel(
     fun selectAudioTrack(option: PlayerTrackOption) = selectAudioTrackExt(option)
     fun selectSubtitleTrack(option: PlayerTrackOption?) = selectSubtitleTrackExt(option)
     fun toggleVideoScaleMode() = toggleVideoScaleModeExt()
+    fun cycleVideoScaleMode(): VideoScaleMode = cycleVideoScaleModeExt()
+    fun setAudioDelayMs(delayMs: Long) = setAudioDelayMsExt(delayMs)
+    fun stepAudioDelayMs(deltaMs: Long) = stepAudioDelayMsExt(deltaMs)
+    fun setSubtitleDelayMs(delayMs: Long) = setSubtitleDelayMsExt(delayMs)
+    fun stepSubtitleDelayMs(deltaMs: Long) = stepSubtitleDelayMsExt(deltaMs)
+    fun setLiveLevelerConfig(
+        config: com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig,
+        hardwareDpActive: Boolean = false
+    ) = setLiveLevelerConfigExt(config, hardwareDpActive)
+    fun setVlcOverAmplifiedVolume(percent: Int) = setVlcOverAmplifiedVolumeExt(percent)
+    fun setVideoHorizontalDragSeekEnabled(enabled: Boolean) = setVideoHorizontalDragSeekEnabledExt(enabled)
+    fun setRememberedViewerBrightnessPercent(percent: Int) = setRememberedViewerBrightnessPercentExt(percent)
     fun setAbLoopStart() = setAbLoopStartExt()
     fun setAbLoopEnd() = setAbLoopEndExt()
     fun toggleAbLoop() = toggleAbLoopExt()
@@ -693,15 +715,8 @@ class MediaViewerViewModel(
         kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
             runCatching {
                 com.danielsapps.suite1337.core.player.VideoAudioProgressSync.recordProgress(
-                    progressStore = store,
-                    mediaUri = uriStr,
-                    bucketId = item.bucketId,
-                    title = item.displayName,
-                    positionMs = posMs,
-                    durationMs = durMs,
-                    playbackSpeed = speed,
-                    isAudiobookMode = false,
-                    markPausedNow = markPausedNow
+                    store, uriStr, item.bucketId, item.displayName, posMs, durMs, speed,
+                    isAudiobookMode = false, markPausedNow = markPausedNow
                 )
             }
         }
@@ -710,13 +725,11 @@ class MediaViewerViewModel(
     override fun onCleared() {
         persistActiveVideoProgress(markPausedNow = true)
         super.onCleared()
-        positionPollJob?.cancel()
-        inspectJob?.cancel()
-        tiffJob?.cancel()
-        motionProbeJob?.cancel()
-        qrScanJob?.cancel()
+        positionPollJob?.cancel(); inspectJob?.cancel(); tiffJob?.cancel()
+        chapterJob?.cancel(); motionProbeJob?.cancel(); qrScanJob?.cancel()
         ephemeralPhotoLoader.purgeAll()
         if (isExplorerSession) ExplorerMediaGalleryBridge.releaseSession(bucketId)
+        GalleryViewerSessionBridge.releaseSession(bucketId, boundGallerySessionToken)
         hybridPlayer.release()
     }
 
@@ -727,6 +740,7 @@ class MediaViewerViewModel(
         val tags: List<MediaTagEntity>,
         val favs: Set<String>,
         val scaleMode: VideoScaleMode,
+        val chapters: List<com.danielsapps.suite1337.core.player.MediaChapter>,
         val abLoop: AbLoopState,
         val qrState: Pair<Boolean, QrScanResult?>,
         val autoTagState: Pair<Boolean, Boolean>,
@@ -739,23 +753,14 @@ class MediaViewerViewModel(
         const val STANDALONE_URI_SCOPE = "__STANDALONE_URI__"
 
         fun factory(
-            context: Context,
-            bucketId: String,
-            repository: MediaStoreRepository,
-            fileOperations: GalleryFileOperations,
-            inspector: MediaInspector,
-            recycleBinManager: RecycleBinManager? = null,
-            settingsPreferences: AppSettingsPreferences? = null,
-            motionPhotoExtractor: MotionPhotoExtractor? = null,
-            fileTransferManager: FileTransferManager? = null,
-            mediaTagDao: MediaTagDao? = null,
-            metadataCacheDao: MediaMetadataCacheDao? = null,
-            batchRenameDateFixer: BatchRenameDateFixer? = null,
-            scopedStorage: ScopedMediaStorage? = null,
-            imageFormatTranscoder: ImageFormatTranscoder? = null,
-            localAiImageEngine: LocalAiImageEngine? = null,
-            localAiModelRepository: LocalAiModelRepository? = null,
-            standaloneUri: Uri? = null,
+            context: Context, bucketId: String, repository: MediaStoreRepository,
+            fileOperations: GalleryFileOperations, inspector: MediaInspector,
+            recycleBinManager: RecycleBinManager? = null, settingsPreferences: AppSettingsPreferences? = null,
+            motionPhotoExtractor: MotionPhotoExtractor? = null, fileTransferManager: FileTransferManager? = null,
+            mediaTagDao: MediaTagDao? = null, metadataCacheDao: MediaMetadataCacheDao? = null,
+            batchRenameDateFixer: BatchRenameDateFixer? = null, scopedStorage: ScopedMediaStorage? = null,
+            imageFormatTranscoder: ImageFormatTranscoder? = null, localAiImageEngine: LocalAiImageEngine? = null,
+            localAiModelRepository: LocalAiModelRepository? = null, standaloneUri: Uri? = null,
             standaloneMimeType: String? = null,
             jellyfinStreamFactoryProvider: (() -> JellyfinMedia3StreamFactory?)? = null,
             mountRegistryProvider: (() -> MountRegistry?)? = null,

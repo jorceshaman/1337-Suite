@@ -101,8 +101,18 @@ enum class ActivePlayerEngine(@param:StringRes @get:StringRes val labelRes: Int)
 }
 
 enum class VideoScaleMode(@param:StringRes @get:StringRes val labelRes: Int) {
+    BEST_FIT(R.string.player_scale_best_fit),
     FIT(R.string.player_scale_fit),
-    ZOOM_TO_FILL(R.string.player_scale_zoom_fill)
+    ZOOM_TO_FILL(R.string.player_scale_zoom_fill),
+    STRETCH(R.string.player_scale_stretch),
+    RATIO_16_9(R.string.player_scale_16_9),
+    RATIO_4_3(R.string.player_scale_4_3),
+    ORIGINAL_1_1(R.string.player_scale_original_1_1);
+
+    fun nextMode(): VideoScaleMode {
+        val all = entries
+        return all[(ordinal + 1) % all.size]
+    }
 }
 
 /**
@@ -135,8 +145,13 @@ data class HybridPlayerState(
     val positionMs: Long = 0L,
     val durationMs: Long = 0L,
     val playbackSpeed: Float = 1.0f,
+    val pitchSemitones: Float = 0f,
+    val tune432Hz: Boolean = false,
     val isMuted: Boolean = false,
     val videoScaleMode: VideoScaleMode = VideoScaleMode.FIT,
+    val audioDelayMs: Long = 0L,
+    val subtitleDelayMs: Long = 0L,
+    val vlcVolumePercent: Int = 100,
     val audioSessionId: Int = AudioManager.AUDIO_SESSION_ID_GENERATE,
     val audioTracks: List<PlayerTrackOption> = emptyList(),
     val subtitleTracks: List<PlayerTrackOption> = emptyList(),
@@ -216,6 +231,12 @@ class HybridMediaPlayer(
     internal var attachedExoView: PlayerView? = null
     internal var attachedExoTextureView: android.view.TextureView? = null
     internal var attachedExoSubtitleView: androidx.media3.ui.SubtitleView? = null
+    internal val effectiveChannelProcessor: ChannelBalanceAndGainAudioProcessor =
+        channelProcessor ?: ChannelBalanceAndGainAudioProcessor().apply { softLimiterEnabled = false }
+    internal var liveLevelerConfig: com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig =
+        com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig()
+    internal var vlcVolumePercent: Int = 100
+    internal var pendingSubtitleCueRunnable: Runnable? = null
 
     internal var libVlc: LibVLC? = null
     internal var vlcPlayer: VlcMediaPlayer? = null
@@ -264,7 +285,7 @@ class HybridMediaPlayer(
             AudioManager.AUDIOFOCUS_GAIN -> {
                 if (!_state.value.isMuted) {
                     if (_state.value.activeEngine == ActivePlayerEngine.LIB_VLC) {
-                        runCatching { vlcPlayer?.volume = 100 }
+                        runCatching { vlcPlayer?.volume = vlcVolumePercent.coerceIn(0, 200) }
                     } else if (_state.value.activeEngine == ActivePlayerEngine.ANDROID_MIDI) {
                         runCatching { midiPlayer?.setVolume(1.0f, 1.0f) }
                     }
@@ -667,10 +688,19 @@ class HybridMediaPlayer(
     fun playWithSmoothFade(enabled: Boolean) = runOnMainImmediateOrLaunch { playWithSmoothFadeExt(enabled) }
     fun pauseWithSmoothFade(enabled: Boolean) = runOnMainImmediateOrLaunch { pauseWithSmoothFadeExt(enabled) }
     fun togglePlayPause() = runOnMainImmediateOrLaunch { togglePlayPauseExt() }
+    fun setPitchSemitones(semitones: Float) = runOnMainImmediateOrLaunch { setPitchSemitonesExt(semitones) }
+    fun setTune432Hz(enabled: Boolean) = runOnMainImmediateOrLaunch { setTune432HzExt(enabled) }
     fun seekTo(positionMs: Long) = runOnMainImmediateOrLaunch { seekToExt(positionMs) }
     fun setPlaybackSpeed(speed: Float) = runOnMainImmediateOrLaunch { setPlaybackSpeedExt(speed) }
     fun setMuted(muted: Boolean) = runOnMainImmediateOrLaunch { setMutedExt(muted) }
     fun toggleMute() = runOnMainImmediateOrLaunch { setMutedExt(!_state.value.isMuted) }
+    fun setLiveLevelerConfig(
+        config: com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig,
+        hardwareDpActive: Boolean = false
+    ) = runOnMainImmediateOrLaunch { setLiveLevelerConfigExt(config, hardwareDpActive) }
+    fun setVlcOverAmplifiedVolume(percent: Int) = runOnMainImmediateOrLaunch { setVlcOverAmplifiedVolumeExt(percent) }
+    fun setAudioDelayMs(delayMs: Long) = runOnMainImmediateOrLaunch { setAudioDelayMsExt(delayMs) }
+    fun setSubtitleDelayMs(delayMs: Long) = runOnMainImmediateOrLaunch { setSubtitleDelayMsExt(delayMs) }
     fun selectAudioTrack(option: PlayerTrackOption) = runOnMainImmediateOrLaunch { selectAudioTrackExt(option) }
     fun selectSubtitleTrack(option: PlayerTrackOption?) = runOnMainImmediateOrLaunch { selectSubtitleTrackExt(option) }
     fun currentPositionMs(): Long = currentPositionMsExt()

@@ -108,7 +108,39 @@ internal class AppContainerAiAndSyncWiring(
     val isLocalAiModelRepositoryInitialized: Boolean get() = localAiModelRepositoryLazy.isInitialized()
 
     val localAiImageEngine: LocalAiImageEngine by lazy {
-        LocalAiImageEngine(appContext, localAiModelRepository, onnxSessionPool, host.appDatabase.mediaTagDao(), host.exportDestinationManager, host.imageFormatTranscoder)
+        LocalAiImageEngine(
+            context = appContext,
+            modelRepository = localAiModelRepository,
+            sessionPool = onnxSessionPool,
+            mediaTagDao = host.appDatabase.mediaTagDao(),
+            exportDestinationManager = host.exportDestinationManager,
+            imageTranscoder = host.imageFormatTranscoder,
+            mediaClipEmbeddingDao = host.appDatabase.mediaClipEmbeddingDao()
+        )
+    }
+    val clipTextEncoderEngine: com.danielsapps.suite1337.core.ai.local.ClipTextEncoderEngine by lazy {
+        com.danielsapps.suite1337.core.ai.local.ClipTextEncoderEngine(localAiModelRepository, onnxSessionPool)
+    }
+    val videoSpokenSearchIndexer: com.danielsapps.suite1337.core.ai.speech.VideoSpokenSearchIndexer by lazy {
+        com.danielsapps.suite1337.core.ai.speech.VideoSpokenSearchIndexer(host.appDatabase.videoTranscriptIndexDao())
+    }
+    val voiceMemoEncoder: com.danielsapps.suite1337.core.studio.audio.VoiceMemoEncoder by lazy {
+        com.danielsapps.suite1337.core.studio.audio.VoiceMemoEncoder(
+            context = appContext,
+            modelRepository = localAiModelRepository,
+            sessionPool = onnxSessionPool,
+            exportDestinationManager = host.exportDestinationManager,
+            editConversionRegistry = host.unifiedEditConversionRegistry
+        )
+    }
+    val offlineVoiceDictationEngine: com.danielsapps.suite1337.core.studio.audio.OfflineVoiceDictationEngine by lazy {
+        com.danielsapps.suite1337.core.studio.audio.OfflineVoiceDictationEngine(
+            modelRepository = localAiModelRepository,
+            sessionPool = onnxSessionPool,
+            onnxTranscriber = onnxSpeechTranscriber,
+            openAiAdapter = openAiCompatibleAiAdapter,
+            privacyGuard = cloudAiPrivacyGuard
+        )
     }
     val aiImageEnhancerEngine: AiImageEnhancerEngine by lazy {
         AiImageEnhancerEngine(appContext, localAiModelRepository, onnxSessionPool, localAiImageEngine, host.exportDestinationManager, iopaintApiClient, host.appSettingsPreferences, availableRamGate)
@@ -174,6 +206,9 @@ internal class AppContainerAiAndSyncWiring(
             openAiCompatibleByokAdapter, host.appDatabase.mediaTagDao(), host.appDatabase.mediaMetadataCacheDao()
         )
     }
+    val aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine by lazy {
+        com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine(aiVisionAndCloudCoordinator)
+    }
 
     val secretVault: SecretVault by lazy { AndroidKeystoreSecretVault(appContext) }
 
@@ -210,7 +245,8 @@ internal class AppContainerAiAndSyncWiring(
             host.mediaJobRouter,
             host.editConversionNotificationController,
             ebookToM4bGeneratorProvider = { ebookToM4bGenerator },
-            localAiImageEngineProvider = { localAiImageEngine }
+            localAiImageEngineProvider = { localAiImageEngine },
+            soundFontPathProvider = { host.appSettingsPreferences.settingsState.value.midiSoundFontPath }
         )
     }
     val cryptomatorVaultManagerLazy = lazy {
@@ -395,6 +431,35 @@ internal class AppContainerAiAndSyncWiring(
             scheduler = multiLaneJobScheduler
         )
     }
+    val photoLookRepository: com.danielsapps.suite1337.core.studio.photo.stack.PhotoLookRepository by lazy {
+        com.danielsapps.suite1337.core.studio.photo.stack.PhotoLookRepository(
+            storageFile = File(appContext.filesDir, "photo_looks_v1.json")
+        )
+    }
+    val photoStackSidecarStore: com.danielsapps.suite1337.core.studio.photo.stack.PhotoStackSidecarStore by lazy {
+        com.danielsapps.suite1337.core.studio.photo.stack.PhotoStackSidecarStore(appContext)
+    }
+    val photoStackExportManager: com.danielsapps.suite1337.core.studio.photo.stack.PhotoStackExportManager by lazy {
+        com.danielsapps.suite1337.core.studio.photo.stack.PhotoStackExportManager(
+            context = appContext,
+            exportDestinationManager = host.exportDestinationManager,
+            sidecarStore = photoStackSidecarStore,
+            editConversionRegistry = host.unifiedEditConversionRegistry,
+            transcoder = host.imageFormatTranscoder,
+            mountRegistryProvider = { mountRegistry },
+            remoteStorageCoordinatorProvider = { host.remoteStorageCoordinator },
+            mirroredThumbDbStoreProvider = { host.remoteStorageCoordinator.mirroredThumbDbStore },
+            localAiImageEngineProvider = { localAiImageEngine },
+            localAiModelRepositoryProvider = { localAiModelRepository },
+            onMediaSaved = { host.mediaStoreRepository.refresh() }
+        )
+    }
+    val photoStackBatchApplier: com.danielsapps.suite1337.core.studio.photo.stack.PhotoStackBatchApplier by lazy {
+        com.danielsapps.suite1337.core.studio.photo.stack.PhotoStackBatchApplier(
+            exportManager = photoStackExportManager,
+            editConversionRegistry = host.unifiedEditConversionRegistry
+        )
+    }
     val suiteBackupManager: SuiteBackupManager by lazy {
         SuiteBackupManager(
             AndroidSuiteBackupDataSource(
@@ -409,7 +474,8 @@ internal class AppContainerAiAndSyncWiring(
                 audiobookDao = host.appDatabase.audiobookDao(),
                 includedNetworkGalleryFolderDao = host.appDatabase.includedNetworkGalleryFolderDao(),
                 readAlongDao = host.appDatabase.readAlongDao(),
-                pdfSignatureStampVault = com.danielsapps.suite1337.core.pdf.security.PdfSignatureStampVault(secretVault)
+                pdfSignatureStampVault = com.danielsapps.suite1337.core.pdf.security.PdfSignatureStampVault(secretVault),
+                photoLookRepository = photoLookRepository
             )
         )
     }

@@ -203,6 +203,9 @@ object ExplorerEntryClassifier {
     /** Returns packed metadata: low 8 bits = `baseIconOrdinal`, bit 8 = `isVisualMedia`, bit 9 = `isVideo`. */
     fun classifyMeta(name: String, isDirectory: Boolean, mimeHint: String? = null): Int {
         if (isDirectory) return ExplorerBaseIconType.FOLDER.ordinal
+        if (endsWithIgnoreCase(name, ".1337layers")) {
+            return ExplorerBaseIconType.IMAGE.ordinal or META_VISUAL
+        }
         val lastDot = name.lastIndexOf('.')
         if (lastDot > 0 && lastDot < name.length - 1) {
             val extLen = name.length - lastDot - 1

@@ -40,6 +40,7 @@ import com.danielsapps.suite1337.core.player.VideoScaleMode
 import com.danielsapps.suite1337.core.remote.jellyfin.JellyfinMedia3StreamFactory
 import com.danielsapps.suite1337.core.settings.AppSettingsPreferences
 import com.danielsapps.suite1337.core.storage.ScopedMediaStorage
+import kotlinx.coroutines.flow.first
 import com.danielsapps.suite1337.core.ui.UiText
 import com.danielsapps.suite1337.data.local.MediaMetadataCacheDao
 import com.danielsapps.suite1337.data.local.MediaMetadataCacheEntity
@@ -385,14 +386,36 @@ internal fun MediaViewerViewModel.selectAudioTrackExt(option: PlayerTrackOption)
 internal fun MediaViewerViewModel.selectSubtitleTrackExt(option: PlayerTrackOption?) = hybridPlayer.selectSubtitleTrack(option)
 
 internal fun MediaViewerViewModel.toggleVideoScaleModeExt() {
-        val next = if (videoScaleModeFlow.value == VideoScaleMode.FIT) {
-            VideoScaleMode.ZOOM_TO_FILL
-        } else {
-            VideoScaleMode.FIT
-        }
+        val next = videoScaleModeFlow.value.nextMode()
         videoScaleModeFlow.value = next
         hybridPlayer.setVideoScaleMode(next)
     }
+
+internal fun MediaViewerViewModel.cycleVideoScaleModeExt(): VideoScaleMode {
+        val next = videoScaleModeFlow.value.nextMode()
+        videoScaleModeFlow.value = next
+        hybridPlayer.setVideoScaleMode(next)
+        return next
+    }
+
+internal fun MediaViewerViewModel.setAudioDelayMsExt(delayMs: Long) = hybridPlayer.setAudioDelayMs(delayMs)
+internal fun MediaViewerViewModel.stepAudioDelayMsExt(deltaMs: Long) =
+    hybridPlayer.setAudioDelayMs(playerState.value.audioDelayMs + deltaMs)
+internal fun MediaViewerViewModel.setSubtitleDelayMsExt(delayMs: Long) = hybridPlayer.setSubtitleDelayMs(delayMs)
+internal fun MediaViewerViewModel.stepSubtitleDelayMsExt(deltaMs: Long) =
+    hybridPlayer.setSubtitleDelayMs(playerState.value.subtitleDelayMs + deltaMs)
+internal fun MediaViewerViewModel.setLiveLevelerConfigExt(
+    config: com.danielsapps.suite1337.core.media.booster.LiveLevelerConfig,
+    hardwareDpActive: Boolean
+) = hybridPlayer.setLiveLevelerConfig(config, hardwareDpActive = hardwareDpActive)
+internal fun MediaViewerViewModel.setVlcOverAmplifiedVolumeExt(percent: Int) =
+    hybridPlayer.setVlcOverAmplifiedVolume(percent)
+internal fun MediaViewerViewModel.setVideoHorizontalDragSeekEnabledExt(enabled: Boolean) {
+    settingsPreferences?.let { prefs -> viewModelScope.launch { prefs.setVideoHorizontalDragSeekEnabled(enabled) } }
+}
+internal fun MediaViewerViewModel.setRememberedViewerBrightnessPercentExt(percent: Int) {
+    settingsPreferences?.let { prefs -> viewModelScope.launch { prefs.setRememberedViewerBrightnessPercent(percent) } }
+}
 
 internal fun MediaViewerViewModel.setAbLoopStartExt() {
         val pos = hybridPlayer.currentPositionMs()
@@ -474,10 +497,12 @@ internal fun MediaViewerViewModel.moveItemToDestinationExt(item: GalleryMediaIte
             isTransferringFlow.value = false
             repository.refresh()
             if (result.pendingDeleteIntentSender != null) {
+                pendingSystemDeleteItem = item
                 pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
                 statusMessageFlow.value = UiText.StringResource(R.string.viewer_status_confirm_move, destination.displayLabel)
             } else if (result.copiedCount > 0) {
                 if (isExplorerSession) ExplorerMediaGalleryBridge.recordEntryRemoved(bucketId, item.displayName)
+                com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.removeItem(bucketId, item.id, item.uri.toString())
                 com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
                     .recordItemRemovedInViewer(viewerReturnScopeKey, item.id)
                 statusMessageFlow.value = UiText.StringResource(R.string.viewer_status_moved_to, item.displayName, destination.displayLabel)
@@ -522,10 +547,12 @@ internal fun MediaViewerViewModel.moveItemToAlbumExt(item: GalleryMediaItem, alb
             isTransferringFlow.value = false
             repository.refresh()
             if (result.pendingDeleteIntentSender != null) {
+                pendingSystemDeleteItem = item
                 pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
                 statusMessageFlow.value = UiText.StringResource(R.string.viewer_status_confirm_move, albumName)
             } else if (result.copiedCount > 0) {
                 if (isExplorerSession) ExplorerMediaGalleryBridge.recordEntryRemoved(bucketId, item.displayName)
+                com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.removeItem(bucketId, item.id, item.uri.toString())
                 com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
                     .recordItemRemovedInViewer(viewerReturnScopeKey, item.id)
                 statusMessageFlow.value = UiText.StringResource(R.string.viewer_status_moved_to, item.displayName, albumName)
@@ -548,11 +575,13 @@ internal fun MediaViewerViewModel.deleteItemExt(item: GalleryMediaItem) {
                 repository.refresh()
                 if (result.pendingDeleteIntentSender != null) {
                     pendingTrashRollbackIds = result.pendingRollbackEntryIds
+                    pendingSystemDeleteItem = item
                     pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
                     statusMessageFlow.value = UiText.StringResource(R.string.viewer_status_backed_up_bin)
                 } else if (result.backedUpCount > 0) {
                     pendingTrashRollbackIds = emptyList()
                     if (isExplorerSession) ExplorerMediaGalleryBridge.recordEntryRemoved(bucketId, item.displayName)
+                    com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.removeItem(bucketId, item.id, item.uri.toString())
                     com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
                         .recordItemRemovedInViewer(viewerReturnScopeKey, item.id)
                     statusMessageFlow.value = UiText.StringResource(R.string.viewer_status_moved_to_bin, item.displayName)
@@ -567,9 +596,11 @@ internal fun MediaViewerViewModel.deleteItemExt(item: GalleryMediaItem) {
                 isTransferringFlow.value = false
                 repository.refresh()
                 if (result.pendingDeleteIntentSender != null) {
+                    pendingSystemDeleteItem = item
                     pendingDeleteSenderFlow.value = result.pendingDeleteIntentSender
                 } else if (result.deletedDirectlyCount > 0) {
                     if (isExplorerSession) ExplorerMediaGalleryBridge.recordEntryRemoved(bucketId, item.displayName)
+                    com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.removeItem(bucketId, item.id, item.uri.toString())
                     com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
                         .recordItemRemovedInViewer(viewerReturnScopeKey, item.id)
                     statusMessageFlow.value = UiText.StringResource(R.string.viewer_status_deleted, item.displayName)
@@ -582,10 +613,22 @@ internal fun MediaViewerViewModel.deleteItemExt(item: GalleryMediaItem) {
 
 internal fun MediaViewerViewModel.onSystemDeleteCompletedExt(confirmed: Boolean) {
         val rollbackIds = pendingTrashRollbackIds
+        val removedItem = pendingSystemDeleteItem
         pendingTrashRollbackIds = emptyList()
+        pendingSystemDeleteItem = null
         pendingDeleteSenderFlow.value = null
         viewModelScope.launch {
             fileTransferManager?.completePendingMoveMigrations(confirmed)
+            if (confirmed && removedItem != null) {
+                if (isExplorerSession) ExplorerMediaGalleryBridge.recordEntryRemoved(bucketId, removedItem.displayName)
+                com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.removeItem(
+                    bucketId,
+                    removedItem.id,
+                    removedItem.uri.toString()
+                )
+                com.danielsapps.suite1337.core.navigation.ViewerReturnScrollCoordinator.Default
+                    .recordItemRemovedInViewer(viewerReturnScopeKey, removedItem.id)
+            }
             if (!confirmed && rollbackIds.isNotEmpty() && recycleBinManager != null) {
                 recycleBinManager.rollbackPendingTrash(rollbackIds)
             }
@@ -599,4 +642,133 @@ internal fun MediaViewerViewModel.onSystemDeleteCompletedExt(confirmed: Boolean)
 internal fun MediaViewerViewModel.clearStatusMessageExt() {
         statusMessageFlow.value = null
     }
+
+internal fun launchViewerWallpaperPicker(
+    context: Context,
+    resources: android.content.res.Resources,
+    viewModel: MediaViewerViewModel,
+    item: GalleryMediaItem,
+    onError: (String) -> Unit
+) {
+    val grantUri = runCatching { viewModel.resolveGrantableUri(item) }.getOrElse { item.uri }
+    val launched = runCatching {
+        context.startActivity(android.app.WallpaperManager.getInstance(context).getCropAndSetWallpaperIntent(grantUri).apply {
+            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        })
+    }.isSuccess
+    if (!launched) {
+        val fallbackOk = runCatching {
+            val attach = android.content.Intent(android.content.Intent.ACTION_ATTACH_DATA).apply {
+                addCategory(android.content.Intent.CATEGORY_DEFAULT)
+                setDataAndType(grantUri, "image/*")
+                putExtra("mimeType", "image/*")
+                addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(android.content.Intent.createChooser(attach, resources.getString(R.string.viewer_chooser_wallpaper)))
+        }.isSuccess
+        if (!fallbackOk) onError(resources.getString(R.string.viewer_no_wallpaper_picker))
+    }
+}
+
+internal fun launchViewerExternalEditor(
+    context: Context,
+    resources: android.content.res.Resources,
+    viewModel: MediaViewerViewModel,
+    item: GalleryMediaItem,
+    onError: (String) -> Unit
+) {
+    viewModel.pauseVideo()
+    val grantUri = runCatching { viewModel.resolveGrantableUri(item) }.getOrElse { item.uri }
+    val mime = if (item.isVideo) "video/*" else "image/*"
+    val ok = runCatching {
+        val editIntent = android.content.Intent(android.content.Intent.ACTION_EDIT).apply {
+            setDataAndType(grantUri, mime)
+            addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(android.content.Intent.createChooser(editIntent, resources.getString(R.string.viewer_chooser_external_edit)))
+    }.isSuccess
+    if (!ok) onError(resources.getString(R.string.viewer_no_external_editor))
+}
+
+internal suspend fun MediaViewerViewModel.refreshActiveGallerySessionAfterMutationExt() {
+    val token = boundGallerySessionToken ?: return
+    val session = com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.getSession(bucketId) ?: return
+    if (session.isCustomCollection || session.sessionToken != token) return
+    val sortOption = settingsPreferences?.settingsState?.value?.sortOption ?: session.sortOption
+    val raw = runCatching {
+        if (bucketId == MediaViewerViewModel.ALL_MEDIA_SCOPE) {
+            repository.observeAllMedia(
+                filter = session.mediaFilter,
+                searchQuery = session.searchQuery,
+                sortOption = sortOption
+            ).first()
+        } else {
+            repository.observeMediaInFolder(
+                bucketId = bucketId,
+                filter = session.mediaFilter,
+                searchQuery = session.searchQuery,
+                sortOption = sortOption
+            ).first()
+        }
+    }.getOrNull() ?: return
+    val sorted = com.danielsapps.suite1337.core.gallery.GallerySortComparators.sortMediaItems(raw, sortOption)
+    com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.updateSessionItems(bucketId, token, sorted, sortOption)
+}
+
+internal fun MediaViewerViewModel.buildStandaloneItemExt(uri: Uri, mimeHint: String?): GalleryMediaItem {
+    val localFile = if (uri.scheme == "file" && !uri.path.isNullOrBlank()) java.io.File(uri.path!!) else null
+    var displayName: String? = localFile?.name
+    var sizeBytes = localFile?.length() ?: 0L
+    runCatching {
+        appContext.contentResolver.query(
+            uri,
+            arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
+            null,
+            null,
+            null
+        )?.use { cursor ->
+            if (cursor.moveToFirst()) {
+                val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                val sizeIdx = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (nameIdx >= 0 && displayName.isNullOrBlank()) displayName = cursor.getString(nameIdx)
+                if (sizeIdx >= 0 && !cursor.isNull(sizeIdx) && sizeBytes <= 0L) sizeBytes = cursor.getLong(sizeIdx)
+            }
+        }
+    }
+    val cleanName = displayName?.takeIf { it.isNotBlank() }
+        ?: uri.lastPathSegment?.substringAfterLast('/')?.ifBlank { null }
+        ?: "shared_media"
+    val resolvedMime = mimeHint?.takeIf { it.isNotBlank() && it != "*/*" }
+        ?: runCatching { appContext.contentResolver.getType(uri) }.getOrNull().orEmpty()
+    val ext = cleanName.substringAfterLast('.', "").lowercase()
+        .ifBlank { MediaFormatRegistry.fromMimeType(resolvedMime)?.extension.orEmpty() }
+    val spec = MediaFormatRegistry.resolve(fileName = cleanName, extension = ext.ifBlank { null }, mimeType = resolvedMime.ifBlank { null })
+    val family = spec?.family ?: when {
+        resolvedMime.startsWith("video/") -> com.danielsapps.suite1337.core.media.MediaFamily.VIDEO
+        resolvedMime.contains("midi") -> com.danielsapps.suite1337.core.media.MediaFamily.MIDI
+        resolvedMime.startsWith("audio/") -> com.danielsapps.suite1337.core.media.MediaFamily.AUDIO
+        else -> com.danielsapps.suite1337.core.media.MediaFamily.IMAGE
+    }
+    val isVideo = family == com.danielsapps.suite1337.core.media.MediaFamily.VIDEO || resolvedMime.startsWith("video/")
+    val parentRel = localFile?.parent?.removePrefix("/storage/emulated/0")?.trim('/') ?: ""
+    return GalleryMediaItem(
+        id = MediaViewerViewModel.STANDALONE_URI_SCOPE,
+        mediaStoreId = null,
+        uri = uri,
+        displayName = cleanName,
+        mimeType = resolvedMime.ifBlank { spec?.canonicalMime ?: "application/octet-stream" },
+        extension = ext,
+        sizeBytes = sizeBytes,
+        width = 0,
+        height = 0,
+        durationMs = 0L,
+        dateModifiedSec = (localFile?.lastModified() ?: System.currentTimeMillis()) / 1000L,
+        dateTakenMs = localFile?.lastModified() ?: System.currentTimeMillis(),
+        bucketId = MediaViewerViewModel.STANDALONE_URI_SCOPE,
+        bucketName = appContext.getString(R.string.viewer_opened_media_bucket),
+        relativePath = parentRel,
+        isVideo = isVideo,
+        mediaFamily = family
+    )
+}
 

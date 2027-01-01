@@ -1012,7 +1012,9 @@
     <string name="licenses_lib_maplibre_summary">מפות וקטוריות לא מקוונות ללא שירותי Play-Services עם תמיכה בארכיון אזורי PMTiles v3 וקיבוץ סיכות.</string>
     <string name="licenses_lib_mapdata_summary">וקטורים של מדינות העולם במצב לא מקוון בחבילה קומפקטית ומקודד גיאוגרפי הפוך של 34,302 ערים מ-GeoNames.</string>
     <string name="drawer_item_transfers_queue">העלאות והורדות</string>
-    <string name="feature_transfers_queue_title">העלאות והורדות</string>
+    <string name="drawer_item_transfers_activity_quotas">העברות, פעילות ומכסות</string>
+    <string name="drawer_sub_transfers_activity_quotas">העלאות/הורדות פעילות, עריכות והמרות, היסטוריה מאוחדת ומגבלות שימוש בשרת</string>
+    <string name="feature_transfers_queue_title">העברות, פעילות ומכסות</string>
     <string name="feature_transfers_queue_desc">תור מאוחד להעברות פעילות, מושהות, מושהות (לפי תזמון) וניתנות להמשך מסוג .1337part מכל המודולים</string>
     <string name="settings_transfers_queue_search_sub">צפה במהירויות בזמן אמת, סיבות לעיכוב, קבצי .1337part חלקיים ובקרות המשך</string>
     <string name="thumbs_db_settings_card_sub">תיקייה מקומית לאחסון מסדי נתונים של תמונות ממוזערות בינאריות ארוזות מראה .1337db (לעולם לא תמונות בודדות או חבילות שיתוף מרוחק)</string>
@@ -1074,6 +1076,10 @@
     <string name="settings_sync_conflict_skip">דלג על קבצים מתנגשים</string>
     <string name="settings_network_history_retention_title">שימור היסטוריית העברות ועבודות</string>
     <string name="settings_network_history_retention_sub">כמה זמן פריטים שהושלמו או נכשלו יישארו בהיסטוריית תור ההעברות.</string>
+    <string name="settings_history_save_title">שמירת היסטוריית העברות ומשימות</string>
+    <string name="settings_history_save_sub">שמור יומן של העברות, עריכות והמרות שהושלמו או נכשלו. כיבוי ינקה יומנים שמורים מיד מבלי למחוק קבצים.</string>
+    <string name="settings_history_exclude_private_title">החרג פריטים מוסתרים וכספות</string>
+    <string name="settings_history_exclude_private_sub">הסתר תיקיות .nomedia, שיתופי LAN מוסתרים, כספות Cryptomator ותיקיות נעולות מההיסטוריה.</string>
     <string name="settings_history_retention_1d">24 שעות</string>
     <string name="settings_history_retention_7d">7 ימים</string>
     <string name="settings_history_retention_30d">30 ימים (ברירת מחדל)</string>
@@ -1150,4 +1156,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 מלא עד 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 מלא עד 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">קרא תמיד SHA-256 מלא</string>
+    <string name="feature_volume_booster_title">מגבר ווליום ומגן נגד עיוותים</string>
+    <string name="feature_volume_booster_desc">מגבר LoudnessEnhancer בתוך האפליקציה ועבור אפליקציות חיצוניות עד +15 dB עם מגביל Soft-knee, איפוס בטיחות לאוזניות ואריח הגדרות מהירות</string>
+    <string name="drawer_item_volume_booster">מגבר עוצמת קול</string>
+    <string name="drawer_sub_volume_booster">הגברת עוצמה בתוך האפליקציה ובמערכת (+15 dB)</string>
+    <string name="booster_qs_tile_label">הגברת עוצמת קול</string>
+    <string name="booster_qs_tile_off">כבוי</string>
+    <string name="booster_qs_tile_disabled">מוסתר</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">מצלמת Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">צילום DNG RAW ידני Camera2, 50/200 MP ללא בינינג (unbinned), וידאו Log/HLG 10-bit עם .cube LUT, וגשר עיבוד אוטומטי OEM ל-200 MP</string>
+    <string name="drawer_item_pro_raw_camera">מצלמת Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG ידני, 50/200 MP, וידאו Log/HLG LUT</string>
+    <string name="shortcut_pro_camera_short">מצלמת Pro</string>
+    <string name="shortcut_pro_camera_long">פתח את מצלמת Pro RAW</string>
+    <string name="leveler_qs_tile_label">מפלס מדיה</string>
+    <string name="leveler_qs_tile_off">כבוי</string>
+    <string name="leveler_qs_tile_disabled">מוסתר</string>
+    <string name="leveler_qs_tile_card_title">אריח מפלס מדיה</string>
+    <string name="leveler_qs_tile_card_sub">הפעל ישירות את הגדרת ה-Live Leveler האחרונה שלך מהגדרות מהירות של אנדרואיד</string>
+    <string name="settings_opened_brightness_title">בהירות בעת פתיחת מדיה</string>
+    <string name="settings_opened_brightness_sub">בהירות חלון מוחלת בעת צפייה בכל תמונה, RAW או וידאו (משוחזרת אוטומטית ביציאה)</string>
+    <string name="settings_opened_brightness_system_label">ברירת מחדל של המערכת</string>
+    <string name="settings_opened_brightness_system_sub">עקוב אחר בהירות המכשיר עד לשינוי באמצעות גרירה מהקצה השמאלי</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">תמיד 100%</string>
+    <string name="settings_opened_brightness_100_sub">פתח כל תמונה, RAW ווידאו בבהירות מקסימלית</string>
+    <string name="settings_opened_brightness_custom_label">רמה קבועה מותאמת</string>
+    <string name="settings_opened_brightness_custom_sub">פתח כל פריט מדיה באחוז בהירות קבוע</string>
+    <string name="settings_opened_brightness_remember_label">זכור רמת צפייה אחרונה</string>
+    <string name="settings_opened_brightness_remember_sub">החל מחדש את הבהירות האחרונה שנגררה בתוך הצופה</string>
+    <string name="settings_opened_brightness_custom_slider">בהירות מותאמת: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">חיפוש מדויק בגרירה אופקית</string>
+    <string name="settings_video_drag_seek_sub">גרור שמאלה/ימינה על סרטונים מופעלים כדי לדלג במיקום במקום להחליק למדיה הבאה/קודמת</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">הגברה מעל 100% באמצעות מקש הגברת עוצמת הקול</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">אפשר למקש עוצמת קול של החומרה להגביר את המדיה במרווחים של 10%+ מעל 100% ועד 200%</string>
 </resources>

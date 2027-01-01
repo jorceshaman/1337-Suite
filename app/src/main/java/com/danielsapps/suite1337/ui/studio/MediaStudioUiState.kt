@@ -117,6 +117,23 @@ data class MediaStudioUiState(
     val audioTempo: Float = 1.0f,
     val eqPreset: AudioEqPreset = AudioEqPreset.FLAT,
 
+    // Timeline Voiceover Overlay
+    val voiceoverAudioUri: Uri? = null,
+    val voiceoverDisplayName: String? = null,
+    val voiceoverOffsetMs: Long = 0L,
+    val voiceoverAutoDuckBackground: Boolean = true,
+    val voiceoverUseGtcrnDenoise: Boolean = true,
+    val voiceoverNormalizeLufs: Boolean = true,
+
+    // Chroma Key PiP & Timelapse Deflicker
+    val chromaKeyEnabled: Boolean = false,
+    val chromaKeyHexColor: String = "00FF00",
+    val chromaKeySimilarity: Float = 0.22f,
+    val chromaKeyBlend: Float = 0.08f,
+    val chromaKeyDespillType: String = "green",
+    val timelapseDeflicker: Boolean = false,
+    val deflickerWindowSize: Int = 5,
+
     // Subtitle Track
     val subtitleAction: StudioSubtitleAction = StudioSubtitleAction.COPY_SOFT,
     val selectedSubtitleTrackIndex: Int = 0,
@@ -341,6 +358,7 @@ internal fun MediaStudioUiState.hasAudioFiltersActive(): Boolean =
         eqPreset != AudioEqPreset.FLAT ||
         originalAudioVolumePercent != 100 ||
         secondaryAudioUri != null ||
+        voiceoverAudioUri != null ||
         reverseMode != ReverseMode.NONE
 
 internal fun MediaStudioUiState.hasComplexFfmpegFilters(): Boolean =
@@ -348,6 +366,7 @@ internal fun MediaStudioUiState.hasComplexFfmpegFilters(): Boolean =
         stabilizeVideo ||
         (aspectRatioPreset != AspectRatioPreset.ORIGINAL && aspectFitMode == AspectFitMode.BLUR_PAD) ||
         smoothMotionInterpolate ||
+        timelapseDeflicker ||
         reverseMode != ReverseMode.NONE ||
         watermarkText.isNotBlank() ||
         watermarkImageUri != null ||

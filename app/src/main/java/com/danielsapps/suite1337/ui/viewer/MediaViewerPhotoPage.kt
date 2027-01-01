@@ -116,6 +116,8 @@ internal fun ViewerPhotoPage(
     ephemeralPhotoLoader: com.danielsapps.suite1337.core.explorer.viewer.EphemeralViewerPhotoLoader? = null,
     mountRegistry: com.danielsapps.suite1337.core.explorer.fs.MountRegistry? = null,
     onActivePhotoBitmapReady: ((bitmap: android.graphics.Bitmap?, sourceWidth: Int, sourceHeight: Int) -> Unit)? = null,
+    onActivePhotoHasGainmapChanged: ((Boolean) -> Unit)? = null,
+    onLongPressSubject: ((Offset, IntSize) -> Unit)? = null,
     onZoomChanged: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -139,7 +141,7 @@ internal fun ViewerPhotoPage(
     LaunchedEffect(resetZoomEpoch) {
         if (resetZoomEpoch > 0) {
             val spec = tween<Float>(durationMillis = 200, easing = FastOutSlowInEasing)
-            launch { scaleAnim.animateTo(ViewerGestureEngine.MIN_ZOOM, spec) }
+            launch { scaleAnim.animateTo(ViewerGestureEngine.DEFAULT_ZOOM, spec) }
             launch { offsetXAnim.animateTo(0f, spec) }
             launch { offsetYAnim.animateTo(0f, spec) }
         }
@@ -160,8 +162,8 @@ internal fun ViewerPhotoPage(
     // ImageLoader is never handed a remote URI.
     val useRamRandomAccess = remember(isExplorerSession, ephemeralPhotoLoader, mountRegistry, item.uri) {
         val uriStr = item.uri.toString()
-        isExplorerSession && ephemeralPhotoLoader != null && (
-            com.danielsapps.suite1337.core.explorer.viewer.ExplorerSeekableMediaDataSource.isLocalFileUri(uriStr) ||
+        ephemeralPhotoLoader != null && (
+            (isExplorerSession && com.danielsapps.suite1337.core.explorer.viewer.ExplorerSeekableMediaDataSource.isLocalFileUri(uriStr)) ||
                 (mountRegistry != null &&
                     com.danielsapps.suite1337.core.explorer.viewer.ExplorerMediaGalleryBridge
                         .isExplorerCustomStreamUri(uriStr))
@@ -206,20 +208,28 @@ internal fun ViewerPhotoPage(
     }
     val isActivePage = onActivePhotoBitmapReady != null
     LaunchedEffect(isActivePage, tiffState?.decodedBitmap, ephemeralPayload, coilBitmap, item.id) {
-        if (!isActivePage) return@LaunchedEffect
+        val cb = onActivePhotoBitmapReady ?: return@LaunchedEffect
         val multi = tiffState?.decodedBitmap
-        val ephem = ephemeralPayload?.bitmap
+        val ephemPayload = ephemeralPayload
+        val ephem = ephemPayload?.bitmap
+        val coilBmp = coilBitmap
+        val activeBmp = multi ?: ephem ?: coilBmp
+        if (onActivePhotoHasGainmapChanged != null) {
+            val hasGainmap = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+                activeBmp != null && !activeBmp.isRecycled && activeBmp.hasGainmap()
+            onActivePhotoHasGainmapChanged(hasGainmap)
+        }
         when {
-            multi != null -> onActivePhotoBitmapReady?.invoke(multi, multi.width, multi.height)
-            ephem != null -> onActivePhotoBitmapReady?.invoke(
+            multi != null -> cb(multi, multi.width, multi.height)
+            ephem != null -> cb(
                 ephem,
-                ephemeralPayload?.originalUprightWidth?.takeIf { it > 0 } ?: ephem.width,
-                ephemeralPayload?.originalUprightHeight?.takeIf { it > 0 } ?: ephem.height
+                ephemPayload.originalUprightWidth.takeIf { it > 0 } ?: ephem.width,
+                ephemPayload.originalUprightHeight.takeIf { it > 0 } ?: ephem.height
             )
-            coilBitmap != null -> onActivePhotoBitmapReady?.invoke(
-                coilBitmap,
-                item.width.takeIf { it > 0 } ?: coilBitmap!!.width,
-                item.height.takeIf { it > 0 } ?: coilBitmap!!.height
+            coilBmp != null -> cb(
+                coilBmp,
+                item.width.takeIf { it > 0 } ?: coilBmp.width,
+                item.height.takeIf { it > 0 } ?: coilBmp.height
             )
         }
     }
@@ -237,6 +247,11 @@ internal fun ViewerPhotoPage(
             .pointerInput(item.id, viewportSize, fittedSize) {
                 detectTapGestures(
                     onTap = { onTap() },
+                    onLongPress = { pos ->
+                        if (scaleAnim.value <= 1.01f) {
+                            onLongPressSubject?.invoke(pos, viewportSize)
+                        }
+                    },
                     onDoubleTap = { tapOffset ->
                         val (targetScale, targetOffset) = ViewerGestureEngine.computeDoubleTapTransform(
                             currentScale = scaleAnim.value,

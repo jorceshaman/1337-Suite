@@ -191,7 +191,8 @@ class LocalAiImageEngine(
     private val sessionPool: OnnxSessionPool,
     private val mediaTagDao: MediaTagDao,
     private val exportDestinationManager: ExportDestinationManager,
-    private val imageTranscoder: ImageFormatTranscoder? = null
+    private val imageTranscoder: ImageFormatTranscoder? = null,
+    private val mediaClipEmbeddingDao: com.danielsapps.suite1337.data.local.MediaClipEmbeddingDao? = null
 ) {
 
     fun createTableStructureOcrEngine(): TableStructureOcrEngine =
@@ -251,7 +252,7 @@ class LocalAiImageEngine(
                         runWdVitTagger(decoded, resolved)
                     }
                     else -> {
-                        runMobileClipTagger(decoded, resolved)
+                        runMobileClipTagger(decoded, resolved, persistUri = if (persistToRoom) photoUri.toString() else null)
                     }
                 }
             } finally {
@@ -285,16 +286,39 @@ class LocalAiImageEngine(
         }
     }
 
-    private suspend fun runMobileClipTagger(
-        bitmap: Bitmap,
-        resolved: ResolvedLocalModel
-    ): List<ScoredTag> {
+    suspend fun computeAndPersistClipVisionEmbedding(photoUri: Uri): Result<FloatArray> = withContext(Dispatchers.Default) {
+        runCatching {
+            val resolved = modelRepository.resolveModelForCapability(
+                capability = LocalAiCapability.AUTO_IMAGE_TAGGER,
+                perJobOverrideModelId = "clip-vit-b32",
+                excludedPipelineKinds = setOf(LocalAiPipelineKind.CLIP_TEXT_ENCODER)
+            ) ?: throw ModelRequiredException(LocalAiCapability.AUTO_IMAGE_TAGGER)
+            val decoded = decodeSubsampledForAutoTagger(photoUri, resolved.spec.inputSize.coerceAtLeast(224))
+                ?: throw IOException("Unable to decode image for CLIP embedding.")
+            try {
+                val embedding = runClipVisionEncoderOnly(decoded, resolved)
+                val normalized = ClipSemanticSearchMath.l2Normalize(embedding)
+                if (normalized.isNotEmpty()) {
+                    mediaClipEmbeddingDao?.upsert(
+                        com.danielsapps.suite1337.data.local.MediaClipEmbeddingEntity(
+                            uri = photoUri.toString(),
+                            modelId = resolved.spec.id,
+                            embeddingDim = normalized.size,
+                            embeddingFp16 = ClipSemanticSearchMath.encodeFp16(normalized)
+                        )
+                    )
+                }
+                normalized
+            } finally {
+                decoded.recycle()
+            }
+        }
+    }
+
+    private suspend fun runClipVisionEncoderOnly(bitmap: Bitmap, resolved: ResolvedLocalModel): FloatArray {
         val visionFile = resolved.fileForRole(LocalAiArtifact.ROLE_VISION_ENCODER, LocalAiArtifact.ROLE_PRIMARY)
             ?: resolved.primaryFile
-        val labelsFile = resolved.fileForRole(LocalAiArtifact.ROLE_TAG_LABELS, LocalAiArtifact.ROLE_LABELS)
-        val embeddingsFile = resolved.fileForRole(LocalAiArtifact.ROLE_TAG_EMBEDDINGS, LocalAiArtifact.ROLE_EMBEDDINGS)
-
-        val imageEmbedding = sessionPool.withSession(visionFile) { env, session ->
+        return sessionPool.withSession(visionFile) { env, session ->
             val inputName = OnnxTensorNameResolver.resolveSingleImageInputName(session, resolved.spec.inputTensorHint)
             val outputName = OnnxTensorNameResolver.resolvePrimaryOutputName(session, roleHint = "embedding")
             val inputInfo = session.inputInfo[inputName]?.info as? TensorInfo
@@ -310,7 +334,6 @@ class LocalAiImageEngine(
                 )
                 val shape = if (isNhwc) longArrayOf(1, sizeH.toLong(), sizeW.toLong(), 3)
                 else longArrayOf(1, 3, sizeH.toLong(), sizeW.toLong())
-
                 OnnxTensor.createTensor(env, FloatBuffer.wrap(floatData), shape).use { inputTensor ->
                     session.run(mapOf(inputName to inputTensor)).use { result ->
                         flattenTensorFloats(OnnxTensorNameResolver.extractOutputTensor(result, outputName))
@@ -318,6 +341,32 @@ class LocalAiImageEngine(
                 }
             } finally {
                 if (resized !== bitmap) resized.recycle()
+            }
+        }
+    }
+
+    private suspend fun runMobileClipTagger(
+        bitmap: Bitmap,
+        resolved: ResolvedLocalModel,
+        persistUri: String? = null
+    ): List<ScoredTag> {
+        val labelsFile = resolved.fileForRole(LocalAiArtifact.ROLE_TAG_LABELS, LocalAiArtifact.ROLE_LABELS)
+        val embeddingsFile = resolved.fileForRole(LocalAiArtifact.ROLE_TAG_EMBEDDINGS, LocalAiArtifact.ROLE_EMBEDDINGS)
+        val imageEmbedding = runClipVisionEncoderOnly(bitmap, resolved)
+        val clipDao = mediaClipEmbeddingDao
+        if (persistUri != null && clipDao != null && imageEmbedding.isNotEmpty() &&
+            resolved.spec.id.contains("clip", ignoreCase = true)
+        ) {
+            val normalized = ClipSemanticSearchMath.l2Normalize(imageEmbedding)
+            runCatching {
+                clipDao.upsert(
+                    com.danielsapps.suite1337.data.local.MediaClipEmbeddingEntity(
+                        uri = persistUri,
+                        modelId = resolved.spec.id,
+                        embeddingDim = normalized.size,
+                        embeddingFp16 = ClipSemanticSearchMath.encodeFp16(normalized)
+                    )
+                )
             }
         }
 

@@ -339,18 +339,7 @@ class ServiceQuotaMonitor(
         config: RemoteServiceConfig,
         hiddenIds: Set<String>,
         cloudByokPermitted: Boolean = true
-    ): Boolean {
-        if (!config.isEnabled) return false
-        if (!config.hasSavedCredentials) return false
-        if (config.serviceId.featureIds.any { it in hiddenIds }) return false
-        if (config.serviceId.isCloudByok && !cloudByokPermitted) {
-            val localOnlyOpenAi = config.serviceId == RemoteServiceId.OPENAI_COMPATIBLE &&
-                config.hasTier1Endpoint &&
-                config.tier2HostedUrl.isBlank()
-            if (!localOnlyOpenAi) return false
-        }
-        return true
-    }
+    ): Boolean = isServiceEligibleInternal(config, hiddenIds, cloudByokPermitted)
 
     private fun buildSnapshotsFromAggregates(
         configs: Map<RemoteServiceId, RemoteServiceConfig>,
@@ -504,6 +493,35 @@ class ServiceQuotaMonitor(
         const val ROLLING_24H_MS = 24L * 60L * 60L * 1000L
         const val THIRTY_ONE_DAYS_MS = 31L * 24L * 60L * 60L * 1000L
         const val QUOTA_CACHE_HARD_BLOCK_TTL_MS = 10L * 60L * 1000L
+
+        fun isServiceEligibleForSettings(
+            config: RemoteServiceConfig,
+            settings: com.danielsapps.suite1337.core.settings.AppSettings
+        ): Boolean {
+            val hiddenIds = if (settings.showAllFeatures) emptySet() else settings.hiddenFeatureIds
+            return isServiceEligibleInternal(
+                config = config,
+                hiddenIds = hiddenIds,
+                cloudByokPermitted = settings.isExternalCloudByokPermitted
+            )
+        }
+
+        internal fun isServiceEligibleInternal(
+            config: RemoteServiceConfig,
+            hiddenIds: Set<String>,
+            cloudByokPermitted: Boolean = true
+        ): Boolean {
+            if (!config.isEnabled) return false
+            if (!config.hasSavedCredentials) return false
+            if (config.serviceId.featureIds.any { it in hiddenIds }) return false
+            if (config.serviceId.isCloudByok && !cloudByokPermitted) {
+                val localOnlyOpenAi = config.serviceId == RemoteServiceId.OPENAI_COMPATIBLE &&
+                    config.hasTier1Endpoint &&
+                    config.tier2HostedUrl.isBlank()
+                if (!localOnlyOpenAi) return false
+            }
+            return true
+        }
 
         fun startOfUtcDayMs(nowMs: Long): Long {
             val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {

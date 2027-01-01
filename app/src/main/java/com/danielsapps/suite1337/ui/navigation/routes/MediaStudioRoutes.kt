@@ -37,6 +37,8 @@ import com.danielsapps.suite1337.ui.repair.MediaRepairViewModel
 import com.danielsapps.suite1337.ui.studio.MediaStudioScreen
 import com.danielsapps.suite1337.ui.studio.MediaStudioViewModel
 import com.danielsapps.suite1337.ui.studio.StudioPanel
+import com.danielsapps.suite1337.ui.camera.pro.ProCameraScreen
+import com.danielsapps.suite1337.ui.camera.pro.ProCameraViewModel
 import com.danielsapps.suite1337.ui.studio.raw.RawDevelopScreen
 import com.danielsapps.suite1337.ui.studio.raw.RawDevelopViewModel
 import com.danielsapps.suite1337.ui.trimconvert.EditorToolMode
@@ -212,6 +214,15 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
     ) { entry ->
         val rawUri = entry.arguments?.getString("uri")
         val initialUri = rawUri?.takeIf { it.isNotBlank() }?.let(NavArgCodec::decode)?.let(Uri::parse)
+        val appCtx = context.applicationContext
+        val aiMaskRunner = remember {
+            com.danielsapps.suite1337.core.ai.local.LocalAiMaskingAndDepthRunner(
+                context = appCtx,
+                modelRepository = container.localAiModelRepository,
+                sessionPool = container.onnxSessionPool,
+                localAiImageEngine = container.localAiImageEngine
+            )
+        }
         val vm: RawDevelopViewModel = viewModel(
             factory = RawDevelopViewModel.factory(
                 rawEngine = container.rawDevelopEngine,
@@ -219,7 +230,10 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
                 router = container.mediaJobRouter,
                 storage = container.scopedMediaStorage,
                 onEnqueueBackgroundJob = container.jobQueueRepository::enqueueJobAsync,
-                onMediaSaved = { container.mediaStoreRepository.refresh() }
+                onMediaSaved = { container.mediaStoreRepository.refresh() },
+                appContext = appCtx,
+                aiMaskRunner = aiMaskRunner,
+                editConversionRegistry = container.unifiedEditConversionRegistry
             )
         )
         RawDevelopScreen(
@@ -228,10 +242,10 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
             queueBadgeSlot = {
                 QueueBadgeIconButton(
                     jobQueueRepository = container.jobQueueRepository,
-                    onClick = { navController.navigate(AppRoutes.BATCH_QUEUE) }
+                    onClick = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } }
                 )
             },
-            onOpenQueue = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenQueue = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
             onOpenLayerEditor = if (settings.isFeatureVisible(AppFeature.LAYER_COLLAGE_STUDIO)) {
                 { handoffUri ->
                     launchWithSelection(listOf(handoffUri), AppRoutes.LAYER_PHOTO_STUDIO)
@@ -254,6 +268,87 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
         )
     }
 
+    composable(AppRoutes.PRO_RAW_CAMERA) {
+        val vm: ProCameraViewModel = viewModel(
+            factory = ProCameraViewModel.factory(
+                appContext = context.applicationContext,
+                settingsPreferences = container.appSettingsPreferences,
+                exportDestinationManager = container.exportDestinationManager,
+                lutRepository = container.lutRepository,
+                mediaStoreRepository = container.mediaStoreRepository,
+                folderSyncDao = container.appDatabase.folderSyncDao(),
+                privacyLockManager = container.privacyLockManager,
+                mediaEngine = container.mediaEngine,
+                editConversionRegistry = container.unifiedEditConversionRegistry,
+                onnxSessionLeaseManager = container.onnxSessionLeaseManager,
+                localAiImageEngine = container.localAiImageEngine,
+                localAiModelRepository = container.localAiModelRepository,
+                imageFormatTranscoder = container.imageFormatTranscoder
+            )
+        )
+        ProCameraScreen(
+            viewModel = vm,
+            onOpenRawDevelop = if (settings.isFeatureVisible(AppFeature.RAW_LUT_STUDIO)) {
+                { uri -> navController.navigate(AppRoutes.rawLutStudioRoute(uri)) { launchSingleTop = true } }
+            } else null,
+            onOpenMediaViewer = { uri, mime ->
+                navController.navigate(AppRoutes.mediaViewerStandaloneRoute(uri, mime)) { launchSingleTop = true }
+            },
+            onBack = { navController.popBackStack() },
+            onOpenAiEnhancer = if (settings.isFeatureVisible(AppFeature.AI_IMAGE_ENHANCER)) {
+                { uri -> navController.navigate(AppRoutes.aiEnhancerStudioRoute(uri)) { launchSingleTop = true } }
+            } else null,
+            onOpenQueue = {
+                navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                    launchSingleTop = true
+                }
+            }
+        )
+    }
+
+    composable(AppRoutes.PHOTO_SCAN) {
+        if (!settings.isFeatureVisible(AppFeature.PHOTO_SCAN)) {
+            androidx.compose.runtime.LaunchedEffect(Unit) { navController.popBackStack() }
+        } else {
+            val vm: ProCameraViewModel = viewModel(
+                factory = ProCameraViewModel.factory(
+                    appContext = context.applicationContext,
+                    settingsPreferences = container.appSettingsPreferences,
+                    exportDestinationManager = container.exportDestinationManager,
+                    lutRepository = container.lutRepository,
+                    mediaStoreRepository = container.mediaStoreRepository,
+                    folderSyncDao = container.appDatabase.folderSyncDao(),
+                    privacyLockManager = container.privacyLockManager,
+                    mediaEngine = container.mediaEngine,
+                    editConversionRegistry = container.unifiedEditConversionRegistry,
+                    onnxSessionLeaseManager = container.onnxSessionLeaseManager,
+                    localAiImageEngine = container.localAiImageEngine,
+                    localAiModelRepository = container.localAiModelRepository,
+                    imageFormatTranscoder = container.imageFormatTranscoder
+                )
+            )
+            ProCameraScreen(
+                viewModel = vm,
+                onOpenRawDevelop = if (settings.isFeatureVisible(AppFeature.RAW_LUT_STUDIO)) {
+                    { uri -> navController.navigate(AppRoutes.rawLutStudioRoute(uri)) { launchSingleTop = true } }
+                } else null,
+                onOpenMediaViewer = { uri, mime ->
+                    navController.navigate(AppRoutes.mediaViewerStandaloneRoute(uri, mime)) { launchSingleTop = true }
+                },
+                onBack = { navController.popBackStack() },
+                onOpenAiEnhancer = if (settings.isFeatureVisible(AppFeature.AI_IMAGE_ENHANCER)) {
+                    { uri -> navController.navigate(AppRoutes.aiEnhancerStudioRoute(uri)) { launchSingleTop = true } }
+                } else null,
+                onOpenQueue = {
+                    navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                        launchSingleTop = true
+                    }
+                },
+                initialPhotoScanMode = true
+            )
+        }
+    }
+
     composable(AppRoutes.MERGE) {
         val initialUris = remember { container.gallerySelectionHolder.consumePendingUris() }
         val vm: MergeViewModel = viewModel(
@@ -272,11 +367,11 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
             onInspectOutput = if (settings.isFeatureVisible(AppFeature.INSPECTOR)) {
                 { outUri -> navController.navigate(AppRoutes.inspectorRoute(outUri)) }
             } else null,
-            onOpenQueue = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenQueue = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
             queueBadgeSlot = {
                 QueueBadgeIconButton(
                     jobQueueRepository = container.jobQueueRepository,
-                    onClick = { navController.navigate(AppRoutes.BATCH_QUEUE) }
+                    onClick = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } }
                 )
             },
             onBack = { navController.popBackStack() }
@@ -367,7 +462,7 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
             initialLevelingMode = leveling,
             initialVoiceFocusMode = voiceFocus,
             initialExtractAudio = extractAudio,
-            onOpenQueue = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenQueue = { navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) { launchSingleTop = true } },
             onInspectOutput = if (settings.isFeatureVisible(AppFeature.INSPECTOR)) {
                 { outUri ->
                     navController.navigate(
@@ -397,6 +492,11 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
                     navController.navigate(AppRoutes.rawLutStudioRoute(photoUri))
                 }
             } else null,
+            onOpenPhotoEditStack = if (settings.isFeatureVisible(AppFeature.PHOTO_EDIT_STACK)) {
+                { photoUri ->
+                    navController.navigate(AppRoutes.photoEditStackRoute(photoUri))
+                }
+            } else null,
             mergeViewModel = mergeVm,
             onOpenMultiClipMerger = { navController.navigate(AppRoutes.MERGE) },
             onAutoGenerateSubtitles = if (settings.isFeatureVisible(AppFeature.AI_SUBTITLES_STEMS)) {
@@ -413,6 +513,22 @@ internal fun NavGraphBuilder.mediaStudioRoutes(
                 { videoUri ->
                     navController.navigate(AppRoutes.aiSubtitlesStemsRoute(uri = videoUri, tab = "STEMS"))
                 }
+            } else null,
+            audioMagicEraserEngine = remember(appContext) {
+                com.danielsapps.suite1337.core.studio.audio.AudioMagicEraserEngine(
+                    context = appContext,
+                    modelRepository = container.localAiModelRepository,
+                    sessionPool = container.onnxSessionPool,
+                    exportDestinationManager = container.exportDestinationManager,
+                    editConversionRegistry = container.unifiedEditConversionRegistry
+                )
+            },
+            videoAdvancedToolsEngine = container.videoAdvancedToolsEngine,
+            mediaChapterEditorService = container.mediaChapterEditorService,
+            voiceMemoEncoder = container.voiceMemoEncoder,
+            offlineVoiceDictationEngine = container.offlineVoiceDictationEngine,
+            onOpenAiModelManager = if (settings.isFeatureVisible(AppFeature.LOCAL_AI_MODEL_MANAGER)) {
+                { cap -> navController.navigate(AppRoutes.onnxModelManagerRoute(cap)) { launchSingleTop = true } }
             } else null,
             mountRegistry = container.mountRegistry,
             remoteStorageCoordinator = container.remoteStorageCoordinator,

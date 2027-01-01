@@ -1010,7 +1010,9 @@
     <string name="licenses_lib_maplibre_summary">Bản đồ vectơ ngoại tuyến không phụ thuộc Play-Services với hỗ trợ lưu trữ khu vực PMTiles v3 và gom nhóm ghim.</string>
     <string name="licenses_lib_mapdata_summary">Dữ liệu vectơ quốc gia thế giới ngoại tuyến được đóng gói nhỏ gọn và trình đảo ngược mã hóa địa lý GeoNames cho 34.302 thành phố.</string>
     <string name="drawer_item_transfers_queue">Tải lên &amp; Tải xuống</string>
-    <string name="feature_transfers_queue_title">Tải lên &amp; Tải xuống</string>
+    <string name="drawer_item_transfers_activity_quotas">Chuyển tệp, Hoạt động &amp; Hạn mức</string>
+    <string name="drawer_sub_transfers_activity_quotas">Tải lên/tải xuống đang hoạt động, chỉnh sửa &amp; chuyển đổi, lịch sử thống nhất và giới hạn sử dụng máy chủ</string>
+    <string name="feature_transfers_queue_title">Chuyển tệp, Hoạt động &amp; Hạn mức</string>
     <string name="feature_transfers_queue_desc">Hàng đợi thống nhất cho các lượt truyền .1337part đang hoạt động, đã tạm dừng, bị hoãn và có thể tiếp tục trên mọi mô-đun</string>
     <string name="settings_transfers_queue_search_sub">Xem tốc độ trực tiếp, lý do bị hoãn, tệp .1337part một phần và các điều khiển tiếp tục</string>
     <string name="thumbs_db_settings_card_sub">Thư mục cục bộ lưu trữ các tệp cơ sở dữ liệu thumbnail nhị phân đã được đóng gói và phản chiếu.1337db (không bao giờ làm mất hình ảnh hoặc các gói chia sẻ từ xa)</string>
@@ -1072,6 +1074,10 @@
     <string name="settings_sync_conflict_skip">Bỏ qua các tệp xung đột</string>
     <string name="settings_network_history_retention_title">Lưu giữ lịch sử chuyển tệp &amp; tác vụ</string>
     <string name="settings_network_history_retention_sub">Thời gian giữ lại các mục đã hoàn thành và thất bại trong Lịch sử hàng đợi chuyển tệp.</string>
+    <string name="settings_history_save_title">Lưu Lịch sử Chuyển tệp &amp; Công việc</string>
+    <string name="settings_history_save_sub">Giữ nhật ký các chuyển tệp, chỉnh sửa và chuyển đổi đã hoàn tất hoặc thất bại. Việc tắt tính năng này sẽ xóa ngay lập tức nhật ký đã lưu mà không xóa tệp.</string>
+    <string name="settings_history_exclude_private_title">Loại trừ Mục ẩn &amp; Kho lưu trữ</string>
+    <string name="settings_history_exclude_private_sub">Ẩn các thư mục .nomedia, các chia sẻ LAN liên kết ẩn, kho lưu trữ Cryptomator và các thư mục đã khóa khỏi Lịch sử.</string>
     <string name="settings_history_retention_1d">24 giờ</string>
     <string name="settings_history_retention_7d">7 Ngày</string>
     <string name="settings_history_retention_30d">30 ngày (Mặc định)</string>
@@ -1148,4 +1154,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 đầy đủ lên đến 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 đầy đủ lên đến 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Luôn đọc toàn bộ SHA-256</string>
+    <string name="feature_volume_booster_title">Tăng âm lượng &amp; Bảo vệ chống rè</string>
+    <string name="feature_volume_booster_desc">Bộ tăng cường LoudnessEnhancer trong và ngoài ứng dụng lên đến +15 dB với bộ giới hạn soft-knee, đặt lại an toàn tai nghe và ô Cài đặt nhanh</string>
+    <string name="drawer_item_volume_booster">Tăng âm lượng</string>
+    <string name="drawer_sub_volume_booster">Tăng cường trong ứng dụng &amp; hệ thống (+15 dB)</string>
+    <string name="booster_qs_tile_label">Tăng âm lượng</string>
+    <string name="booster_qs_tile_off">Tắt</string>
+    <string name="booster_qs_tile_disabled">Đã ẩn</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Máy ảnh Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Chụp DNG RAW bằng Manual Camera2, 50/200 MP không gộp điểm ảnh, quay video Log/HLG 10-bit .cube LUT và cầu nối tự động nhập 200 MP của OEM</string>
+    <string name="drawer_item_pro_raw_camera">Máy ảnh Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG thủ công, 50/200 MP, quay video LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Máy ảnh Pro</string>
+    <string name="shortcut_pro_camera_long">Mở máy ảnh Pro RAW</string>
+    <string name="leveler_qs_tile_label">Bộ cân bằng phương tiện</string>
+    <string name="leveler_qs_tile_off">Tắt</string>
+    <string name="leveler_qs_tile_disabled">Đã ẩn</string>
+    <string name="leveler_qs_tile_card_title">Ô Bộ cân bằng phương tiện</string>
+    <string name="leveler_qs_tile_card_sub">Chuyển đổi cài đặt sẵn Live Leveler đang hoạt động gần nhất của bạn trực tiếp từ Cài đặt nhanh Android</string>
+    <string name="settings_opened_brightness_title">Độ sáng khi mở phương tiện</string>
+    <string name="settings_opened_brightness_sub">Độ sáng cửa sổ được áp dụng khi xem bất kỳ ảnh, RAW hoặc video nào (tự động khôi phục khi thoát)</string>
+    <string name="settings_opened_brightness_system_label">Mặc định hệ thống</string>
+    <string name="settings_opened_brightness_system_sub">Theo độ sáng thiết bị cho đến khi được điều chỉnh bằng cách kéo cạnh trái</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Luôn 100%</string>
+    <string name="settings_opened_brightness_100_sub">Mở mọi ảnh, RAW và video ở độ sáng tối đa</string>
+    <string name="settings_opened_brightness_custom_label">Mức cố định tùy chỉnh</string>
+    <string name="settings_opened_brightness_custom_sub">Mở mọi mục phương tiện ở một tỷ lệ độ sáng cố định</string>
+    <string name="settings_opened_brightness_remember_label">Ghi nhớ mức độ người xem cuối cùng</string>
+    <string name="settings_opened_brightness_remember_sub">Áp dụng lại độ sáng cuối cùng đã kéo trong trình xem</string>
+    <string name="settings_opened_brightness_custom_slider">Độ sáng tùy chỉnh: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Kéo ngang để tìm kiếm chi tiết</string>
+    <string name="settings_video_drag_seek_sub">Kéo trái/phải trên video đang phát để di chuyển vị trí thay vì vuốt sang phương tiện tiếp theo/trước đó</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Tăng phím tăng âm lượng trên 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Cho phép phím tăng âm lượng phần cứng trong trình xem tăng theo mức +10% vượt quá 100% lên đến 200%</string>
 </resources>

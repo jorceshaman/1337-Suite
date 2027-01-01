@@ -50,6 +50,7 @@ data class SpeechTranscriptionRequest(
     val backend: SpeechExecutionBackend = SpeechExecutionBackend.ON_DEVICE_ONNX,
     val skipSilentPauses: Boolean = true,
     val languageCode: String? = null,
+    val translateToEnglish: Boolean = false,
     val preferredModelId: String? = null,
     val initialPrompt: String? = null,
     val bucketId: String? = null,

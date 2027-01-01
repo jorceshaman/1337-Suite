@@ -278,6 +278,24 @@ internal fun NavGraphBuilder.viewerAndSettingsRoutes(
                     sizeBytes = item.sizeBytes
                 )
             },
+            volumeBoosterEngine = if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) container.volumeBoosterEngine else null,
+            onOpenVolumeBooster = if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) {
+                { navController.navigate(AppRoutes.VOLUME_BOOSTER) { launchSingleTop = true } }
+            } else null,
+            onnxSessionPool = container.onnxSessionPool,
+            onOpenCutoutInLayerStudio = if (settings.isFeatureVisible(AppFeature.LAYER_COLLAGE_STUDIO)) {
+                { cutoutUri ->
+                    container.gallerySelectionHolder.setPendingLayerOverlayUri(cutoutUri)
+                    navController.navigate(AppRoutes.LAYER_PHOTO_STUDIO)
+                }
+            } else null,
+            clipEmbeddingDao = container.appDatabase.mediaClipEmbeddingDao(),
+            motionPhotoOperations = container.motionPhotoOperations,
+            stickerAndIdPhotoEngine = container.stickerAndIdPhotoEngine,
+            audioRingtoneSetter = container.audioRingtoneSetter,
+            onOpenSimilarPhotoUri = { simUri ->
+                navController.navigate(AppRoutes.mediaViewerStandaloneRoute(simUri, "image/*"))
+            },
             onBack = { navController.popBackStack() }
         )
     }
@@ -404,90 +422,47 @@ internal fun NavGraphBuilder.viewerAndSettingsRoutes(
                     sizeBytes = item.sizeBytes
                 )
             },
+            volumeBoosterEngine = if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) container.volumeBoosterEngine else null,
+            onOpenVolumeBooster = if (settings.isFeatureVisible(AppFeature.VOLUME_BOOSTER)) {
+                { navController.navigate(AppRoutes.VOLUME_BOOSTER) { launchSingleTop = true } }
+            } else null,
+            onnxSessionPool = container.onnxSessionPool,
+            onOpenCutoutInLayerStudio = if (settings.isFeatureVisible(AppFeature.LAYER_COLLAGE_STUDIO)) {
+                { cutoutUri ->
+                    container.gallerySelectionHolder.setPendingLayerOverlayUri(cutoutUri)
+                    navController.navigate(AppRoutes.LAYER_PHOTO_STUDIO)
+                }
+            } else null,
+            clipEmbeddingDao = container.appDatabase.mediaClipEmbeddingDao(),
+            motionPhotoOperations = container.motionPhotoOperations,
+            stickerAndIdPhotoEngine = container.stickerAndIdPhotoEngine,
+            audioRingtoneSetter = container.audioRingtoneSetter,
+            onOpenSimilarPhotoUri = { simUri ->
+                navController.navigate(AppRoutes.mediaViewerStandaloneRoute(simUri, "image/*"))
+            },
             onBack = { navController.popBackStack() }
         )
     }
 
-    // Activity & Quotas (3-Tab Hub: Active & Queued, History & Re-Run, Service Limits)
+    // Legacy redirects into consolidated 4-tab Transfers, Activity & Quotas hub
     composable(AppRoutes.BATCH_QUEUE) {
-        val vm: ActivityHubViewModel = viewModel(
-            factory = ActivityHubViewModel.factory(
-                context = context,
-                jobQueueRepository = container.jobQueueRepository,
-                remoteTransferQueue = container.remoteTransferQueue,
-                explorerTransferQueueManager = container.explorerTransferQueueManager,
-                activityHistoryRepository = container.activityHistoryRepository,
-                serviceQuotaMonitor = container.serviceQuotaMonitor,
-                networkChangeMonitor = container.networkChangeMonitor,
-                settingsPreferences = container.appSettingsPreferences,
-                folderSyncDao = container.appDatabase.folderSyncDao(),
-                serverConfigRepository = container.serverConfigRepository,
-                multiLaneJobScheduler = container.multiLaneJobScheduler,
-                transferNotificationController = container.transferNotificationController
-            )
+        UnifiedTransfersHubRoute(
+            container = container,
+            navController = navController,
+            context = context,
+            settings = settings,
+            initialTab = com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS,
+            openClassifiedUri = openClassifiedUri
         )
-        JobQueueScreen(
-            viewModel = vm,
-            onInspectOutput = { outUri ->
-                val file = if (outUri.scheme == "file") outUri.path?.let(::File) else null
-                when {
-                    (file != null && file.isDirectory) ||
-                        (file != null && ArchiveFormatDetector.isBrowsableArchiveName(file.name)) -> {
-                        if (settings.isFeatureVisible(AppFeature.FILE_EXPLORER)) {
-                            val path = if (file.isDirectory) file.absolutePath else (file.parentFile?.absolutePath ?: file.absolutePath)
-                            navController.navigate(AppRoutes.explorerRoute(path = path))
-                        } else {
-                            navScope.launch {
-                                snackbarHostState.showSnackbar(
-                                    resources.getString(
-                                        R.string.nav_snackbar_feature_disabled_named,
-                                        resources.getString(R.string.home_tool_file_explorer_title)
-                                    )
-                                )
-                            }
-                        }
-                    }
-                    settings.isFeatureVisible(AppFeature.INSPECTOR) ->
-                        navController.navigate(AppRoutes.inspectorRoute(outUri))
-                    else ->
-                        navScope.launch {
-                            snackbarHostState.showSnackbar(
-                                resources.getString(
-                                    R.string.nav_snackbar_feature_disabled_named,
-                                    resources.getString(R.string.drawer_item_inspector)
-                                )
-                            )
-                        }
-                }
-            },
-            onOpenExport = { outUri ->
-                openClassifiedUri(outUri, null)
-            },
-            onLaunchLocalAi = { toolId, uri ->
-                navController.navigate(
-                    AppRoutes.localAiStudioRoute(
-                        tool = LocalAiStudioTool.fromId(toolId),
-                        uri = uri
-                    )
-                )
-            },
-            onLaunchIOPaintStudio = { uri ->
-                navController.navigate(AppRoutes.iopaintStudioRoute(uri))
-            },
-            onLaunchAiEnhancerStudio = { uri ->
-                navController.navigate(AppRoutes.aiEnhancerStudioRoute(uri))
-            },
-            onLaunchVisionAiStudio = { uri ->
-                navController.navigate(AppRoutes.visionAiStudioRoute(uri = uri))
-            },
-            onLaunchSnapOtterStudio = { uri ->
-                navController.navigate(AppRoutes.snapOtterStudioRoute(uri))
-            },
-            onLaunchWorkflowBuilder = { uri ->
-                navController.navigate(AppRoutes.workflowBuilderRoute(uri))
-            },
-            onOpenSettings = { navController.navigate(AppRoutes.SETTINGS) },
-            onBack = { navController.popBackStack() }
+    }
+    composable(AppRoutes.EDIT_HISTORY) {
+        UnifiedTransfersHubRoute(
+            container = container,
+            navController = navController,
+            context = context,
+            settings = settings,
+            initialTab = com.danielsapps.suite1337.ui.transfer.QueueHubTab.HISTORY,
+            openClassifiedUri = openClassifiedUri
         )
     }
 
@@ -554,7 +529,8 @@ internal fun NavGraphBuilder.viewerAndSettingsRoutes(
                 audiobookshelfOfflineCacheManager = container.audiobookshelfOfflineCacheManager,
                 onClearAudiobookshelfCaches = container::clearAudiobookshelfCaches,
                 listenBrainzScrobbleManager = container.listenBrainzScrobbleManager,
-                externalAutomationManager = container.externalAutomationManager
+                externalAutomationManager = container.externalAutomationManager,
+                onPurgeFinalizedHistory = { container.transferConversionHistoryManager.purgeAllFinalizedLogsOnly() }
             )
         )
         val autoTagLiveProgress by container.libraryAutoTagCoordinator.liveProgressFlow

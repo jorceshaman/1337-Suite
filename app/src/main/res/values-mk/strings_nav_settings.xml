@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Офлајн векторски мапи без Play-Services со поддршка за регионална архива PMTiles v3 и групирање на ознаки.</string>
     <string name="licenses_lib_mapdata_summary">Компактни спакувани офлајн вектори на земји во светот и GeoNames реверзен геокодер за 34,302 градови.</string>
     <string name="drawer_item_transfers_queue">Подигнувања и преземања</string>
-    <string name="feature_transfers_queue_title">Подигнувања и преземања</string>
+    <string name="drawer_item_transfers_activity_quotas">Трансфери, активност и квоти</string>
+    <string name="drawer_sub_transfers_activity_quotas">Активни подигнувања/преземања, уредувања и конверзии, обединета историја и ограничувања на користење на серверот</string>
+    <string name="feature_transfers_queue_title">Трансфери, активност и квоти</string>
     <string name="feature_transfers_queue_desc">Обединет ред за активни, паузирани, одложени и преноси со можност за продолжување .1337part низ секој модул</string>
     <string name="settings_transfers_queue_search_sub">Прикажи брзини во живо, причини за одложување, делумни .1337part датотеки и контроли за продолжување</string>
     <string name="thumbs_db_settings_card_sub">Локална папка што складира пресликани спакувани бинарни сликички ⟦X1337T0⟧ бази на податоци \n (никогаш не ги губи сликите или оддалечените пакети за споделување)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Прескокни ги конфликтните датотеки</string>
     <string name="settings_network_history_retention_title">Задржување на историјата на преноси и задачи</string>
     <string name="settings_network_history_retention_sub">Колку долго завршените и неуспешните ставки остануваат во историјата на редот за преноси.</string>
+    <string name="settings_history_save_title">Зачувај историја на трансфери и задачи</string>
+    <string name="settings_history_save_sub">Водете дневник за завршени и неуспешни трансфери, уредувања и конверзии. Исклучувањето веднаш ги брише зачуваните дневници без да ги избрише датотеките.</string>
+    <string name="settings_history_exclude_private_title">Исклучи скриени и заштитени ставки</string>
+    <string name="settings_history_exclude_private_sub">Сокриј .nomedia папки, LAN споделувања поврзани со скриени, Cryptomator трезори и заклучени папки од Историјата.</string>
     <string name="settings_history_retention_1d">24 часа</string>
     <string name="settings_history_retention_7d">7 дена</string>
     <string name="settings_history_retention_30d">30 дена (стандардно)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Целосен SHA-256 до 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Целосен SHA-256 до 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Секогаш читај целосен SHA-256</string>
+    <string name="feature_volume_booster_title">Засилувач на звук и заштита од дисторзија</string>
+    <string name="feature_volume_booster_desc">LoudnessEnhancer засилувач во апликацијата и за надворешни апликации до +15 dB со лимитер со меко колено, ресетирање за безбедност на слушалките и плочка за брзи поставки</string>
+    <string name="drawer_item_volume_booster">Засилувач на звук</string>
+    <string name="drawer_sub_volume_booster">Засилување во апликација и систем (+15 dB)</string>
+    <string name="booster_qs_tile_label">Засилување на јачина на звук</string>
+    <string name="booster_qs_tile_off">Исклучено</string>
+    <string name="booster_qs_tile_disabled">Скриено</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW камера</string>
+    <string name="feature_pro_raw_camera_desc">Рачна Camera2 DNG RAW снимка, небинирани 50/200 MP, Log/HLG 10-битно .cube LUT видео и OEM 200 MP мост за автоматско вчитување</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW камера</string>
+    <string name="drawer_sub_pro_raw_camera">Рачно DNG, 50/200 MP, Log/HLG LUT видео</string>
+    <string name="shortcut_pro_camera_short">Pro камера</string>
+    <string name="shortcut_pro_camera_long">Отвори Pro RAW камера</string>
+    <string name="leveler_qs_tile_label">Израмнувач на медиуми</string>
+    <string name="leveler_qs_tile_off">Исклучено</string>
+    <string name="leveler_qs_tile_disabled">Скриено</string>
+    <string name="leveler_qs_tile_card_title">Плочка за израмнувач на медиуми</string>
+    <string name="leveler_qs_tile_card_sub">Префрлете го вашиот последен активен претходно поставен пресет за израмнувач директно од брзите поставки на Android</string>
+    <string name="settings_opened_brightness_title">Осветленост при отворање на медиум</string>
+    <string name="settings_opened_brightness_sub">Осветленоста на прозорецот се применува при гледање на која било фотографија, RAW или видео (автоматски се враќа при излез)</string>
+    <string name="settings_opened_brightness_system_label">Системски стандардно</string>
+    <string name="settings_opened_brightness_system_sub">Следи ја осветленоста на уредот сè додека не се прилагоди со повлекување по левиот раб</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Секогаш 100%</string>
+    <string name="settings_opened_brightness_100_sub">Отворајте ја секоја фотографија, RAW и видео со максимална осветленост</string>
+    <string name="settings_opened_brightness_custom_label">Прилагодено фиксно ниво</string>
+    <string name="settings_opened_brightness_custom_sub">Отворајте ја секоја медиумска содржина со фиксно ниво на осветленост во проценти</string>
+    <string name="settings_opened_brightness_remember_label">Запомни го последното ниво на прегледувачот</string>
+    <string name="settings_opened_brightness_remember_sub">Примени го повторно последното ниво на осветленост повлечено во прегледувачот</string>
+    <string name="settings_opened_brightness_custom_slider">Прилагодена осветленост: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Хоризонтално прецизно пребарување со повлекување</string>
+    <string name="settings_video_drag_seek_sub">Повлечете лево/десно на видеото што се репродуцира за да ја поместите позицијата наместо да лизгате до следниот/претходниот медиум</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Зголемување на јачината на звукот над 100% со копчето</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Овозможете хардверското копче за зголемување на јачината да го зголемува звукот во прегледувачот во чекори од +10% над 100% до 200%</string>
 </resources>

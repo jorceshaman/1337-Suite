@@ -77,7 +77,7 @@ import com.danielsapps.suite1337.ui.gallery.AlbumTransferAction
 internal class MediaViewerOverlayUiState {
     var chromeVisible by mutableStateOf(true)
     var isCurrentPageZoomed by mutableStateOf(false)
-    var currentPageScale by mutableFloatStateOf(ViewerGestureEngine.MIN_ZOOM)
+    var currentPageScale by mutableFloatStateOf(ViewerGestureEngine.DEFAULT_ZOOM)
     var resetZoomEpoch by mutableIntStateOf(0)
     var showViewerOverflow by mutableStateOf(false)
     var showActionsSheet by mutableStateOf(false)
@@ -85,6 +85,12 @@ internal class MediaViewerOverlayUiState {
     var showRenameDialog by mutableStateOf(false)
     var showAbLoopDialog by mutableStateOf(false)
     var showDecoderDialog by mutableStateOf(false)
+    var isVideoControlsLocked by mutableStateOf(false)
+    var showSleepTimerDialog by mutableStateOf(false)
+    var sleepTimerRemainingSec by mutableStateOf<Int?>(null)
+    var sleepAtEndOfVideo by mutableStateOf(false)
+    var orientationLockMode by mutableStateOf(com.danielsapps.suite1337.ui.gallery.viewer.VideoOrientationLockMode.AUTO)
+    var activeDragBrightness by mutableStateOf<Float?>(null)
     var videoInteractionEpoch by mutableIntStateOf(0)
     var bottomActionBarTopY by mutableStateOf<Float?>(null)
     var showInfoSheet by mutableStateOf(false)
@@ -96,6 +102,12 @@ internal class MediaViewerOverlayUiState {
     var showDeleteDialog by mutableStateOf(false)
     var showHistogram by mutableStateOf(false)
     var showClippingZebra by mutableStateOf(false)
+    var activePhotoHasUltraHdrGainmap by mutableStateOf(false)
+    var ultraHdrPreviewEnabled by mutableStateOf(true)
+    var showVisuallySimilarSheet by mutableStateOf(false)
+    var showMotionPhotoSheet by mutableStateOf(false)
+    var showStickerIdSheet by mutableStateOf(false)
+    var showRingtoneDialog by mutableStateOf(false)
     var photoRotationDeg by mutableIntStateOf(0)
     var photoMirrorHorizontal by mutableStateOf(false)
     var slideshowActive by mutableStateOf(false)
@@ -141,7 +153,7 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
         val pipHost = LocalPipHostController.current
         // Top Overlay Bar — clean: Back, Title/Subtitle, Favorite, Info, More (⋮ -> ViewerActionsSheet)
         AnimatedVisibility(
-            visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay,
+            visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay && !ui.isVideoControlsLocked,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.align(Alignment.TopCenter)
@@ -186,6 +198,27 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
                             }
                         }
                         currentItem?.let { item ->
+                            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+                                !item.isVideo && !item.isAudio && ui.activePhotoHasUltraHdrGainmap
+                            ) {
+                                Surface(
+                                    onClick = { ui.ultraHdrPreviewEnabled = !ui.ultraHdrPreviewEnabled },
+                                    color = if (ui.ultraHdrPreviewEnabled) Color(0xCCFFB300) else Color.White.copy(alpha = 0.22f),
+                                    shape = RoundedCornerShape(14.dp),
+                                    modifier = Modifier.heightIn(min = 48.dp).padding(end = 2.dp)
+                                ) {
+                                    Text(
+                                        text = stringResource(
+                                            if (ui.ultraHdrPreviewEnabled) R.string.viewer_hdr_badge_on
+                                            else R.string.viewer_hdr_badge_sdr
+                                        ),
+                                        color = if (ui.ultraHdrPreviewEnabled) Color.Black else Color.White,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                                    )
+                                }
+                            }
                             IconButton(onClick = { viewModel.toggleFavorite(item) }) {
                                 Icon(
                                     imageVector = if (isCurrentFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
@@ -223,9 +256,10 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
             }
         }
 
-        // Compact Reset Zoom (1.0x) chip whenever overlay is visible while zoomed in
+        // Compact Reset Zoom chip (`65% · Reset` when < 1.0x, `2.4× · Reset` when > 1.0x)
         AnimatedVisibility(
-            visible = ui.chromeVisible && !isInPip && !ui.showQuickCropOverlay && ui.currentPageScale > ViewerGestureEngine.ZOOMED_THRESHOLD,
+            visible = !isInPip && !ui.showQuickCropOverlay && !ui.isVideoControlsLocked &&
+                ViewerGestureEngine.shouldShowResetZoomChip(ui.currentPageScale),
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
@@ -253,8 +287,19 @@ internal fun androidx.compose.foundation.layout.BoxScope.MediaViewerTopOverlays(
                         tint = Color(0xFF80D8FF),
                         modifier = Modifier.size(18.dp)
                     )
+                    val chipText = if (ui.currentPageScale < ViewerGestureEngine.DEFAULT_ZOOM) {
+                        stringResource(
+                            R.string.viewer_reset_zoom_percent_chip,
+                            kotlin.math.round(ui.currentPageScale * 100f).toInt()
+                        )
+                    } else {
+                        stringResource(
+                            R.string.viewer_reset_zoom_factor_chip,
+                            ui.currentPageScale
+                        )
+                    }
                     Text(
-                        text = stringResource(R.string.viewer_reset_zoom_chip),
+                        text = chipText,
                         color = Color.White,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold,

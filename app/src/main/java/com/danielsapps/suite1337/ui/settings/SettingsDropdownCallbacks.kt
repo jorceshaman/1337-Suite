@@ -36,11 +36,19 @@ data class SettingsDropdownCallbacks(
     val onSetSkipSilenceThresholdMode: (SkipSilenceThresholdMode) -> Unit = {},
     val onSetDefaultSyncConflictPolicy: (String) -> Unit = {},
     val onSetTransferHistoryRetentionDays: (Int) -> Unit = {},
+    val onSetSaveTransferConversionHistory: (Boolean) -> Unit = {},
+    val onSetExcludePrivateHiddenFromHistory: (Boolean) -> Unit = {},
+    val onSetSubfolderGroupingMaxDepth: (Int) -> Unit = {},
+    val onSetFolderDetailSubfolderLayout: (com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout) -> Unit = {},
     val onSetRemoteAiReadTimeoutSec: (Int) -> Unit = {},
     val onSetRemoteAiTierPreference: (RemoteAiTierPreference) -> Unit = {},
     val onSetRadioHeadsetPauseBehavior: (RadioHeadsetPauseBehavior) -> Unit = {},
     val onSetRadioHideStationLogos: (Boolean) -> Unit = {},
     val onSetShowVideosInAndroidAuto: (Boolean) -> Unit = {},
     val onSetAutoVoiceFocusInCar: (Boolean) -> Unit = {},
-    val onSetIncludeUnlockedHiddenInAndroidAuto: (Boolean) -> Unit = {}
+    val onSetIncludeUnlockedHiddenInAndroidAuto: (Boolean) -> Unit = {},
+    val onSetOpenedMediaBrightnessMode: (com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) -> Unit = {},
+    val onSetOpenedMediaCustomBrightnessPercent: (Int) -> Unit = {},
+    val onSetVideoHorizontalDragSeekEnabled: (Boolean) -> Unit = {},
+    val onSetAllowVolumeKeyBoostOver100: (Boolean) -> Unit = {}
 )

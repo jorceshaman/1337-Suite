@@ -86,6 +86,19 @@ sealed interface MediaJob {
         val audioTempo: Float = 1.0f, // 0.5..2.0
         val eqPreset: AudioEqPreset = AudioEqPreset.FLAT,
         val soundFontPath: String? = null,
+        // Timeline voiceover overlay & advanced video filters
+        val voiceoverAudioUri: Uri? = null,
+        val voiceoverOffsetMs: Long = 0L,
+        val voiceoverAutoDuckBackground: Boolean = true,
+        val voiceoverUseGtcrnDenoise: Boolean = true,
+        val voiceoverNormalizeLufs: Boolean = true,
+        val chromaKeyEnabled: Boolean = false,
+        val chromaKeyHexColor: String = "00FF00",
+        val chromaKeySimilarity: Float = 0.22f,
+        val chromaKeyBlend: Float = 0.08f,
+        val chromaKeyDespillType: String = "green",
+        val timelapseDeflicker: Boolean = false,
+        val deflickerWindowSize: Int = 5,
         // Subtitles
         val subtitleAction: StudioSubtitleAction = StudioSubtitleAction.COPY_SOFT,
         val selectedSubtitleTrackIndex: Int = 0,
@@ -118,6 +131,7 @@ sealed interface MediaJob {
                 watermarkImageUri != null ||
                 subtitleAction == StudioSubtitleAction.BURN_IN ||
                 coverImageToVideoUri != null ||
+                timelapseDeflicker ||
                 (!lutFilePath.isNullOrBlank() && lutIntensity > 0.005f)
 
         val hasAudioFilters: Boolean
@@ -134,6 +148,7 @@ sealed interface MediaJob {
                 eqPreset != AudioEqPreset.FLAT ||
                 originalAudioVolumePercent != 100 ||
                 secondaryAudioUri != null ||
+                voiceoverAudioUri != null ||
                 reverseMode != ReverseMode.NONE
     }
 

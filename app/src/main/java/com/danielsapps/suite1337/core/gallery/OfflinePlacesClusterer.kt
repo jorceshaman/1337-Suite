@@ -53,7 +53,8 @@ class OfflinePlacesClusterer(
 
     suspend fun buildLocationClusters(
         allItems: List<GalleryMediaItem>,
-        radiusKm: Double = DEFAULT_CLUSTER_RADIUS_KM
+        radiusKm: Double = DEFAULT_CLUSTER_RADIUS_KM,
+        sortOption: GallerySortOption = GallerySortOption.DATE_TAKEN_DESC
     ): List<LocationCluster> = withContext(Dispatchers.IO) {
         // Ensure EXIF/video GPS coordinates are cached in Room on Dispatchers.IO
         searchEngine.indexMissingMetadata(allItems, maxItemsPerPass = 500)
@@ -72,7 +73,7 @@ class OfflinePlacesClusterer(
             )
         }
 
-        val rawClusters = clusterPoints(points, radiusKm)
+        val rawClusters = clusterPoints(points, radiusKm, sortOption)
 
         // Resolve city/region label per cluster via Geocoder (clean coordinate fallback when offline)
         rawClusters.map { cluster ->
@@ -164,7 +165,8 @@ class OfflinePlacesClusterer(
          */
         fun clusterPoints(
             points: List<GeotaggedMediaPoint>,
-            radiusKm: Double = DEFAULT_CLUSTER_RADIUS_KM
+            radiusKm: Double = DEFAULT_CLUSTER_RADIUS_KM,
+            sortOption: GallerySortOption = GallerySortOption.DATE_TAKEN_DESC
         ): List<LocationCluster> {
             if (points.isEmpty()) return emptyList()
 
@@ -177,7 +179,8 @@ class OfflinePlacesClusterer(
                 val centerLon: Double get() = sumLon / members.size
             }
 
-            val sorted = points.sortedByDescending { it.item.effectiveDateTakenMs }
+            val itemComparator = GallerySortComparators.mediaComparator(sortOption)
+            val sorted = points.sortedWith { a, b -> itemComparator.compare(a.item, b.item) }
             val clusters = mutableListOf<MutableCluster>()
 
             for (point in sorted) {
@@ -207,7 +210,7 @@ class OfflinePlacesClusterer(
                 val cachedName = cluster.members.firstNotNullOfOrNull {
                     it.cachedPlaceLabel?.takeIf { lbl -> lbl.isNotBlank() }
                 }
-                val items = cluster.members.map { it.item }
+                val items = GallerySortComparators.sortMediaItems(cluster.members.map { it.item }, sortOption)
                 LocationCluster(
                     id = "place_${idx}_${String.format(Locale.US, "%.2f_%.2f", lat, lon)}",
                     latitude = lat,
@@ -217,7 +220,11 @@ class OfflinePlacesClusterer(
                     items = items,
                     coverItem = items.first()
                 )
-            }.sortedByDescending { it.itemCount }
+            }.sortedWith(
+                compareByDescending<LocationCluster> { it.itemCount }
+                    .thenBy(GallerySortComparators::compareNaturalCaseInsensitive) { it.displayLabel }
+                    .thenBy { it.id }
+            )
         }
 
         internal fun formatAddressLabel(addr: Address): String? {

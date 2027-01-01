@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Harta vektoriale offline pa Play-Services me mbështetje për arkiva rajonale PMTiles v3 dhe grupim të pikave (pin clustering).</string>
     <string name="licenses_lib_mapdata_summary">Vektorë të vendeve të botës offline të paketuar në mënyrë kompakte dhe gjeokodues i kundërt GeoNames për 34,302 qytete.</string>
     <string name="drawer_item_transfers_queue">Ngarkimet dhe Shkarkimet</string>
-    <string name="feature_transfers_queue_title">Ngarkimet dhe Shkarkimet</string>
+    <string name="drawer_item_transfers_activity_quotas">Transfertat, aktiviteti &amp; kuotat</string>
+    <string name="drawer_sub_transfers_activity_quotas">Ngarkimet/shkarkimet aktive, modifikimet &amp; konvertimet, historiku i unifikuar dhe kufijtë e përdorimit të serverit</string>
+    <string name="feature_transfers_queue_title">Transfertat, aktiviteti &amp; kuotat</string>
     <string name="feature_transfers_queue_desc">Radhë e unifikuar për transferime aktive, të ndaluara, të vonuara dhe të rifillueshme .1337part në çdo modul</string>
     <string name="settings_transfers_queue_search_sub">Shfaq shpejtësitë live, arsyet e vonesës, skedarët e pjesshëm .1337part dhe kontrollet e rifillimit</string>
     <string name="thumbs_db_settings_card_sub">Dosja lokale që ruan bazat e të dhënave të imazheve të vogla (thumbnails) të pasqyruara dhe të paketuara .1337db (kurrë imazhe të shpërndara ose paketa të ndara nga larg)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Kapërce skedarët në konflikt</string>
     <string name="settings_network_history_retention_title">Ruanjtja e historikut të transferimeve dhe punëve</string>
     <string name="settings_network_history_retention_sub">Sa gjatë artikujt e përfunduar dhe të dështuar mbeten në Historikun e Radhës së Transferimeve.</string>
+    <string name="settings_history_save_title">Ruaj historikun e transfertave &amp; punëve</string>
+    <string name="settings_history_save_sub">Mbaj një regjistër të transfertave, modifikimeve dhe konvertimeve të përfunduara dhe të dështuara. Fikja pastron regjistrat e ruajtur menjëherë pa fshirë skedarët.</string>
+    <string name="settings_history_exclude_private_title">Përjashto artikujt e fshehur &amp; kasafortën</string>
+    <string name="settings_history_exclude_private_sub">Fshih dosjet .nomedia, ndarjet LAN të lidhura me të fshehtat, kasafortat Cryptomator dhe dosjet e kyçura nga Historiku.</string>
     <string name="settings_history_retention_1d">24 Orë</string>
     <string name="settings_history_retention_7d">7 Ditë</string>
     <string name="settings_history_retention_30d">30 Ditë (Parazgjedhur)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">SHA-256 e plotë deri në 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">SHA-256 e plotë deri në 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Lexo gjithmonë SHA-256 të plotë</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Mbrojtës Anti-Clip</string>
+    <string name="feature_volume_booster_desc">Përforcues LoudnessEnhancer brenda aplikacionit dhe aplikacioneve të jashtme deri në +15 dB me limitues me gjunjë të butë, rivendosje sigurie për kufje dhe pllakë të cilësimeve të shpejta</string>
+    <string name="drawer_item_volume_booster">Përforcues volumi</string>
+    <string name="drawer_sub_volume_booster">Përforcim brenda aplikacionit dhe sistemit (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume Boost</string>
+    <string name="booster_qs_tile_off">Fikur</string>
+    <string name="booster_qs_tile_disabled">E fshehur</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Kamera Pro RAW</string>
+    <string name="feature_pro_raw_camera_desc">Kapje manuale e DNG RAW me Camera2, 50/200 MP pa binned, video 10-bit Log/HLG .cube LUT, dhe urë e integruar OEM 200 MP</string>
+    <string name="drawer_item_pro_raw_camera">Kamera Pro RAW</string>
+    <string name="drawer_sub_pro_raw_camera">DNG manual, 50/200 MP, video me LUT Log/HLG</string>
+    <string name="shortcut_pro_camera_short">Kamera Pro</string>
+    <string name="shortcut_pro_camera_long">Hap kamerën Pro RAW</string>
+    <string name="leveler_qs_tile_label">Niveluesi i medias</string>
+    <string name="leveler_qs_tile_off">Fikur</string>
+    <string name="leveler_qs_tile_disabled">E fshehur</string>
+    <string name="leveler_qs_tile_card_title">Pllaka e niveluesit të medias</string>
+    <string name="leveler_qs_tile_card_sub">Aktivizo paravendosjen tënde të fundit aktive të Live Leveler direkt nga Cilësimet e Shpejta të Android</string>
+    <string name="settings_opened_brightness_title">Ndriçimi gjatë hapjes së medias</string>
+    <string name="settings_opened_brightness_sub">Ndriçimi i dritares zbatohet gjatë shikimit të çdo fotoje, RAW, ose videoje (rivendoset automatikisht pas daljes)</string>
+    <string name="settings_opened_brightness_system_label">Siç është parazgjedhur në sistem</string>
+    <string name="settings_opened_brightness_system_sub">Ndiq ndriçimin e pajisjes derisa të rregullohet me tërheqjen në skajin e majtë</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Gjithmonë 100%</string>
+    <string name="settings_opened_brightness_100_sub">Hap çdo foto, RAW, dhe video me ndriçim maksimal</string>
+    <string name="settings_opened_brightness_custom_label">Niveli fiks i personalizuar</string>
+    <string name="settings_opened_brightness_custom_sub">Hap çdo element mediaje me një përqindje fikse ndriçimi</string>
+    <string name="settings_opened_brightness_remember_label">Mbaj mend nivelin e fundit të shikuesit</string>
+    <string name="settings_opened_brightness_remember_sub">Ri-apliko ndriçimin e fundit të tërhequr brenda shikuesit</string>
+    <string name="settings_opened_brightness_custom_slider">Ndriçimi i personalizuar: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Kërkim i saktë me tërheqje horizontale</string>
+    <string name="settings_video_drag_seek_sub">Tërhiq majtas/djathtas mbi videot që luhen për të skanuar pozicionin në vend që të rrëshqasësh te media tjetër/e mëparshme</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Përforcimi i tastit të rritjes së volumit mbi 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Lejo që tasti i rritjes së volumit të pajisjes të rrisë përforcimin në shikues me hapa prej +10% mbi 100% deri në 200%</string>
 </resources>

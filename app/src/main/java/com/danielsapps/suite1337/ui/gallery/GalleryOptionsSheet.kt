@@ -111,6 +111,14 @@ fun GalleryOptionsSheet(
     onSetCollapseSystemAudioFolders: ((Boolean) -> Unit)? = null,
     collapseNestedFolderTrees: Boolean = false,
     onSetCollapseNestedFolderTrees: ((Boolean) -> Unit)? = null,
+    subfolderGroupingMaxDepth: Int = 1,
+    onSetSubfolderGroupingMaxDepth: ((Int) -> Unit)? = null,
+    folderDetailSubfolderLayout: com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout =
+        com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout.TOP_GRID_TILES,
+    onSetFolderDetailSubfolderLayout: ((com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout) -> Unit)? = null,
+    openedMediaBrightnessMode: com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode =
+        com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.SYSTEM_DEFAULT,
+    onSetOpenedMediaBrightnessMode: ((com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode) -> Unit)? = null,
     eligibleFoldersOnly: Boolean = false,
     onSetEligibleFoldersOnly: ((Boolean) -> Unit)? = null,
     onOpenFolderCategoryAndVisibility: (() -> Unit)? = null,
@@ -322,6 +330,33 @@ fun GalleryOptionsSheet(
                     onCheckedChange = onToggleGroupFoldersByType
                 )
             }
+            if (onSetFolderDetailSubfolderLayout != null) {
+                val layoutLabels = com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout.entries
+                    .associateWith { stringResource(it.labelRes) }
+                com.danielsapps.suite1337.ui.settings.components.SettingsDropdownRow(
+                    title = stringResource(R.string.gallery_subfolder_layout_title),
+                    subtitle = stringResource(R.string.gallery_subfolder_layout_sub),
+                    options = com.danielsapps.suite1337.core.gallery.FolderDetailSubfolderLayout.entries,
+                    selectedOption = folderDetailSubfolderLayout,
+                    optionLabel = { layoutLabels[it] ?: it.name },
+                    onOptionSelected = onSetFolderDetailSubfolderLayout
+                )
+            }
+            if (onSetOpenedMediaBrightnessMode != null) {
+                val brightnessLabels = com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.entries
+                    .associateWith { stringResource(it.labelRes) }
+                val brightnessSubs = com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.entries
+                    .associateWith { stringResource(it.subtitleRes) }
+                com.danielsapps.suite1337.ui.settings.components.SettingsDropdownRow(
+                    title = stringResource(R.string.settings_opened_brightness_title),
+                    subtitle = stringResource(openedMediaBrightnessMode.subtitleRes),
+                    options = com.danielsapps.suite1337.core.settings.OpenedMediaBrightnessMode.entries,
+                    selectedOption = openedMediaBrightnessMode,
+                    optionLabel = { brightnessLabels[it] ?: it.name },
+                    optionSubtitle = { brightnessSubs[it] },
+                    onOptionSelected = onSetOpenedMediaBrightnessMode
+                )
+            }
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
 
@@ -424,6 +459,23 @@ fun GalleryOptionsSheet(
                     checked = collapseNestedFolderTrees,
                     onCheckedChange = onSetCollapseNestedFolderTrees
                 )
+                if (onSetSubfolderGroupingMaxDepth != null) {
+                    val depthLabels = mapOf(
+                        0 to stringResource(R.string.gallery_subfolder_depth_0),
+                        1 to stringResource(R.string.gallery_subfolder_depth_1),
+                        2 to stringResource(R.string.gallery_subfolder_depth_2),
+                        3 to stringResource(R.string.gallery_subfolder_depth_3)
+                    )
+                    com.danielsapps.suite1337.ui.settings.components.SettingsDropdownRow(
+                        title = stringResource(R.string.gallery_subfolder_depth_title),
+                        subtitle = stringResource(R.string.gallery_subfolder_depth_sub),
+                        options = listOf(0, 1, 2, 3),
+                        selectedOption = subfolderGroupingMaxDepth.coerceIn(0, 3),
+                        optionLabel = { depthLabels[it] ?: "$it" },
+                        onOptionSelected = onSetSubfolderGroupingMaxDepth,
+                        enabled = collapseNestedFolderTrees
+                    )
+                }
             }
             if (onSetEligibleFoldersOnly != null) {
                 OptionsSwitchRow(

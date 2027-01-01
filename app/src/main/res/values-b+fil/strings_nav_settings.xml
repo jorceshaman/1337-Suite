@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Mga offline na vector map na walang Play-Services na may suporta para sa regional archive ng PMTiles v3 at pin clustering.</string>
     <string name="licenses_lib_mapdata_summary">Compact na bundled na offline world country vectors at 34,302-city GeoNames reverse-geocoder.</string>
     <string name="drawer_item_transfers_queue">Mga Upload at Download</string>
-    <string name="feature_transfers_queue_title">Mga Upload at Download</string>
+    <string name="drawer_item_transfers_activity_quotas">Mga Transfer, Aktibidad at Quota</string>
+    <string name="drawer_sub_transfers_activity_quotas">Mga aktibong upload/download, edit at conversion, pinagsama-samang history, at mga limitasyon sa paggamit ng server</string>
+    <string name="feature_transfers_queue_title">Mga Transfer, Aktibidad at Quota</string>
     <string name="feature_transfers_queue_desc">Pinagsama-samang queue para sa mga aktibo, naka-pause, naantala, at resumable na .1337part transfer sa lahat ng module</string>
     <string name="settings_transfers_queue_search_sub">Tingnan ang mga live speed, dahilan ng pagkaantala, mga partial .1337part file, at mga control para sa pagpapatuloy</string>
     <string name="thumbs_db_settings_card_sub">Lokal na folder na nag-iimbak ng mga mirrored na packed binary thumb.1337db database (huwag kailanman maglagay ng mga larawan o remote share pack)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Laktawan ang mga Nagkakasalungatang File</string>
     <string name="settings_network_history_retention_title">Pagpapanatili ng Kasaysayan ng Paglilipat at Trabaho</string>
     <string name="settings_network_history_retention_sub">Gaano katagal mananatili ang mga natapos at nabigong item sa Kasaysayan ng Queue ng Paglilipat.</string>
+    <string name="settings_history_save_title">I-save ang History ng Transfer at Job</string>
+    <string name="settings_history_save_sub">Magpanatili ng log ng mga nakumpleto at nabigong transfer, edit, at conversion. Ang pag-off ay agad na magbubura ng mga naka-save na log nang hindi nagbubura ng mga file.</string>
+    <string name="settings_history_exclude_private_title">I-exclude ang mga Nakatagong Item at Vault</string>
+    <string name="settings_history_exclude_private_sub">Itago ang mga .nomedia folder, mga hidden-tied LAN share, mga Cryptomator vault, at mga naka-lock na folder mula sa History.</string>
     <string name="settings_history_retention_1d">24 na Oras</string>
     <string name="settings_history_retention_7d">7 Araw</string>
     <string name="settings_history_retention_30d">30 Araw (Default)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Buong SHA-256 hanggang 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Buong SHA-256 hanggang 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Laging Basahin ang Buong SHA-256</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-Clip Guard</string>
+    <string name="feature_volume_booster_desc">In-app at external-app na LoudnessEnhancer booster hanggang +15 dB na may soft-knee limiter, headset safety reset, at Quick Settings tile</string>
+    <string name="drawer_item_volume_booster">Volume Booster</string>
+    <string name="drawer_sub_volume_booster">In-app at system boost (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume Boost</string>
+    <string name="booster_qs_tile_off">Off</string>
+    <string name="booster_qs_tile_disabled">Nakatago</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW Camera</string>
+    <string name="feature_pro_raw_camera_desc">Manual Camera2 DNG RAW capture, unbinned 50/200 MP, Log/HLG 10-bit .cube LUT video, at OEM 200 MP auto-ingest bridge</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW Camera</string>
+    <string name="drawer_sub_pro_raw_camera">Manual DNG, 50/200 MP, Log/HLG LUT video</string>
+    <string name="shortcut_pro_camera_short">Pro Camera</string>
+    <string name="shortcut_pro_camera_long">Buksan ang Pro RAW Camera</string>
+    <string name="leveler_qs_tile_label">Media Leveler</string>
+    <string name="leveler_qs_tile_off">Off</string>
+    <string name="leveler_qs_tile_disabled">Nakatago</string>
+    <string name="leveler_qs_tile_card_title">Tile ng Media Leveler</string>
+    <string name="leveler_qs_tile_card_sub">I-toggle ang iyong huling aktibong Live Leveler preset nang direkta mula sa Android Quick Settings</string>
+    <string name="settings_opened_brightness_title">Liwanag Kapag Nagbubukas ng Media</string>
+    <string name="settings_opened_brightness_sub">Inilalapat ang liwanag ng window habang tumitingin ng anumang larawan, RAW, o video (awtomatikong nagbabalik sa dati paglabas)</string>
+    <string name="settings_opened_brightness_system_label">Default ng System</string>
+    <string name="settings_opened_brightness_system_sub">Sundin ang liwanag ng device hanggang sa i-adjust gamit ang pag-drag sa kaliwang gilid</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Laging 100%</string>
+    <string name="settings_opened_brightness_100_sub">Buksan ang bawat larawan, RAW, at video sa maximum na liwanag</string>
+    <string name="settings_opened_brightness_custom_label">Custom na Fixed Level</string>
+    <string name="settings_opened_brightness_custom_sub">Buksan ang bawat media item sa isang fixed na porsyento ng liwanag</string>
+    <string name="settings_opened_brightness_remember_label">Tandaan ang Huling Level ng Viewer</string>
+    <string name="settings_opened_brightness_remember_sub">I-re-apply ang huling liwanag na na-drag sa loob ng viewer</string>
+    <string name="settings_opened_brightness_custom_slider">Custom na Liwanag: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Horizontal Drag Fine-Seek</string>
+    <string name="settings_video_drag_seek_sub">Mag-drag pakaliwa/pakanan sa mga video na nagpe-play para mag-scrub ng posisyon sa halip na mag-swipe papunta sa susunod/nakaraang media</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Volume-Up Key Boost na Higit sa 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Payagan ang hardware Volume-Up na mag-boost sa in-viewer sa +10% na increment lagpas sa 100% hanggang 200%</string>
 </resources>

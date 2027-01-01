@@ -266,7 +266,11 @@ fun GalleryScreen(
                                 onSetShowUnlockedLanFolders = viewModel::setShowUnlockedLanFolders,
                                 showQuickMediaFilter = !isFoldersViewForMenu,
                                 activeMediaFilter = state.mediaFilter,
-                                onSelectMediaFilter = viewModel::setMediaFilter
+                                onSelectMediaFilter = viewModel::setMediaFilter,
+                                collapseNestedFolderTrees = state.preferences.collapseNestedFolderTrees,
+                                onSetCollapseNestedFolderTrees = if (isFoldersViewForMenu) viewModel::setCollapseNestedFolderTrees else null,
+                                subfolderGroupingMaxDepth = state.preferences.subfolderGroupingMaxDepth,
+                                onSetSubfolderGroupingMaxDepth = if (isFoldersViewForMenu) viewModel::setSubfolderGroupingMaxDepth else null
                             )
                         }
                     )
@@ -494,6 +498,7 @@ fun GalleryScreen(
                                 folders = state.visibleFolders,
                                 folderGridColumns = state.preferences.folderGridColumns,
                                 thumbnailFitMode = state.preferences.thumbnailFitMode,
+                                sortOption = state.preferences.sortOption,
                                 onPinchColumns = viewModel::setFolderGridColumns,
                                 groupByMediaType = state.preferences.groupFoldersByMediaType,
                                 selectedFolderIds = state.selectedFolderBucketIds,
@@ -548,8 +553,21 @@ fun GalleryScreen(
                                 onCycleColumns = viewModel::cycleMediaGridColumns,
                                 onPinchColumns = viewModel::setMediaGridColumns,
                                 onItemClick = { item ->
-                                    if (state.selectionMode) viewModel.toggleSelection(item.id)
-                                    else onOpenAllMediaViewer(item.id)
+                                    if (state.selectionMode) {
+                                        viewModel.toggleSelection(item.id)
+                                    } else {
+                                        com.danielsapps.suite1337.core.gallery.GalleryViewerSessionBridge.publishSession(
+                                            sessionKey = com.danielsapps.suite1337.ui.viewer.MediaViewerViewModel.ALL_MEDIA_SCOPE,
+                                            sourceScopeKey = "gallery:all_media",
+                                            items = state.allMediaItems,
+                                            tappedItemUri = item.uri.toString(),
+                                            tappedItemId = item.id,
+                                            sortOption = state.preferences.sortOption,
+                                            mediaFilter = state.mediaFilter,
+                                            searchQuery = state.searchQuery
+                                        )
+                                        onOpenAllMediaViewer(item.id)
+                                    }
                                 },
                                 onItemLongClick = { item -> viewModel.toggleSelection(item.id) },
                                 explorerThumbnailImageLoader = explorerThumbnailImageLoader,

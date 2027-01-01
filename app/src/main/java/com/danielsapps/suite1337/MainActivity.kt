@@ -14,6 +14,7 @@ import android.graphics.Rect
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
 import android.util.Rational
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -136,6 +137,16 @@ class PipHostController(
 val LocalPipHostController = compositionLocalOf<PipHostController?> { null }
 val LocalMarkTransientSystemLaunch = compositionLocalOf<() -> Unit> { {} }
 
+class HardwareShutterController {
+    @Volatile
+    var onVolumeShutter: (() -> Boolean)? = null
+
+    @Volatile
+    var onVolumeKey: ((keyCode: Int) -> Boolean)? = null
+}
+
+val LocalHardwareShutterController = compositionLocalOf<HardwareShutterController?> { null }
+
 class MainActivity : AppCompatActivity() {
 
     private val notificationPermissionLauncher = registerForActivityResult(
@@ -143,6 +154,7 @@ class MainActivity : AppCompatActivity() {
     ) { /* Non-blocking: notifications enhance background progress visibility */ }
 
     private lateinit var pipController: PipHostController
+    private val hardwareShutterController = HardwareShutterController()
 
     private val pipControlReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -201,6 +213,7 @@ class MainActivity : AppCompatActivity() {
             _1337VideoEditorTheme(darkTheme = useDarkTheme, amoledBlack = useAmoledBlack) {
                 CompositionLocalProvider(
                     LocalPipHostController provides pipController,
+                    LocalHardwareShutterController provides hardwareShutterController,
                     LocalMarkTransientSystemLaunch provides {
                         appContainer.visibilitySessionObserver.markTransientSystemLaunch()
                     }
@@ -221,6 +234,20 @@ class MainActivity : AppCompatActivity() {
             val versionName = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull().orEmpty()
             com.danielsapps.suite1337.core.explorer.apk.SelfUpdateNoticeBus.post(versionName)
         }
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN &&
+            (event.keyCode == KeyEvent.KEYCODE_VOLUME_UP || event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+        ) {
+            if (hardwareShutterController.onVolumeKey?.invoke(event.keyCode) == true) {
+                return true
+            }
+            if (event.repeatCount == 0 && hardwareShutterController.onVolumeShutter?.invoke() == true) {
+                return true
+            }
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onDestroy() {
@@ -287,6 +314,8 @@ class MainActivity : AppCompatActivity() {
             val route = when (component?.className) {
                 "com.danielsapps.suite1337.core.automation.SyncNowTileService" -> "folder_sync"
                 "com.danielsapps.suite1337.core.automation.LocalSendReceiveTileService" -> "localsend_lan_drop"
+                "com.danielsapps.suite1337.core.media.booster.VolumeBoosterTileService" -> "volume_booster"
+                "com.danielsapps.suite1337.ui.music.booster.MediaLevelerTileService" -> "volume_booster"
                 else -> "device_host_server"
             }
             if (com.danielsapps.suite1337.core.navigation.DrawerDestinationRegistry.isRouteAccessible(

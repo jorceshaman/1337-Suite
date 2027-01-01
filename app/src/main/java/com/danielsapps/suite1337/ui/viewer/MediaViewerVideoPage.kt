@@ -1,108 +1,60 @@
 package com.danielsapps.suite1337.ui.viewer
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.height
-import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.runtime.mutableIntStateOf
-
 import android.content.Context
 import android.media.AudioManager
 import android.view.View
-import android.view.WindowManager
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material.icons.filled.Audiotrack
-import androidx.compose.material.icons.filled.BrightnessHigh
-import androidx.compose.material.icons.filled.Loop
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import com.danielsapps.suite1337.ui.components.SuiteSlider
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.danielsapps.suite1337.R
 import com.danielsapps.suite1337.core.gallery.GalleryMediaItem
+import com.danielsapps.suite1337.core.media.booster.LiveLevelerMode
+import com.danielsapps.suite1337.core.player.ActivePlayerEngine
 import com.danielsapps.suite1337.core.player.HybridMediaPlayer
 import com.danielsapps.suite1337.core.player.HybridPlayerState
 import com.danielsapps.suite1337.core.player.HybridPlayerSurface
-import com.danielsapps.suite1337.core.player.PlayerEnginePreference
+import com.danielsapps.suite1337.core.player.MediaChapter
 import com.danielsapps.suite1337.core.player.VideoScaleMode
-import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.layout.positionInParent
-import com.danielsapps.suite1337.ui.gallery.formatShortDuration
+import com.danielsapps.suite1337.ui.gallery.viewer.OpenedMediaBrightnessPolicy
+import com.danielsapps.suite1337.ui.gallery.viewer.VideoOrientationLockMode
+import com.danielsapps.suite1337.ui.gallery.viewer.ViewerVolumeBoostMath
+import com.danielsapps.suite1337.ui.gallery.viewer.VlcControlsLockedOverlay
+import com.danielsapps.suite1337.ui.gallery.viewer.VlcGestureFeedbackHud
+import com.danielsapps.suite1337.ui.gallery.viewer.VlcGestureHudState
+import com.danielsapps.suite1337.ui.gallery.viewer.VlcVideoControlsOverlay
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs
-import kotlin.math.roundToInt
-
-
-internal enum class GestureHudType { BRIGHTNESS, VOLUME }
 
 @Composable
 internal fun ViewerVideoPage(
@@ -111,10 +63,25 @@ internal fun ViewerVideoPage(
     hybridPlayer: HybridMediaPlayer,
     playerState: HybridPlayerState,
     videoScaleMode: VideoScaleMode,
+    chapters: List<MediaChapter>,
     abLoop: AbLoopState,
     chromeVisible: Boolean,
+    isLocked: Boolean,
+    horizontalDragSeekEnabled: Boolean,
+    canNavigateSiblings: Boolean,
+    activeDragBrightness: Float?,
+    inViewerBoostPercent: Int,
+    liveLevelerMode: LiveLevelerMode,
+    showLevelerControl: Boolean,
+    showPipControl: Boolean,
+    showBackgroundAudioControl: Boolean,
+    showShareControl: Boolean,
+    orientationLockMode: VideoOrientationLockMode,
+    sleepTimerRemainingSec: Int?,
+    sleepAtEndOfVideo: Boolean,
     bottomControlsExcludeTopY: Float? = null,
-    showManualDecoderSwitch: Boolean,
+    externalHudToast: String? = null,
+    onClearExternalHudToast: () -> Unit = {},
     onToggleChrome: () -> Unit,
     onUserInteraction: () -> Unit = {},
     onScrubbingChanged: (Boolean) -> Unit = {},
@@ -122,22 +89,35 @@ internal fun ViewerVideoPage(
     resetZoomEpoch: Int = 0,
     onScaleChanged: (Float) -> Unit = {},
     onDismissDragChanged: (Float) -> Unit = {},
+    onLockChanged: (Boolean) -> Unit = {},
+    onBrightnessDragged: (Float) -> Unit = {},
+    onInViewerBoostChanged: (Int) -> Unit = {},
+    onVlcOverAmpVolumeChanged: (Int) -> Unit = {},
     onSwipeUpInfo: () -> Unit,
     onSwipeDownDismiss: () -> Unit,
     onTogglePlayPause: () -> Unit,
     onToggleMute: () -> Unit = {},
-    onOpenAbLoopControls: () -> Unit = {},
     onSeekTo: (Long) -> Unit,
-    onSelectEngine: (PlayerEnginePreference) -> Unit,
+    onSeekDeltaMs: (Long) -> Unit,
+    onPrevItem: (() -> Unit)? = null,
+    onNextItem: (() -> Unit)? = null,
+    onCycleLevelerMode: () -> Unit = {},
+    onOpenTracksAndSync: () -> Unit = {},
     onSelectSpeed: (Float) -> Unit,
-    onToggleScaleMode: () -> Unit,
-    onOpenTracks: () -> Unit,
-    onSetAbStart: () -> Unit,
-    onSetAbEnd: () -> Unit,
-    onToggleAbLoop: () -> Unit,
-    onClearAbLoop: () -> Unit,
+    onCycleAspectRatio: () -> Unit,
+    onOpenAbLoopControls: () -> Unit = {},
+    onRequestPip: (() -> Unit)? = null,
+    onPlayAsAudio: (() -> Unit)? = null,
+    onCycleOrientationLock: () -> Unit = {},
+    onOpenSleepTimer: () -> Unit = {},
+    onToggleDragSeekMode: () -> Unit = {},
+    onEditVideo: () -> Unit = {},
+    onShareVideo: (() -> Unit)? = null,
+    onDeleteVideo: () -> Unit = {},
+    onMoreActions: () -> Unit = {},
     onTryRepair: (() -> Unit)? = null,
-    onSurfaceContainerAvailable: ((View?) -> Unit)? = null
+    onSurfaceContainerAvailable: ((View?) -> Unit)? = null,
+    onLongPressPausedFrame: ((Offset, IntSize) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
@@ -156,7 +136,7 @@ internal fun ViewerVideoPage(
     var viewportSize by remember { mutableStateOf(IntSize.Zero) }
     var transportCardTopY by remember { mutableStateOf<Float?>(null) }
 
-    val scaleAnim = remember(item.id) { Animatable(1f) }
+    val scaleAnim = remember(item.id) { Animatable(ViewerGestureEngine.DEFAULT_ZOOM) }
     val offsetXAnim = remember(item.id) { Animatable(0f) }
     val offsetYAnim = remember(item.id) { Animatable(0f) }
     val dismissYAnim = remember(item.id) { Animatable(0f) }
@@ -175,7 +155,7 @@ internal fun ViewerVideoPage(
     LaunchedEffect(resetZoomEpoch) {
         if (resetZoomEpoch > 0) {
             val spec = tween<Float>(durationMillis = 200, easing = FastOutSlowInEasing)
-            launch { scaleAnim.animateTo(ViewerGestureEngine.MIN_ZOOM, spec) }
+            launch { scaleAnim.animateTo(ViewerGestureEngine.DEFAULT_ZOOM, spec) }
             launch { offsetXAnim.animateTo(0f, spec) }
             launch { offsetYAnim.animateTo(0f, spec) }
         }
@@ -188,33 +168,20 @@ internal fun ViewerVideoPage(
         onDismissDragChanged(dismissYAnim.value.coerceAtLeast(0f))
     }
 
-    // Brightness / Volume edge-swipe HUD state
-    var activeHudType by remember { mutableStateOf<GestureHudType?>(null) }
-    var activeHudFraction by remember { mutableFloatStateOf(0.5f) }
-    var currentBrightness by remember {
-        mutableFloatStateOf(
-            activity?.window?.attributes?.screenBrightness?.takeIf { it in 0.05f..1f } ?: 0.5f
-        )
-    }
+    var activeHudState by remember { mutableStateOf<VlcGestureHudState?>(null) }
+    var isHoldSpeed2x by remember { mutableStateOf(false) }
+    var hudEpoch by remember { mutableStateOf(0) }
 
-    // Restore window brightness when leaving video playback
-    DisposableEffect(activity) {
-        val originalBrightness = activity?.window?.attributes?.screenBrightness
-            ?: WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-        onDispose {
-            activity?.window?.let { win ->
-                val lp = win.attributes
-                lp.screenBrightness = originalBrightness
-                win.attributes = lp
-            }
-        }
+    LaunchedEffect(externalHudToast) {
+        val msg = externalHudToast ?: return@LaunchedEffect
+        activeHudState = VlcGestureHudState.ToastMessage(msg)
+        hudEpoch++
+        onClearExternalHudToast()
     }
-
-    // Auto-hide gesture HUD pill after brief idle
-    LaunchedEffect(activeHudType, activeHudFraction) {
-        if (activeHudType != null) {
-            delay(900L)
-            activeHudType = null
+    LaunchedEffect(hudEpoch) {
+        if (activeHudState != null) {
+            delay(1_000L)
+            activeHudState = null
         }
     }
 
@@ -227,38 +194,116 @@ internal fun ViewerVideoPage(
         dragOffsetY = dismissYAnim.value,
         viewportHeightPx = viewportSize.height.toFloat()
     )
+    val ratioChangedPrefix = stringResource(R.string.viewer_hud_ratio_changed, stringResource(videoScaleMode.labelRes))
+    val cycleRatioWithToast: () -> Unit = {
+        onCycleAspectRatio()
+    }
+    var sawFirstRatio by remember(item.id) { mutableStateOf(false) }
+    LaunchedEffect(videoScaleMode) {
+        if (!sawFirstRatio) {
+            sawFirstRatio = true
+        } else {
+            activeHudState = VlcGestureHudState.ToastMessage(ratioChangedPrefix)
+            hudEpoch++
+        }
+    }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .clipToBounds()
             .onSizeChanged { viewportSize = it }
-            .pointerInput(item.id, viewportSize, fittedSize) {
+            .pointerInput(item.id, viewportSize, fittedSize, isLocked, playerState.isPlaying) {
+                if (isLocked) return@pointerInput
                 detectTapGestures(
                     onTap = { onToggleChrome() },
+                    onLongPress = { pos ->
+                        if (scaleAnim.value <= ViewerGestureEngine.ZOOMED_THRESHOLD && !playerState.isPlaying) {
+                            onLongPressPausedFrame?.invoke(pos, viewportSize)
+                        }
+                    },
                     onDoubleTap = { tapOffset ->
-                        val (targetScale, targetOffset) = ViewerGestureEngine.computeDoubleTapTransform(
-                            currentScale = scaleAnim.value,
-                            currentOffset = Offset(offsetXAnim.value, offsetYAnim.value),
-                            tapPoint = tapOffset,
-                            viewportSize = viewportSize,
-                            fittedMediaSize = fittedSize
-                        )
-                        val spec = tween<Float>(durationMillis = 220, easing = FastOutSlowInEasing)
-                        scope.launch {
-                            launch { scaleAnim.animateTo(targetScale, spec) }
-                            launch { offsetXAnim.animateTo(targetOffset.x, spec) }
-                            launch { offsetYAnim.animateTo(targetOffset.y, spec) }
+                        when (ViewerGestureEngine.classifyHorizontalDoubleTapZone(tapOffset.x, viewportSize.width.toFloat())) {
+                            VideoDoubleTapZone.LEFT_SEEK_BACK -> {
+                                onSeekDeltaMs(-10_000L)
+                                activeHudState = VlcGestureHudState.DoubleTapSeek(isForward = false)
+                                hudEpoch++
+                                onUserInteraction()
+                            }
+                            VideoDoubleTapZone.RIGHT_SEEK_FORWARD -> {
+                                onSeekDeltaMs(10_000L)
+                                activeHudState = VlcGestureHudState.DoubleTapSeek(isForward = true)
+                                hudEpoch++
+                                onUserInteraction()
+                            }
+                            VideoDoubleTapZone.CENTER_ZOOM -> {
+                                val (targetScale, targetOffset) = ViewerGestureEngine.computeDoubleTapTransform(
+                                    currentScale = scaleAnim.value,
+                                    currentOffset = Offset(offsetXAnim.value, offsetYAnim.value),
+                                    tapPoint = tapOffset,
+                                    viewportSize = viewportSize,
+                                    fittedMediaSize = fittedSize
+                                )
+                                val spec = tween<Float>(durationMillis = 220, easing = FastOutSlowInEasing)
+                                scope.launch {
+                                    launch { scaleAnim.animateTo(targetScale, spec) }
+                                    launch { offsetXAnim.animateTo(targetOffset.x, spec) }
+                                    launch { offsetYAnim.animateTo(targetOffset.y, spec) }
+                                }
+                            }
                         }
                     }
                 )
             }
-            .pointerInput(item.id, viewportSize, fittedSize, effectiveExcludeTopY) {
+            // Hold-press 2.0x speed while playing (restores prior speed deterministically in finally).
+            .pointerInput(item.id, isLocked, playerState.isPlaying, effectiveExcludeTopY) {
+                if (isLocked || !playerState.isPlaying) return@pointerInput
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    if (down.isConsumed || ViewerGestureEngine.isInsideBottomControlsExcludeZone(down.position.y, effectiveExcludeTopY)) {
+                        return@awaitEachGesture
+                    }
+                    val touchSlop = viewConfiguration.touchSlop
+                    var cancelled = false
+                    val priorSpeed = playerState.playbackSpeed
+                    val holdJob = scope.launch {
+                        delay(420L)
+                        if (!cancelled && playerState.isPlaying && scaleAnim.value <= ViewerGestureEngine.ZOOMED_THRESHOLD) {
+                            isHoldSpeed2x = true
+                            onSelectSpeed(2.0f)
+                        }
+                    }
+                    try {
+                        do {
+                            val ev = awaitPointerEvent()
+                            val pressed = ev.changes.filter { it.pressed }
+                            if (pressed.size >= 2) {
+                                cancelled = true
+                                holdJob.cancel()
+                            } else if (pressed.size == 1 && !isHoldSpeed2x) {
+                                val dist = (pressed.first().position - down.position).getDistance()
+                                if (dist > touchSlop) {
+                                    cancelled = true
+                                    holdJob.cancel()
+                                }
+                            }
+                        } while (ev.changes.any { it.pressed })
+                    } finally {
+                        cancelled = true
+                        holdJob.cancel()
+                        if (isHoldSpeed2x) {
+                            isHoldSpeed2x = false
+                            onSelectSpeed(priorSpeed)
+                        }
+                    }
+                }
+            }
+            .pointerInput(item.id, viewportSize, fittedSize, effectiveExcludeTopY, isLocked, horizontalDragSeekEnabled, inViewerBoostPercent, activeDragBrightness) {
+                if (isLocked) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     if (down.isConsumed) return@awaitEachGesture
-                    val excludeTop = effectiveExcludeTopY
-                    if (ViewerGestureEngine.isInsideBottomControlsExcludeZone(down.position.y, excludeTop)) {
+                    if (ViewerGestureEngine.isInsideBottomControlsExcludeZone(down.position.y, effectiveExcludeTopY)) {
                         return@awaitEachGesture
                     }
                     val touchSlop = viewConfiguration.touchSlop
@@ -267,16 +312,28 @@ internal fun ViewerVideoPage(
                         viewportWidthPx = viewportSize.width.toFloat()
                     )
                     val maxVol = (audioManager?.getStreamMaxVolume(AudioManager.STREAM_MUSIC) ?: 15).coerceAtLeast(1)
-                    var volumeFloat = (audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: (maxVol / 2))
-                        .toFloat() / maxVol.toFloat()
+                    val startStreamVol = audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: (maxVol / 2)
+                    var totalVolumePercent = ViewerVolumeBoostMath.fromHardwareAndBoost(
+                        streamVol = startStreamVol,
+                        maxStreamVol = maxVol,
+                        boostPercent = inViewerBoostPercent
+                    )
+                    var localBrightness = activeDragBrightness
+                        ?: activity?.window?.attributes?.screenBrightness
+                        ?: OpenedMediaBrightnessPolicy.BRIGHTNESS_AUTO
+
                     val velocityTracker = VelocityTracker()
                     velocityTracker.addPosition(down.uptimeMillis, down.position)
                     var totalDx = 0f
                     var totalDy = 0f
                     var verticalDragY = 0f
                     var draggingDismiss = false
+                    var draggingHorizontalSeek = false
+                    val seekStartMs = playerState.positionMs
+                    var seekTargetMs = seekStartMs
                     var sawMultiTouch = false
                     var panSlopExceeded = false
+
                     do {
                         val event = awaitPointerEvent()
                         val pressed = event.changes.filter { it.pressed }
@@ -299,8 +356,7 @@ internal fun ViewerVideoPage(
                         ) {
                             val zoomChange = event.calculateZoom()
                             val panChange = event.calculatePan()
-                            val nextScale = (scaleAnim.value * zoomChange)
-                                .coerceIn(ViewerGestureEngine.MIN_ZOOM, ViewerGestureEngine.MAX_ZOOM)
+                            val nextScale = ViewerGestureEngine.clampZoomScale(scaleAnim.value * zoomChange)
                             val clamped = ViewerGestureEngine.clampPanOffset(
                                 offset = Offset(offsetXAnim.value + panChange.x, offsetYAnim.value + panChange.y),
                                 scale = nextScale,
@@ -314,62 +370,94 @@ internal fun ViewerVideoPage(
                                 if (dismissYAnim.value != 0f) dismissYAnim.snapTo(0f)
                             }
                             event.changes.forEach { it.consume() }
-                        } else if (!sawMultiTouch && scaleAnim.value <= ViewerGestureEngine.ZOOMED_THRESHOLD && pointerCount == 1) {
+                        } else if (!sawMultiTouch && scaleAnim.value <= ViewerGestureEngine.ZOOMED_THRESHOLD && pointerCount == 1 && !isHoldSpeed2x) {
                             val ch = pressed.first()
                             val delta = ch.position - ch.previousPosition
                             totalDx += delta.x
                             totalDy += delta.y
                             velocityTracker.addPosition(ch.uptimeMillis, ch.position)
                             val height = viewportSize.height.toFloat().coerceAtLeast(1f)
-                            when (startZone) {
-                                ViewerVerticalEdgeZone.LEFT_BRIGHTNESS -> {
-                                    if (abs(totalDy) > abs(totalDx) * 1.1f && abs(delta.y) > 0f) {
-                                        val deltaFrac = -delta.y / (height * 0.65f)
-                                        val next = (currentBrightness + deltaFrac).coerceIn(0.05f, 1.0f)
-                                        currentBrightness = next
-                                        activity?.window?.let { win ->
-                                            val lp = win.attributes
-                                            lp.screenBrightness = next
-                                            win.attributes = lp
+                            val width = viewportSize.width.toFloat().coerceAtLeast(1f)
+
+                            if (horizontalDragSeekEnabled &&
+                                !draggingDismiss &&
+                                startZone == ViewerVerticalEdgeZone.CENTER_VIEWPORT &&
+                                (draggingHorizontalSeek || (abs(totalDx) > touchSlop && abs(totalDx) > abs(totalDy) * 1.4f))
+                            ) {
+                                draggingHorizontalSeek = true
+                                val dur = playerState.durationMs.coerceAtLeast(1L)
+                                val deltaMs = ((totalDx / width) * minOf(dur.toFloat(), 120_000f)).toLong()
+                                seekTargetMs = (seekStartMs + deltaMs).coerceIn(0L, dur)
+                                activeHudState = VlcGestureHudState.SeekPreview(
+                                    deltaMs = seekTargetMs - seekStartMs,
+                                    targetMs = seekTargetMs,
+                                    durationMs = dur
+                                )
+                                hudEpoch++
+                                onUserInteraction()
+                                ch.consume()
+                            } else {
+                                when (startZone) {
+                                    ViewerVerticalEdgeZone.LEFT_BRIGHTNESS -> {
+                                        if (abs(totalDy) > abs(totalDx) * 1.1f && abs(delta.y) > 0f) {
+                                            val deltaFrac = -delta.y / (height * 0.65f)
+                                            localBrightness = OpenedMediaBrightnessPolicy.applyLeftEdgeBrightnessDrag(
+                                                currentBrightness = localBrightness,
+                                                deltaFraction = deltaFrac
+                                            )
+                                            onBrightnessDragged(localBrightness)
+                                            activeHudState = VlcGestureHudState.Brightness(localBrightness)
+                                            hudEpoch++
+                                            onUserInteraction()
+                                            ch.consume()
                                         }
-                                        activeHudType = GestureHudType.BRIGHTNESS
-                                        activeHudFraction = next
-                                        onUserInteraction()
-                                        ch.consume()
                                     }
-                                }
-                                ViewerVerticalEdgeZone.RIGHT_VOLUME -> {
-                                    if (abs(totalDy) > abs(totalDx) * 1.1f && abs(delta.y) > 0f) {
-                                        val deltaFrac = -delta.y / (height * 0.65f)
-                                        val next = (volumeFloat + deltaFrac).coerceIn(0f, 1f)
-                                        volumeFloat = next
-                                        val targetInt = (next * maxVol).roundToInt().coerceIn(0, maxVol)
-                                        runCatching {
-                                            audioManager?.setStreamVolume(AudioManager.STREAM_MUSIC, targetInt, 0)
+                                    ViewerVerticalEdgeZone.RIGHT_VOLUME -> {
+                                        if (abs(totalDy) > abs(totalDx) * 1.1f && abs(delta.y) > 0f) {
+                                            val deltaPercent = (-delta.y / (height * 0.65f)) * 200f
+                                            val step = ViewerVolumeBoostMath.applyDelta(
+                                                currentTotalPercent = totalVolumePercent,
+                                                deltaPercent = deltaPercent,
+                                                maxStreamVol = maxVol
+                                            )
+                                            totalVolumePercent = step.totalPercent
+                                            runCatching {
+                                                audioManager?.setStreamVolume(AudioManager.STREAM_MUSIC, step.targetStreamVolume, 0)
+                                            }
+                                            if (playerState.activeEngine == ActivePlayerEngine.LIB_VLC) {
+                                                onVlcOverAmpVolumeChanged(step.vlcVolume)
+                                            } else {
+                                                onInViewerBoostChanged(step.boostPercent)
+                                            }
+                                            activeHudState = VlcGestureHudState.Volume(
+                                                totalPercent = step.totalPercent,
+                                                boostPercent = step.boostPercent
+                                            )
+                                            hudEpoch++
+                                            onUserInteraction()
+                                            ch.consume()
                                         }
-                                        activeHudType = GestureHudType.VOLUME
-                                        activeHudFraction = next
-                                        onUserInteraction()
-                                        ch.consume()
                                     }
-                                }
-                                ViewerVerticalEdgeZone.CENTER_VIEWPORT -> {
-                                    if (!draggingDismiss && ViewerGestureEngine.isVerticalDismissSlope(totalDx, totalDy)) {
-                                        draggingDismiss = true
-                                    }
-                                    if (draggingDismiss || (abs(totalDy) > abs(totalDx) * 1.2f && totalDy < -12f)) {
-                                        verticalDragY = (verticalDragY + delta.y).coerceIn(-260f, 900f)
-                                        if (verticalDragY > 0f) {
-                                            scope.launch { dismissYAnim.snapTo(verticalDragY) }
+                                    ViewerVerticalEdgeZone.CENTER_VIEWPORT -> {
+                                        if (!draggingDismiss && ViewerGestureEngine.isVerticalDismissSlope(totalDx, totalDy)) {
+                                            draggingDismiss = true
                                         }
-                                        ch.consume()
+                                        if (draggingDismiss || (abs(totalDy) > abs(totalDx) * 1.2f && totalDy < -12f)) {
+                                            verticalDragY = (verticalDragY + delta.y).coerceIn(-260f, 900f)
+                                            if (verticalDragY > 0f) {
+                                                scope.launch { dismissYAnim.snapTo(verticalDragY) }
+                                            }
+                                            ch.consume()
+                                        }
                                     }
                                 }
                             }
                         }
                     } while (event.changes.any { it.pressed })
 
-                    if (!sawMultiTouch &&
+                    if (draggingHorizontalSeek) {
+                        onSeekTo(seekTargetMs)
+                    } else if (!sawMultiTouch &&
                         scaleAnim.value <= ViewerGestureEngine.ZOOMED_THRESHOLD &&
                         startZone == ViewerVerticalEdgeZone.CENTER_VIEWPORT
                     ) {
@@ -415,7 +503,7 @@ internal fun ViewerVideoPage(
             HybridPlayerSurface(
                 player = hybridPlayer,
                 modifier = videoTransformModifier,
-                showEngineBadge = chromeVisible,
+                showEngineBadge = chromeVisible && !isLocked,
                 videoScaleMode = videoScaleMode,
                 onSurfaceContainerAvailable = onSurfaceContainerAvailable
             )
@@ -428,310 +516,66 @@ internal fun ViewerVideoPage(
             )
         }
 
-        // Transient Brightness / Volume HUD
-        AnimatedVisibility(
-            visible = activeHudType != null,
-            enter = fadeIn(),
-            exit = fadeOut(),
-            modifier = Modifier.align(Alignment.Center)
-        ) {
-            val hudType = activeHudType ?: GestureHudType.BRIGHTNESS
-            Surface(
-                color = Color.Black.copy(alpha = 0.80f),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = if (hudType == GestureHudType.BRIGHTNESS) {
-                            Icons.Default.BrightnessHigh
-                        } else {
-                            Icons.AutoMirrored.Filled.VolumeUp
-                        },
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(28.dp)
-                    )
-                    Text(
-                        text = stringResource(
-                            if (hudType == GestureHudType.BRIGHTNESS) {
-                                R.string.viewer_hud_brightness
-                            } else {
-                                R.string.viewer_hud_volume
-                            },
-                            (activeHudFraction * 100f).roundToInt()
-                        ),
-                        color = Color.White,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    LinearProgressIndicator(
-                        progress = { activeHudFraction.coerceIn(0f, 1f) },
-                        modifier = Modifier.size(width = 120.dp, height = 6.dp)
-                    )
-                }
-            }
+        if (isActivePage && !isLocked) {
+            VlcGestureFeedbackHud(hudState = activeHudState, isHoldSpeed2x = isHoldSpeed2x)
+            VlcVideoControlsOverlay(
+                visible = chromeVisible,
+                playerState = playerState,
+                videoScaleMode = videoScaleMode,
+                chapters = chapters,
+                abLoop = abLoop,
+                isScrubbing = isScrubbing,
+                scrubMs = scrubMs,
+                canNavigateSiblings = canNavigateSiblings,
+                liveLevelerMode = liveLevelerMode,
+                showLevelerControl = showLevelerControl,
+                showPipControl = showPipControl,
+                showBackgroundAudioControl = showBackgroundAudioControl,
+                showShareControl = showShareControl,
+                orientationLockMode = orientationLockMode,
+                sleepTimerRemainingSec = sleepTimerRemainingSec,
+                sleepAtEndOfVideo = sleepAtEndOfVideo,
+                horizontalDragSeekEnabled = horizontalDragSeekEnabled,
+                onControlsTopYChanged = { transportCardTopY = it },
+                onUserInteraction = onUserInteraction,
+                onScrubChange = {
+                    if (!isScrubbing) {
+                        isScrubbing = true
+                        onScrubbingChanged(true)
+                    }
+                    scrubMs = it
+                },
+                onScrubFinished = { targetMs ->
+                    isScrubbing = false
+                    onScrubbingChanged(false)
+                    onSeekTo(targetMs)
+                },
+                onLockControls = { onLockChanged(true) },
+                onTogglePlayPause = onTogglePlayPause,
+                onSeekDeltaMs = onSeekDeltaMs,
+                onPrevItem = onPrevItem,
+                onNextItem = onNextItem,
+                onCycleLevelerMode = onCycleLevelerMode,
+                onOpenTracksAndSync = onOpenTracksAndSync,
+                onSelectSpeed = onSelectSpeed,
+                onCycleAspectRatio = cycleRatioWithToast,
+                onToggleMute = onToggleMute,
+                onOpenAbLoopControls = onOpenAbLoopControls,
+                onRequestPip = onRequestPip,
+                onPlayAsAudio = onPlayAsAudio,
+                onCycleOrientationLock = onCycleOrientationLock,
+                onOpenSleepTimer = onOpenSleepTimer,
+                onToggleDragSeekMode = onToggleDragSeekMode,
+                onEditVideo = onEditVideo,
+                onShareVideo = onShareVideo,
+                onDeleteVideo = onDeleteVideo,
+                onMoreActions = onMoreActions,
+                onTryRepair = onTryRepair
+            )
         }
 
-        // Video Transport Overlay (above bottom edit bar) — fades out cleanly with zero idle animations
-        AnimatedVisibility(
-            visible = isActivePage && chromeVisible,
-            enter = fadeIn(animationSpec = tween(180)),
-            exit = fadeOut(animationSpec = tween(180)),
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp)
-                .padding(bottom = 96.dp)
-                .onGloballyPositioned { coords ->
-                    transportCardTopY = coords.positionInParent().y
-                }
-        ) {
-            val duration = playerState.durationMs.coerceAtLeast(1L)
-            val currentPos = if (isScrubbing) scrubMs.toLong() else playerState.positionMs.coerceIn(0L, duration)
-
-            Surface(
-                color = Color.Black.copy(alpha = 0.76f),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    playerState.errorMessage?.let { err ->
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                text = err,
-                                color = Color(0xFFFF8A80),
-                                style = MaterialTheme.typography.labelSmall,
-                                modifier = Modifier.weight(1f)
-                            )
-                            if (onTryRepair != null) {
-                                TextButton(onClick = onTryRepair) {
-                                    Text(stringResource(R.string.viewer_try_repair), color = Color(0xFFFFD54F))
-                                }
-                            }
-                        }
-                    }
-
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            IconButton(onClick = onTogglePlayPause) {
-                                Icon(
-                                    imageVector = if (playerState.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                                    contentDescription = stringResource(
-                                        if (playerState.isPlaying) {
-                                            R.string.player_action_pause
-                                        } else {
-                                            R.string.player_action_play
-                                        }
-                                    ),
-                                    tint = Color.White
-                                )
-                            }
-                            Text(
-                                text = formatShortDuration(currentPos),
-                                color = Color.White,
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                            SuiteSlider(
-                                value = currentPos.toFloat().coerceIn(0f, duration.toFloat()),
-                                onValueChange = {
-                                    if (!isScrubbing) {
-                                        isScrubbing = true
-                                        onScrubbingChanged(true)
-                                    }
-                                    scrubMs = it
-                                    onUserInteraction()
-                                },
-                                onValueChangeFinished = {
-                                    isScrubbing = false
-                                    onScrubbingChanged(false)
-                                    onSeekTo(scrubMs.toLong())
-                                },
-                                valueRange = 0f..duration.toFloat(),
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text(
-                                text = formatShortDuration(playerState.durationMs),
-                                color = Color.White,
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                        }
-                    }
-
-                    // Clean Row 2: Mute, Audio/Subtitles Tracks, compact Speed dropdown, Fit/Fill, active A-B indicator only
-                    var showSpeedMenu by remember { mutableStateOf(false) }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        FilterChip(
-                            selected = playerState.isMuted,
-                            onClick = {
-                                onToggleMute()
-                                onUserInteraction()
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = if (playerState.isMuted) {
-                                        Icons.AutoMirrored.Filled.VolumeOff
-                                    } else {
-                                        Icons.AutoMirrored.Filled.VolumeUp
-                                    },
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            },
-                            label = {
-                                Text(
-                                    stringResource(
-                                        if (playerState.isMuted) R.string.viewer_action_unmute else R.string.viewer_action_mute
-                                    ),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    maxLines = 1,
-                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                                )
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        )
-
-                        val trackCount = playerState.audioTracks.size + playerState.subtitleTracks.size
-                        FilterChip(
-                            selected = playerState.subtitleTracks.any { it.isSelected },
-                            onClick = onOpenTracks,
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Default.Audiotrack,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            },
-                            label = {
-                                Text(
-                                    if (trackCount > 0) {
-                                        stringResource(R.string.viewer_tracks_button_count, trackCount)
-                                    } else {
-                                        stringResource(R.string.viewer_tracks_button_default)
-                                    },
-                                    style = MaterialTheme.typography.labelSmall,
-                                    maxLines = 1,
-                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                                )
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        )
-
-                        Box {
-                            FilterChip(
-                                selected = abs(playerState.playbackSpeed - 1.0f) >= 0.05f,
-                                onClick = {
-                                    showSpeedMenu = true
-                                    onUserInteraction()
-                                },
-                                label = {
-                                    Text(
-                                        stringResource(R.string.player_speed_chip, playerState.playbackSpeed),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        maxLines = 1,
-                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                                    )
-                                },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            )
-                            DropdownMenu(
-                                expanded = showSpeedMenu,
-                                onDismissRequest = { showSpeedMenu = false }
-                            ) {
-                                listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f).forEach { spd ->
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.player_speed_chip, spd)) },
-                                        onClick = {
-                                            showSpeedMenu = false
-                                            onSelectSpeed(spd)
-                                        }
-                                    )
-                                }
-                            }
-                        }
-
-                        FilterChip(
-                            selected = videoScaleMode == VideoScaleMode.ZOOM_TO_FILL,
-                            onClick = onToggleScaleMode,
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Default.AspectRatio,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            },
-                            label = {
-                                Text(
-                                    stringResource(videoScaleMode.labelRes),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    maxLines = 1,
-                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                                )
-                            },
-                            modifier = Modifier.heightIn(min = 48.dp)
-                        )
-
-                        if (abLoop.startMs != null || abLoop.endMs != null || abLoop.isEnabled) {
-                            FilterChip(
-                                selected = abLoop.isEnabled,
-                                onClick = {
-                                    onOpenAbLoopControls()
-                                    onUserInteraction()
-                                },
-                                leadingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Default.Loop,
-                                        contentDescription = null,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                },
-                                label = {
-                                    val text = when {
-                                        abLoop.isEnabled && abLoop.startMs != null && abLoop.endMs != null ->
-                                            stringResource(
-                                                R.string.viewer_ab_range,
-                                                formatShortDuration(abLoop.startMs),
-                                                formatShortDuration(abLoop.endMs)
-                                            )
-                                        abLoop.startMs != null ->
-                                            stringResource(
-                                                R.string.viewer_ab_start_only,
-                                                formatShortDuration(abLoop.startMs)
-                                            )
-                                        else -> stringResource(R.string.viewer_ab_loop)
-                                    }
-                                    Text(
-                                        text,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        maxLines = 1,
-                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                                    )
-                                },
-                                modifier = Modifier.heightIn(min = 48.dp)
-                            )
-                        }
-                    }
-                }
-            }
+        if (isActivePage && isLocked) {
+            VlcControlsLockedOverlay(onUnlock = { onLockChanged(false) })
         }
     }
 }

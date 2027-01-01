@@ -29,7 +29,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.FormatListBulleted
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BookmarkAdd
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BookmarkAdded
 import androidx.compose.material.icons.rounded.FormatSize
 import androidx.compose.material.icons.rounded.Headphones
@@ -128,6 +130,7 @@ fun EpubReaderScreen(
     readAlongSyncController: ReadAlongSyncController? = null,
     readAlongBookSyncManager: ReadAlongBookSyncManager? = null,
     folderAudioSessionController: FolderAudioSessionController? = null,
+    aiTextAssistantEngine: com.danielsapps.suite1337.core.ai.providers.AiTextAssistantEngine? = null,
     onOpenTransfersQueue: () -> Unit = {},
     onOpenTtsModelManager: () -> Unit = {},
     onBack: () -> Unit
@@ -155,6 +158,7 @@ fun EpubReaderScreen(
     var showGenerateM4bSheet by remember { mutableStateOf(false) }
     var showPreSyncSheet by remember { mutableStateOf(false) }
     var showLinkCompanionSheet by remember { mutableStateOf(false) }
+    var showDocAiSheet by remember { mutableStateOf(false) }
     var activeFootnote by remember { mutableStateOf<RichFootnoteDef?>(null) }
     var isTtsModelAvailable by remember { mutableStateOf(true) }
     var pendingAutoAdvanceChapter by remember { mutableStateOf<Int?>(null) }
@@ -418,6 +422,13 @@ fun EpubReaderScreen(
                                                 showGenerateM4bSheet = true
                                             }
                                         }
+                                    )
+                                }
+                                if (aiTextAssistantEngine != null && state.spineCount > 0) {
+                                    DropdownMenuItem(
+                                        leadingIcon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) },
+                                        text = { Text(stringResource(R.string.doc_ai_menu_item)) },
+                                        onClick = { showOverflow = false; showDocAiSheet = true }
                                     )
                                 }
                                 if (readAlongBookSyncManager != null && audioSession.hasActiveSession && companionDescriptor != null) {
@@ -794,6 +805,17 @@ fun EpubReaderScreen(
                     }
                 }
             }
+        )
+    }
+    if (showDocAiSheet && aiTextAssistantEngine != null) {
+        com.danielsapps.suite1337.ui.explorer.viewers.DocumentAiAssistantSheet(
+            documentTitle = state.bookTitle.ifBlank { state.displayName },
+            excerptLoader = {
+                viewModel.extractCurrentChapterParagraphs().joinToString("\n\n")
+            },
+            assistantEngine = aiTextAssistantEngine,
+            sourcePathOrUri = state.documentKey.ifBlank { initialUri?.toString() },
+            onDismiss = { showDocAiSheet = false }
         )
     }
 }

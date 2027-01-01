@@ -548,4 +548,17 @@ internal class AppContainerRemoteWiring(
         }
     }
     val remoteTransferQueue: RemoteTransferQueue get() = remoteTransferQueueLazy.value
+
+    val transferConversionHistoryManager: com.danielsapps.suite1337.core.transfer.TransferConversionHistoryManager by lazy {
+        com.danielsapps.suite1337.core.transfer.TransferConversionHistoryManager(
+            activityHistoryRepository = host.activityHistoryRepository,
+            resumableTransferLedger = resumableTransferLedger,
+            editConversionRegistry = host.unifiedEditConversionRegistry,
+            folderSyncDao = host.appDatabase.folderSyncDao(),
+            settingsPreferences = host.appSettingsPreferences,
+            hiddenLanRootsProvider = {
+                host.lanGalleryRepository.currentHiddenTiedRoots()
+            }
+        )
+    }
 }

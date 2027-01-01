@@ -70,6 +70,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.danielsapps.suite1337.R
+import com.danielsapps.suite1337.core.camera.photoscan.PhotoScanSessionState
+import com.danielsapps.suite1337.core.camera.pro.ProCameraOrientationAndLevelSensor
 import com.danielsapps.suite1337.core.documents.scanner.DocumentQuad
 import com.danielsapps.suite1337.core.documents.scanner.DocumentQuadDetector
 import com.danielsapps.suite1337.core.pdf.scanner.AutoscanAndTurnPageStateMachine
@@ -77,6 +79,8 @@ import com.danielsapps.suite1337.core.pdf.scanner.BookReadingOrder
 import com.danielsapps.suite1337.core.pdf.scanner.ScannerAutoTriggerMode
 import com.danielsapps.suite1337.core.pdf.scanner.ScannerCapturePreset
 import com.danielsapps.suite1337.core.pdf.scanner.TurnPagePhase
+import com.danielsapps.suite1337.ui.camera.photoscan.PhotoScanCaptureOverlay
+import com.danielsapps.suite1337.ui.camera.photoscan.PhotoScanGlareToggleChip
 import com.danielsapps.suite1337.ui.components.StatusBadgeChip
 import com.danielsapps.suite1337.ui.settings.components.SettingsDropdownRow
 import java.util.concurrent.atomic.AtomicBoolean
@@ -104,6 +108,14 @@ fun LiveAutoscanCameraPane(
     onBitmapCaptured: (Bitmap, Boolean) -> Unit,
     onError: () -> Unit,
     onClose: () -> Unit,
+    isPhotoScanEnabled: Boolean = true,
+    photoScanState: PhotoScanSessionState? = null,
+    onTogglePhotoScanGlareRemoval: () -> Unit = {},
+    onPhotoScanPreviewLuma: (FloatArray, Int, Int, Long, Float, Float) -> Unit = { _, _, _, _, _, _ -> },
+    onPhotoScanOrientationChanged: (Float, Float) -> Unit = { _, _ -> },
+    onPhotoScanAutoCaptureDispatched: (Int) -> Unit = {},
+    onPhotoScanBitmapCaptured: (Bitmap) -> Unit = {},
+    onCancelPhotoScan: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -128,12 +140,33 @@ fun LiveAutoscanCameraPane(
     val stateMachine = remember { AutoscanAndTurnPageStateMachine() }
     val prevLumaGridRef = remember { arrayOfNulls<FloatArray>(1) }
     val lastAnalysisTimeRef = remember { longArrayOf(0L) }
+    val latestAnglesRef = remember { floatArrayOf(0f, 0f) }
+    val photoScanLumaRef = remember { FloatArray(64 * 48) }
     val currentPresetRef = remember { mutableStateOf(activePreset) }
     val currentTriggerRef = remember { mutableStateOf(autoTriggerMode) }
     val currentCountRef = remember { mutableIntStateOf(capturedPageCount) }
+    val currentPhotoScanStateRef = remember { mutableStateOf(photoScanState) }
     currentPresetRef.value = activePreset
     currentTriggerRef.value = autoTriggerMode
     currentCountRef.value = capturedPageCount
+    currentPhotoScanStateRef.value = photoScanState
+
+    val photoScanLevelSensor = remember {
+        ProCameraOrientationAndLevelSensor(context.applicationContext) { lvl ->
+            latestAnglesRef[0] = lvl.pitchDeg
+            latestAnglesRef[1] = lvl.rollDeg
+            onPhotoScanOrientationChanged(lvl.pitchDeg, lvl.rollDeg)
+        }
+    }
+
+    LaunchedEffect(activePreset) {
+        if (activePreset == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE) {
+            photoScanLevelSensor.start()
+        } else {
+            photoScanLevelSensor.stop()
+            onCancelPhotoScan()
+        }
+    }
 
     LaunchedEffect(autoTriggerMode) {
         stateMachine.mode = autoTriggerMode
@@ -168,6 +201,12 @@ fun LiveAutoscanCameraPane(
             val req = dev.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE).apply {
                 addTarget(rdr.surface)
                 set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
+                if (currentPresetRef.value == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE &&
+                    currentPhotoScanStateRef.value?.guideUpdate?.baseQuad != null
+                ) {
+                    set(CaptureRequest.CONTROL_AE_LOCK, true)
+                    set(CaptureRequest.CONTROL_AWB_LOCK, true)
+                }
             }
             sess.capture(req.build(), null, cameraHandler)
             if (!fromAutoTrigger) {
@@ -213,12 +252,16 @@ fun LiveAutoscanCameraPane(
                         val matrix = Matrix().apply { postRotate(sensorOrientation.toFloat()) }
                         val rotated = Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, matrix, true)
                         if (rotated !== raw) raw.recycle()
-                        val keepOpen = currentTriggerRef.value == ScannerAutoTriggerMode.TURN_PAGE_AUTO_CAPTURE ||
-                            currentPresetRef.value == ScannerCapturePreset.DOCUMENT_RECEIPT &&
-                            currentTriggerRef.value == ScannerAutoTriggerMode.HANDS_FREE_AUTOSCAN ||
-                            (currentPresetRef.value == ScannerCapturePreset.ID_PASSPORT_CARD && currentCountRef.value < 1) ||
-                            (currentPresetRef.value == ScannerCapturePreset.MULTI_ITEM_COLLAGE && currentCountRef.value < 7)
-                        onBitmapCaptured(rotated, keepOpen)
+                        if (currentPresetRef.value == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE) {
+                            onPhotoScanBitmapCaptured(rotated)
+                        } else {
+                            val keepOpen = currentTriggerRef.value == ScannerAutoTriggerMode.TURN_PAGE_AUTO_CAPTURE ||
+                                currentPresetRef.value == ScannerCapturePreset.DOCUMENT_RECEIPT &&
+                                currentTriggerRef.value == ScannerAutoTriggerMode.HANDS_FREE_AUTOSCAN ||
+                                (currentPresetRef.value == ScannerCapturePreset.ID_PASSPORT_CARD && currentCountRef.value < 1) ||
+                                (currentPresetRef.value == ScannerCapturePreset.MULTI_ITEM_COLLAGE && currentCountRef.value < 7)
+                            onBitmapCaptured(rotated, keepOpen)
+                        }
                     }
                 } finally {
                     image.close()
@@ -239,6 +282,14 @@ fun LiveAutoscanCameraPane(
                 val img = runCatching { r.acquireLatestImage() }.getOrNull() ?: return@setOnImageAvailableListener
                 try {
                     val nowMs = System.currentTimeMillis()
+                    if (currentPresetRef.value == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE) {
+                        if (nowMs - lastAnalysisTimeRef[0] < 80L) return@setOnImageAvailableListener
+                        lastAnalysisTimeRef[0] = nowMs
+                        if (isCapturing.get()) return@setOnImageAvailableListener
+                        sampleRotatedYuvLumaInto(img, sensorOrientation, photoScanLumaRef, 64, 48)
+                        onPhotoScanPreviewLuma(photoScanLumaRef, 64, 48, nowMs, latestAnglesRef[0], latestAnglesRef[1])
+                        return@setOnImageAvailableListener
+                    }
                     if (nowMs - lastAnalysisTimeRef[0] < 130L) return@setOnImageAvailableListener
                     lastAnalysisTimeRef[0] = nowMs
                     if (isCapturing.get()) return@setOnImageAvailableListener
@@ -313,11 +364,40 @@ fun LiveAutoscanCameraPane(
         }.onFailure { onError() }
     }
 
+    val isPhotoScanLocked = activePreset == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE &&
+        photoScanState?.guideUpdate?.baseQuad != null
+    LaunchedEffect(isPhotoScanLocked, captureSession, cameraDevice, previewSurfaceRef, analysisReader) {
+        val dev = cameraDevice ?: return@LaunchedEffect
+        val sess = captureSession ?: return@LaunchedEffect
+        val pSurf = previewSurfaceRef ?: return@LaunchedEffect
+        val yuvSurf = analysisReader?.surface ?: return@LaunchedEffect
+        runCatching {
+            val req = dev.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
+                addTarget(pSurf)
+                addTarget(yuvSurf)
+                set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
+                set(CaptureRequest.CONTROL_AE_LOCK, isPhotoScanLocked)
+                set(CaptureRequest.CONTROL_AWB_LOCK, isPhotoScanLocked)
+            }
+            sess.setRepeatingRequest(req.build(), null, cameraHandler)
+        }
+    }
+
+    LaunchedEffect(photoScanState?.guideUpdate?.triggerAutoCaptureDotIndex) {
+        val dotIdx = photoScanState?.guideUpdate?.triggerAutoCaptureDotIndex ?: return@LaunchedEffect
+        onPhotoScanAutoCaptureDispatched(dotIdx)
+        triggerStillCapture(fromAutoTrigger = true)
+    }
+
     DisposableEffect(lifecycleOwner) {
         val obs = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
+                photoScanLevelSensor.stop()
                 releaseCamera()
             } else if (event == Lifecycle.Event.ON_START) {
+                if (currentPresetRef.value == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE) {
+                    photoScanLevelSensor.start()
+                }
                 val st = textureRef?.surfaceTexture
                 if (st != null && cameraDevice == null) {
                     startCameraPreview(st)
@@ -327,6 +407,7 @@ fun LiveAutoscanCameraPane(
         lifecycleOwner.lifecycle.addObserver(obs)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(obs)
+            photoScanLevelSensor.stop()
             releaseCamera()
             runCatching { cameraThread.quitSafely() }
         }
@@ -353,31 +434,40 @@ fun LiveAutoscanCameraPane(
             }
         )
 
-        // Live tracked quad boundary overlay + optional book center-spine guide
-        val accent = if (livePhase == TurnPagePhase.COUNTDOWN) Color(0xFF4CAF50) else Color(0xFF29B6F6)
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val q = liveQuad
-            if (q != null) {
-                val pts = q.asList().map { Offset(it.x * size.width, it.y * size.height) }
-                val path = Path().apply {
-                    moveTo(pts[0].x, pts[0].y)
-                    lineTo(pts[1].x, pts[1].y)
-                    lineTo(pts[2].x, pts[2].y)
-                    lineTo(pts[3].x, pts[3].y)
-                    close()
+        if (activePreset == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE && photoScanState != null) {
+            PhotoScanCaptureOverlay(
+                state = photoScanState,
+                onCancel = onCancelPhotoScan,
+                topBannerPaddingDp = 136,
+                modifier = Modifier.fillMaxSize()
+            )
+        } else {
+            // Live tracked quad boundary overlay + optional book center-spine guide
+            val accent = if (livePhase == TurnPagePhase.COUNTDOWN) Color(0xFF4CAF50) else Color(0xFF29B6F6)
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val q = liveQuad
+                if (q != null) {
+                    val pts = q.asList().map { Offset(it.x * size.width, it.y * size.height) }
+                    val path = Path().apply {
+                        moveTo(pts[0].x, pts[0].y)
+                        lineTo(pts[1].x, pts[1].y)
+                        lineTo(pts[2].x, pts[2].y)
+                        lineTo(pts[3].x, pts[3].y)
+                        close()
+                    }
+                    drawPath(path, color = accent.copy(alpha = 0.16f))
+                    drawPath(path, color = accent, style = Stroke(width = 3.dp.toPx()))
+                    pts.forEach { drawCircle(accent, radius = 6.dp.toPx(), center = it) }
                 }
-                drawPath(path, color = accent.copy(alpha = 0.16f))
-                drawPath(path, color = accent, style = Stroke(width = 3.dp.toPx()))
-                pts.forEach { drawCircle(accent, radius = 6.dp.toPx(), center = it) }
-            }
-            if (activePreset == ScannerCapturePreset.BOOK_DUAL_PAGE) {
-                val midX = size.width * 0.5f
-                drawLine(
-                    color = Color.Yellow.copy(alpha = 0.72f),
-                    start = Offset(midX, size.height * 0.12f),
-                    end = Offset(midX, size.height * 0.80f),
-                    strokeWidth = 2.dp.toPx()
-                )
+                if (activePreset == ScannerCapturePreset.BOOK_DUAL_PAGE) {
+                    val midX = size.width * 0.5f
+                    drawLine(
+                        color = Color.Yellow.copy(alpha = 0.72f),
+                        start = Offset(midX, size.height * 0.12f),
+                        end = Offset(midX, size.height * 0.80f),
+                        strokeWidth = 2.dp.toPx()
+                    )
+                }
             }
         }
 
@@ -391,26 +481,38 @@ fun LiveAutoscanCameraPane(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                val visiblePresets = remember(isPhotoScanEnabled) {
+                    ScannerCapturePreset.entries.filter {
+                        it != ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE || isPhotoScanEnabled
+                    }
+                }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     SettingsDropdownRow(
                         title = stringResource(R.string.doc_scan_preset_label),
-                        options = ScannerCapturePreset.entries.toList(),
+                        options = visiblePresets,
                         selectedOption = activePreset,
                         optionLabel = { resources.getString(presetLabelRes(it)) },
                         onOptionSelected = onSelectPreset,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-                    SettingsDropdownRow(
-                        title = stringResource(R.string.doc_scan_trigger_label),
-                        options = ScannerAutoTriggerMode.entries.toList(),
-                        selectedOption = autoTriggerMode,
-                        optionLabel = { resources.getString(triggerLabelRes(it)) },
-                        onOptionSelected = onSelectTriggerMode,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
+                    if (activePreset == ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE && photoScanState != null) {
+                        PhotoScanGlareToggleChip(
+                            enabled = photoScanState.guideUpdate.glareRemovalEnabled,
+                            onToggle = onTogglePhotoScanGlareRemoval
+                        )
+                    } else {
+                        SettingsDropdownRow(
+                            title = stringResource(R.string.doc_scan_trigger_label),
+                            options = ScannerAutoTriggerMode.entries.toList(),
+                            selectedOption = autoTriggerMode,
+                            optionLabel = { resources.getString(triggerLabelRes(it)) },
+                            onOptionSelected = onSelectTriggerMode,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                    }
                 }
 
                 if (activePreset == ScannerCapturePreset.BOOK_DUAL_PAGE) {
@@ -533,6 +635,35 @@ private fun sampleRotatedYuvFrame(image: Image, rotationDeg: Int): Pair<GrayArgb
     return GrayArgbFrame(argb, gridSide, gridSide) to grid
 }
 
+private fun sampleRotatedYuvLumaInto(image: Image, rotationDeg: Int, out: FloatArray, outW: Int, outH: Int) {
+    val yPlane = image.planes[0]
+    val buf = yPlane.buffer
+    val rowStride = yPlane.rowStride
+    val pixStride = yPlane.pixelStride
+    val srcW = image.width
+    val srcH = image.height
+    val rot = ((rotationDeg % 360) + 360) % 360
+    val inv255 = 1f / 255f
+    for (gy in 0 until outH) {
+        val v = gy.toFloat() / (outH - 1).coerceAtLeast(1)
+        val dstOff = gy * outW
+        for (gx in 0 until outW) {
+            val u = gx.toFloat() / (outW - 1).coerceAtLeast(1)
+            val (su, sv) = when (rot) {
+                90 -> v to (1f - u)
+                180 -> (1f - u) to (1f - v)
+                270 -> (1f - v) to u
+                else -> u to v
+            }
+            val sx = (su * (srcW - 1)).toInt().coerceIn(0, srcW - 1)
+            val sy = (sv * (srcH - 1)).toInt().coerceIn(0, srcH - 1)
+            val offset = sy * rowStride + sx * pixStride
+            val lum = if (offset in 0 until buf.limit()) buf.get(offset).toInt() and 0xFF else 128
+            out[dstOff + gx] = lum * inv255
+        }
+    }
+}
+
 private fun absDiff(a: Int, b: Int): Int = if (a >= b) a - b else b - a
 
 internal fun presetLabelRes(preset: ScannerCapturePreset): Int = when (preset) {
@@ -542,6 +673,7 @@ internal fun presetLabelRes(preset: ScannerCapturePreset): Int = when (preset) {
     ScannerCapturePreset.MULTI_ITEM_COLLAGE -> R.string.doc_scan_preset_collage
     ScannerCapturePreset.WHITEBOARD_SLIDE -> R.string.doc_scan_preset_whiteboard
     ScannerCapturePreset.BUSINESS_CARD_VCF -> R.string.doc_scan_preset_business_card
+    ScannerCapturePreset.PHOTO_PRINT_GLARE_FREE -> R.string.doc_scan_preset_photo_print
 }
 
 internal fun triggerLabelRes(mode: ScannerAutoTriggerMode): Int = when (mode) {

@@ -1011,7 +1011,9 @@
     <string name="licenses_lib_maplibre_summary">Play-Services-frie offline vektorkort med understøttelse af PMTiles v3-regionalarkiver og pin-klynger.</string>
     <string name="licenses_lib_mapdata_summary">Kompakte, medfølgende offline vektorer for verdens lande og 34.302-byers GeoNames reverse-geocoder.</string>
     <string name="drawer_item_transfers_queue">Uploads og downloads</string>
-    <string name="feature_transfers_queue_title">Uploads og downloads</string>
+    <string name="drawer_item_transfers_activity_quotas">Overførsler, aktivitet og kvoter</string>
+    <string name="drawer_sub_transfers_activity_quotas">Aktive uploads/downloads, redigeringer &amp; konverteringer, samlet historik og serverbrugsbegrænsninger</string>
+    <string name="feature_transfers_queue_title">Overførsler, aktivitet og kvoter</string>
     <string name="feature_transfers_queue_desc">Samlet kø for aktive, satte på pause, forsinkede og genoptagelige .1337part-overførsler på tværs af alle moduler</string>
     <string name="settings_transfers_queue_search_sub">Se live-hastigheder, årsager til forsinkelser, delvise .1337part-filer og genoptagelseskontroller</string>
     <string name="thumbs_db_settings_card_sub">Lokal mappe der gemmer spejlede pakkede binære miniature-databaser (1337db) (aldrig løse billeder eller fjern-delte pakker)</string>
@@ -1073,6 +1075,10 @@
     <string name="settings_sync_conflict_skip">Spring konfliktfyldte filer over</string>
     <string name="settings_network_history_retention_title">Beholdelse af overførsels- og jobhistorik</string>
     <string name="settings_network_history_retention_sub">Hvor længe fuldførte og fejlede emner forbliver i overførselskøens historik.</string>
+    <string name="settings_history_save_title">Gem overførsels- og jobhistorik</string>
+    <string name="settings_history_save_sub">Behold en log over fuldførte og mislykkede overførsler, redigeringer og konverteringer. Deaktivering rydder gemte logs med det samme uden at slette filer.</string>
+    <string name="settings_history_exclude_private_title">Ekskluder skjulte og Vault-elementer</string>
+    <string name="settings_history_exclude_private_sub">Skjul .nomedia-mapper, skjulte LAN-delinger, Cryptomator-vaults og låste mapper fra Historik.</string>
     <string name="settings_history_retention_1d">24 timer</string>
     <string name="settings_history_retention_7d">7 dage</string>
     <string name="settings_history_retention_30d">30 dage (standard)</string>
@@ -1149,4 +1155,38 @@
     <string name="thumb_hash_threshold_16mb">Fuld SHA-256 op til 16 MiB</string>
     <string name="thumb_hash_threshold_64mb">Fuld SHA-256 op til 64 MiB</string>
     <string name="thumb_hash_threshold_always_full">Læs altid fuld SHA-256</string>
+    <string name="feature_volume_booster_title">Volume Booster &amp; Anti-klip beskyttelse</string>
+    <string name="feature_volume_booster_desc">LoudnessEnhancer-booster i app og ekstern app op til +15 dB med soft-knee-begrænser, sikkerhedsnulstilling for headset og hurtigindstillings-flise</string>
+    <string name="drawer_item_volume_booster">Volume Booster</string>
+    <string name="drawer_sub_volume_booster">Boost i app &amp; system (+15 dB)</string>
+    <string name="booster_qs_tile_label">Volume Boost</string>
+    <string name="booster_qs_tile_off">Fra</string>
+    <string name="booster_qs_tile_disabled">Skjult</string>
+    <string name="booster_qs_tile_active_sub">+%1$d%% • %2$s</string>
+    <string name="feature_pro_raw_camera_title">Pro RAW-kamera</string>
+    <string name="feature_pro_raw_camera_desc">Manuel Camera2 DNG RAW-optagelse, u-binned 50/200 MP, Log/HLG 10-bit .cube LUT-video og OEM 200 MP auto-ingest bridge</string>
+    <string name="drawer_item_pro_raw_camera">Pro RAW-kamera</string>
+    <string name="drawer_sub_pro_raw_camera">Manuel DNG, 50/200 MP, Log/HLG LUT-video</string>
+    <string name="shortcut_pro_camera_short">Pro-kamera</string>
+    <string name="shortcut_pro_camera_long">Åbn Pro RAW-kamera</string>
+    <string name="leveler_qs_tile_label">Medienivelleringsværktøj</string>
+    <string name="leveler_qs_tile_off">Fra</string>
+    <string name="leveler_qs_tile_disabled">Skjult</string>
+    <string name="leveler_qs_tile_card_title">Flise til medienivelleringsværktøj</string>
+    <string name="leveler_qs_tile_card_sub">Skift din sidst aktive Live Leveler-forudindstilling direkte fra hurtigindstillinger i Android</string>
+    <string name="settings_opened_brightness_title">Lysstyrke ved åbning af medie</string>
+    <string name="settings_opened_brightness_sub">Vindueslysstyrke anvendt ved visning af ethvert foto, RAW-fil eller video (gendannes automatisk ved afslutning)</string>
+    <string name="settings_opened_brightness_system_label">Systemstandard</string>
+    <string name="settings_opened_brightness_system_sub">Følg enhedens lysstyrke, indtil den justeres ved at trække i venstre kant</string>
+    <string name="settings_opened_brightness_100_label" formatted="false">Altid 100%</string>
+    <string name="settings_opened_brightness_100_sub">Åbn alle fotos, RAW-filer og videoer med maksimal lysstyrke</string>
+    <string name="settings_opened_brightness_custom_label">Brugerdefineret fast niveau</string>
+    <string name="settings_opened_brightness_custom_sub">Åbn alle medier med en fast lysstyrkeprocent</string>
+    <string name="settings_opened_brightness_remember_label">Husk sidste visningsniveau</string>
+    <string name="settings_opened_brightness_remember_sub">Genanvend den sidste lysstyrke, der blev trukket inde i fremviseren</string>
+    <string name="settings_opened_brightness_custom_slider">Brugerdefineret lysstyrke: %1$d%%</string>
+    <string name="settings_video_drag_seek_title">Fin-søgning ved horisontalt træk</string>
+    <string name="settings_video_drag_seek_sub">Træk til venstre/højre på afspillede videoer for at spole i positionen i stedet for at stryge til næste/forrige medie</string>
+    <string name="settings_video_vol_key_boost_title" formatted="false">Lydstyrke-op-tast boost over 100%</string>
+    <string name="settings_video_vol_key_boost_sub" formatted="false">Lad hardwarens Lydstyrke-op-tast øge boostet i visningen i trin på +10% ud over 100% op til 200%</string>
 </resources>

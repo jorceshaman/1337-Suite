@@ -211,6 +211,7 @@ class MediaHealthScanner(
     private val settingsProvider: () -> com.danielsapps.suite1337.core.settings.AppSettings = {
         com.danielsapps.suite1337.core.settings.AppSettings()
     },
+    private val mediaClipEmbeddingDaoProvider: () -> com.danielsapps.suite1337.data.local.MediaClipEmbeddingDao? = { null },
 ) {
 
     suspend fun scan(
@@ -458,6 +459,31 @@ class MediaHealthScanner(
             for (j in i + 1 until n) {
                 if (DuplicateSelectionEngine.hammingDistance(h1, hashed[j].second) <= maxHamming) {
                     union(i, j)
+                }
+            }
+        }
+
+        // Also union perceptual near-duplicates discovered via stored CLIP vision embeddings.
+        val clipDao = mediaClipEmbeddingDaoProvider()
+        if (clipDao != null) {
+            val uriToIdx = HashMap<String, Int>(n)
+            hashed.forEachIndexed { idx, (item, _) -> uriToIdx[item.uri.toString()] = idx }
+            val embeddings = runCatching { clipDao.getByUrisChunked(uriToIdx.keys) }.getOrDefault(emptyList())
+            val pairs = embeddings.mapNotNull { e ->
+                if (e.embeddingDim == com.danielsapps.suite1337.core.ai.local.ClipSemanticSearchMath.CLIP_EMBEDDING_DIM) {
+                    e.uri to e.embeddingFp16
+                } else null
+            }
+            val clipClusters = com.danielsapps.suite1337.core.ai.local.ClipSemanticSearchMath.clusterNearDuplicates(
+                candidates = pairs,
+                dim = com.danielsapps.suite1337.core.ai.local.ClipSemanticSearchMath.CLIP_EMBEDDING_DIM,
+                minCosineThreshold = 0.93f
+            )
+            for (cluster in clipClusters) {
+                val anchorIdx = uriToIdx[cluster.first()] ?: continue
+                for (u in cluster.drop(1)) {
+                    val otherIdx = uriToIdx[u] ?: continue
+                    union(anchorIdx, otherIdx)
                 }
             }
         }

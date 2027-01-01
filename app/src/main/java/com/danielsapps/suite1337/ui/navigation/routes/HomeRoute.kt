@@ -333,14 +333,18 @@ internal fun NavGraphBuilder.homeRoute(
             }
             add(
                 ToolCardSpec(
-                    id = "batch_queue",
-                    title = stringResource(R.string.drawer_item_activity_quotas),
-                    subtitle = stringResource(R.string.drawer_sub_activity_quotas),
+                    id = "transfers_queue",
+                    title = stringResource(R.string.drawer_item_transfers_activity_quotas),
+                    subtitle = stringResource(R.string.drawer_sub_transfers_activity_quotas),
                     icon = Icons.Default.Queue,
                     badgeLabel = if (activeQueueCount > 0) {
                         pluralStringResource(R.plurals.nav_queue_active_count, activeQueueCount, activeQueueCount)
                     } else null,
-                    onClick = { navController.navigate(AppRoutes.BATCH_QUEUE) }
+                    onClick = {
+                        navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                            launchSingleTop = true
+                        }
+                    }
                 )
             )
         }
@@ -887,7 +891,11 @@ internal fun NavGraphBuilder.homeRoute(
                 stringResource(R.string.home_section_power_tools) to powerTools
             ),
             activeQueueCount = activeQueueCount,
-            onOpenBatchQueue = { navController.navigate(AppRoutes.BATCH_QUEUE) },
+            onOpenBatchQueue = {
+                navController.navigate(AppRoutes.transfersQueueRoute(com.danielsapps.suite1337.ui.transfer.QueueHubTab.EDITS_CONVERSIONS)) {
+                    launchSingleTop = true
+                }
+            },
             onOpenSettings = { navController.navigate(AppRoutes.SETTINGS) },
             onOpenLicenses = { navController.navigate(AppRoutes.OPEN_SOURCE_LICENSES) }
         )
